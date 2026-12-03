@@ -1,0 +1,1963 @@
+{
+ "version": "trace-v1.1",
+ "seed": 20261203,
+ "status": "exploratory, post-holdout, development data only",
+ "group_persons": {
+  "evaluation": [
+   "CA005",
+   "CA006",
+   "CA011",
+   "CA024",
+   "CA028",
+   "CA037",
+   "CA038",
+   "CA042",
+   "CA051",
+   "CA052",
+   "CA054",
+   "CA060",
+   "CA074",
+   "CA079",
+   "CA081",
+   "CA082",
+   "CA084",
+   "CA087",
+   "CA088",
+   "CA090",
+   "CA091",
+   "CA097",
+   "CA101",
+   "CA110",
+   "CA120",
+   "CA122",
+   "CA123",
+   "CA124",
+   "CA129",
+   "CA134",
+   "CA137",
+   "CA138",
+   "CA139",
+   "CA141",
+   "CA144",
+   "CA145",
+   "CA146",
+   "CA149",
+   "CA153",
+   "CA154",
+   "CA156",
+   "CA165",
+   "CA169",
+   "CA184",
+   "CA185",
+   "CA186",
+   "CA194",
+   "CA206",
+   "CA215",
+   "CA220",
+   "CA223",
+   "CA225",
+   "CA227",
+   "CA230",
+   "CA231",
+   "CA232",
+   "CA241",
+   "CA242",
+   "CA243",
+   "CA244",
+   "CA245",
+   "CA246",
+   "CA247",
+   "CA248",
+   "CA251",
+   "CA252",
+   "CA253",
+   "CA257",
+   "CA262",
+   "CA263",
+   "CA264",
+   "CA267",
+   "CA274",
+   "CA275",
+   "CA279",
+   "CA285",
+   "CA286",
+   "CA289",
+   "CA293",
+   "CA294",
+   "CA304",
+   "CA306",
+   "CA308",
+   "CA311",
+   "CA312",
+   "CA314",
+   "CA315",
+   "CA316",
+   "CA321",
+   "CA323",
+   "CA325",
+   "CA327",
+   "CA329",
+   "CA342",
+   "CA345",
+   "CA350",
+   "CA357",
+   "CA361",
+   "CA371",
+   "CA376",
+   "CA393"
+  ],
+  "pilot": [
+   "CA031",
+   "CA077",
+   "CA093",
+   "CA105",
+   "CA115",
+   "CA117",
+   "CA127",
+   "CA133",
+   "CA152",
+   "CA167",
+   "CA178",
+   "CA187",
+   "CA195",
+   "CA199",
+   "CA200",
+   "CA210",
+   "CA222",
+   "CA239",
+   "CA281",
+   "CA295",
+   "CA299",
+   "CA305",
+   "CA310",
+   "CA317",
+   "CA344",
+   "CA387",
+   "CA394"
+  ],
+  "suite_dev": [
+   "CA014",
+   "CA043",
+   "CA083",
+   "CA085",
+   "CA098",
+   "CA100",
+   "CA103",
+   "CA113",
+   "CA118",
+   "CA140",
+   "CA147",
+   "CA164",
+   "CA180",
+   "CA188",
+   "CA191",
+   "CA197",
+   "CA208",
+   "CA214",
+   "CA258",
+   "CA280",
+   "CA300",
+   "CA318",
+   "CA340",
+   "CA351",
+   "CA377",
+   "CA389",
+   "CA400"
+  ],
+  "suite_test": [
+   "CA018",
+   "CA020",
+   "CA033",
+   "CA040",
+   "CA047",
+   "CA056",
+   "CA076",
+   "CA111",
+   "CA131",
+   "CA132",
+   "CA136",
+   "CA162",
+   "CA163",
+   "CA173",
+   "CA175",
+   "CA202",
+   "CA209",
+   "CA233",
+   "CA238",
+   "CA255",
+   "CA259",
+   "CA265",
+   "CA335",
+   "CA347",
+   "CA366",
+   "CA367",
+   "CA385",
+   "CA388"
+  ]
+ },
+ "pilot": [
+  {
+   "iid": "CA031-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA077-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA152-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA200-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA222-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA305-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA077-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA115-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA310-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA152-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA210-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA281-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA195-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA317-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA127-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA200-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA031-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA387-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA077-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA310-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 3
+  }
+ ],
+ "evaluation": [
+  {
+   "iid": "CA052-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA122-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA129-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA137-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA138-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA154-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA206-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA242-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA243-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA308-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA314-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA315-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA006-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA024-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA028-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA051-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA101-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA110-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA139-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA225-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA231-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA286-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA304-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA316-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA323-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA084-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA137-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA138-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA154-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA156-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA169-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA194-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA206-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA232-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA242-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA245-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA329-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA005-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA024-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA028-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA091-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA110-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA120-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA122-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA149-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA225-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA247-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA306-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA315-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA371-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA082-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA137-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA138-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA154-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA169-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA194-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA206-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA232-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA242-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA251-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA263-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA329-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA124-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA141-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA146-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA149-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA165-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA220-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA245-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA252-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA306-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA315-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA327-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA350-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA376-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA082-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA087-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA091-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA129-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA137-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA165-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA194-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA232-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA242-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA244-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA294-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA329-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA005-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA051-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA074-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA090-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA124-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA139-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA223-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA245-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA263-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA264-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA314-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA327-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA393-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA054-t5",
+   "task": 5,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA154-t5",
+   "task": 5,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA011-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA074-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA079-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA097-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA110-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA120-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA138-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA139-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA144-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA215-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA227-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA230-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA251-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA252-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA262-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA275-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA293-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA294-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA306-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA311-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA329-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA342-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA376-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA037-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA054-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA082-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA091-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA129-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA138-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA165-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA169-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA194-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA243-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA251-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA308-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA028-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA087-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA220-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA225-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA230-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA253-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA264-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA286-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA314-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA323-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA327-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA342-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA393-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA005-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA011-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA042-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA052-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA129-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA138-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA145-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA165-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA194-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA244-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA251-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA263-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA028-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA037-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA087-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA139-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA141-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA149-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA225-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA227-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA247-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA252-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA264-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA279-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA314-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA052-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA091-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA137-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA138-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA153-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA165-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA232-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA243-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA304-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA315-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA329-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA350-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA081-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA088-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA097-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA186-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA227-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA244-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA247-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA251-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA308-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA323-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA325-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA345-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA361-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 2
+  }
+ ],
+ "audit": [
+  {
+   "iid": "CA138-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA154-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA316-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA138-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA194-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA024-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA137-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA124-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA245-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA082-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA223-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA245-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA054-t5",
+   "task": 5,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA215-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA306-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA129-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA251-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA028-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA005-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA141-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA247-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA137-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA329-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA308-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 4
+  }
+ ],
+ "suite_dev": [
+  {
+   "iid": "CA043-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA118-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA377-t1",
+   "task": 1,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA118-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA188-t2",
+   "task": 2,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA258-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA118-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA164-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 2
+  },
+  {
+   "iid": "CA214-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA164-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA191-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA377-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA147-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA180-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA377-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA014-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA043-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA103-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA098-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 3
+  },
+  {
+   "iid": "CA113-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA164-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA147-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA208-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA377-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 2
+  }
+ ],
+ "suite_test": [
+  {
+   "iid": "CA020-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA111-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA347-t1",
+   "task": 1,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA131-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA202-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA335-t2",
+   "task": 2,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA033-t3",
+   "task": 3,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA076-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA388-t3",
+   "task": 3,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA018-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA056-t4",
+   "task": 4,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA388-t4",
+   "task": 4,
+   "label": "positive",
+   "fold": 3
+  },
+  {
+   "iid": "CA056-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA131-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 2
+  },
+  {
+   "iid": "CA265-t5",
+   "task": 5,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA018-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA202-t6",
+   "task": 6,
+   "label": "positive",
+   "fold": 0
+  },
+  {
+   "iid": "CA335-t6",
+   "task": 6,
+   "label": "negative",
+   "fold": 1
+  },
+  {
+   "iid": "CA111-t7",
+   "task": 7,
+   "label": "negative",
+   "fold": 4
+  },
+  {
+   "iid": "CA163-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 1
+  },
+  {
+   "iid": "CA347-t7",
+   "task": 7,
+   "label": "positive",
+   "fold": 4
+  },
+  {
+   "iid": "CA020-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA202-t8",
+   "task": 8,
+   "label": "negative",
+   "fold": 0
+  },
+  {
+   "iid": "CA238-t8",
+   "task": 8,
+   "label": "positive",
+   "fold": 2
+  }
+ ],
+ "shortfall": [
+  "evaluation task 5: 2 positives of 12 (all available)"
+ ]
+}
