@@ -1,0 +1,95 @@
+# Unspoken — Phase 2d report (development-only exploration)
+
+**Scope.** Development data only. This phase involved no holdout record access, no final evaluation, no final model training, no API calls and no tag. Phase 2d is governed by `docs/protocol-amendment-3.md` (commit `89a9519`, written before any fitting).
+
+**Unchanged:** the original online error-detection study, and its endpoint, population, holdout, calibration (A2.a) and selection rule.
+
+**Outputs:** `data/phase2d/`.
+
+## Part A — Information levels on tasks 1–8 (time / ambient sensing / step annotations)
+
+**This is an additional-information experiment using human step annotations.** It is not deployable, not a mathematical ceiling, and not the expected benefit of installing any physical sensor.
+
+### A1. Oracle validity (`scripts/phase2d_oracle_audit.py`, `data/phase2d/oracle_audit.json`)
+
+**Where the labels are.** Step labels are tokens `<task>.<step>` written onto individual **ambient sensor events**.
+- No label sits on a non-ambient (experimenter) event.
+- 96.8% of 1,773 development activities have at least one own-task step label.
+- Labels of another task inside an activity's bounds are almost absent: 3 events in total.
+
+**Coverage depends on sensing.** A step can only be labelled if a sensor fired during it. For example:
+- Card steps 2–8 are labelled in at most 3% of activities.
+- DVD steps 2, 4, 5 and 7 are labelled in at most 8%.
+- Cook step 2 (fill measuring cup) is labelled in 6–14%.
+
+The "oracle" is therefore a **human interpretation of sensed events**, not an independent observation of behaviour.
+
+**Timestamps.** Label times are the sensor events' machine timestamps, which are reliable as event times. The human action may begin before its first labelled event.
+
+**How labels were assigned is undocumented.** The documentation does not say whether labelling was contemporaneous or retrospective. Labels were produced in the same files as the error annotations, so **annotators knew which runs contained errors**.
+
+**Leakage screen.**
+- No step ID occurs only in error runs. The only undocumented ID, 7.10, occurs once.
+- *Absence* of labels is much more frequent in error runs. For example, Sweep steps 5–7 are present in 96–97% of error-free runs and 59–63% of error-positive runs; Plants steps 5–6 in 96–98% and 25–38%.
+- This is consistent with omission errors, but annotator awareness may also contribute. It is a validity threat that would inflate O1.
+
+**Decision (fixed in A3.A before fitting).**
+- There is no direct outcome leak, so Part A proceeds.
+- Hindsight assignment cannot be excluded, so the labels **cannot support a causal online oracle**.
+- **Part A is restricted to retrospective evaluation** (final tick). No online or thresholded O1 result was computed.
+
+### A2–A4. O1 vs M1 and M5, same algorithm (`scripts/oracle_features.py`, `scripts/phase2d_partA.py`)
+
+**Setup.**
+- O1 = task + t + 6 step features. O1-no-time drops t. The features are steps done, expected steps overdue, order violations, repeated steps, time in current step, and other-task steps.
+- References come from training error-free activities inside each fitted model.
+- Everything else matches Phase 2c: the same GBT and configurations, the same nested folds, and A2.a cross-fitted ranks.
+- The configuration was selected by out-of-fold AUROC, as fixed in A3.A: O1 C2, O1-no-time C1.
+- No task was sparse. Expected steps per task: Sweep 10, Meds 3, Card 1, DVD 3, Plants 5, Phone 2, Cook 2, Outfit 3.
+
+**Retrospective (1,093 activities, 323 positive, 183 persons):**
+
+| Information level | Score | AUROC [95% CI] | AUPRC | Top-10% precision | Top-20% precision |
+|---|---|---|---|---|---|
+| Baseline | Task prior | 0.690 [0.661, 0.720] | 0.455 | 0.59 | 0.52 |
+| Baseline | Task + full duration | 0.719 [0.686, 0.750] | 0.511 | 0.70 | 0.58 |
+| **Time only** | M1 final | 0.657 [0.626, 0.690] | 0.440 | 0.59 | 0.48 |
+| **Ambient sensing** | M5 final | 0.710 [0.678, 0.744] | 0.518 | 0.63 | 0.57 |
+| Ambient sensing | M2 final (reference) | 0.757 [0.725, 0.790] | 0.542 | 0.62 | 0.55 |
+| **Step annotations** | O1 final | 0.719 [0.688, 0.750] | 0.500 | 0.61 | 0.56 |
+| Step annotations | O1-no-time final | 0.702 [0.675, 0.729] | 0.486 | 0.59 | 0.53 |
+
+**Paired differences** (participant-clustered, 2,000 resamples):
+
+| Comparison | Δ AUROC | Δ AUPRC | Δ top-10% precision |
+|---|---|---|---|
+| O1 − M1 | **+0.062 [0.032, 0.090]** | +0.061 [0.019, 0.100] | +0.018 [−0.062, 0.123] |
+| O1 − M5 | +0.009 [−0.030, 0.047] | −0.018 [−0.072, 0.038] | −0.018 [−0.127, 0.067] |
+| **O1 − task + full duration** | **+0.000 [−0.032, 0.035]** | −0.011 [−0.060, 0.039] | −0.091 [−0.196, 0.009] |
+| O1 − task prior | +0.029 [−0.003, 0.060] | +0.045 [−0.004, 0.093] | |
+| O1 − O1-no-time | +0.017 [−0.005, 0.038] | | |
+| O1-no-time − M5 | −0.008 [−0.042, 0.028] | | |
+| O1 − M2 | −0.038 [−0.076, −0.002] | | |
+
+**Within-task AUROC [clustered CI]:**
+
+| Task | Positives | O1 | O1-no-time | M5 | M1 | Duration |
+|---|---|---|---|---|---|---|
+| 1 Sweep | 49 | **0.66 [0.56, 0.76]** | 0.67 [0.57, 0.77] | 0.56 [0.46, 0.67] | 0.42 | 0.40 |
+| 2 Meds | 35 | 0.56 [0.44, 0.68] | 0.50 | 0.60 | 0.53 | 0.57 |
+| 3 Card | 33 | 0.41 [0.28, 0.53] | 0.34 | 0.50 | 0.33 | 0.45 |
+| 4 DVD | 50 | 0.74 [0.65, 0.82] | 0.57 | 0.73 | 0.63 | 0.70 |
+| 5 Plants | 8 | 0.76 [0.56, 0.96] | 0.69 | 0.64 | 0.75 | 0.79 |
+| 6 Phone | 26 | 0.69 [0.58, 0.80] | 0.64 | 0.64 | 0.65 | 0.67 |
+| 7 Cook | 64 | 0.49 [0.38, 0.61] | 0.58 | **0.70 [0.58, 0.82]** | 0.44 | 0.47 |
+| 8 Outfit | 58 | 0.56 [0.46, 0.65] | 0.56 | 0.61 | 0.46 | 0.46 |
+
+**Plain answer (retrospective, development data).**
+- **Step annotations add information over elapsed time**: O1 − M1 = +0.062.
+- **They add nothing measurable over ambient sensing (M5) or over task + full duration.**
+- The only task where they visibly help is **Sweep**, a 10-step task whose omissions leave annotated steps missing: O1 0.66 vs M5 0.56.
+- In Cook, M5 does better than O1 (0.70 vs 0.49), because Cook steps are sparsely labelled.
+
+These results do not show a ceiling. They show that *these* annotations are tied to sensed events and are sparse for low-sensor steps, so they carry little beyond what ambient features already carry.
+
+**A5. Partial oracle: not run.** Its trigger, fixed in A3.A, requires O1 to beat both M1 and M5. O1 − M5's CI lower bound is −0.030.
