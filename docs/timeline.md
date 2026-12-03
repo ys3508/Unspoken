@@ -36,6 +36,7 @@ Disclosures are in **bold**.
 | 3 Dec 11:54 – 11:58 | After | **LLM extension run** (158 activities, USD 1.80). The 460-activity table is a logged extension | log; results `18e595d` |
 | 3 Dec 12:14 | After | Redistribution review of the interface data | `7e14e65` |
 | 3 Dec | After | Submission readiness: README, quick verifier, this timeline, licence. No result changed | the commit adding this file |
+| 3 Dec | After | **Clean-clone reproduction found a linkage tie.** CA059 and CA366 are identical recordings with different diagnosis records; `make_split.py` breaks the P011/P369 tie by hash order, so a fresh run can pick CA059. Both are development participants; the holdout and every frozen result are unaffected. The committed split (CA366) is kept, the script is unchanged, and README §3.3 says to restore the committed split after step 0 | README §3.3 |
 
 **Nothing after the holdout run changed** a model, threshold, endpoint or result of the evaluation. The post-run additions are:
 - the LLM runs, which use frozen prompts and models and are logged as their own steps;

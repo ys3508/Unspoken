@@ -54,13 +54,13 @@ In this table, "Unmatched alerts" means alerts on error-free (Study A) or unprom
 |---|---|---|---|---|
 | 1 | A per-task **timer (M0) detects 24.8%** [17.5, 32.2] of errors while the task is under way (33 of 133 error-positive holdout activities), at **8.0** [5.0, 11.3] unmatched alerts per 100 (26 of 327). 72% of errors are missed | `docs/final-results.md` §1.1, §1.2 | `data/final/holdout/results_studyA.json`, `per_instance_studyA.csv` | `.venv/bin/python scripts/verify_results.py` (section 4a). The numbers were produced once by `scripts/evaluate_final.py --authorize-holdout` at tag `evaluation-v1` |
 | 2 | **Ranking finished activities by task and duration** puts errors in **65%** of the top tenth (30 of 46 [0.50, 0.78]), against **20%** of the bottom 70% (63 of 322 [0.15, 0.24]); the holdout base rate is 29%. Post hoc, against all of the remaining 90%: 25% (103 of 414 [0.20, 0.30]) | §1.7, §6 | `data/final/holdout/internal/retro_scores.npz`, `results_studyA.json` (`review_bands`) | `verify_results.py` (section 4b) |
-| 3 | **No conclusive sensor advantage over task-and-time baselines.** These results are inconclusive about an advantage; they are not evidence of equivalence. | §1.2, §1.5, §1.6, §2.2, §6 | `results_studyA.json`, `results_studyB.json` | `verify_results.py` (sections 4a, 4b, 4d) |
+| 3 | **We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines.** This is not evidence that the two are equivalent. | §1.2, §1.5, §1.6, §2.2, §6 | `results_studyA.json`, `results_studyB.json` | `verify_results.py` (sections 4a, 4b, 4d) |
 | 4 | An **untrained general-purpose LLM ranked erroneous activities worse than the trained baseline**: AUROC 0.59–0.64 (conditions A, B, C) against 0.78 for task + full duration, on the 302-activity primary holdout. Each difference is −0.13 to −0.18, and each CI excludes 0. The 460-activity extension agrees | §5.1, Tables 1 and 3 | `data/final/holdout/internal/llm_results.jsonl`, `llm_batch.json`, `retro_scores.npz` (cached responses; no API call) | `verify_results.py` (section 4c) |
 | 5 | **Only 7 of 53 documented task steps have a documented sensor** (tasks 1–8, development documentation) | §6 cites it. Source: `docs/phase2c-report.md` §7 | `data/phase2c/results_phase2c.json` (`evidence_map`) | `verify_results.py` (section 4e). Regenerate with `scripts/phase2c_analyse.py` (raw data needed) |
 | 6 | **Slower participants receive a disproportionate share of unmatched alerts:** the slowest quarter (46 persons) holds 22% of error-free activities but receives 35% of M1's unmatched alerts. **Development data only, M1 (not the headline M0), not tested on the holdout**, and no interval for the share | **Not in `docs/final-results.md`.** Source: `docs/phase2d-report.md` Part C | `data/phase2d/partC_results.json` (`slowest_quarter_10`) | `verify_results.py` (section 4e, read only). Regenerate with `scripts/phase2d_partC.py run` then `analyse` |
 
 Claim 3 rests on these results:
-- **Study A online detection:** at 10 alerts per 100, the sensor methods M2–M5 score 0.18–0.26, against M0's 0.25; their intervals overlap. The time-only model M1 is nominally highest, at 0.29.
+- **Study A online detection:** at 10 alerts per 100, the sensor-based methods (M2–M5, M5-no-time, OC) score 0.17–0.26, against M0's 0.25; their intervals overlap M0's. The time-only model M1 is nominally highest, at 0.29.
 - **S1, timeliness:** M3 − M1 F(60) = +0.023 [−0.022, 0.067].
 - **S2, retrospective review:** M2 − task + full duration AUROC = −0.018 [−0.068, 0.034].
 - **Study B:** P2 − P1 = +0.074 [−0.000, 0.167] in the full analysis and +0.042 [−0.030, 0.130] in the restricted analysis. The prespecified rule needed both intervals to exclude 0.
@@ -108,17 +108,29 @@ Run these from the repository root, in this order. Each step overwrites its comm
 
 | Step | Command | Outputs | Time |
 |---|---|---|---|
-| 0. Split and data audit | `.venv/bin/python -I scripts/make_split.py .` then `.venv/bin/python -I scripts/audit_datasets.py . --remote-zip` | `data/splits/`, `data/audit/`. `--remote-zip` reads only the central directories of three large Zenodo zips (HTTP range requests, needs network) | TIME_P0 |
-| 1. Open questions, exposure quarantine | `.venv/bin/python -I scripts/phase1_open_questions.py .` | `data/splits/quarantine_v0.csv`, `data/phase1/` | TIME_P1 |
-| 2. Phase 2 CV: M0–M4, OC | `.venv/bin/python scripts/phase2_cv.py` | `data/phase2/` | TIME_P2 |
-| 2b. Diagnostics | `.venv/bin/python scripts/phase2b_diagnostics.py` then `... phase2b_diagnostics.py calibration` | `data/phase2b/` | TIME_P2B |
-| 3A. Retrospective table, A1.a CV | `.venv/bin/python scripts/phase3a_retrospective.py` then `... phase3a_cv.py` | `data/phase3a/` | TIME_P3A |
-| 2c. A2.a CV, M5, analysis | `.venv/bin/python scripts/phase2c_cv.py run` then `... phase2c_analyse.py` | `data/phase2c/` | TIME_P2C |
-| 2d. Oracle audit, Parts A, C, D | `phase2d_oracle_audit.py`; `phase2d_partA.py run`, `analyse`; `phase2d_partC.py run`, `analyse`; `phase2d_partD.py` | `data/phase2d/` | TIME_P2D |
-| 2e. Study B development CV | `.venv/bin/python scripts/phase2e_studyB.py` | `data/phase2e/` | TIME_P2E |
-| Freeze. Final fold models | `.venv/bin/python scripts/train_final.py` | `data/final/models/`, `thresholds.json`, `frozen_config.json`, manifests | TIME_TRAIN |
-| Dry run on development data | `.venv/bin/python scripts/evaluate_final.py --dry-run-dev` | `data/final/dryrun/` | TIME_DRY |
-| Interface data (development only) | `.venv/bin/python scripts/make_interface_data.py` | `data/interface/` | TIME_IF |
+| 0. Split and data audit | `.venv/bin/python -I scripts/make_split.py .` then `.venv/bin/python -I scripts/audit_datasets.py . --remote-zip` | `data/splits/`, `data/audit/`. `--remote-zip` reads only the central directories of three large Zenodo zips (HTTP range requests, needs network) | about 20 s |
+| 1. Open questions, exposure quarantine | `.venv/bin/python -I scripts/phase1_open_questions.py .` | `data/splits/quarantine_v0.csv`, `data/phase1/` | about 5 s |
+| 2. Phase 2 CV: M0–M4, OC | `.venv/bin/python scripts/phase2_cv.py` | `data/phase2/` | about 6–11 min |
+| 2b. Diagnostics | `.venv/bin/python scripts/phase2b_diagnostics.py` then `... phase2b_diagnostics.py calibration` | `data/phase2b/` | about 3.5–6.5 min |
+| 3A. Retrospective table, A1.a CV | `.venv/bin/python scripts/phase3a_retrospective.py` then `... phase3a_cv.py` | `data/phase3a/` | about 17–20 min |
+| 2c. A2.a CV, M5, analysis | `.venv/bin/python scripts/phase2c_cv.py run` then `... phase2c_analyse.py` | `data/phase2c/` | about 13 min |
+| 2d. Oracle audit, Parts A, C, D | `phase2d_oracle_audit.py`; `phase2d_partA.py run`, `analyse`; `phase2d_partC.py run`, `analyse`; `phase2d_partD.py` | `data/phase2d/` | about 20 min |
+| 2e. Study B development CV | `.venv/bin/python scripts/phase2e_studyB.py` | `data/phase2e/` | about 50 s |
+| Freeze. Final fold models | `.venv/bin/python scripts/train_final.py` | `data/final/models/`, `thresholds.json`, `frozen_config.json`, manifests | about 15 s |
+| Dry run on development data | `.venv/bin/python scripts/evaluate_final.py --dry-run-dev` | `data/final/dryrun/` | about 2 min |
+| Interface data (development only) | `.venv/bin/python scripts/make_interface_data.py` | `data/interface/` | about 10 s |
+
+Times are wall-clock on one laptop across two clean-clone runs; the whole pipeline took about 75 minutes. In a clean clone every development result matched the committed outputs. The only differences were run times, timestamps, JSON key order, and the hashed activity and person IDs, which depend on the git-ignored ID salt: without the owner's salt the IDs differ, but every other value is identical. The holdout sections of `data/interface/results.json` and the post-evaluation amendment entries in `data/final/frozen_config.json` are not regenerated by these steps.
+
+**Restore the committed split after step 0.** Two Study A recordings, CA059 and CA366, contain the same 5,048 sensor events (a duplicate in the public data) but carry different diagnosis records. Study B participants P011 and P369 match both equally (0.9992). `make_split.py` breaks this tie with `Counter.most_common`, whose order follows Python's per-process string hashing, so a fresh run picks CA059 or CA366 depending on `PYTHONHASHSEED` (seed 2 gives the committed CA366; seeds 1, 3 and 4 give CA059). Both recordings are development participants, so the holdout is unaffected, but the other choice swaps 7 development activities and their labels. Every later step, and the committed caches such as `data/phase2c/events_dev.pkl`, assume CA366; with CA059, `phase2c_cv.py` stops with `KeyError: 'CA059-t1'`. After step 0, run:
+
+```bash
+git diff --quiet -- data/splits/ || git checkout -- data/splits/
+```
+
+The script is left unchanged because the split is part of the frozen record; the tie is disclosed here and in `docs/timeline.md`.
+
+**Committed caches are reused, not rebuilt.** Several steps load a committed cache when it exists (for example `data/phase2c/events_dev.pkl`). A reproduction therefore checks the analysis given those caches. To rebuild a cache from raw data, delete it first.
 
 **Steps that are deliberately not in this list, or cannot be automated:**
 - **Phase 2d Part B** (`scripts/phase2d_partB.py`) parsed holdout CA sessions for aggregate counts. That was disclosed in amendment 4 (A4.a) as an access that should not have happened. Do not re-run it; its committed outputs are the record.
