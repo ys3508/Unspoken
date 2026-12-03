@@ -272,3 +272,38 @@ def clean(o):
     if isinstance(o, np.integer):
         return int(o)
     return o
+
+
+# ----------------------------------------------------------------------------- full report (B4-B6), shared
+DIAG_GROUPS = {"codes_1_2": lambda d: d in (1, 2), "others": lambda d: d not in (1, 2)}
+
+
+def report(rec, al, methods, selected, kept_tasks, budgets=(5, 10, 20), group=None, n_boot=N_BOOT):
+    """rec: method -> activity records (r-scale scores); al: method -> budget -> iid -> alert time.
+    group: optional method -> (iid -> scoring-model id) for the same-scorer time-matched check."""
+    out = {"selected": selected, "online": {}, "paired_vs_P1": {}, "tick_level": {}, "time_matched": {},
+           "time_matched_same_scorer": {}, "within_activity": {}, "by_task": {}, "by_diag_group": {}}
+    for m in methods:
+        out["online"][m] = {}
+        for b in budgets:
+            r = metrics(rec[m], al[m][b])
+            r["ci"] = cluster_ci(rec[m], al[m][b], n_boot=n_boot)
+            out["online"][m][b] = r
+        out["tick_level"][m] = tick_auc(rec[m], rec["P1"] if m in ("P2", "P3") and "P1" in rec else None, n_boot=n_boot)
+        out["time_matched"][m] = time_matched(rec[m], n_boot=n_boot)
+        if group is not None:
+            out["time_matched_same_scorer"][m] = time_matched(rec[m], n_boot=n_boot, group=group[m])
+        out["within_activity"][m] = within_activity(rec[m], n_boot=n_boot)
+    for m in ("P2", "P3"):
+        if m in rec and "P1" in rec:
+            out["paired_vs_P1"][m] = {b: paired_ci(rec[m], al[m][b], al["P1"][b], n_boot=n_boot) for b in budgets}
+    for k in kept_tasks:
+        sub = {m: [x for x in rec[m] if x["task"] == k] for m in methods}
+        out["by_task"][k] = {"reportable": subgroup_reportable(sub[methods[0]]),
+                             "n_prompted": sum(x["prompted"] for x in sub[methods[0]]),
+                             "n_unprompted": sum(not x["prompted"] for x in sub[methods[0]]),
+                             **{m: metrics(sub[m], al[m][10]) for m in methods}}
+    for g, f in DIAG_GROUPS.items():
+        sub = {m: [x for x in rec[m] if f(x["diag"])] for m in methods}
+        out["by_diag_group"][g] = {"reportable": subgroup_reportable(sub[methods[0]]), **{m: metrics(sub[m], al[m][10]) for m in methods}}
+    return out

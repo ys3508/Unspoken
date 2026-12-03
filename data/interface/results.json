@@ -1,0 +1,131 @@
+{
+ "results": [
+  {
+   "name": "Study A headline (M0, elapsed time per task): sensitivity at 10 unmatched alerts per 100",
+   "value": 0.17027863777089783,
+   "ci95": [
+    0.12455516014234876,
+    0.21454545454545454
+   ],
+   "source": "docs/phase2c-report.md",
+   "note": "achieved 9.6 per 100"
+  },
+  {
+   "name": "Study A best development method (M2): sensitivity at 10 per 100",
+   "value": 0.19814241486068113,
+   "ci95": [
+    0.15608465608465608,
+    0.24285714285714285
+   ],
+   "source": "docs/phase2c-report.md",
+   "note": "not selected: paired CI against M0 and M1 includes 0"
+  },
+  {
+   "name": "Study A review: task + full duration AUROC",
+   "value": 0.7186542559607576,
+   "ci95": [
+    0.6863993746478072,
+    0.7501993773658062
+   ],
+   "source": "docs/phase2c-report.md",
+   "note": ""
+  },
+  {
+   "name": "Study A review: M2 final score minus task + full duration, AUROC",
+   "value": 0.03846246632624328,
+   "ci95": [
+    -0.0029263005087392154,
+    0.08111310121439864
+   ],
+   "source": "docs/phase2c-report.md",
+   "note": ""
+  },
+  {
+   "name": "Study A review band 'review_first': development error rate",
+   "value": 0.7,
+   "ci95": null,
+   "source": "data/interface/studyA_activities.json",
+   "note": "110 activities; out-of-fold task + duration score"
+  },
+  {
+   "name": "Study A review band 'review_next': development error rate",
+   "value": 0.3944954128440367,
+   "ci95": null,
+   "source": "data/interface/studyA_activities.json",
+   "note": "218 activities; out-of-fold task + duration score"
+  },
+  {
+   "name": "Study A review band 'routine': development error rate",
+   "value": 0.20915032679738563,
+   "ci95": null,
+   "source": "data/interface/studyA_activities.json",
+   "note": "765 activities; out-of-fold task + duration score"
+  },
+  {
+   "name": "Study B headline (P1, task + elapsed time): anticipation sensitivity at 10 per 100",
+   "value": 0.20134228187919462,
+   "ci95": [
+    0.14184264845982852,
+    0.2638888888888889
+   ],
+   "source": "docs/phase2e-report.md",
+   "note": "achieved 7.7 per 100"
+  },
+  {
+   "name": "Study B P2 minus P1, sensitivity at 10 per 100",
+   "value": 0.046979865771812096,
+   "ci95": [
+    -0.006896551724137917,
+    0.10400416666666662
+   ],
+   "source": "docs/phase2e-report.md",
+   "note": ""
+  },
+  {
+   "name": "Study B time-matched AUROC, P2",
+   "value": 0.6123894808433462,
+   "ci95": [
+    0.5585905827414307,
+    0.6650543555153661
+   ],
+   "source": "docs/phase2e-report.md",
+   "note": "same task and elapsed time; ambient sensors only"
+  },
+  {
+   "name": "Study B tick-level AUROC, P2 minus P1",
+   "value": 0.044630060546183126,
+   "ci95": [
+    0.006328676344375788,
+    0.08118803131033936
+   ],
+   "source": "docs/phase2e-report.md",
+   "note": ""
+  }
+ ],
+ "limitations": {
+  "documented_steps_with_documented_sensor": "7 of 53 documented task steps (tasks 1-8) have a documented sensor",
+  "unflagged_is_not_error_free": "An activity that is not flagged is not confirmed error-free.",
+  "observer_had_video": "In Study B the experimenter who issued prompts watched on video; the sensors do not see what the experimenter saw.",
+  "prompt_is_not_need": "A prompt is a recorded experimenter action, not clinical need; no prompt means no recorded assistance.",
+  "development_only": "All records and scores here are development data, out-of-fold; no holdout record is included.",
+  "sensor_locations": "Locations are given only for sensors documented on the floor plan; A001-A003 = burner/hot/cold water is inferred from naming."
+ },
+ "sensor_locations": {
+  "D007": "cupboard door",
+  "I006": "cupboard, middle shelf, left",
+  "I004": "cupboard, middle shelf, right",
+  "I001": "cupboard, bottom shelf, left",
+  "I002": "cupboard, bottom shelf, right",
+  "I007": "counter",
+  "D008": "freezer",
+  "D009": "fridge",
+  "D010": "microwave",
+  "I005": "TV shelf, left",
+  "I003": "TV shelf, right",
+  "A001": "burner",
+  "A002": "hot water",
+  "A003": "cold water",
+  "L003": "kitchen light",
+  "L004": "living-room light"
+ }
+}
