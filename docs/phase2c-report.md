@@ -339,15 +339,23 @@ Also on the same subset: duration alone 0.635, random 0.471 (AUROC).
 
 Precision differences, all CIs and the remaining pairs (each condition − task prior) are in `data/phase2c/llm_merge.json`.
 
-**In plain words.** With 59 positives, every interval is wide; differences of about ±0.1 AUROC cannot be ruled out between the LLM conditions.
-- **Knowledge grounding (C vs B) did not help.** C ranked slightly worse than B (−0.05 AUROC). The interval runs from a moderate loss to a small gain, so this is no evidence of benefit, not proof of harm.
-- **The raw sensor record (B vs A) did not help an LLM beyond task and duration.** B was nominally worse (−0.06). The interval includes a small gain.
-- **No condition beat task + full duration.**
-  - B and C were clearly worse: their AUROC and AUPRC CIs exclude 0.
-  - A was nominally worse, with a CI that includes 0.
-  - The LLM ranking was best when given least: A > B > C.
-- **Score range.** The LLM used a narrow band of scores (A: 30–70, 9 distinct values; B: 25–72; C: 30–85), with medians of 45–50. That limits how finely it can rank.
-- **Development only.** This is a comparison on development activities, not a holdout result.
+**Summary.** On 199 development activities, a general-purpose LLM reading the sensor record ranked erroneous activities worse than a simple task-and-duration baseline; adding task instructions and a sensor map did not help.
+
+Read with the table:
+- **59 error-positive activities give wide intervals.** Differences of about ±0.1 AUROC between LLM conditions cannot be ruled out.
+- **C vs B (task instructions and sensor map added):** −0.046 AUROC [−0.114, 0.031]. No improvement was shown.
+- **B vs A (raw sensor record added to task and duration):** −0.059 [−0.168, 0.042]. No improvement was shown.
+- **Against task + full duration:**
+  - B and C were lower, with AUROC and AUPRC intervals excluding 0;
+  - A was lower, with an interval including 0.
+- **Score range.** The LLM used a narrow band of scores (A: 30–70, 9 distinct values; B: 25–72; C: 30–85), with medians of 45–50.
+- **Development only.** This is a comparison on development activities, not a holdout result. No cause for these differences is claimed.
+
+**Fitting of the baselines in this table: out-of-fold, not in-sample.**
+- `llm_merge` reads `data/phase2c/retro_scores.npz`, written by `phase2c_analyse.py` (`retro_inputs`). There, the task prior and task + full duration are refitted for each A2.a fold on the other four folds and scored only on the held-out fold. M2 and M5 are their out-of-fold final scores.
+- **No baseline score in this table saw the label of the activity it scores.** The LLM conditions used no development labels at all.
+- **The comparison is therefore not tilted towards the baselines by in-sample fitting.** It differs from the `evaluate_final.py` development dry run, where the S2 baselines were fitted on all development data and are in-sample.
+- **The baselines did learn from other development activities' labels; the LLM is zero-shot.** That difference is part of what is being compared.
 
 **What condition C lists as steps it cannot confirm.** All 199 condition C answers list unconfirmed steps, 1,235 entries in total; no list is empty. Counts are activities listing the step, out of the task's subset activities.
 
@@ -367,12 +375,29 @@ The model confirmed a step only where a documented sensor covers it:
 - the water sensors (task 5);
 - the microwave, fridge and water sensors (task 7).
 
-For tasks 1, 3, 4, 6 and 8 it confirmed nothing. This matches the documented coverage: 7 of 53 steps have a documented sensor.
+For tasks 1, 3, 4, 6 and 8 it confirmed nothing. Only 7 of 53 documented steps have a documented sensor.
+
+**How often condition C treated a missing sensor event as evidence of an error.** This is a descriptive count, added post hoc.
+- **Method:**
+  - first, a keyword screen of all 199 evidence sentences for statements that a documented sensor did not fire;
+  - then, a manual classification of the 71 sentences it flagged.
+- **Rule:** an answer counts only if its sentence states that an expected documented sensor event was absent **and** presents that absence as suggesting an omission or substitution. "Cannot confirm" alone does not count.
+- **Limitation:** sentences that describe a missing event in wording the screen did not catch are not counted.
+
+| Category | Answers | Of 199 |
+|---|---|---|
+| Absence of an expected documented event presented as suggesting an omission or substitution | 5 | 2.5% |
+| Same, but combined with a short duration as the stated hint of an omission | 5 | 2.5% |
+| Absence cited, score above 50, error language attached to other events or left implicit (borderline) | 7 | 3.5% |
+| Absence cited only as making steps unconfirmable, or mentioned without error language | 54 | 27% |
+| No missing-event statement caught by the screen | 128 | 64% |
+
+Most often, then, condition C reported a missing event as "cannot confirm" rather than as an error. Explicit error attributions (10 answers, with or without short duration) occurred only in tasks 2, 5 and 7, where documented sensors exist.
 
 Three example evidence sentences from condition C:
-- > "Neither water sensor (A002/A003) fired, so the documented filling and emptying steps have no sensor support, and the motion pattern (M017/M018/M051 to M019-M023, M001-M008, M015/M016, then back) is consistent with a single walk-through but cannot confirm each step because no sensors are documented for the closet, plants or sink area." (task 5, score 60)
-- > "The cupboard door D007 opens at 0 s and closes at 145 s, and item I006 is removed at 6 s and returned at 143 s, which fits a normal retrieve-and-return sequence with no off-task documented sensors firing; reading and filling are not covered by any documented sensor, and I010 is undocumented." (task 2, score 30)
-- > "Only undocumented motion sensors (M0xx) and power/temperature readings fired, and none of the documented sensors (cupboard, TV shelf, lights, water) appear, so neither the closet retrievals and returns nor the sweeping and dusting can be checked against the floor plan and an error cannot be confirmed or ruled out." (task 1, score 50)
+- > "The 49-second recording shows no A002/A003 water-sensor events for filling or emptying the can, so steps 2 and 5 appear omitted." (task 5, score 75; counted as treating absence as evidence of an error)
+- > "…retrieving the materials and filling the dispenser cannot be confirmed; their absence hints at an omitted or substituted retrieval but does not prove one." (task 2, score 60; counted, hedged)
+- > "…none of the documented sensors (cupboard, TV shelf, lights, water) appear, so neither the closet retrievals and returns nor the sweeping and dusting can be checked against the floor plan and an error cannot be confirmed or ruled out." (task 1, score 50; absence as unconfirmable only)
 
 **Cost and latency** (actual usage at the batch prices in `run_llm_baseline.py`: USD 2 in / USD 10 out per million tokens):
 
