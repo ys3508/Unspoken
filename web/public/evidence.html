@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unspoken — Evidence Lab</title>
+<meta name="description" content="What the Unspoken study supports and what it does not: frozen held-out results, negative findings, limitations and reproducibility.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <p class="wordmark"><a href="index.html"><img src="assets/logo.svg" alt="unspoken. Home" width="165" height="34"></a></p>
+    <p class="masthead__line">Help, even when you cannot ask.</p>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html">Home Replay</a>
+      <a href="care-review.html">Care Review</a>
+      <a href="evidence.html" aria-current="page">Evidence Lab</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro wrap" aria-labelledby="intro-title">
+    <p class="eyebrow">Evidence Lab · why it is designed this way</p>
+    <h1 id="intro-title">What the study supports, and what it does not</h1>
+    <p class="lede">The question: can intelligence compensate for what a home cannot see? The intended use: helping a person with limited time decide which finished activities deserve a closer look first. Not detecting emergencies, not judging health.</p>
+    <p class="lede lede--quiet">We wrote the rules for the test before running it, set aside participants that no model ever saw, and evaluated on them once. We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines. That finding shaped the product.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="depths" role="tablist" aria-label="Reading depth">
+      <button type="button" role="tab" id="tab-30s" aria-controls="depth-30s" aria-selected="true">30 seconds<span>The findings</span></button>
+      <button type="button" role="tab" id="tab-2min" aria-controls="depth-2min" aria-selected="false" tabindex="-1">2 minutes<span>How and why, interactively</span></button>
+      <button type="button" role="tab" id="tab-full" aria-controls="depth-full" aria-selected="false" tabindex="-1">Full detail<span>Every result, limit and source</span></button>
+    </div>
+  </div>
+
+  <!-- ===================================================== depth 1 -->
+  <section class="wrap depth" id="depth-30s" role="tabpanel" aria-labelledby="tab-30s" tabindex="0">
+    <ol class="overview" id="overview"><li><p class="state state--loading">Loading…</p></li></ol>
+    <p class="source">All figures: frozen held-out results, <code>docs/final-results.md</code>. Brackets are 95% intervals from a bootstrap that resamples participants.</p>
+  </section>
+
+  <!-- ===================================================== depth 2 -->
+  <div class="depth" id="depth-2min" role="tabpanel" aria-labelledby="tab-2min" tabindex="0" hidden>
+  <section class="section wrap" aria-labelledby="arch-title">
+    <h2 id="arch-title">How the system is built</h2>
+    <p class="section__lede">Five layers, from the public dataset to the product decisions it supports. Three families of methods were evaluated side by side by the same engine.</p>
+    <div class="panel arch">
+      <svg viewBox="0 0 960 660" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
+        <title id="arch-svg-title">Technical architecture, five layers</title>
+        <desc id="arch-svg-desc">Layer 1, CASAS research dataset: ambient sensor events and observer annotations. Layer 2, data integrity layer: participant grouping, leakage audit, eligibility, holdout lock. Layer 3, three method families side by side: statistical (task and time), machine learning (sensor features and sequences), and LLM (A, B, C grounding). Layer 4, evaluation engine: cross-fitting, alert budgets, cluster bootstrap, locked one-time evaluation. Layer 5, evidence-supported product decisions: Home Replay, Care Review, Evidence Lab.</desc>
+        <defs>
+          <marker id="arch-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8173"/></marker>
+        </defs>
+        <!-- 1 dataset -->
+        <rect class="arch-layer" x="60" y="10" width="880" height="74" rx="10"/>
+        <text class="arch-num" x="28" y="54" text-anchor="middle">1</text>
+        <text class="arch-title" x="500" y="42" text-anchor="middle">CASAS research dataset</text>
+        <text class="arch-sub" x="500" y="65" text-anchor="middle">ambient sensor events · observer annotations</text>
+        <path class="arch-arrow" d="M500 86V112"/>
+        <!-- 2 integrity -->
+        <rect class="arch-layer" x="60" y="116" width="880" height="74" rx="10"/>
+        <text class="arch-num" x="28" y="160" text-anchor="middle">2</text>
+        <text class="arch-title" x="500" y="148" text-anchor="middle">Data integrity layer</text>
+        <text class="arch-sub" x="500" y="171" text-anchor="middle">participant grouping · leakage audit · eligibility · holdout lock</text>
+        <path class="arch-arrow" d="M500 192V214"/><path class="arch-arrow" d="M500 192L210 214"/><path class="arch-arrow" d="M500 192L790 214"/>
+        <!-- 3 method families -->
+        <text class="arch-num" x="28" y="290" text-anchor="middle">3</text>
+        <rect class="arch-fam arch-fam--stat" x="60" y="218" width="280" height="140" rx="10"/>
+        <text class="arch-title" x="200" y="252" text-anchor="middle">Statistical</text>
+        <text class="arch-sub" x="200" y="276" text-anchor="middle">task and time</text>
+        <text class="arch-sub" x="200" y="304" text-anchor="middle">per-task timer · task prior</text>
+        <text class="arch-sub" x="200" y="324" text-anchor="middle">task + duration</text>
+        <rect class="arch-fam arch-fam--ml" x="360" y="218" width="280" height="140" rx="10"/>
+        <text class="arch-title" x="500" y="252" text-anchor="middle">Machine learning</text>
+        <text class="arch-sub" x="500" y="276" text-anchor="middle">sensor features and sequences</text>
+        <text class="arch-sub" x="500" y="304" text-anchor="middle">gradient-boosted trees · one-class</text>
+        <text class="arch-sub" x="500" y="324" text-anchor="middle">expected-event features</text>
+        <rect class="arch-fam arch-fam--llm" x="660" y="218" width="280" height="140" rx="10"/>
+        <text class="arch-title" x="800" y="252" text-anchor="middle">LLM</text>
+        <text class="arch-sub" x="800" y="276" text-anchor="middle">A / B / C grounding</text>
+        <text class="arch-sub" x="800" y="304" text-anchor="middle">untrained · frozen prompts</text>
+        <text class="arch-sub" x="800" y="324" text-anchor="middle">task, sensor events, instructions</text>
+        <path class="arch-arrow" d="M200 360L490 384"/><path class="arch-arrow" d="M500 360V384"/><path class="arch-arrow" d="M800 360L510 384"/>
+        <!-- 4 evaluation -->
+        <rect class="arch-layer" x="60" y="388" width="880" height="74" rx="10"/>
+        <text class="arch-num" x="28" y="432" text-anchor="middle">4</text>
+        <text class="arch-title" x="500" y="420" text-anchor="middle">Evaluation engine</text>
+        <text class="arch-sub" x="500" y="443" text-anchor="middle">cross-fitting · alert budgets · cluster bootstrap · locked one-time evaluation</text>
+        <path class="arch-arrow" d="M500 464V488"/>
+        <!-- 5 decisions -->
+        <rect class="arch-layer arch-layer--decide" x="60" y="492" width="880" height="156" rx="10"/>
+        <text class="arch-num arch-on-dark" x="28" y="576" text-anchor="middle" style="fill:#8A8173">5</text>
+        <text class="arch-title arch-on-dark" x="500" y="524" text-anchor="middle">Evidence-supported product decisions</text>
+        <rect x="90" y="544" width="260" height="84" rx="8" fill="none" stroke="#F5F2EA" stroke-opacity=".5"/>
+        <text class="arch-title arch-on-dark" x="220" y="578" text-anchor="middle">Home Replay</text>
+        <text class="arch-sub arch-on-dark" x="220" y="602" text-anchor="middle">understand the problem</text>
+        <rect x="370" y="544" width="260" height="84" rx="8" fill="#F5F2EA"/>
+        <text class="arch-title" x="500" y="578" text-anchor="middle">Care Review</text>
+        <text class="arch-sub" x="500" y="602" text-anchor="middle">the product: review order</text>
+        <rect x="650" y="544" width="260" height="84" rx="8" fill="none" stroke="#F5F2EA" stroke-opacity=".5"/>
+        <text class="arch-title arch-on-dark" x="780" y="578" text-anchor="middle">Evidence Lab</text>
+        <text class="arch-sub arch-on-dark" x="780" y="602" text-anchor="middle">why it is designed this way</text>
+      </svg>
+      <details class="textalt">
+        <summary>The diagram as text</summary>
+        <ol>
+          <li><strong>CASAS research dataset:</strong> ambient sensor events, observer annotations.</li>
+          <li><strong>Data integrity layer:</strong> participant grouping, leakage audit, eligibility, holdout lock.</li>
+          <li><strong>Three method families, side by side:</strong> statistical (task and time); machine learning (sensor features and sequences); LLM (A, B, C grounding).</li>
+          <li><strong>Evaluation engine:</strong> cross-fitting, alert budgets, cluster bootstrap, locked one-time evaluation.</li>
+          <li><strong>Evidence-supported product decisions:</strong> Home Replay, Care Review, Evidence Lab.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="llm-title">
+    <h2 id="llm-title">A trained baseline against a general-purpose LLM</h2>
+    <p class="section__lede">Choose a method to see what it was given and how well it ranked held-out activities with an annotated error. The baseline learned from labelled development data; the LLM was zero-shot. That difference is part of what is compared.</p>
+    <div class="panel llm" id="llm-panel">
+      <div>
+        <fieldset class="choice choice--stack" id="llm-choice">
+          <legend>Method</legend>
+          <label><input type="radio" name="llm" value="task_plus_duration" checked><span>Trained statistical baseline</span></label>
+          <label><input type="radio" name="llm" value="LLM_A"><span>LLM-A · task and duration</span></label>
+          <label><input type="radio" name="llm" value="LLM_B"><span>LLM-B · task and sensor events</span></label>
+          <label><input type="radio" name="llm" value="LLM_C"><span>LLM-C · adds steps and sensor map</span></label>
+        </fieldset>
+        <div id="llm-desc" aria-live="polite"></div>
+      </div>
+      <div>
+        <div id="llm-plot"><p class="state state--loading">Loading…</p></div>
+        <p id="llm-diff" class="yield__line" aria-live="polite"></p>
+        <label class="ext-toggle"><input type="checkbox" id="llm-ext"> Show the logged extension (460 activities) instead of the primary 302</label>
+        <p class="source" id="llm-source"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="headline-title">
+    <h2 id="headline-title">We kept our prespecified headline</h2>
+    <p class="section__lede">Before the evaluation we froze a rule for choosing the headline method: take the simplest method unless a more complex one is clearly better on the development data. That rule chose the per-task timer.</p>
+    <div class="headline-note">
+      <div class="budget__card budget__card--uniform">
+        <p class="budget__who">Headline: per-task timer (M0)</p>
+        <p class="budget__big"><span class="figure-num">24.8%</span></p>
+        <p class="ci">[17.5%, 32.2%] at 8.0 unmatched alerts per 100</p>
+      </div>
+      <div class="budget__card budget__card--uniform">
+        <p class="budget__who">Time-only model (M1), reported alongside</p>
+        <p class="budget__big"><span class="figure-num">29.3%</span></p>
+        <p class="ci">[23.0%, 35.2%] at 7.3 unmatched alerts per 100</p>
+      </div>
+    </div>
+    <p>On the held-out data the time-only model scored higher than the timer. The timer stays the headline, because the rule was frozen before evaluation, and changing the headline after seeing the results would turn a test into a choice. The two intervals overlap. Neither method uses ambient sensors. <span class="source">Source: <code>docs/final-results.md</code> §1.1–1.2; the rule is in <code>docs/freeze-log.md</code>.</span></p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="notbuilt-title">
+    <h2 id="notbuilt-title">What we chose not to build</h2>
+    <p class="section__lede">Each of these would have made a more impressive demo. Each is left out because of a result in the study.</p>
+    <ul class="notbuilt">
+      <li><h3>Real-time error alarms</h3><p>While a task was under way, the timer caught 24.8% [17.5%, 32.2%] of errors, about 72% were missed, and the median detection came 396 seconds (about 6½ minutes) after the error began (§1.1).</p><p class="because">So Care Review orders finished activities instead of alerting during them.</p></li>
+      <li><h3>Emergency or fall detection</h3><p>The study used scripted everyday tasks in a research apartment. Emergencies and falls were never studied, so nothing here can detect them (§6).</p><p class="because">So the product says plainly that it is not an emergency system.</p></li>
+      <li><h3>A sensor-heavy model</h3><p>We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines. Against task and duration, the sensor model's ranking differed by −0.018 [−0.068, 0.034] AUROC (§1.6).</p><p class="because">So the review order uses the task and its duration only.</p></li>
+      <li><h3>An "all clear" label</h3><p>In the bottom 70% of the order, 20% [15%, 24%] of activities still contained an annotated error (§1.7).</p><p class="because">So nothing is marked safe; low priority is only low priority.</p></li>
+      <li><h3>An AI reviewer</h3><p>An untrained general-purpose LLM ranked activities worse than task and duration in all three conditions, by 0.13 to 0.18 AUROC, each interval excluding 0 (§5.1).</p><p class="because">So no language model ranks activities, and no generated explanation appears unless an evaluation approves it.</p></li>
+      <li><h3>"Step in before they ask"</h3><p>The timer-style model anticipated 16.7% [7.5%, 27.3%] of experimenters' first prompts, and every hit was in a single task (§2.1).</p><p class="because">So prompt anticipation is not a feature.</p></li>
+      <li><h3>Step-by-step task tracking</h3><p>Only 7 of 53 documented task steps have a documented sensor (§6).</p><p class="because">So the product never claims to know which step went wrong.</p></li>
+      <li><h3>Health or diagnostic judgements</h3><p>The study never tested clinical need or diagnosis, and a prompt is an experimenter's action, not a clinical judgement (§6).</p><p class="because">So the product makes no statement about anyone's health.</p></li>
+    </ul>
+  </section>
+  </div>
+
+  <!-- ===================================================== depth 3 -->
+  <div class="depth detail" id="depth-full" role="tabpanel" aria-labelledby="tab-full" tabindex="0" hidden>
+  <section class="section wrap" aria-labelledby="sa-title">
+    <h2 id="sa-title">Study A: detecting errors while a task is under way</h2>
+    <p>Tasks 1–8 in a research apartment. A method raises an alert during the task; the budget fixes how many alerts may fall on activities with no annotated error (unmatched alerts per 100). <span id="sa-pop"></span></p>
+    <div class="table-wrap" id="sa-table"></div>
+    <p class="source" id="sa-source"></p>
+    <h3>Prespecified secondary claims: not supported</h3>
+    <ul id="sa-claims"></ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="rr-title">
+    <h2 id="rr-title">Retrospective ranking of finished activities</h2>
+    <p>After an activity ends, a model ranks it for review. The product uses the task-and-duration ranking. <span id="rr-auroc"></span></p>
+    <div class="table-wrap" id="rr-table"></div>
+    <p class="source">Source: <code>docs/final-results.md</code> §1.6–§1.7. The review bands are descriptive.</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="sb-title">
+    <h2 id="sb-title">Study B: anticipating an observer's first prompt</h2>
+    <p>In tasks 9, 11, 12, 13, 14 and 16, an experimenter watching on video could prompt the participant. A method should alert shortly before the first prompt. A prompt is a recorded experimenter action, not a measure of clinical need. <span id="sb-pop"></span></p>
+    <div class="table-wrap" id="sb-table"></div>
+    <p class="source" id="sb-source"></p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="llmd-title">
+    <h2 id="llmd-title">LLM comparison: every number</h2>
+    <p>The 302-activity holdout comparison was prespecified and is the headline. The 460-activity analysis is a logged extension under amendment 5, decided after the 302 results had been seen by Claude, not by the owner. It is not independent validation. Where they differ, the 302 result governs.</p>
+    <div class="table-wrap" id="llm-table"></div>
+    <p class="source">Source: <code>docs/final-results.md</code> §5.1. Model <code>claude-opus-5-5</code>, frozen prompts, no parse failures. Total LLM spend for the project: USD 7.55.</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="audit-title">
+    <h2 id="audit-title">Data audit and sensing gaps</h2>
+    <ul>
+      <li id="audit-steps"></li>
+      <li>Sensor locations come only from the published floor plan. Motion sensor and burner/water identities are matched to the plan by their names; that matching is an inference.</li>
+      <li>Participants were split into development and held-out groups before modelling. The held-out group was evaluated once, under a lock, at tag <code>evaluation-v1</code>. Three disclosures about earlier exposure are listed in <code>docs/timeline.md</code>.</li>
+    </ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="neg-title">
+    <h2 id="neg-title">Negative and inconclusive findings</h2>
+    <ul id="neg-list"></ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="safety-title">
+    <h2 id="safety-title">Safety and privacy limitations</h2>
+    <h3>Safety</h3>
+    <ul id="limits-safety"></ul>
+    <h3>Privacy</h3>
+    <ul>
+      <li>The site shows one Study B recording and a sample of sixteen development activities. No held-out record is shown.</li>
+      <li>Removing or hashing identifiers is not anonymisation. The source data are public, so a recording shown here can be matched to its source record.</li>
+      <li>No diagnosis, participant identifier or model cache is published. The complete participant-level exports stay off the site.</li>
+      <li>The site uses no camera data, no cookies, no analytics and no external requests.</li>
+    </ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="claims-title">
+    <h2 id="claims-title">Claim, evidence, reproduce</h2>
+    <p class="section__lede">Each headline claim, where it is reported, and the command that checks it. The checking command needs no model training, no raw data and no API key; the repository README explains it.</p>
+    <div class="table-wrap">
+      <table class="claims">
+        <thead><tr><th scope="col">Claim</th><th scope="col">Where</th><th scope="col">Reproduce (README.md)</th></tr></thead>
+        <tbody>
+          <tr><td>A per-task timer catches about one error in four while the task is under way: 24.8% [17.5%, 32.2%], at 8.0 [5.0, 11.3] unmatched alerts per 100 error-free activities. About 72% of errors are missed.</td><td><code>docs/final-results.md</code> §1.1</td><td><code>python scripts/verify_results.py</code><br>section 4a</td></tr>
+          <tr><td>Ranking finished activities by task and duration puts annotated errors in 65% [50%, 78%] of the top tenth, against 20% [15%, 24%] of the bottom 70%.</td><td>§1.7</td><td><code>python scripts/verify_results.py</code><br>section 4b</td></tr>
+          <tr><td>We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines.</td><td>§1.2, §1.5, §1.6, §2.2</td><td><code>python scripts/verify_results.py</code><br>sections 4a, 4b, 4d</td></tr>
+          <tr><td>An untrained general-purpose LLM ranked erroneous activities worse than the trained task-and-duration baseline: AUROC 0.64 [0.58, 0.70], 0.64 [0.57, 0.71] and 0.59 [0.53, 0.65] for its three conditions, against 0.78 [0.72, 0.83].</td><td>§5.1, tables 1 and 3 (302 held-out activities)</td><td><code>python scripts/verify_results.py</code><br>section 4c</td></tr>
+          <tr><td>Only 7 of 53 documented task steps have a documented sensor.<br><span class="tag">development documentation</span></td><td>§6</td><td><code>python scripts/verify_results.py</code><br>section 4e</td></tr>
+          <tr><td>Slower participants received a disproportionate share of unmatched alerts.<br><span class="tag">development data only · not evaluated on held-out participants</span></td><td><code>docs/phase2d-report.md</code> Part C (not in the final results)</td><td><code>python scripts/verify_results.py</code><br>section 4e</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="ai-title">
+    <h2 id="ai-title">Reproducibility and AI use</h2>
+    <ul>
+      <li>Analysis code, frozen configurations (SHA-256 hashed), the execution log of the one-time evaluation and every aggregate result are in the repository. A quick check re-derives the headline tables from committed outputs.</li>
+      <li>AI assistance: Claude (Anthropic) wrote much of the analysis code, documentation and this website under the project owner's direction. ChatGPT reviewed some protocol documents. The owner approved budgets and ran every paid API command.</li>
+      <li>The LLM comparison itself used <code>claude-opus-5-5</code> through the Anthropic API, with frozen prompts. It is a method under test, not a tool that produced any other result.</li>
+    </ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="trace-title">
+    <h2 id="trace-title">In development: TRACE</h2>
+    <div class="trace">
+      <p><span class="status-tag" id="trace-status"></span></p>
+      <p>TRACE (Traceable Reasoning and Auditable Claims Engine) is a proposed method, separate from the frozen study, for explaining why an activity might deserve review. It would build an evidence ledger from the record, accept only claims that an independent verifier can trace to that evidence, and say plainly what cannot be confirmed.</p>
+      <p>It has not been evaluated. Nothing on this site is a TRACE output, no TRACE performance is reported, and it will appear in Care Review only if its evaluation supports it. If it does not, Care Review keeps showing the existing evidence.</p>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>A privacy-conscious research prototype. Not a medical device, not clinically validated, not an emergency service. Figures: <code>docs/final-results.md</code> (held-out study, one-time evaluation, 2026-12-03). Data: CASAS smart-home datasets by Diane Cook, Washington State University, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please also cite B. Das, D. J. Cook, N. C. Krishnan and M. Schmitter-Edgecombe, IEEE J. Sel. Topics Signal Process. 10(5), 2016.</p>
+  </div>
+</footer>
+
+<script type="module" src="assets/evidence.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+ "_comment": "Single source of truth for what the site may present. Change a status here, never in page code. Only 'frozen_approved' and 'approved_for_integration' items may be shown publicly as results.",
+ "updated": "2026-12-03",
+ "status_labels": {
+  "frozen_approved": "Frozen and approved",
+  "implemented_not_evaluated": "Implemented but not evaluated",
+  "evaluation_pending": "Evaluation pending",
+  "approved_for_integration": "Approved for integration",
+  "not_supported": "Not supported",
+  "unavailable": "Unavailable"
+ },
+ "items": {
+  "holdout_results": {"status": "frozen_approved", "owner": "research", "note": "One-time evaluation at tag evaluation-v1; docs/final-results.md."},
+  "llm_comparison_302": {"status": "frozen_approved", "owner": "research", "note": "Prespecified primary holdout LLM comparison, docs/final-results.md §5.1."},
+  "llm_extension_460": {"status": "frozen_approved", "owner": "research", "note": "Logged extension (amendment 5), not independent validation."},
+  "review_bands_holdout": {"status": "frozen_approved", "owner": "research", "note": "docs/final-results.md §1.7."},
+  "attention_yield_comparison": {"status": "evaluation_pending", "owner": "research", "note": "Per-ten yield comparison waits for the research team to confirm denominators, sampling assumptions and uncertainty (§1.6 and §1.7 differ by one activity in the top tenth)."},
+  "review_sample_public": {"status": "evaluation_pending", "owner": "owner", "note": "Curated development sample with timelines. Needs owner privacy approval before public deployment (redistribution review option B)."},
+  "explanation_e0": {"status": "implemented_not_evaluated", "owner": "TRACE (Devin)", "note": "Deterministic E0 exists in the TRACE checkpoint; not evaluated, not selected."},
+  "explanation_trace_e3": {"status": "implemented_not_evaluated", "owner": "TRACE (Devin)", "note": "Partial implementation; verifier not frozen or scored; no evaluation."},
+  "external_validation": {"status": "unavailable", "owner": "research"},
+  "ranking_utility_update": {"status": "unavailable", "owner": "research"},
+  "human_decision_experiment": {"status": "unavailable", "owner": "research"},
+  "caregiver_interviews": {"status": "unavailable", "owner": "owner"},
+  "usability_observations": {"status": "unavailable", "owner": "owner", "note": "Usability questions prepared; no session run."},
+  "scientific_audit_corrections": {"status": "evaluation_pending", "owner": "research", "note": "A separate session is auditing; integrate approved corrections only."},
+  "clinical_effectiveness": {"status": "not_supported", "owner": "research", "note": "Never claimed."}
+ },
+ "explanation": {
+  "_comment": "Product state for the Care Review explanation slot. 1 = existing evidence only (deterministic facts and actual ranking information). 2 = approved E0 outputs. 3 = approved TRACE E3 outputs. States 2 and 3 also require their item to be 'approved_for_integration' and an explanations file that passes the contract check.",
+  "state": 1,
+  "e0_file": "data/explanations-e0.json",
+  "e3_file": "data/explanations-e3.json"
+ }
+}
