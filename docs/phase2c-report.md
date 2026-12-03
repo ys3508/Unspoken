@@ -283,6 +283,111 @@ cd /Users/sissi/Desktop/Unspoken
 
 The merge writes `data/phase2c/llm_merge.json`, which includes the LLM conditions vs task prior and task + duration, B − A, C − B, and M5/M2 vs task + duration on the subset. **Not run yet: no LLM numbers are reported here.**
 
+### 5.1 Results (added 2026-12-03, after the owner ran the batch; development only)
+
+**Run.**
+- Batch `msgbatch_01Ade1o4tfWyPzFtuQGKcrBi`, run by the project owner: 597 requests, all `succeeded`.
+- Model ID returned on every response: `claude-opus-5-5`.
+- Prompt hash `5f7da38c…5705` on every response. It equals the hash frozen in `data/final/frozen_config.json` and the hash of the prompts in `run_llm_baseline.py`.
+- Merged with `scripts/phase2c_analyse.py llm`. No holdout data and no new API call were involved.
+
+**Integrity checks.**
+
+| Check | Result |
+|---|---|
+| Activities × conditions | 199 × 3. Each condition has all 199 subset activities, with no missing, extra or duplicate requests |
+| Errored or expired requests | 0 |
+| Stop reason | `end_turn` for all 597; none truncated |
+| Parsed into an integer `review_score` in 0–100 | 597 of 597 |
+| Condition C with an `unconfirmed_steps` list | 199 of 199 |
+| Persons | 127 development persons; no holdout person |
+
+**Parse failures: none.** The frozen rule would have counted a failed parse as a failure in `llm_merge.json` and dropped that activity from every row of the comparison, keeping the subset common. No activity had to be dropped, and nothing was re-prompted.
+
+**Population.**
+- 199 development activities: **59 error-positive (prevalence 0.296)**, 127 persons.
+- Only 18 persons have both an error and an error-free activity in the subset.
+- The subset is smaller than the offline estimate (about 218), because the online token count shrank it to fit the USD 8 cap.
+- **The task prior and task + full-duration baselines are out-of-fold** (refitted per A2.a fold). M2 and M5 are their out-of-fold final scores.
+
+**Scores** (95% CIs: participant-clustered bootstrap, 2,000 resamples). Top 10% is 20 activities; top 20% is 40.
+
+| Score | AUROC | AUPRC (prevalence 0.296) | Top-10% recall | Top-10% precision | Top-20% recall | Top-20% precision |
+|---|---|---|---|---|---|---|
+| LLM A (task + duration) | 0.646 [0.562, 0.731] | 0.458 [0.341, 0.577] | 0.186 [0.113, 0.274] | 0.550 [0.315, 0.800] | 0.305 [0.214, 0.409] | 0.450 [0.286, 0.622] |
+| LLM B (raw sensor events) | 0.586 [0.497, 0.667] | 0.390 [0.288, 0.510] | 0.169 [0.102, 0.242] | 0.500 [0.263, 0.714] | 0.271 [0.192, 0.367] | 0.400 [0.256, 0.564] |
+| LLM C (instructions + sensor map + events) | 0.540 [0.459, 0.628] | 0.353 [0.261, 0.466] | 0.119 [0.058, 0.200] | 0.350 [0.150, 0.591] | 0.203 [0.117, 0.294] | 0.300 [0.158, 0.447] |
+| Task prior | 0.700 [0.623, 0.774] | 0.471 [0.365, 0.609] | 0.220 [0.127, 0.286] | 0.650 [0.368, 0.810] | 0.356 [0.279, 0.475] | 0.525 [0.385, 0.707] |
+| **Task + full duration** | **0.721 [0.641, 0.801]** | **0.563 [0.441, 0.705]** | 0.254 [0.189, 0.364] | 0.750 [0.550, 0.947] | 0.441 [0.359, 0.564] | 0.650 [0.488, 0.842] |
+| M2 final | 0.785 [0.723, 0.843] | 0.581 [0.458, 0.707] | 0.237 [0.157, 0.309] | 0.700 [0.429, 0.857] | 0.373 [0.302, 0.500] | 0.550 [0.410, 0.718] |
+| M5 final | 0.731 [0.663, 0.805] | 0.578 [0.453, 0.701] | 0.203 [0.153, 0.314] | 0.600 [0.429, 0.857] | 0.424 [0.339, 0.529] | 0.625 [0.447, 0.800] |
+
+Also on the same subset: duration alone 0.635, random 0.471 (AUROC).
+
+**Paired differences** (same 199 activities; participant-clustered 95% CI):
+
+| Difference | AUROC | AUPRC | Top-10% recall | Top-20% recall |
+|---|---|---|---|---|
+| **C − B** (knowledge grounding) | −0.046 [−0.114, 0.031] | −0.038 [−0.127, 0.047] | −0.051 [−0.127, 0.040] | −0.068 [−0.170, 0.018] |
+| **B − A** (raw sensor record) | −0.059 [−0.168, 0.042] | −0.067 [−0.174, 0.039] | −0.017 [−0.119, 0.068] | −0.034 [−0.155, 0.089] |
+| C − A | −0.106 [−0.218, 0.009] | | | |
+| **A − task + duration** | −0.075 [−0.180, 0.028] | −0.105 [−0.247, 0.008] | −0.068 [−0.184, 0.018] | −0.136 [−0.267, −0.034] |
+| **B − task + duration** | −0.135 [−0.226, −0.053] | −0.173 [−0.298, −0.069] | −0.085 [−0.211, 0.000] | −0.169 [−0.290, −0.078] |
+| **C − task + duration** | −0.181 [−0.281, −0.081] | −0.210 [−0.337, −0.108] | −0.136 [−0.250, −0.046] | −0.237 [−0.365, −0.155] |
+| M2 − task + duration | +0.064 [−0.014, 0.138] | +0.018 [−0.117, 0.128] | −0.017 [−0.136, 0.048] | −0.068 [−0.169, 0.044] |
+| M5 − task + duration | +0.010 [−0.078, 0.102] | +0.015 [−0.122, 0.124] | −0.051 [−0.131, 0.038] | −0.017 [−0.148, 0.102] |
+
+Precision differences, all CIs and the remaining pairs (each condition − task prior) are in `data/phase2c/llm_merge.json`.
+
+**In plain words.** With 59 positives, every interval is wide; differences of about ±0.1 AUROC cannot be ruled out between the LLM conditions.
+- **Knowledge grounding (C vs B) did not help.** C ranked slightly worse than B (−0.05 AUROC). The interval runs from a moderate loss to a small gain, so this is no evidence of benefit, not proof of harm.
+- **The raw sensor record (B vs A) did not help an LLM beyond task and duration.** B was nominally worse (−0.06). The interval includes a small gain.
+- **No condition beat task + full duration.**
+  - B and C were clearly worse: their AUROC and AUPRC CIs exclude 0.
+  - A was nominally worse, with a CI that includes 0.
+  - The LLM ranking was best when given least: A > B > C.
+- **Score range.** The LLM used a narrow band of scores (A: 30–70, 9 distinct values; B: 25–72; C: 30–85), with medians of 45–50. That limits how finely it can rank.
+- **Development only.** This is a comparison on development activities, not a holdout result.
+
+**What condition C lists as steps it cannot confirm.** All 199 condition C answers list unconfirmed steps, 1,235 entries in total; no list is empty. Counts are activities listing the step, out of the task's subset activities.
+
+| Task | Activities | Steps listed as unconfirmed |
+|---|---|---|
+| 1 Sweep and dust | 27 | All 10 documented steps in 27/27 |
+| 3 Birthday card | 25 | All 8 steps in 25/25 |
+| 4 DVD and news | 25 | All 8 steps in 25/25 |
+| 6 Phone call | 23 | All 6 steps in 23/23 |
+| 8 Choose outfit | 25 | All 3 steps in 25/25 |
+| 2 Medication | 24 | "Reads instructions" and "fills dispenser with medication" 24/24; retrieving materials from cupboard A only 2/24 |
+| 5 Water plants | 31 | Watering both locations, emptying into the sink, retrieving and returning the can 31/31; "fills watering can" 19/31 |
+| 7 Cup of noodles | 19 | Pouring water into the noodles, waiting, pouring a glass, bringing items to the table 19/19; filling the measuring cup 16/19; boiling water in the microwave 11/19; retrieving / returning the pitcher 10/19; retrieving materials from cupboard A 5/19 |
+
+The model confirmed a step only where a documented sensor covers it:
+- the cupboard door and item sensors (task 2);
+- the water sensors (task 5);
+- the microwave, fridge and water sensors (task 7).
+
+For tasks 1, 3, 4, 6 and 8 it confirmed nothing. This matches the documented coverage: 7 of 53 steps have a documented sensor.
+
+Three example evidence sentences from condition C:
+- > "Neither water sensor (A002/A003) fired, so the documented filling and emptying steps have no sensor support, and the motion pattern (M017/M018/M051 to M019-M023, M001-M008, M015/M016, then back) is consistent with a single walk-through but cannot confirm each step because no sensors are documented for the closet, plants or sink area." (task 5, score 60)
+- > "The cupboard door D007 opens at 0 s and closes at 145 s, and item I006 is removed at 6 s and returned at 143 s, which fits a normal retrieve-and-return sequence with no off-task documented sensors firing; reading and filling are not covered by any documented sensor, and I010 is undocumented." (task 2, score 30)
+- > "Only undocumented motion sensors (M0xx) and power/temperature readings fired, and none of the documented sensors (cupboard, TV shelf, lights, water) appear, so neither the closet retrievals and returns nor the sweeping and dusting can be checked against the floor plan and an error cannot be confirmed or ruled out." (task 1, score 50)
+
+**Cost and latency** (actual usage at the batch prices in `run_llm_baseline.py`: USD 2 in / USD 10 out per million tokens):
+
+| Condition | Input tokens (mean / call) | Output tokens (mean / call) | Cost |
+|---|---|---|---|
+| A | 89,139 (448) | 19,437 (98) | USD 0.37 |
+| B | 270,935 (1,361) | 25,075 (126) | USD 0.79 |
+| C | 369,214 (1,855) | 40,845 (205) | USD 1.15 |
+| **Total** | 729,288 | 85,357 | **USD 2.31** (worst-case estimate USD 7.98; cap USD 8) |
+
+- **Latency:** the three conditions ran in one Message Batch. The script records latency per batch, not per request, so **per-condition latency is not available**.
+- **Batch processing time:** 153.7 s.
+- **Submission to results saved, as measured by the script:** 181 s.
+- **For an interactive comparison,** output tokens (C writes about twice as much as A) are the closest available per-condition proxy for latency.
+
 ## 6. Reliability (A2.d; descriptive)
 
 These analyses keep five concepts separate:

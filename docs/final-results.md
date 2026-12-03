@@ -369,6 +369,13 @@ Neither the development nor the holdout LLM run has been done. The owner-run hol
 
 **Cap:** USD 12. That is the USD 20 total, minus the USD 8 reserved for the unrun development comparison.
 
+**Update, 2026-12-03 (after this report was written):**
+- **The development LLM comparison has now been run** by the owner (USD 2.31). The results are in `docs/phase2c-report.md` §5.1.
+  - On 199 development activities, no condition beat task + full duration.
+  - Knowledge grounding (C − B) gave −0.046 AUROC [−0.114, 0.031].
+- **The holdout LLM comparison is still not run and stays reported as incomplete.**
+- **Holdout cap:** with the development spend known, `llm_cap()` gives USD 20 − 2.31 = USD 17.69, but only if `data/phase2c/llm_batch.json` is present in the working tree. It is not part of the `evaluation-v1` tag, so after `git checkout evaluation-v1` the file is absent and the script falls back to the conservative USD 12.
+
 ## 6. Plain-language summary (interpretation)
 
 **Study A — can the sensors detect cognitive errors while a task is still under way?**
