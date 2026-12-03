@@ -42,6 +42,7 @@ The top-level fields are `activities` (list), `typical_duration_ranges_s` and `b
 
 | Field | Meaning |
 |---|---|
-| `results` | list of {name, value, ci95, source, note}. Every headline development number, with its participant-clustered 95% CI and the report it comes from |
+| `development_results` | list of {name, value, ci95, source, note}: every headline development number, with its participant-clustered 95% CI and the report it comes from |
+| `holdout_results` | label, `results` (same fields; holdout aggregates from the one-time evaluation-v1 run, `docs/final-results.md`), `llm_comparison` status. No per-person holdout record |
 | `limitations` | the statements every interface view must carry |
 | `sensor_locations` | sensor → documented location (floor plan only) |

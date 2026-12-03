@@ -1,0 +1,3 @@
+HOLDOUT (evaluation-v1)
+Study A headline M0 @10: sensitivity 0.248 [0.175 0.322] achieved 8.0/100; early 0.030 missed 0.722
+Study B headline P1 @10: sensitivity 0.167 [0.075 0.273] achieved 9.0/100

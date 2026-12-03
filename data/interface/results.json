@@ -1,5 +1,238 @@
 {
- "results": [
+ "limitations": {
+  "documented_steps_with_documented_sensor": "7 of 53 documented task steps (tasks 1-8) have a documented sensor",
+  "unflagged_is_not_error_free": "An activity that is not flagged is not confirmed error-free.",
+  "observer_had_video": "In Study B the experimenter who issued prompts watched on video; the sensors do not see what the experimenter saw.",
+  "prompt_is_not_need": "A prompt is a recorded experimenter action, not clinical need; no prompt means no recorded assistance.",
+  "development_only": "All records and scores here are development data, out-of-fold; no holdout record is included.",
+  "sensor_locations": "Locations are given only for sensors documented on the floor plan; A001-A003 = burner/hot/cold water is inferred from naming.",
+  "holdout_inconclusive": "Holdout differences between sensor methods and time/task baselines are inconclusive: insufficient evidence of incremental benefit, not equivalence and not a fundamental limit of sensing."
+ },
+ "sensor_locations": {
+  "D007": "cupboard door",
+  "I006": "cupboard, middle shelf, left",
+  "I004": "cupboard, middle shelf, right",
+  "I001": "cupboard, bottom shelf, left",
+  "I002": "cupboard, bottom shelf, right",
+  "I007": "counter",
+  "D008": "freezer",
+  "D009": "fridge",
+  "D010": "microwave",
+  "I005": "TV shelf, left",
+  "I003": "TV shelf, right",
+  "A001": "burner",
+  "A002": "hot water",
+  "A003": "cold water",
+  "L003": "kitchen light",
+  "L004": "living-room light"
+ },
+ "holdout_results": {
+  "label": "HOLDOUT (evaluation-v1, one-time evaluation, 2026-12-03); aggregates only, no per-person records",
+  "results": [
+   {
+    "name": "Study A headline (M0): sensitivity at 10 unmatched alerts per 100",
+    "value": 0.24812030075187969,
+    "ci95": [
+     0.17475728155339806,
+     0.32167832167832167
+    ],
+    "source": "docs/final-results.md",
+    "note": "achieved 8.0 per 100; 133 error / 327 error-free activities, 74 persons"
+   },
+   {
+    "name": "Study A M0 achieved unmatched alerts per 100",
+    "value": 7.951070336391437,
+    "ci95": [
+     5.015673981191223,
+     11.28048780487805
+    ],
+    "source": "docs/final-results.md",
+    "note": ""
+   },
+   {
+    "name": "Study A M1: sensitivity at 10 per 100 (reported only)",
+    "value": 0.2932330827067669,
+    "ci95": [
+     0.22962962962962963,
+     0.352112676056338
+    ],
+    "source": "docs/final-results.md",
+    "note": "achieved 7.3 per 100"
+   },
+   {
+    "name": "Study A M2: sensitivity at 10 per 100 (reported only)",
+    "value": 0.21804511278195488,
+    "ci95": [
+     0.13043478260869565,
+     0.3135593220338983
+    ],
+    "source": "docs/final-results.md",
+    "note": "achieved 10.7 per 100"
+   },
+   {
+    "name": "Study A M3: sensitivity at 10 per 100 (reported only)",
+    "value": 0.19548872180451127,
+    "ci95": [
+     0.13445378151260504,
+     0.2571428571428571
+    ],
+    "source": "docs/final-results.md",
+    "note": "achieved 8.9 per 100"
+   },
+   {
+    "name": "Study A M5: sensitivity at 10 per 100 (reported only)",
+    "value": 0.2556390977443609,
+    "ci95": [
+     0.18421052631578946,
+     0.33116883116883117
+    ],
+    "source": "docs/final-results.md",
+    "note": "achieved 12.5 per 100"
+   },
+   {
+    "name": "Study A S1: F(60) M3 minus M1 (not supported)",
+    "value": 0.022556390977443608,
+    "ci95": [
+     -0.021743097429387494,
+     0.06666666666666667
+    ],
+    "source": "docs/final-results.md",
+    "note": ""
+   },
+   {
+    "name": "Study A S2: M2 final AUROC minus task_prior (not supported)",
+    "value": 0.008656963509691584,
+    "ci95": [
+     -0.04334624219421121,
+     0.05799844974160368
+    ],
+    "source": "docs/final-results.md",
+    "note": ""
+   },
+   {
+    "name": "Study A S2: M2 final AUROC minus task_plus_duration (not supported)",
+    "value": -0.018084201329010674,
+    "ci95": [
+     -0.06827070556411503,
+     0.03371498539095078
+    ],
+    "source": "docs/final-results.md",
+    "note": ""
+   },
+   {
+    "name": "Study A review: task + full duration AUROC",
+    "value": 0.759628428870341,
+    "ci95": [
+     0.7229774986620687,
+     0.7940319057728422
+    ],
+    "source": "docs/final-results.md",
+    "note": ""
+   },
+   {
+    "name": "Study A review band 'review_first': error rate (task + duration)",
+    "value": 0.6521739130434783,
+    "ci95": [
+     0.5,
+     0.782608695652174
+    ],
+    "source": "docs/final-results.md",
+    "note": "46 activities"
+   },
+   {
+    "name": "Study A review band 'review_next': error rate (task + duration)",
+    "value": 0.43478260869565216,
+    "ci95": [
+     0.32967032967032966,
+     0.534895466290815
+    ],
+    "source": "docs/final-results.md",
+    "note": "92 activities"
+   },
+   {
+    "name": "Study A review band 'routine': error rate (task + duration)",
+    "value": 0.1956521739130435,
+    "ci95": [
+     0.14733071629623354,
+     0.24272525179203336
+    ],
+    "source": "docs/final-results.md",
+    "note": "322 activities"
+   },
+   {
+    "name": "Study B headline (P1): anticipation sensitivity at 10 per 100",
+    "value": 0.16666666666666666,
+    "ci95": [
+     0.07462686567164178,
+     0.2727272727272727
+    ],
+    "source": "docs/final-results.md",
+    "note": "achieved 9.0 per 100; all hits in task 9; 54 prompted / 212 unprompted, 49 persons"
+   },
+   {
+    "name": "Study B P2 minus P1, sensitivity at 10, full (no advantage claimed)",
+    "value": 0.07407407407407407,
+    "ci95": [
+     -0.00036231884057968906,
+     0.16666666666666669
+    ],
+    "source": "docs/final-results.md",
+    "note": ""
+   },
+   {
+    "name": "Study B P3 minus P1, sensitivity at 10, full (no advantage claimed)",
+    "value": 0.018518518518518517,
+    "ci95": [
+     -0.0961890243902439,
+     0.13731190150478767
+    ],
+    "source": "docs/final-results.md",
+    "note": ""
+   },
+   {
+    "name": "Study B P2 minus P1, sensitivity at 10, restricted (fold 1 excluded) (no advantage claimed)",
+    "value": 0.04166666666666666,
+    "ci95": [
+     -0.030326704545454573,
+     0.13046338672768865
+    ],
+    "source": "docs/final-results.md",
+    "note": ""
+   },
+   {
+    "name": "Study B P3 minus P1, sensitivity at 10, restricted (fold 1 excluded) (no advantage claimed)",
+    "value": -0.0625,
+    "ci95": [
+     -0.1613121185701831,
+     0.022727272727272735
+    ],
+    "source": "docs/final-results.md",
+    "note": ""
+   },
+   {
+    "name": "Study B time-matched AUROC, P2",
+    "value": 0.5534495830174374,
+    "ci95": [
+     0.46128030377993273,
+     0.6451689186656606
+    ],
+    "source": "docs/final-results.md",
+    "note": ""
+   },
+   {
+    "name": "Study B time-matched AUROC, P3",
+    "value": 0.6213040181956028,
+    "ci95": [
+     0.5247844216985852,
+     0.7152170163775803
+    ],
+    "source": "docs/final-results.md",
+    "note": ""
+   }
+  ],
+  "llm_comparison": "incomplete: not run by the owner"
+ },
+ "development_results": [
   {
    "name": "Study A headline (M0, elapsed time per task): sensitivity at 10 unmatched alerts per 100",
    "value": 0.17027863777089783,
@@ -101,31 +334,5 @@
    "source": "docs/phase2e-report.md",
    "note": ""
   }
- ],
- "limitations": {
-  "documented_steps_with_documented_sensor": "7 of 53 documented task steps (tasks 1-8) have a documented sensor",
-  "unflagged_is_not_error_free": "An activity that is not flagged is not confirmed error-free.",
-  "observer_had_video": "In Study B the experimenter who issued prompts watched on video; the sensors do not see what the experimenter saw.",
-  "prompt_is_not_need": "A prompt is a recorded experimenter action, not clinical need; no prompt means no recorded assistance.",
-  "development_only": "All records and scores here are development data, out-of-fold; no holdout record is included.",
-  "sensor_locations": "Locations are given only for sensors documented on the floor plan; A001-A003 = burner/hot/cold water is inferred from naming."
- },
- "sensor_locations": {
-  "D007": "cupboard door",
-  "I006": "cupboard, middle shelf, left",
-  "I004": "cupboard, middle shelf, right",
-  "I001": "cupboard, bottom shelf, left",
-  "I002": "cupboard, bottom shelf, right",
-  "I007": "counter",
-  "D008": "freezer",
-  "D009": "fridge",
-  "D010": "microwave",
-  "I005": "TV shelf, left",
-  "I003": "TV shelf, right",
-  "A001": "burner",
-  "A002": "hot water",
-  "A003": "cold water",
-  "L003": "kitchen light",
-  "L004": "living-room light"
- }
+ ]
 }
