@@ -1,0 +1,46 @@
+{
+ "quarantine_reconciliation": {
+  "CA055": {
+   "split": "holdout",
+   "in_CE": true
+  },
+  "CA057": {
+   "split": "holdout",
+   "in_CE": false
+  },
+  "CA116": {
+   "split": "holdout",
+   "in_CE": false
+  },
+  "CA216": {
+   "split": "holdout",
+   "in_CE": true
+  }
+ },
+ "dev_primary": {
+  "pos": 323,
+  "neg": 770,
+  "excluded": {
+   "population_diag_8_9": 340,
+   "no_code_not_in_normal_folder": 314,
+   "no_evaluable_error_primary": 25,
+   "shorter_than_first_tick": 1
+  }
+ },
+ "s_max_p95_end_minus_onset": 558.050722,
+ "gap_median": 78.96109699999943,
+ "dev_errors_primary_pop": 518,
+ "dev_errors_on_experimenter": 39,
+ "dev_errors_pre_first_tick": 39,
+ "dev_errors_after_last_tick": 49,
+ "dev_errors_negative_onset": 0,
+ "dev_first_onset_lt10": 34,
+ "llm": {
+  "instances": 1093,
+  "calls": 26061,
+  "calls_per_inst": 23.843549862763037,
+  "prefix_tok_per_call": 262.4918972155072,
+  "full_seq_tok_per_inst": 392.03598658127476,
+  "max_ticks": 103
+ }
+}

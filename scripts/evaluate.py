@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unspoken - evaluation skeleton (DRAFT, docs/protocol.md sections 3-4).
+"""Unspoken - evaluation metrics (protocol-v1, docs/protocol.md sections 3-4).
 
 Metrics only: no model, no data loading. Input is a list of per-tick predictions:
 
@@ -229,6 +229,74 @@ def subgroup_reportable(instances: Sequence[Instance], min_pos: int = 20, min_ne
     return pos >= min_pos and neg >= min_neg and persons >= min_persons
 
 
-def schedule(end: float, interval: float = 10.0) -> list:
-    """Tick times 0, interval, ... up to and including the last tick <= end."""
-    return [k * interval for k in range(int(end // interval) + 1)]
+def schedule(end: float, interval: float = 10.0, first: float = 10.0) -> list:
+    """Tick times first, first+interval, ... up to and including the last tick <= end (protocol 2.3)."""
+    if end < first:
+        return []
+    return [first + k * interval for k in range(int((end - first) // interval) + 1)]
+
+
+# ----------------------------------------------------------------------------- alert-time interface
+def metrics_from_alerts(instances: Sequence[Instance], alerts: dict) -> dict:
+    """Metrics from precomputed first-alert times (iid -> t or None), e.g. per-fold thresholds."""
+    cnt = defaultdict(int)
+    delays = []
+    for i in instances:
+        o = outcome(i, alerts.get(i.instance_id))
+        cnt[o] += 1
+        if o == "detected":
+            delays.append(alerts[i.instance_id] - i.first_onset)
+    n_pos = sum(i.positive for i in instances)
+    neg = [i for i in instances if not i.positive]
+    hours = sum(i.end for i in neg) / 3600.0
+    nan = float("nan")
+    return {"n_positive": n_pos, "n_error_free": len(neg),
+            "sensitivity": cnt["detected"] / n_pos if n_pos else nan,
+            "early_alert_rate": cnt["early_alert"] / n_pos if n_pos else nan,
+            "missed_error_rate": cnt["missed"] / n_pos if n_pos else nan,
+            "unmatched_alerts_per_100": 100.0 * cnt["unmatched_alert"] / len(neg) if neg else nan,
+            "unmatched_alerts_per_monitored_hour": cnt["unmatched_alert"] / hours if hours else nan,
+            "delay_median_s": statistics.median(delays) if delays else nan,
+            "delay_iqr_s": iqr(delays), "n_detected": cnt["detected"]}
+
+
+def curve_from_alerts(instances: Sequence[Instance], alerts: dict, grid: Sequence[float]) -> list:
+    pos = [i for i in instances if i.positive]
+    d = []
+    for i in pos:
+        a = alerts.get(i.instance_id)
+        d.append(a - i.first_onset if a is not None and a >= i.first_onset else math.inf)
+    return [{"s": s, "cum_detected": sum(x <= s for x in d) / len(pos) if pos else float("nan")} for s in grid]
+
+
+def paired_cluster_bootstrap(instances: Sequence[Instance], alerts_a: dict, alerts_b: dict,
+                             metrics=("sensitivity", "unmatched_alerts_per_100", "early_alert_rate", "delay_median_s"),
+                             n_boot: int = 2000, seed: int = 20261202, alpha: float = 0.05) -> dict:
+    """Point estimate and percentile CI of (A - B), resampling persons; same draws for A and B."""
+    by_person = defaultdict(list)
+    for i in instances:
+        by_person[i.person_id].append(i)
+    persons = sorted(by_person)
+    ma, mb = metrics_from_alerts(instances, alerts_a), metrics_from_alerts(instances, alerts_b)
+    point = {m: ma[m] - mb[m] for m in metrics}
+    rng = random.Random(seed)
+    draws = {m: [] for m in metrics}
+    for _ in range(n_boot):
+        sample, aa, bb = [], {}, {}
+        for k, p in enumerate(rng.choice(persons) for _ in persons):
+            for i in by_person[p]:
+                nid = f"{i.instance_id}#{k}"
+                sample.append(Instance(nid, f"{p}#{k}", i.task, i.positive, i.first_onset, i.end, i.onsets))
+                aa[nid], bb[nid] = alerts_a.get(i.instance_id), alerts_b.get(i.instance_id)
+        ra, rb = metrics_from_alerts(sample, aa), metrics_from_alerts(sample, bb)
+        for m in metrics:
+            v = ra[m] - rb[m]
+            if v == v:
+                draws[m].append(v)
+    out = {}
+    for m in metrics:
+        v = sorted(draws[m])
+        lo = v[max(0, int(math.floor(alpha / 2 * len(v))))] if v else float("nan")
+        hi = v[min(len(v) - 1, int(math.ceil((1 - alpha / 2) * len(v))) - 1)] if v else float("nan")
+        out[m] = {"diff": point[m], "ci": (lo, hi)}
+    return out
