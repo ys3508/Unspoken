@@ -1,0 +1,35 @@
+{
+  "status": "label_review_complete_not_frozen",
+  "review_date": "2026-12-03",
+  "source": "Owner-relayed review texts; independent review conditions as reported by each reviewer.",
+  "review_packet_sha256": "f7dedb66891b13d245d5ad12dcd5b185a8a2afd6bd464cec2b0a770f8d688b4c",
+  "label_inventory_sha256": "19f5b6e9c4f94ccf15fc50317f6b6b1eab399a6212e227034c64656f62b406e5",
+  "archived_receipts_sha256": {
+    "ChatGPT": "f77b656fbec8576fc2cc6a46c6f80a0414186683dabd2327cc38406a8c98d589",
+    "Claude": "0cf7460d12f1621d303d62d95b23281ae36c4b7d18945788857b6de6c0dcbd56"
+  },
+  "consensus_mapping_sha256": "9b4266eb0bbe1a7eb1aee1da03cb2e813f2dcd4ef110d0f63b57719792a06ef9",
+  "observed_labels": 48,
+  "nonempty_labels": 47,
+  "identical_dispositions": 48,
+  "disagreements": [],
+  "tiebreak_applied": false,
+  "included_label_types": 33,
+  "excluded_label_types_including_blank": 15,
+  "counts_by_disposition": {
+    "BATHE": 1,
+    "BED_TO_TOILET": 2,
+    "COOK": 5,
+    "DRESS": 1,
+    "EAT": 5,
+    "EXCLUDE": 15,
+    "PERSONAL_HYGIENE": 2,
+    "RELAX": 3,
+    "SLEEP": 2,
+    "TAKE_MEDICINE": 3,
+    "TOILET": 1,
+    "WASH_DISHES": 4,
+    "WORK": 4
+  },
+  "formal_run_authorized": false
+}

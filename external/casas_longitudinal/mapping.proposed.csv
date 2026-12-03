@@ -1,0 +1,49 @@
+raw_label,canonical_or_EXCLUDE,basis_not_reviewed
+,EXCLUDE,Mandatory protocol exclusion.
+Bathe,BATHE,Exact protocol example.
+Bed_Toilet_Transition,BED_TO_TOILET,Exact protocol example.
+Bed_to_Toilet,BED_TO_TOILET,Exact protocol example.
+Cook,COOK,Exact protocol example.
+Cook_Breakfast,COOK,Exact protocol example.
+Cook_Dinner,COOK,Exact protocol example.
+Cook_Lunch,COOK,Exact protocol example.
+Dress,DRESS,Exact protocol example.
+Drink,EXCLUDE,Not explicitly an eating episode.
+Eat,EAT,Exact protocol example.
+Eat_Breakfast,EAT,Exact protocol example.
+Eat_Dinner,EAT,Exact protocol example.
+Eat_Lunch,EAT,Exact protocol example.
+Eating,EAT,Exact protocol example.
+Enter_Home,EXCLUDE,Mandatory protocol exclusion.
+Entertain_Guests,EXCLUDE,Mandatory protocol exclusion.
+Evening_Meds,TAKE_MEDICINE,Exact protocol example.
+Exercise,EXCLUDE,Outside the twelve target classes.
+Go_To_Sleep,EXCLUDE,"Transition into sleep, not the sleep episode."
+Groom,PERSONAL_HYGIENE,Exact protocol example.
+Housekeeping,EXCLUDE,Outside the twelve target classes.
+Laundry,EXCLUDE,Outside the twelve target classes.
+Leave_Home,EXCLUDE,Mandatory protocol exclusion.
+Meal_Preparation,COOK,Exact protocol example.
+Morning_Meds,TAKE_MEDICINE,Exact protocol example.
+Nap,SLEEP,Names a sleep episode; SLEEP is not restricted to nighttime.
+Personal_Hygiene,PERSONAL_HYGIENE,Exact protocol example.
+Phone,EXCLUDE,Outside the twelve target classes.
+Read,RELAX,Exact protocol example.
+Relax,RELAX,Exact protocol example.
+Respirate,EXCLUDE,Does not explicitly identify any target class or medication use.
+Sleep,SLEEP,Exact protocol example.
+Sleep_Out_Of_Bed,SLEEP,Explicit sleep episode; location qualifier only.
+Sleeping,SLEEP,Exact protocol example.
+Step_Out,EXCLUDE,Mandatory protocol exclusion.
+Take_Medicine,TAKE_MEDICINE,Exact protocol example.
+Toilet,TOILET,Exact protocol example.
+Wake_Up,EXCLUDE,"Transition out of sleep, not the sleep episode."
+Wash_Breakfast_Dishes,WASH_DISHES,Exact protocol example.
+Wash_Dinner_Dishes,WASH_DISHES,Exact protocol example.
+Wash_Dishes,WASH_DISHES,Exact protocol example.
+Wash_Lunch_Dishes,WASH_DISHES,Exact protocol example.
+Watch_TV,RELAX,Exact protocol example.
+Work,WORK,Exact protocol example.
+Work_At_Desk,WORK,Exact protocol example.
+Work_At_Table,WORK,Exact protocol example.
+Work_On_Computer,WORK,Explicit work episode; device qualifier only.

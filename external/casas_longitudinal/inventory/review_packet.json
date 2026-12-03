@@ -1,0 +1,9 @@
+{
+  "review_input_sha256": "19f5b6e9c4f94ccf15fc50317f6b6b1eab399a6212e227034c64656f62b406e5",
+  "review_packet_sha256": "f7dedb66891b13d245d5ad12dcd5b185a8a2afd6bd464cec2b0a770f8d688b4c",
+  "observed_nonempty_labels": 47,
+  "proposed_dispositions": 48,
+  "chatgpt": "not_received",
+  "claude": "not_received",
+  "frozen": false
+}

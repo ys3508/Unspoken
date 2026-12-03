@@ -1,0 +1,2 @@
+# CPython == 3.14.0; stage 1 and label packet use only the standard library.
+# Download transport: curl with -q (do not read curlrc).

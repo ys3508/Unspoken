@@ -1,0 +1,38 @@
+{
+  "tag": "longitudinal-protocol-v1",
+  "config_sha256": "dd6f89ee24d0a1741e1947c64dd2ba91e0f8e2745bde6a000a98204ede2c7679",
+  "mapping_sha256": "9b4266eb0bbe1a7eb1aee1da03cb2e813f2dcd4ef110d0f63b57719792a06ef9",
+  "review_receipts": {
+    "ChatGPT": "f77b656fbec8576fc2cc6a46c6f80a0414186683dabd2327cc38406a8c98d589",
+    "Claude": "0cf7460d12f1621d303d62d95b23281ae36c4b7d18945788857b6de6c0dcbd56"
+  },
+  "source_sha256": {
+    "run.py": "b4b81a54e15a9b46ee0dc67c59302d52827e5ef4e8f02002b91d3aba8625d201",
+    "analysis.py": "0cfae372e440a9fd2610672dffb7ad0c2cf402430c3e123c09b475349af5aba7",
+    "fetch.py": "c7d43fc38839ee888289c2bd2a200addc2b89dda4b33daac3da82c08728c1662",
+    "inventory.py": "cfb45b28f729af97d36c53a4f68b5954fd4750756b4bfea1a0cfc7cce0032626",
+    "PROTOCOL.md": "8357d73e0e88dff9f54055cd4bce0570dd63ec6938947737b139f08f01002e91",
+    "timezone_sources.csv": "98545fe9c89c1ee0726f1638491e87f15e47b6743ce7d9dc00ca1b40c7a6b294",
+    "requirements.txt": "9ca0422fdf178da9cb34a8f6755246cdab4e92620a02f44bb59f09273db64373",
+    ".python-version": "a3c1031631e89bddd65ef22311f8268e239bee1939a1d9a033e834d4540b4ad9",
+    "test_analysis.py": "12f04740fccde5e4a78f36fa5c7f51bf965329218e286e3049501a762eaeeb9f",
+    "test_inventory.py": "2cc1f417fa420829edb9e9375448eb17ce3d95d24c05915e6d9900c384bce334"
+  },
+  "archives": [
+    {
+      "record": 15708568,
+      "version": "v1",
+      "filename": "labeled_data.zip",
+      "bytes": 236037656,
+      "md5": "ec37d679e85a6ae39e84994888afd514"
+    },
+    {
+      "record": 17180309,
+      "version": "v1",
+      "filename": "new_labeled_data.zip",
+      "bytes": 33021523,
+      "md5": "86954063e1d2099d288f59227b19a749"
+    }
+  ],
+  "authorization": "Owner approved final mapping, conservative wall-clock rule and one local formal M0/M1 execution before outcomes were computed."
+}
