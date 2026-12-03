@@ -192,8 +192,12 @@ def summarise(person_list, keep_detail):
     return agg, by_level, detail
 
 
-def holdout_counts():
-    """Aggregate integers only for holdout persons (quarantine excluded)."""
+def holdout_counts(authorize_holdout=False):
+    """Aggregate integers only for holdout persons (quarantine excluded).
+
+    Locked since amendment 4 (A4.a): refuses before any file is opened unless the holdout lock passes
+    (flag, scripts/evaluate_final.py, tag evaluation-v1). Its Phase 2d output stays in partB_audit.json."""
+    U.check_holdout_access(authorize_holdout)
     q = U.load_quarantine()
     hp = [x for x in ca_persons() if x[2] == "holdout" and x[0] not in q]
     agg, by_level, _ = summarise(hp, keep_detail=False)
@@ -258,7 +262,7 @@ def main():
         matched = sum(1 for p in pos if any(c["duration"] > p["first_prompt_s"] and c["person"] != p["person"] for c in ctrl))
         a[k] = {"first_prompts": len(pos), "unprompted": len(ctrl), "first_prompts_with_time_matched_controls": matched}
     res["exp_a_counts"] = a
-    res["holdout_counts_only"] = holdout_counts()
+    res["holdout_counts_only"] = json.load(open(os.path.join(OUT, "partB_audit.json")))["holdout_counts_only"]  # Phase 2d value; no re-read (A4.a)
     json.dump(res, open(os.path.join(OUT, "partB_audit.json"), "w"), indent=1, default=float)
     print(json.dumps(res, indent=1, default=float)[:9000])
 

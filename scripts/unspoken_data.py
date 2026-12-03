@@ -362,3 +362,152 @@ def eligibility_counts() -> dict:
         else:
             out[k] = v
     return dict(out)
+
+
+# ----------------------------------------------------------------------------- Study B (CA tasks 9-16), amendment 4 A4.c
+CA_DATA = os.path.join(EX, "zenodo_15717153", "cognitive_assessment", "cognitive_assessment", "data")
+CA_TASKS = range(9, 17)
+PROMPT_SENSORS = ("Kitchen", "LivingRoom")
+PROMPT_FILE = re.compile(r"/(AudioCues|MPEGII)/([A-Za-z0-9_]+)\.(wav|avi|mpg)", re.I)
+PROMPT_CODE = re.compile(r"^([KL])(\d)(\d)(\d)(\d)$")      # inferred layout, not documented (A4.c B1)
+CA_ACT = re.compile(r"^(\d+)-(start|end)$", re.I)
+MIN_SESSION_BYTES = 1000
+
+
+@dataclass
+class CAActivity:
+    person: str
+    task: int
+    diag: int
+    split: str
+    session_has_system: bool
+    status: str                  # prompted | unprompted | excluded
+    reason: str = ""             # exclusion reason
+    duration: float = 0.0        # evaluator only; never a feature
+    p: float | None = None       # first valid prompt, s after start (label; never a feature)
+    first_level: int | None = None
+    order_pos: int | None = None  # position among the session's bounded tasks 9-16 (descriptive only)
+    events: list = field(default_factory=list)   # ambient events, 0 <= t (< p if prompted, <= duration otherwise)
+
+    @property
+    def iid(self):
+        return f"{self.person}-t{self.task}"
+
+    @property
+    def ticks(self):
+        ts = tick_times(self.duration)
+        return [t for t in ts if self.p is None or t < self.p]
+
+
+def _ca_parse(path):
+    ev, last, off = [], None, 0.0
+    for line in open(path, errors="replace"):
+        p = line.split()
+        if len(p) < 3:
+            continue
+        try:
+            h, mi, s = p[0].split(":")
+            t = int(h) * 3600 + int(mi) * 60 + float(s)
+        except ValueError:
+            continue
+        if last is not None and t + off < last - 6 * 3600:
+            off += 86400
+        t += off
+        last = t
+        ev.append((t, p[1], p[2] if len(p) > 2 else "", [y for a in p[3:] for y in a.split(",") if y]))
+    return ev
+
+
+def _ca_activities_from_file(path, person, diag, split):
+    ev = _ca_parse(path)
+    has_system = any(s in PROMPT_SENSORS for _, s, _, _ in ev)
+    st, en = collections.defaultdict(list), collections.defaultdict(list)
+    for t, _s, _m, toks in ev:
+        for x in toks:
+            m = CA_ACT.match(x)
+            if m and int(m.group(1)) in CA_TASKS:
+                (st if m.group(2).lower() == "start" else en)[int(m.group(1))].append(t)
+    bounded = sorted((st[k][0], k) for k in CA_TASKS if len(st[k]) == 1 and len(en[k]) == 1 and en[k][0] > st[k][0])
+    order = {k: i + 1 for i, (_, k) in enumerate(bounded)}
+    media = []
+    for t, s, m, _ in ev:
+        if s in PROMPT_SENSORS:
+            mm = PROMPT_FILE.search(m)
+            if mm:
+                media.append((t, mm.group(2)))
+    out = []
+    for k in CA_TASKS:
+        if not st[k] and not en[k]:
+            continue   # task not recorded in this session
+        a = CAActivity(person, k, diag, split, has_system, "excluded")
+        if len(st[k]) != 1 or len(en[k]) != 1:
+            a.reason = "missing_or_repeated_boundary_token"
+            out.append(a)
+            continue
+        t0, t1 = st[k][0], en[k][0]
+        if t1 <= t0:
+            a.reason = "end_not_after_start"
+            out.append(a)
+            continue
+        a.duration, a.order_pos = t1 - t0, order.get(k)
+        valid, ambiguous = [], []
+        for t, code in media:
+            if not (t0 <= t <= t1):
+                continue
+            c = PROMPT_CODE.match(code)
+            if c and int(c.group(2)) == k - 8 and int(c.group(4)) in (1, 2, 3):
+                valid.append((t - t0, int(c.group(4))))
+            else:
+                ambiguous.append(t - t0)
+        if valid:
+            a.p, a.first_level = min(valid)
+        if not has_system:
+            a.reason = "session_without_prompt_system_events"
+        elif diag in EXCLUDED_DIAG_PRIMARY:
+            a.reason = "population_diag_8_9"
+        elif a.duration < FIRST_TICK:
+            a.reason = "shorter_than_first_tick"
+        elif ambiguous and (a.p is None or min(ambiguous) <= a.p):
+            a.reason = "ambiguous_prompt_event"
+        else:
+            a.status = "prompted" if a.p is not None else "unprompted"
+        cut = a.p if a.p is not None else a.duration
+        a.events = sorted((Event(t - t0, s, m) for t, s, m, _ in ev
+                           if is_ambient(s) and 0 <= t - t0 and (t - t0 < cut if a.p is not None else t - t0 <= cut)),
+                          key=lambda x: x.t)
+        out.append(a)
+    return has_system, out
+
+
+def ca_person_list(split):
+    rows = [r for r in csv.DictReader(open(SPLIT_CSV)) if r["dataset"].startswith("cognitive_assessment")]
+    return [(r["person_id"], r["source_id"]) for r in rows if r["split"] == split]
+
+
+def load_ca_activities(split: str = "dev", authorize_holdout: bool = False) -> tuple:
+    """Study B activities (CA tasks 9-16) for persons in `split`, every activity with its status.
+
+    Returns (activities, session_summary). Holdout requires the same lock as load_instances.
+    """
+    if split not in ("dev", "holdout"):
+        raise ValueError("split must be 'dev' or 'holdout'")
+    if split == "holdout":
+        check_holdout_access(authorize_holdout)
+    diag = load_diag()
+    quarantine = load_quarantine()
+    acts, sess = [], collections.Counter()
+    for person, src in ca_person_list(split):
+        if split == "holdout" and person in quarantine:
+            sess["quarantined_Q1"] += 1
+            continue
+        path = os.path.join(CA_DATA, src + ".txt")
+        sess["listed"] += 1
+        if not os.path.exists(path) or os.path.getsize(path) < MIN_SESSION_BYTES:
+            sess["no_sensor_data"] += 1
+            continue
+        has_system, got = _ca_activities_from_file(path, person, diag.get(person, 10), split)
+        sess["with_sensor_data"] += 1
+        sess["with_prompt_system_events"] += has_system
+        sess["cued_tasks_not_recorded"] += len(CA_TASKS) - len(got)
+        acts.extend(got)
+    return acts, dict(sess)

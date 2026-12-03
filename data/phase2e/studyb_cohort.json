@@ -1,0 +1,183 @@
+{
+ "sessions": {
+  "listed": 280,
+  "no_sensor_data": 38,
+  "with_sensor_data": 242,
+  "with_prompt_system_events": 155,
+  "cued_tasks_not_recorded": 106
+ },
+ "task_coverage": {
+  "9": {
+   "eligible": 109,
+   "prompted": 63,
+   "sessions_with_first_prompt": 63,
+   "kept": true,
+   "prompted_order_positions": {
+    "1": 63
+   }
+  },
+  "10": {
+   "eligible": 116,
+   "prompted": 3,
+   "sessions_with_first_prompt": 3,
+   "kept": false,
+   "prompted_order_positions": {
+    "2": 3
+   }
+  },
+  "11": {
+   "eligible": 112,
+   "prompted": 24,
+   "sessions_with_first_prompt": 24,
+   "kept": true,
+   "prompted_order_positions": {
+    "1": 1,
+    "2": 3,
+    "3": 20
+   }
+  },
+  "12": {
+   "eligible": 111,
+   "prompted": 20,
+   "sessions_with_first_prompt": 20,
+   "kept": true,
+   "prompted_order_positions": {
+    "1": 1,
+    "3": 3,
+    "4": 16
+   }
+  },
+  "13": {
+   "eligible": 115,
+   "prompted": 5,
+   "sessions_with_first_prompt": 5,
+   "kept": true,
+   "prompted_order_positions": {
+    "2": 1,
+    "3": 3,
+    "5": 1
+   }
+  },
+  "14": {
+   "eligible": 112,
+   "prompted": 25,
+   "sessions_with_first_prompt": 25,
+   "kept": true,
+   "prompted_order_positions": {
+    "4": 1,
+    "5": 4,
+    "6": 20
+   }
+  },
+  "15": {
+   "eligible": 112,
+   "prompted": 3,
+   "sessions_with_first_prompt": 3,
+   "kept": false,
+   "prompted_order_positions": {
+    "6": 2,
+    "7": 1
+   }
+  },
+  "16": {
+   "eligible": 107,
+   "prompted": 12,
+   "sessions_with_first_prompt": 12,
+   "kept": true,
+   "prompted_order_positions": {
+    "3": 1,
+    "7": 4,
+    "8": 7
+   }
+  }
+ },
+ "kept_tasks": [
+  9,
+  11,
+  12,
+  13,
+  14,
+  16
+ ],
+ "exclusions": {
+  "eligible_prompted": 149,
+  "task_failed_coverage_rule": 228,
+  "eligible_unprompted": 517,
+  "population_diag_8_9": 300,
+  "session_without_prompt_system_events": 617,
+  "missing_or_repeated_boundary_token": 15,
+  "ambiguous_prompt_event": 2,
+  "shorter_than_first_tick": 2
+ },
+ "eligible": {
+  "activities": 666,
+  "prompted": 149,
+  "unprompted": 517,
+  "persons": 117,
+  "persons_with_prompt": 91
+ },
+ "ticks": {
+  "total": 13045,
+  "positive": 389,
+  "unprompted_ticks_window_past_task_end": 1548
+ },
+ "prompted_first_prompt_at_or_before_10s_no_tick": 2,
+ "first_prompt_level": {
+  "1": 135,
+  "2": 13,
+  "3": 1
+ },
+ "first_prompt_s_quantiles": [
+  19.757493999996225,
+  29.319799999997485,
+  50.28729999999632,
+  110.01181999999972,
+  212.06803499999694
+ ],
+ "duration_unprompted_s_quantiles": [
+  83.0312143999996,
+  134.97642800000176,
+  200.98883699999715,
+  305.9322350000002,
+  418.9918278000026
+ ],
+ "by_task": {
+  "9": {
+   "prompted": 63,
+   "unprompted": 46
+  },
+  "11": {
+   "prompted": 24,
+   "unprompted": 88
+  },
+  "12": {
+   "prompted": 20,
+   "unprompted": 91
+  },
+  "13": {
+   "prompted": 5,
+   "unprompted": 110
+  },
+  "14": {
+   "prompted": 25,
+   "unprompted": 87
+  },
+  "16": {
+   "prompted": 12,
+   "unprompted": 95
+  }
+ },
+ "by_diag_group": {
+  "codes_1_2": {
+   "prompted": 44,
+   "unprompted": 125,
+   "persons": 30
+  },
+  "others": {
+   "prompted": 105,
+   "unprompted": 392,
+   "persons": 87
+  }
+ },
+ "n_sensors": 157
+}
