@@ -1,0 +1,146 @@
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=5.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+M0|- done 0s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+M1|C1 done 5s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+M1|C2 done 9s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+M1|C3 done 12s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+M2|C1 done 23s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+M2|C2 done 32s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+M2|C3 done 41s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+M3|C1 done 57s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+M3|C2 done 73s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+M3|C3 done 87s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+M4|C1 done 105s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+M4|C2 done 120s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+M4|C3 done 138s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+OC|nu0.05 done 142s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+OC|nu0.10 done 148s
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+/Users/sissi/Desktop/Unspoken/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=4.
+  warnings.warn(
+OC|nu0.20 done 159s

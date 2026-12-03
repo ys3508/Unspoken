@@ -300,3 +300,33 @@ def paired_cluster_bootstrap(instances: Sequence[Instance], alerts_a: dict, aler
         hi = v[min(len(v) - 1, int(math.ceil((1 - alpha / 2) * len(v))) - 1)] if v else float("nan")
         out[m] = {"diff": point[m], "ci": (lo, hi)}
     return out
+
+
+def cluster_bootstrap_alerts(instances: Sequence[Instance], alerts: dict,
+                             metrics=("sensitivity", "unmatched_alerts_per_100", "early_alert_rate", "delay_median_s"),
+                             n_boot: int = 2000, seed: int = 20261202, alpha: float = 0.05) -> dict:
+    """Percentile CIs for one method from precomputed alert times (thresholds already fixed)."""
+    by_person = defaultdict(list)
+    for i in instances:
+        by_person[i.person_id].append(i)
+    persons = sorted(by_person)
+    rng = random.Random(seed)
+    draws = {m: [] for m in metrics}
+    for _ in range(n_boot):
+        sample, aa = [], {}
+        for k, p in enumerate(rng.choice(persons) for _ in persons):
+            for i in by_person[p]:
+                nid = f"{i.instance_id}#{k}"
+                sample.append(Instance(nid, f"{p}#{k}", i.task, i.positive, i.first_onset, i.end, i.onsets))
+                aa[nid] = alerts.get(i.instance_id)
+        r = metrics_from_alerts(sample, aa)
+        for m in metrics:
+            if r[m] == r[m]:
+                draws[m].append(r[m])
+    out = {}
+    for m in metrics:
+        v = sorted(draws[m])
+        lo = v[max(0, int(math.floor(alpha / 2 * len(v))))] if v else float("nan")
+        hi = v[min(len(v) - 1, int(math.ceil((1 - alpha / 2) * len(v))) - 1)] if v else float("nan")
+        out[m] = (lo, hi)
+    return out
