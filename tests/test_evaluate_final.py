@@ -113,3 +113,22 @@ class TestHashedIds(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestFoldAssignment(unittest.TestCase):
+    def test_saved_assignment_matches_seeded_rule(self):
+        a = EF.load_assignment()
+        self.assertTrue(all(f == EF.assign5(p) for p, f in a.items()))
+
+    def test_tampered_assignment_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "a.csv")
+            with open(p, "w") as fh:
+                fh.write("person_id,fold,q1_quarantined\nCA999,%d,False\n" % ((EF.assign5("CA999") + 1) % 5))
+            with self.assertRaises(EF.RefusedError):
+                EF.load_assignment(p)
+
+    def test_dead_folds(self):
+        thr = {"B": {"P1": {"folds": {"0": {"thresholds": {"10": 0.5, "5": 0.9}, "reference": [0.1, 0.6]},
+                                      "1": {"thresholds": {"10": 0.7, "5": 0.9}, "reference": [0.1, 0.6]}}}}}
+        self.assertEqual(EF.dead_folds(thr, "B"), {5: {"P1": [0, 1]}, 10: {"P1": [1]}})

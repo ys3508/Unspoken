@@ -61,3 +61,20 @@ Written 2026-12-03, after all development results and before any holdout evaluat
 | Feature and evaluation code | hashed in `frozen_config.json`: `unspoken_data.py`, `phase2_cv.py`, `final_pipeline.py`, `evaluate.py`, `m5_features.py`, `phase2c_cv.py`, `studyb.py`, `studyb_eval.py`, `phase3a_retrospective.py`, `phase2c_analyse.py`, `run_llm_baseline.py`, `train_final.py`, `evaluate_final.py`, `make_interface_data.py` |
 | Dependency lock (Python 3.14.0) | `requirements-lock.txt`, from `pip freeze` |
 | LLM prompts | frozen in `run_llm_baseline.py`; prompt hash in `frozen_config.json` |
+
+## Pre-evaluation changes authorised by the owner (2026-12-03, before any holdout evaluation)
+
+These changes are analysis-only. They change no model, feature, threshold, calibration or endpoint.
+
+1. **"Final models" is accepted** as the five outer-fold models per method with their out-of-fold references, as A2.a requires. The holdout fold assignment is fixed by seed and saved:
+   - file: `data/final/holdout_fold_assignment.csv`;
+   - rule: 133 holdout IDs, fold = SHA-256("20261202|" + person) mod 5;
+   - no outcome or diagnosis is used.
+
+   The file is hashed in `frozen_config.json`. `evaluate_final.py` refuses to run if it differs from the seeded rule, or if any loaded holdout person is missing from it.
+2. **Study B fold limitation.** P0 and P1 cannot alert at budget 10 for participants assigned to fold 1. That handicaps P1 and could flatter P2 − P1.
+   - **Added (prespecified):** a restricted analysis that excludes fold-1-assigned participants from every compared method. It reports achieved burden, paired effects and participant-clustered CIs next to the full analysis.
+   - **Claim rule:** an advantage of P2 or P3 over P1 is claimed only if the paired sensitivity CI at 10/100 excludes 0 in favour of it in **both** the full and the restricted analysis. Consistent point estimates are not enough, especially when achieved burdens differ.
+   - **Budget 5:** P0 and P1 cannot alert in any fold, so their budget-5 comparisons are not interpretable.
+   - **Reporting:** Study B's headline mostly reflects task 9.
+3. **Study A check.** No Study A fold model has a threshold above every reference maximum at any budget, so the rule is not triggered. The check is reported in the output.

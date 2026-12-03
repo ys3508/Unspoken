@@ -55,6 +55,7 @@ FINAL = os.path.join(U.ROOT, "data", "final")
 CONFIG = os.path.join(FINAL, "frozen_config.json")
 LOG = os.path.join(FINAL, "execution_log.jsonl")
 SALT = os.path.join(FINAL, ".id_salt")          # git-ignored
+ASSIGNMENT = os.path.join(FINAL, "holdout_fold_assignment.csv")   # fixed before evaluation, IDs only
 TAG = "evaluation-v1"
 SEED = 20261202
 NB = 2000
@@ -146,6 +147,27 @@ def assign5(person):
 
 def clean(o):
     return SE.clean(o)
+
+
+def load_assignment(path=ASSIGNMENT):
+    """Saved holdout fold assignment (SHA-256 of seed|person mod 5; no outcome or diagnosis used)."""
+    a = {r["person_id"]: int(r["fold"]) for r in csv.DictReader(open(path))}
+    bad = [p for p, f in a.items() if f != assign5(p)]
+    if bad:
+        raise RefusedError(f"refused: saved fold assignment differs from the seeded rule for {bad}")
+    return a
+
+
+def dead_folds(thr, study):
+    """budget -> method -> folds whose threshold lies above every out-of-fold reference maximum
+    (reference rate 0: the fold model cannot alert at that budget on its own reference)."""
+    out = {}
+    for m, v in thr[study].items():
+        for f, x in v["folds"].items():
+            for b, th in x["thresholds"].items():
+                if th > max(x["reference"]):
+                    out.setdefault(int(b), {}).setdefault(m, []).append(int(f))
+    return out
 
 
 # ----------------------------------------------------------------------------- Study A
@@ -318,6 +340,14 @@ def evaluate_study_a(insts, cfg, thr, sensors, fold_of_person, exposed, llm_scor
     res["S2_supported"] = {b: s2[f"M2_final - {b}"]["auroc"]["ci"][0] > 0 for b in ("task_prior", "task_plus_duration")}
     res["review_bands"], band = band_table(scores["task_plus_duration"], y, persons, nb)
     res["review_bands_M2_final"], _ = band_table(scores["M2_final"], y, persons, nb)
+    dead = dead_folds(thr, "A")
+    res["folds_unable_to_alert"] = dead or "none: every Study A fold model can alert at budgets 5, 10 and 20"
+    if dead:   # same rule as Study B (owner's pre-evaluation change 3)
+        res["restricted_excluding_unable_folds"] = {}
+        for b, mm in dead.items():
+            excl = sorted({f for fs in mm.values() for f in fs})
+            sub = [i for i in A["primary"] if fold_of_person(i.person_id) not in excl]
+            res["restricted_excluding_unable_folds"][b] = {"excluded_folds": excl, **{m: E.metrics_from_alerts(sub, al[m][b]) for m in methods}}
     if llm_scores is not None:
         res["llm"] = llm_scores
     else:
@@ -378,6 +408,27 @@ def evaluate_study_b(acts, cfg, thr, sensors, fold_of_person, nb=NB):
                       "ticks": int(len(ds["y"])), "positive_ticks": int(ds["y"].sum())},
            **SE.report(rec, al, methods, cfg["studyB"]["selected"], kept, group=group, n_boot=nb)}
     res["headline"] = res["online"][cfg["studyB"]["selected"]][10]
+    # prespecified before evaluation (owner's change 2): fold models that cannot alert at a budget
+    dead = dead_folds(thr, "B")
+    res["folds_unable_to_alert"] = {b: v for b, v in dead.items()}
+    excl = sorted({f for fs in dead.get(10, {}).values() for f in fs})
+    res["restricted_analysis"] = {"rule": "exclude participants assigned to any fold whose model cannot alert at budget 10 "
+                                          "(P0/P1 fold 1), from every compared method", "excluded_folds": excl}
+    if excl:
+        keep = {m: [x for x in rec[m] if group[m][x["iid"]] not in excl] for m in methods}
+        rr = SE.report(keep, al, methods, cfg["studyB"]["selected"], kept, group=group, n_boot=nb)
+        res["restricted_analysis"].update({"n_activities": len(keep[methods[0]]), "n_persons": len({x["person"] for x in keep[methods[0]]}),
+                                           "online": rr["online"], "paired_vs_P1": rr["paired_vs_P1"], "by_task": rr["by_task"]})
+    all_dead_5 = [m for m, fs in dead.get(5, {}).items() if len(fs) == len(thr["B"][m]["folds"])]
+    res["budget5_note"] = (f"{all_dead_5} cannot alert at budget 5 in any fold; comparisons with them at budget 5 are not interpretable"
+                           if all_dead_5 else None)
+    claim = {}
+    for m in ("P2", "P3"):
+        full = res["paired_vs_P1"][m][10]["sensitivity"]["ci"][0] > 0
+        restr = bool(excl) and res["restricted_analysis"]["paired_vs_P1"][m][10]["sensitivity"]["ci"][0] > 0
+        claim[m] = {"full_ci_excludes_0": full, "restricted_ci_excludes_0": restr, "advantage_over_P1_claimed": full and restr}
+    res["advantage_rule"] = {"rule": "an advantage of P2 or P3 over P1 (sensitivity at 10/100) is claimed only if the paired CI "
+                                     "excludes 0 in favour of it in BOTH the full and the restricted analysis", **claim}
     per = []
     for x in rec[methods[0]]:
         row = {"activity": hid(x["iid"]), "person": hid(x["person"]), "task": x["task"],
@@ -416,7 +467,11 @@ def run(mode, acknowledge_repeat=False, robustness=True, nb=NB, out_dir=None):
         log({"kind": "holdout", "event": "started", "repeat": n_prior > 0, "config_sha256": sha256(CONFIG)})
         insts = U.load_instances("holdout", authorize_holdout=True)
         acts, sess = U.load_ca_activities("holdout", authorize_holdout=True)
-        fold_of_person = assign5
+        saved = load_assignment()
+        missing = sorted(({a.person for a in insts} | {a.person for a in acts}) - set(saved))
+        if missing:
+            raise RefusedError(f"refused: holdout persons missing from the saved fold assignment: {missing}")
+        fold_of_person = saved.__getitem__
         exposed = {(p, t) for p, t, _ in U.listing_exposed_instances()}
         files = sorted({os.path.join(U.CE_RAW, a.ce + ".txt") for a in insts} |
                        {os.path.join(U.CA_DATA, src + ".txt") for p, src in U.ca_person_list("holdout")

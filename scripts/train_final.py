@@ -190,7 +190,7 @@ def write_config():
                       "tick_s": U.TICK, "kept_tasks": cov["kept_tasks"], "budgets": list(BUDGETS)},
            "llm": {"model": L.MODEL, "prompt_hash": L.prompt_hash(), "total_cap_usd": 20.0, "conditions": ["A", "B", "C"]},
            "hashes": {}}
-    files = FEATURE_CODE + ["data/final/thresholds.json", "data/final/dataset_manifest.json", "data/final/sensor_lists.json",
+    files = FEATURE_CODE + ["data/final/thresholds.json", "data/final/dataset_manifest.json", "data/final/sensor_lists.json", "data/final/holdout_fold_assignment.csv",
                             "requirements-lock.txt"] + model_files
     missing = [f for f in files if not os.path.exists(os.path.join(U.ROOT, f))]
     if missing:

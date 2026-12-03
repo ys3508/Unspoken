@@ -5456,6 +5456,7 @@
     ]
    }
   },
+  "folds_unable_to_alert": "none: every Study A fold model can alert at budgets 5, 10 and 20",
   "llm": "incomplete: the owner has not run the LLM comparison",
   "robustness_10": {
    "drop_I_SS": {
