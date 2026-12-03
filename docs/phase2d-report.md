@@ -93,3 +93,29 @@ The "oracle" is therefore a **human interpretation of sensed events**, not an in
 These results do not show a ceiling. They show that *these* annotations are tied to sensed events and are sparse for low-sensor steps, so they carry little beyond what ambient features already carry.
 
 **A5. Partial oracle: not run.** Its trigger, fixed in A3.A, requires O1 to beat both M1 and M5. O1 − M5's CI lower bound is −0.030.
+
+## Part B — Feasibility audit of CA tasks 9–16 (no training)
+
+The full audit is in `docs/alternative-endpoints-feasibility.md`. Summary:
+
+**How prompts are recorded.** They are logged as `Kitchen`/`LivingRoom` media-playback events. The filename codes encode room, task, step and level (1–2 audio, 3 video); this decoding is inferred from the data and is not documented.
+
+**Counts** (development; holdout counts only):
+
+| | Development | Holdout |
+|---|---|---|
+| Eligible activities | 1,819 | 770 |
+| Activities with a prompt | 221 | 74 |
+| Prompting episodes | 265 | 90 |
+| Episodes starting at level 1 | 229 | 81 |
+| Of those, escalated | 60 | 20 |
+
+**Unprompted does not cleanly mean unassisted.** 87 of 242 development sessions contain no prompt-system events at all, so negatives must come from the 155 sessions that do (981 unprompted activities). Verbal cues cannot be excluded even there.
+
+**Escalation delays are not near-constant.** Level 1 → level 2 has a median of 30 s and an IQR of 21–46 s.
+
+**Completion and abandonment cannot be distinguished** for tasks 9–16.
+
+**Verdicts:**
+- **(a) First-prompt anticipation (time-matched):** feasible as a small development experiment, pooled across tasks or for task 9. The expected AUROC CI width is about 0.09 on development and 0.15 on holdout.
+- **(b) Escalation at H = 20 s:** a development pilot at best (46 positives). The holdout cannot confirm it (at most 20 positives; CI width about 0.3).

@@ -1,0 +1,320 @@
+{
+ "dev": {
+  "persons_no_data": 38,
+  "persons_with_data": 242,
+  "persons_prompt_system_events": 155,
+  "persons_with_in_window_prompt": 125,
+  "prompts_outside_task_windows": 726,
+  "activities_listed": 1936,
+  "eligible_activities": 1819,
+  "prompts_in_window": 401,
+  "prompts_in_window_code_mismatch_or_undecodable": 18,
+  "activities_with_prompt": 221,
+  "activities_without_prompt": 1598,
+  "eligible_activities_in_prompt_system_sessions": 1202,
+  "activities_without_prompt_in_prompt_system_sessions": 981,
+  "episodes": 265,
+  "episodes_start_level_1": 229,
+  "episodes_l1_reaching_2": 60,
+  "episodes_l1_reaching_3": 16,
+  "episodes_start_level_2": 32,
+  "missing_start": 113,
+  "missing_end": 110,
+  "repeated_boundary_tokens": 6,
+  "episodes_start_level_3": 4
+ },
+ "dev_prompts_by_level": {
+  "1": 259,
+  "2": 102,
+  "3": 22
+ },
+ "dev_first_prompt_s_by_task": {
+  "9": {
+   "n": 88,
+   "p10": 16.793470499998513,
+   "p25": 22.6222824999968,
+   "p50": 30.750842999997985,
+   "p75": 46.7379695000036,
+   "p90": 69.0715119999979
+  },
+  "10": {
+   "n": 6,
+   "p10": 14.422130499999184,
+   "p25": 17.722384249998868,
+   "p50": 27.346761999997398,
+   "p75": 33.52075125000192,
+   "p90": 41.741728000000876
+  },
+  "11": {
+   "n": 34,
+   "p10": 22.38931080000257,
+   "p25": 27.739345749996573,
+   "p50": 72.25869700000112,
+   "p75": 151.3878149999946,
+   "p90": 178.9801821000001
+  },
+  "12": {
+   "n": 29,
+   "p10": 57.216552399998186,
+   "p25": 80.83683899999596,
+   "p50": 142.78936200000317,
+   "p75": 204.06096400000388,
+   "p90": 263.7583951999986
+  },
+  "13": {
+   "n": 8,
+   "p10": 36.38821339999704,
+   "p25": 38.39984749999712,
+   "p50": 63.40081899999859,
+   "p75": 86.28672149999875,
+   "p90": 106.15499610000188
+  },
+  "14": {
+   "n": 33,
+   "p10": 33.62121340000012,
+   "p25": 50.171712000003026,
+   "p50": 98.23860699999932,
+   "p75": 276.85645600000134,
+   "p90": 316.56398260000134
+  },
+  "15": {
+   "n": 8,
+   "p10": 10.349565999999323,
+   "p25": 13.995092500001192,
+   "p50": 19.434755000002042,
+   "p75": 28.992472000003545,
+   "p90": 36.98633380000174
+  },
+  "16": {
+   "n": 15,
+   "p10": 11.778067199997896,
+   "p25": 22.592115000003105,
+   "p50": 38.50899899999786,
+   "p75": 54.84954399999697,
+   "p90": 69.76082640000095
+  }
+ },
+ "dev_l1_to_l2_s": {
+  "n": 57,
+  "p10": 14.82544880000496,
+  "p25": 20.862609999996494,
+  "p50": 29.958456000000297,
+  "p75": 46.03175000000192,
+  "p90": 57.84611759999825,
+  "iqr_over_median": 0.8401347519379897
+ },
+ "dev_l2_to_l3_s": {
+  "n": 13,
+  "p10": 19.685806000004234,
+  "p25": 24.852305000000342,
+  "p50": 44.48302999999578,
+  "p75": 79.62544999999955,
+  "p90": 94.96013260000036
+ },
+ "dev_by_task": {
+  "9": {
+   "eligible": 226,
+   "with_prompt": 88,
+   "persons": 226,
+   "primary_population": 172,
+   "with_prompt_primary": 63,
+   "median_duration_s": 83.33828600000197,
+   "incomplete_flag": 0
+  },
+  "10": {
+   "eligible": 232,
+   "with_prompt": 6,
+   "persons": 232,
+   "primary_population": 178,
+   "with_prompt_primary": 3,
+   "median_duration_s": 41.00304800000231,
+   "incomplete_flag": 0
+  },
+  "11": {
+   "eligible": 229,
+   "with_prompt": 34,
+   "persons": 229,
+   "primary_population": 175,
+   "with_prompt_primary": 24,
+   "median_duration_s": 148.9539930000028,
+   "incomplete_flag": 0
+  },
+  "12": {
+   "eligible": 226,
+   "with_prompt": 29,
+   "persons": 226,
+   "primary_population": 172,
+   "with_prompt_primary": 20,
+   "median_duration_s": 215.49478799999633,
+   "incomplete_flag": 0
+  },
+  "13": {
+   "eligible": 231,
+   "with_prompt": 8,
+   "persons": 231,
+   "primary_population": 177,
+   "with_prompt_primary": 5,
+   "median_duration_s": 208.9282400000011,
+   "incomplete_flag": 0
+  },
+  "14": {
+   "eligible": 224,
+   "with_prompt": 33,
+   "persons": 224,
+   "primary_population": 171,
+   "with_prompt_primary": 25,
+   "median_duration_s": 429.728852500004,
+   "incomplete_flag": 0
+  },
+  "15": {
+   "eligible": 228,
+   "with_prompt": 8,
+   "persons": 228,
+   "primary_population": 174,
+   "with_prompt_primary": 4,
+   "median_duration_s": 107.73198050000065,
+   "incomplete_flag": 0
+  },
+  "16": {
+   "eligible": 223,
+   "with_prompt": 15,
+   "persons": 223,
+   "primary_population": 172,
+   "with_prompt_primary": 12,
+   "median_duration_s": 201.06388799999695,
+   "incomplete_flag": 0
+  }
+ },
+ "dev_episode_same_step_escalation": "episodes are defined per step, so escalations are same-step by construction",
+ "dev_prompted_steps_per_activity": {
+  "p10": 1.0,
+  "p25": 1.0,
+  "p50": 1.0,
+  "p75": 1.0,
+  "p90": 2.0
+ },
+ "dev_incomplete_prompted": 0,
+ "dev_incomplete_unprompted": 0,
+ "dev_outside_window_codes_top": {
+  "K2121": 47,
+  "K2221": 44,
+  "K2321": 44,
+  "K2421": 41,
+  "K2422": 41,
+  "L1": 37,
+  "K2621": 37,
+  "L1121": 37,
+  "K2622": 35,
+  "L3": 34,
+  "L2": 33,
+  "K1221": 32,
+  "L1321": 31,
+  "K2521": 30,
+  "L1421": 30,
+  "L1521": 28,
+  "L1131": 19,
+  "K1231": 16,
+  "L1331": 15,
+  "L1431": 15,
+  "L1531": 14,
+  "L1111": 13,
+  "L1621": 12,
+  "K1631": 5,
+  "L101": 4
+ },
+ "dev_mismatch_codes": {
+  "K101": 7,
+  "L4321": 4,
+  "L4211": 1,
+  "L4212": 1,
+  "K2211": 1,
+  "L101": 1,
+  "L1": 1,
+  "L2": 1,
+  "L3": 1
+ },
+ "dev_instruction_marker_rel_to_start_s": {
+  "p10": -536.925635600002,
+  "p25": -426.0054842499994,
+  "p50": -213.53173500000048,
+  "p75": -37.35673549999956,
+  "p90": -6.55684899999906
+ },
+ "horizon_b": {
+  "rule": "median L1->L2 rounded down to 10 s (A3.B)",
+  "H_s": 20,
+  "alt_p10_s": 10,
+  "primary": {
+   "eligible_episodes": 202,
+   "escalating_after_h": 46
+  },
+  "alt_p10": {
+   "eligible_episodes": 223,
+   "escalating_after_h": 58
+  }
+ },
+ "exp_a_counts": {
+  "9": {
+   "first_prompts": 88,
+   "unprompted": 138,
+   "first_prompts_with_time_matched_controls": 88
+  },
+  "10": {
+   "first_prompts": 6,
+   "unprompted": 226,
+   "first_prompts_with_time_matched_controls": 6
+  },
+  "11": {
+   "first_prompts": 34,
+   "unprompted": 195,
+   "first_prompts_with_time_matched_controls": 34
+  },
+  "12": {
+   "first_prompts": 29,
+   "unprompted": 197,
+   "first_prompts_with_time_matched_controls": 29
+  },
+  "13": {
+   "first_prompts": 8,
+   "unprompted": 223,
+   "first_prompts_with_time_matched_controls": 8
+  },
+  "14": {
+   "first_prompts": 33,
+   "unprompted": 191,
+   "first_prompts_with_time_matched_controls": 33
+  },
+  "15": {
+   "first_prompts": 8,
+   "unprompted": 220,
+   "first_prompts_with_time_matched_controls": 8
+  },
+  "16": {
+   "first_prompts": 15,
+   "unprompted": 208,
+   "first_prompts_with_time_matched_controls": 15
+  }
+ },
+ "holdout_counts_only": {
+  "persons_with_data": 106,
+  "persons_no_data": 10,
+  "eligible_activities": 770,
+  "activities_with_prompt": 74,
+  "activities_without_prompt": 696,
+  "episodes": 90,
+  "episodes_start_level_1": 81,
+  "episodes_l1_reaching_2": 20,
+  "episodes_l1_reaching_3": 4,
+  "missing_start": 73,
+  "missing_end": 73,
+  "persons_prompt_system_events": 66,
+  "eligible_activities_in_prompt_system_sessions": 479,
+  "activities_without_prompt_in_prompt_system_sessions": 405,
+  "prompts_by_level": {
+   "1": 86,
+   "2": 30,
+   "3": 7
+  },
+  "n_persons_listed": 116
+ }
+}
