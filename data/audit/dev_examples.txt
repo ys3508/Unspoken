@@ -1,0 +1,98 @@
+Representative raw records - DEV split participants only (split_v0.csv)
+
+### ADL adl_noerror p01.t3.csv (dev participant p01) - first 12 rows
+date,time,sensor,message
+2008-02-27,12:50:43.533263,M17,ON
+2008-02-27,12:50:56.242,I07,ABSENT
+2008-02-27,12:51:01.601718,D01,OPEN
+2008-02-27,12:51:03.797739,I02,ABSENT
+2008-02-27,12:51:05.950145,I03,ABSENT
+2008-02-27,12:51:09.800081,I01,ABSENT
+2008-02-27,12:51:10.4779,M17,ON
+2008-02-27,12:51:11.473605,I04,ABSENT
+2008-02-27,12:51:12.497614,I05,ABSENT
+2008-02-27,12:51:16.729926,D01,CLOSE
+2008-02-27,12:51:25.4324,AD1-C,0.0338677
+2008-02-27,12:51:25.462293,M17,OFF
+
+### ADL adl_error p18.t3.csv (dev participant p18) - first 12 rows
+date,time,sensor,message
+2008-04-03,10:59:08.819464,M17,ON
+2008-04-03,10:59:10,E01,STOP_INSTRUCT
+2008-04-03,10:59:10.29109,D01,OPEN
+2008-04-03,10:59:12.611447,I01,ABSENT
+2008-04-03,10:59:13.56128,M17,OFF
+2008-04-03,10:59:13.959248,I04,ABSENT
+2008-04-03,10:59:17.56883,I02,ABSENT
+2008-04-03,10:59:19.445251,I03,ABSENT
+2008-04-03,10:59:24.486479,I05,ABSENT
+2008-04-03,10:59:26.701673,D01,CLOSE
+2008-04-03,10:59:27.534732,M17,ON
+2008-04-03,10:59:32.858214,M17,OFF
+
+### CA 136.txt (dev, diagnosis code 1) - task 7 (soup) start, 25 lines
+'13:44:21.073373 D007 OPEN 7-start,7.1'
+'13:44:22.079619 M016 OFF '
+'13:44:24.026197 M017 ON 7.1'
+'13:44:29.089433 D007 CLOSE 7.1'
+'13:44:43.041694 M017 OFF '
+'13:44:54.039362 P001 2496 '
+'13:45:06.040378 P001 2393 '
+'13:45:34.044734 P001 2475 '
+'13:45:40.045239 P001 3640 '
+'13:46:04.046151 P001 2393 '
+'13:46:15.038913 M017 ON '
+'13:46:20.053772 M017 OFF '
+'13:46:25.068621 M016 ON '
+'13:46:26.073955 M015 ON '
+'13:46:28.059115 M014 ON '
+'13:46:30.043949 M016 OFF '
+'13:46:31.047567 M015 OFF '
+'13:46:34.018496 M014 OFF '
+'13:46:34.082635 M014 ON '
+'13:46:35.004477 M013 ON '
+'13:46:37.030866 M013 OFF '
+'13:46:37.009343 M015 ON '
+'13:46:39.037668 M016 ON '
+'13:46:41.002592 M014 OFF '
+'13:46:42.030469 E002 CLOSE '
+
+### CE RawData P001.txt (dev; linked CA154) - lines around first error annotation
+'2009-03-30 09:50:17.086766\tM016\tOFF'
+'2009-03-30 09:50:18.074939\tM018\tON'
+'2009-03-30 09:50:18.456549\tM043\tOFF'
+'2009-03-30 09:50:18.772439\tM015\tOFF'
+'2009-03-30 09:50:18.903879\tM044\tON'
+'2009-03-30 09:50:20.002694\tM043\tON'
+'2009-03-30 09:50:20.470449\tM051\tON\t1-start,1.1\terror-1(time),error-2(time)'
+'2009-03-30 09:50:20.652199\tP001\t8181\t'
+'2009-03-30 09:50:20.085172\tM017\tOFF'
+'2009-03-30 09:50:21.495589\tM029\tON\t\t'
+'2009-03-30 09:50:22.931629\tM050\tOFF'
+'2009-03-30 09:50:23.012402\tM018\tOFF'
+
+### ErrorAnnotation.csv - first 15 dev rows
+['1', '1', 'M051', 'ON', 'error-1(time);error-2(time)']
+['1', '1', 'M015', 'ON', 'error-37(sensor)']
+['1', '2', 'M017', 'ON', 'error-50(sensor)']
+['1', '3', 'M014', 'ON', 'error-92(time)']
+['1', '3', 'M014', 'ON', 'error-82(time)']
+['1', '3', 'M014', 'ON', 'error-84(time)']
+['1', '3', 'M014', 'ON', 'error-83(time)']
+['1', '3', 'M014', 'ON', 'error-95(time)']
+['1', '4', 'M002', 'ON', 'error-109(time)']
+['1', '4', 'M002', 'ON', 'error-115(time)']
+['1', '4', 'M002', 'ON', 'error-110(time)']
+['1', '4', 'M002', 'ON', 'error-107(time)']
+['1', '5', 'M051', 'ON', 'error-147(sensor)']
+['1', '5', 'D014', 'OPEN', 'error-159(sensor)']
+['1', '5', 'D007', 'OPEN', 'error-153(sensor)']
+
+### Data_IndividualActivities/cook/P001-TestData.csv (dev) - header + first rows labelled '?' (first 12 columns)
+['ParticipantID', 'Activity', 'SensorID', 'SensorEvent', 'ValidSensorEvent#', 'TimeSpentFromBegin', 'Support', 'EventNumProb', 'EventTime', 'EventPause', 'SensorPause', 'A001'] ... class=Class
+['P001', 'cook', 'D015', '[2009-03-30 10:11:19.070159\tD015\tOPEN]', '28961', '0.020833333333333332', '6', '0.9791666666666666', '0.26122872004322983', '4238', '0', '0'] ... class=?
+['P001', 'cook', 'D014', '[2009-03-30 10:11:21.182919\tD014\tOPEN]', '31073', '0.020833333333333332', '7', '0.9791666666666666', '0.2345174537802343', '2112', '0', '0'] ... class=?
+
+### Data_IndividualActivities/sweep/P001-TestData.csv (dev) - header + first rows labelled '?' (first 12 columns)
+['ParticipantID', 'Activity', 'SensorID', 'SensorEvent', 'ValidSensorEvent#', 'TimeSpentFromBegin', 'Support', 'EventNumProb', 'EventTime', 'EventPause', 'SensorPause', 'D001'] ... class=Class
+['P001', 'sweep', 'M015', '[2009-03-30 09:51:24.006482\tM015\tON]', '63536', '0.9790209790209791', '20', '0.9790209790209791', '0.02746081289537594', '889', '17295', '0'] ... class=?

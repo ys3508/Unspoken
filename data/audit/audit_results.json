@@ -1,0 +1,5068 @@
+{
+ "manifest": [
+  {
+   "record": "15708568",
+   "doi": "10.5281/zenodo.15708568",
+   "conceptdoi": "10.5281/zenodo.15708567",
+   "published": "2025-06-20",
+   "license": "cc-by-4.0",
+   "file": "floorplans.zip",
+   "bytes": 15140892,
+   "md5": "f108101628fa24fae6ff8687c6d98d68",
+   "md5_zenodo": "f108101628fa24fae6ff8687c6d98d68",
+   "md5_ok": true,
+   "sha256": "eeb40273de518418153145890da71fd43af1433b5973473b6be382a7e154523b"
+  },
+  {
+   "record": "15712834",
+   "doi": "10.5281/zenodo.15712834",
+   "conceptdoi": "10.5281/zenodo.15712833",
+   "published": "2025-06-21",
+   "license": "cc-by-4.0",
+   "file": "Chinook.png",
+   "bytes": 231570,
+   "md5": "5700f03dd7626947914af5fee26e0684",
+   "md5_zenodo": "5700f03dd7626947914af5fee26e0684",
+   "md5_ok": true,
+   "sha256": "9046870af8a044651636a3493536bf5d55dae3325778c88e96f2d98a49a8cd6e"
+  },
+  {
+   "record": "15712834",
+   "doi": "10.5281/zenodo.15712834",
+   "conceptdoi": "10.5281/zenodo.15712833",
+   "published": "2025-06-21",
+   "license": "cc-by-4.0",
+   "file": "Chinook_Cabinet.png",
+   "bytes": 55108,
+   "md5": "ee9b325a7f0cae40472decd8494df904",
+   "md5_zenodo": "ee9b325a7f0cae40472decd8494df904",
+   "md5_ok": true,
+   "sha256": "7c72561b138543a24023986f109ce58795ad1627eba63e327d0a5fe67d0c8a7c"
+  },
+  {
+   "record": "15712834",
+   "doi": "10.5281/zenodo.15712834",
+   "conceptdoi": "10.5281/zenodo.15712833",
+   "published": "2025-06-21",
+   "license": "cc-by-4.0",
+   "file": "adl_error.zip",
+   "bytes": 66934,
+   "md5": "37b5b5b4667874acd8237332febcb8f0",
+   "md5_zenodo": "37b5b5b4667874acd8237332febcb8f0",
+   "md5_ok": true,
+   "sha256": "83854578ded5357444d7e1798b3af05ada0b39ff34c0c72624533987cc64e172"
+  },
+  {
+   "record": "15712834",
+   "doi": "10.5281/zenodo.15712834",
+   "conceptdoi": "10.5281/zenodo.15712833",
+   "published": "2025-06-21",
+   "license": "cc-by-4.0",
+   "file": "adl_noerror.zip",
+   "bytes": 84251,
+   "md5": "07c9c499d0cb328432124dfd6605b30f",
+   "md5_zenodo": "07c9c499d0cb328432124dfd6605b30f",
+   "md5_ok": true,
+   "sha256": "aee4e9dc7ff216f1b6a98561de7c48ef6bcf417fa81f4434dbf779cfba864cbf"
+  },
+  {
+   "record": "15716889",
+   "doi": "10.5281/zenodo.15716889",
+   "conceptdoi": "10.5281/zenodo.15716888",
+   "published": "2025-06-22",
+   "license": "cc-by-4.0",
+   "file": "cognitive_errors.zip",
+   "bytes": 26658417,
+   "md5": "7460f9c19fcaf3b76438022f1038cc43",
+   "md5_zenodo": "7460f9c19fcaf3b76438022f1038cc43",
+   "md5_ok": true,
+   "sha256": "0ee23ed32c3dd72418afb330c8afaa2e8adddb40d0ba7e5b53d6371421e2bfc7"
+  },
+  {
+   "record": "15717153",
+   "doi": "10.5281/zenodo.15717153",
+   "conceptdoi": "10.5281/zenodo.15713578",
+   "published": "2025-06-22",
+   "license": "cc-by-4.0",
+   "file": "Chinook.jpg",
+   "bytes": 265866,
+   "md5": "3570aa1be61c5b71f8b2a2d7a81dcd10",
+   "md5_zenodo": "3570aa1be61c5b71f8b2a2d7a81dcd10",
+   "md5_ok": true,
+   "sha256": "92a8fe03454177665ac4612921efe9c9863fb6811b6837f87112379214da94ec"
+  },
+  {
+   "record": "15717153",
+   "doi": "10.5281/zenodo.15717153",
+   "conceptdoi": "10.5281/zenodo.15713578",
+   "published": "2025-06-22",
+   "license": "cc-by-4.0",
+   "file": "cognitive_assessment.zip",
+   "bytes": 12635022,
+   "md5": "7357205e9218523a8be966a74f3721cc",
+   "md5_zenodo": "7357205e9218523a8be966a74f3721cc",
+   "md5_ok": true,
+   "sha256": "f377562f3c6a59791ba4207a86bab986ad075d73c3cd1bacf26953eb88eba71e"
+  },
+  {
+   "record": "16343844",
+   "doi": "10.5281/zenodo.16343844",
+   "conceptdoi": "10.5281/zenodo.16343843",
+   "published": "2025-07-23",
+   "license": "cc-by-4.0",
+   "file": "translatefiles.zip",
+   "bytes": 28554,
+   "md5": "f62c2d9d7584ea91581d8835130f5cb4",
+   "md5_zenodo": "f62c2d9d7584ea91581d8835130f5cb4",
+   "md5_ok": true,
+   "sha256": "2c86923bc52b1cda87a395038a8e41c3713b02aedd3aa4a6c932fca91b080ba7"
+  }
+ ],
+ "zip_contents": {
+  "floorplans.zip": {
+   "members": 55,
+   "uncompressed_bytes": 15952863,
+   "by_extension": {
+    ".png": 24,
+    ".jpg": 31
+   },
+   "junk_files": []
+  },
+  "adl_error.zip": {
+   "members": 100,
+   "uncompressed_bytes": 187895,
+   "by_extension": {
+    ".csv": 100
+   },
+   "junk_files": []
+  },
+  "adl_noerror.zip": {
+   "members": 120,
+   "uncompressed_bytes": 234517,
+   "by_extension": {
+    ".csv": 120
+   },
+   "junk_files": []
+  },
+  "cognitive_errors.zip": {
+   "members": 2565,
+   "uncompressed_bytes": 117457352,
+   "by_extension": {
+    ".swp": 2,
+    ".txt": 1660,
+    ".csv": 500,
+    "(none)": 11,
+    ".arff": 391,
+    ".jpg": 1
+   },
+   "junk_files": [
+    "cognitive_errors/.README.txt.swp",
+    "cognitive_errors/RawData/.DS_Store",
+    "cognitive_errors/Data_IndividualActivities/cook/.DS_Store",
+    "cognitive_errors/Data_IndividualActivities/phone/.DS_Store",
+    "cognitive_errors/Data_IndividualActivities/outfit/.DS_Store",
+    "cognitive_errors/Data_IndividualActivities/sweep/.DS_Store",
+    "cognitive_errors/Data_IndividualActivities/dvd/.DS_Store",
+    "cognitive_errors/Data_IndividualActivities/meds/.DS_Store",
+    "cognitive_errors/Data_IndividualActivities/.DS_Store",
+    "cognitive_errors/Data_IndividualActivities/card/.DS_Store",
+    "cognitive_errors/Data_IndividualActivities/card/.P001-Test.arff.swp",
+    "cognitive_errors/Data_IndividualActivities/plants/.DS_Store",
+    "cognitive_errors/.DS_Store"
+   ]
+  },
+  "cognitive_assessment.zip": {
+   "members": 404,
+   "uncompressed_bytes": 42352203,
+   "by_extension": {
+    ".png": 1,
+    ".txt": 403
+   },
+   "junk_files": []
+  },
+  "translatefiles.zip": {
+   "members": 41,
+   "uncompressed_bytes": 115103,
+   "by_extension": {
+    ".translate": 41
+   },
+   "junk_files": []
+  }
+ },
+ "adl_15712834": {
+  "files": 220,
+  "events": 11586,
+  "by_task": {
+   "adl_noerror/t1": {
+    "files": 24,
+    "events": 1070
+   },
+   "adl_noerror/t2": {
+    "files": 24,
+    "events": 517
+   },
+   "adl_noerror/t3": {
+    "files": 24,
+    "events": 2250
+   },
+   "adl_noerror/t4": {
+    "files": 24,
+    "events": 935
+   },
+   "adl_noerror/t5": {
+    "files": 24,
+    "events": 1653
+   },
+   "adl_error/t1": {
+    "files": 20,
+    "events": 1019
+   },
+   "adl_error/t2": {
+    "files": 20,
+    "events": 458
+   },
+   "adl_error/t3": {
+    "files": 20,
+    "events": 2340
+   },
+   "adl_error/t4": {
+    "files": 20,
+    "events": 770
+   },
+   "adl_error/t5": {
+    "files": 20,
+    "events": 574
+   }
+  },
+  "participants": {
+   "adl_noerror": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p32",
+    "p40",
+    "p41",
+    "p42",
+    "p43",
+    "p49",
+    "p50",
+    "p51"
+   ],
+   "adl_error": [
+    "p17",
+    "p18",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p26",
+    "p27",
+    "p29",
+    "p30",
+    "p31",
+    "p52",
+    "p53",
+    "p54",
+    "p55",
+    "p56",
+    "p57",
+    "p58",
+    "p59"
+   ]
+  },
+  "sensors": {
+   "M17": 3178,
+   "M13": 1911,
+   "AD1-A": 1568,
+   "AD1-B": 950,
+   "M14": 903,
+   "M18": 458,
+   "M16": 421,
+   "AD1-C": 416,
+   "M15": 367,
+   "D01": 337,
+   "I03": 101,
+   "I01": 101,
+   "M07": 90,
+   "M08": 89,
+   "asterisk": 86,
+   "M01": 83,
+   "I05": 75,
+   "I02": 73,
+   "M09": 72,
+   "M23": 72,
+   "I04": 62,
+   "I08": 58,
+   "I06": 50,
+   "I07": 49,
+   "E01": 8,
+   "M10": 2,
+   "I09": 2,
+   "M06": 2,
+   "M21": 1,
+   "M22": 1
+  },
+  "duration_s": {
+   "adl_noerror/t1": {
+    "median": 124.1,
+    "min": 67.3,
+    "max": 356.5
+   },
+   "adl_noerror/t2": {
+    "median": 49.45,
+    "min": 21.8,
+    "max": 101.6
+   },
+   "adl_noerror/t3": {
+    "median": 382.45000000000005,
+    "min": 255.7,
+    "max": 657.8
+   },
+   "adl_noerror/t4": {
+    "median": 91.15,
+    "min": 56.3,
+    "max": 369.0
+   },
+   "adl_noerror/t5": {
+    "median": 261.4,
+    "min": 158.7,
+    "max": 434.9
+   },
+   "adl_error/t1": {
+    "median": 151.95,
+    "min": 64.6,
+    "max": 548.5
+   },
+   "adl_error/t2": {
+    "median": 39.65,
+    "min": 21.5,
+    "max": 115.0
+   },
+   "adl_error/t3": {
+    "median": 381.9,
+    "min": 270.6,
+    "max": 877.9
+   },
+   "adl_error/t4": {
+    "median": 61.95,
+    "min": 21.6,
+    "max": 553.7
+   },
+   "adl_error/t5": {
+    "median": 65.45,
+    "min": 26.3,
+    "max": 291.6
+   }
+  },
+  "malformed_rows": 0,
+  "header_rows": 220,
+  "sensor_types": {
+   "M": 7650,
+   "AD": 2934,
+   "D": 337,
+   "I": 571,
+   "asterisk": 86,
+   "E": 8
+  },
+  "distinct_sensors": 30,
+  "date_range": [
+   "2008-02-26",
+   "2008-06-09"
+  ],
+  "participant_overlap_noerror_error": []
+ },
+ "cognitive_assessment_15717153": {
+  "ids_in_diagnosis": 400,
+  "data_files": 400,
+  "empty_files": 50,
+  "nonempty_files": 350,
+  "events": 1583494,
+  "sensors": {
+   "M013": 143372,
+   "M017": 117162,
+   "P001": 116240,
+   "M052": 90682,
+   "M016": 62370,
+   "M007": 58868,
+   "M008": 57513,
+   "M014": 56472,
+   "M015": 52673,
+   "E002": 51711,
+   "M009": 46377,
+   "M001": 44907,
+   "M023": 42475,
+   "M018": 39970,
+   "M025": 36512,
+   "A001": 35715,
+   "M002": 32167,
+   "MA207": 30314,
+   "M021": 29112,
+   "M010": 23733,
+   "M022": 23382,
+   "M024": 22625,
+   "M006": 20222,
+   "M026": 19760,
+   "M019": 18876,
+   "M042": 17221,
+   "MA202": 16856,
+   "MA201": 15892,
+   "M043": 15727,
+   "M028": 14100,
+   "M051": 14039,
+   "M027": 13793,
+   "A002": 12024,
+   "D007": 10870,
+   "M029": 8371,
+   "M011": 6129,
+   "A003": 6049,
+   "M038": 6008,
+   "MA203": 5757,
+   "M003": 5562,
+   "M031": 5547,
+   "LS207": 5375,
+   "T002": 5372,
+   "M012": 5098,
+   "M041": 4200,
+   "LS202": 3911,
+   "M037": 3706,
+   "T005": 3695,
+   "M005": 3603,
+   "LS017": 3603,
+   "LS201": 3543,
+   "SS004": 3465,
+   "T001": 3419,
+   "D009": 3294,
+   "M039": 3179,
+   "D012": 2863,
+   "I006": 2640,
+   "M040": 2638,
+   "I010": 2415,
+   "LS203": 2396,
+   "T004": 2384,
+   "T003": 2289,
+   "M045": 2036,
+   "LS023": 1818,
+   "SS002": 1796,
+   "LS013": 1691,
+   "D010": 1637,
+   "LS016": 1575,
+   "D001": 1552,
+   "LS008": 1504,
+   "SS001": 1473,
+   "M035": 1424,
+   "LS015": 1403,
+   "M020": 1365,
+   "M048": 1323,
+   "M036": 1308,
+   "LS051": 1224,
+   "M032": 1161,
+   "LS018": 1148,
+   "LS024": 1118,
+   "LL008": 1085,
+   "LS010": 1058,
+   "M034": 1048,
+   "D005": 992,
+   "LS021": 976,
+   "LS019": 972,
+   "LS001": 943,
+   "M004": 938,
+   "LS002": 882,
+   "LS009": 853,
+   "Kitchen": 842,
+   "LivingRoom": 836,
+   "SS003": 801,
+   "LS022": 776,
+   "LS007": 773,
+   "M046": 763,
+   "M033": 685,
+   "M030": 646,
+   "I001": 624,
+   "LS012": 592,
+   "M047": 584,
+   "LS011": 578,
+   "D003": 560,
+   "M050": 540,
+   "LS006": 533,
+   "M049": 523,
+   "unknown": 504,
+   "LS042": 484,
+   "LS005": 481,
+   "D006": 464,
+   "M044": 439,
+   "D011": 422,
+   "LS026": 406,
+   "LL007": 366,
+   "D018": 363,
+   "LS204": 347,
+   "I002": 346,
+   "LS003": 329,
+   "LS014": 317,
+   "LS206": 304,
+   "LL005": 304,
+   "LS205": 302,
+   "LS048": 295,
+   "LS037": 295,
+   "L005": 291,
+   "MA204": 276,
+   "LS043": 273,
+   "LS033": 267,
+   "L007": 254,
+   "LS047": 254,
+   "LS025": 253,
+   "LS046": 226,
+   "LS049": 225,
+   "LS031": 225,
+   "P002": 224,
+   "LS034": 217,
+   "SSunknown": 215,
+   "L008": 211,
+   "LS027": 204,
+   "LS029": 203,
+   "LS035": 198,
+   "D015": 197,
+   "D014": 183,
+   "LS045": 179,
+   "LS032": 178,
+   "LL010": 174,
+   "LS050": 169,
+   "LS044": 164,
+   "LS004": 163,
+   "SS010": 157,
+   "LS039": 156,
+   "D016": 142,
+   "LL002": 139,
+   "T106": 132,
+   "SS011": 132,
+   "R002": 125,
+   "R001": 114,
+   "D017": 100,
+   "LS030": 99,
+   "D013": 98,
+   "L010": 98,
+   "LL009": 93,
+   "D008": 83,
+   "LL006": 80,
+   "SS020": 71,
+   "E003": 70,
+   "LS036": 68,
+   "T109": 67,
+   "L002": 65,
+   "T110": 58,
+   "LL003": 56,
+   "T102": 53,
+   "T101": 53,
+   "SS018": 52,
+   "D004": 51,
+   "L009": 47,
+   "T104": 46,
+   "T107": 45,
+   "SS009": 45,
+   "D002": 44,
+   "SS008": 39,
+   "T111": 34,
+   "SS007": 34,
+   "L003": 33,
+   "SS019": 33,
+   "L011": 32,
+   "F002": 32,
+   "SS005": 32,
+   "LS028": 31,
+   "L004": 30,
+   "SS006": 30,
+   "T108": 28,
+   "LL004": 26,
+   "SS012": 26,
+   "F001": 25,
+   "LL011": 25,
+   "023": 25,
+   "T103": 24,
+   "I011": 20,
+   "BATV202": 16,
+   "SS021": 16,
+   "LS020": 16,
+   "L006": 15,
+   "BATV031": 15,
+   "BATV201": 15,
+   "BATP202": 15,
+   "BATV024": 14,
+   "BATV014": 14,
+   "BATV106": 14,
+   "BATV042": 14,
+   "BATV002": 14,
+   "BATV011": 13,
+   "BATV005": 13,
+   "BATV207": 13,
+   "BATV009": 13,
+   "BATV006": 13,
+   "BATV203": 13,
+   "I012": 12,
+   "BATV013": 12,
+   "BATV035": 12,
+   "BATP106": 12,
+   "BATV015": 12,
+   "BATV001": 12,
+   "BATV023": 12,
+   "BATV107": 12,
+   "BATV206": 12,
+   "BATV043": 12,
+   "BATV109": 11,
+   "BATV051": 11,
+   "BATV037": 11,
+   "BATV029": 11,
+   "BATV012": 11,
+   "BATP207": 11,
+   "BATV019": 11,
+   "BATV048": 11,
+   "BATV017": 11,
+   "BATV008": 11,
+   "BATP008": 11,
+   "BATV016": 11,
+   "T105": 10,
+   "BATV021": 10,
+   "BATV025": 10,
+   "BATV102": 10,
+   "LS038": 9,
+   "BATV018": 9,
+   "BATV049": 9,
+   "BATV036": 9,
+   "BATP031": 9,
+   "BATP201": 9,
+   "BATV010": 9,
+   "BATV110": 9,
+   "BATV026": 8,
+   "BATV032": 8,
+   "BATV007": 8,
+   "BATV111": 8,
+   "BATV205": 8,
+   "BATP017": 8,
+   "BATV003": 8,
+   "BATV022": 8,
+   "BATV204": 8,
+   "L001": 7,
+   "BATP006": 7,
+   "BATV050": 7,
+   "BATP203": 7,
+   "BATP024": 7,
+   "BATV108": 7,
+   "BATV030": 7,
+   "BATV027": 7,
+   "BATV046": 7,
+   "BATV101": 7,
+   "BATV039": 7,
+   "BATP204": 7,
+   "BATV047": 6,
+   "BATV045": 6,
+   "BATV034": 6,
+   "BATV038": 5,
+   "BATP002": 5,
+   "BATP015": 5,
+   "BATP025": 5,
+   "BATP023": 5,
+   "BATP107": 5,
+   "BATP001": 5,
+   "BATP108": 4,
+   "BATV020": 4,
+   "BATV033": 4,
+   "BATV004": 4,
+   "BATP009": 4,
+   "BATP050": 3,
+   "BATP048": 3,
+   "BATP010": 3,
+   "BATP111": 3,
+   "SS015": 3,
+   "BATP051": 3,
+   "BATP016": 3,
+   "BATP036": 3,
+   "BATP206": 3,
+   "BATP021": 2,
+   "BATP012": 2,
+   "BATV044": 2,
+   "SS016": 2,
+   "BATP004": 2,
+   "BATP035": 2,
+   "SS017": 2,
+   "MA205": 2,
+   "BATP026": 1,
+   "BATP032": 1,
+   "M": 1,
+   "BATP049": 1,
+   "BATP046": 1,
+   "BATP011": 1,
+   "BATP007": 1,
+   "BATP005": 1,
+   "BATP029": 1,
+   "BATP042": 1,
+   "10:30:00.96211": 1
+  },
+  "unparsed_lines": 53,
+  "diagnosis_counts_all_ids": {
+   "MCI": 59,
+   "dementia": 36,
+   "diagnosis not available": 1,
+   "middle age 45-59": 37,
+   "old-old 75+": 44,
+   "other medical": 19,
+   "watch/at risk": 30,
+   "young-old 60-74": 83,
+   "younger adult": 78,
+   "younger adult, ESL": 13
+  },
+  "diagnosis_counts_nonempty": {
+   "MCI": 56,
+   "dementia": 20,
+   "diagnosis not available": 1,
+   "middle age 45-59": 31,
+   "old-old 75+": 39,
+   "other medical": 17,
+   "watch/at risk": 28,
+   "young-old 60-74": 81,
+   "younger adult": 66,
+   "younger adult, ESL": 11
+  },
+  "diagnosis_counts_with_any_activity_label": {
+   "MCI": 55,
+   "dementia": 20,
+   "diagnosis not available": 1,
+   "middle age 45-59": 31,
+   "old-old 75+": 39,
+   "other medical": 17,
+   "watch/at risk": 28,
+   "young-old 60-74": 80,
+   "younger adult": 66,
+   "younger adult, ESL": 11
+  },
+  "activity_presence": {
+   "1": 341,
+   "10": 335,
+   "11": 330,
+   "12": 325,
+   "13": 333,
+   "14": 318,
+   "15": 331,
+   "16": 324,
+   "17": 230,
+   "18": 227,
+   "19": 228,
+   "2": 337,
+   "20": 225,
+   "21": 221,
+   "22": 232,
+   "23": 232,
+   "24": 225,
+   "3": 341,
+   "4": 335,
+   "5": 343,
+   "6": 310,
+   "7": 334,
+   "8": 343,
+   "9": 328
+  },
+  "activity_start_end": {
+   "1": 341,
+   "10": 334,
+   "11": 330,
+   "12": 323,
+   "13": 331,
+   "14": 317,
+   "15": 328,
+   "16": 318,
+   "17": 221,
+   "18": 203,
+   "19": 218,
+   "2": 337,
+   "20": 198,
+   "21": 172,
+   "22": 218,
+   "23": 220,
+   "24": 218,
+   "3": 340,
+   "4": 332,
+   "5": 343,
+   "6": 309,
+   "7": 333,
+   "8": 343,
+   "9": 322
+  },
+  "activity_incomplete": {
+   "17": 48,
+   "18": 29,
+   "19": 12,
+   "20": 28,
+   "21": 52,
+   "22": 33,
+   "23": 36,
+   "24": 6
+  },
+  "activity_incomplete_by_diag": {
+   "MCI": 74,
+   "dementia": 27,
+   "diagnosis not available": 1,
+   "middle age 45-59": 18,
+   "old-old 75+": 20,
+   "other medical": 11,
+   "watch/at risk": 28,
+   "young-old 60-74": 47,
+   "younger adult": 16,
+   "younger adult, ESL": 2
+  },
+  "steps_seen": {
+   "1": {
+    "1": 329,
+    "2": 308,
+    "3": 308,
+    "4": 332,
+    "5": 289,
+    "6": 286,
+    "7": 287,
+    "8": 321,
+    "9": 295,
+    "10": 298
+   },
+   "2": {
+    "1": 315,
+    "2": 281,
+    "3": 298
+   },
+   "3": {
+    "1": 302,
+    "2": 3,
+    "4": 1,
+    "5": 1
+   },
+   "4": {
+    "1": 323,
+    "2": 16,
+    "3": 298,
+    "5": 2,
+    "6": 295,
+    "7": 2,
+    "8": 9
+   },
+   "5": {
+    "1": 340,
+    "2": 162,
+    "3": 321,
+    "4": 314,
+    "5": 321,
+    "6": 321
+   },
+   "6": {
+    "1": 272,
+    "3": 166,
+    "4": 114,
+    "5": 136,
+    "6": 254
+   },
+   "7": {
+    "1": 309,
+    "2": 31,
+    "3": 182,
+    "4": 182,
+    "5": 162,
+    "6": 145,
+    "7": 152,
+    "8": 129,
+    "9": 302,
+    "10": 2
+   },
+   "8": {
+    "1": 341,
+    "2": 339,
+    "3": 330
+   },
+   "9": {
+    "1": 161,
+    "2": 317,
+    "3": 316,
+    "4": 289,
+    "5": 238,
+    "6": 153,
+    "7": 237,
+    "8": 1
+   },
+   "10": {
+    "1": 324,
+    "2": 19,
+    "3": 2,
+    "4": 71,
+    "5": 190
+   },
+   "11": {
+    "1": 13,
+    "2": 2,
+    "3": 30,
+    "4": 3,
+    "5": 276,
+    "6": 29,
+    "7": 112,
+    "8": 6
+   },
+   "12": {
+    "1": 271,
+    "2": 257
+   },
+   "13": {
+    "1": 332,
+    "2": 327,
+    "3": 323,
+    "4": 328,
+    "5": 1,
+    "32": 1
+   },
+   "14": {
+    "1": 313,
+    "2": 307,
+    "3": 3,
+    "5": 13,
+    "6": 70,
+    "8": 2,
+    "11": 237,
+    "12": 180,
+    "13": 116
+   },
+   "15": {
+    "1": 325,
+    "2": 328,
+    "3": 327,
+    "4": 312,
+    "5": 316
+   },
+   "16": {
+    "1": 316,
+    "2": 314,
+    "3": 311,
+    "4": 6
+   },
+   "22": {
+    "5": 1
+   }
+  },
+  "error_like_tokens": 0,
+  "self_correction_tokens": 0,
+  "non_annotation_tokens": {
+   "N": 147,
+   "N-start.N.N": 4,
+   "MN": 1,
+   "N-": 1,
+   "N.N.N.N": 1,
+   "Nend": 1,
+   "RUCT": 1
+  },
+  "experimenter_events": {
+   "E002 CLOSE": 2165,
+   "E002 OPEN": 2164,
+   "E002 START-INSTRUCT": 1,
+   "E002 START_INST": 1,
+   "E002 START_INSTRUCT": 39167,
+   "E002 START_INSTRUCTION": 3,
+   "E002 STOP_INSRUCT": 1,
+   "E002 STOP_INSTRUCT": 8202,
+   "E002 STOP_INSTRUCTION": 3,
+   "E002 end_assistance": 1,
+   "E002 end_instruction": 1,
+   "E002 start_assistance": 1,
+   "E002 start_instruction": 1,
+   "E003 OFF": 36,
+   "E003 ON": 34
+  },
+  "prompt_events_total": 1678,
+  "prompt_events_by_last_task": {
+   "10": 24,
+   "11": 166,
+   "12": 108,
+   "13": 36,
+   "14": 88,
+   "15": 43,
+   "16": 201,
+   "21": 13,
+   "23": 13,
+   "24": 672,
+   "8": 25,
+   "9": 271,
+   "None": 18
+  },
+  "sessions_with_prompt": 222,
+  "prompted_sessions_by_diag": {
+   "younger adult": 44,
+   "old-old 75+": 24,
+   "MCI": 33,
+   "young-old 60-74": 53,
+   "middle age 45-59": 18,
+   "watch/at risk": 19,
+   "younger adult, ESL": 9,
+   "dementia": 11,
+   "other medical": 11
+  },
+  "scores": {
+   "rows": 388,
+   "by_column_non_missing": [
+    [
+     "task1",
+     339
+    ],
+    [
+     "task2",
+     339
+    ],
+    [
+     "task3",
+     339
+    ],
+    [
+     "task4",
+     339
+    ],
+    [
+     "task5",
+     340
+    ],
+    [
+     "task6",
+     338
+    ],
+    [
+     "task7",
+     336
+    ],
+    [
+     "task8",
+     338
+    ],
+    [
+     "sum1_8",
+     346
+    ],
+    [
+     "dot_accuracy",
+     210
+    ],
+    [
+     "dot_sequencing",
+     210
+    ]
+   ],
+   "value_counts_task1_8": {
+    "2": 537,
+    "1": 1527,
+    "?": 396,
+    "4": 487,
+    "5": 58,
+    "3": 94,
+    "6": 5
+   },
+   "complete_scores_1_8_by_diag": {
+    "middle age 45-59": 33,
+    "old-old 75+": 40,
+    "MCI": 56,
+    "young-old 60-74": 83,
+    "younger adult": 55,
+    "other medical": 15,
+    "watch/at risk": 28,
+    "younger adult, ESL": 8,
+    "dementia": 16,
+    "diagnosis not available": 1
+   },
+   "any_score_by_diag": {
+    "middle age 45-59": 33,
+    "old-old 75+": 40,
+    "MCI": 56,
+    "young-old 60-74": 83,
+    "younger adult": 62,
+    "other medical": 17,
+    "watch/at risk": 29,
+    "younger adult, ESL": 9,
+    "dementia": 19,
+    "diagnosis not available": 1
+   },
+   "dot_accuracy_values": {
+    "?": 178,
+    "11": 35,
+    "18": 5,
+    "10": 25,
+    "8": 7,
+    "9": 20,
+    "14": 18,
+    "12": 29,
+    "13": 28,
+    "17": 6,
+    "15": 14,
+    "20": 2,
+    "16": 8,
+    "21": 2,
+    "27": 2,
+    "24": 4,
+    "3": 1,
+    "29": 1,
+    "19": 1,
+    "28": 1,
+    "25": 1
+   },
+   "dot_sequencing_values": {
+    "?": 178,
+    "4": 83,
+    "3": 40,
+    "5": 49,
+    "2": 17,
+    "6": 13,
+    "0": 3,
+    "7": 1,
+    "14": 1,
+    "1": 3
+   }
+  },
+  "sensor_types": {
+   "P": 116464,
+   "M": 1182935,
+   "T": 17709,
+   "D": 23915,
+   "I": 6057,
+   "E": 51781,
+   "LivingRoom": 836,
+   "Kitchen": 842,
+   "L": 1083,
+   "A": 53788,
+   "unknown": 504,
+   "SS": 8209,
+   "SSunknown": 215,
+   "LS": 46582,
+   "MA": 69097,
+   "BATV": 625,
+   "F": 57,
+   "LL": 2348,
+   "BATP": 182,
+   "R": 239,
+   "023": 25,
+   "10:30:00.96211": 1
+  },
+  "distinct_sensors": 315
+ },
+ "cognitive_errors_15716889": {
+  "raw_files": 328,
+  "events": 1490443,
+  "sensors": {
+   "M013": 136727,
+   "M017": 111178,
+   "P001": 110331,
+   "M052": 87442,
+   "M016": 59096,
+   "M007": 55414,
+   "M008": 54387,
+   "M014": 53154,
+   "M015": 49817,
+   "M009": 43789,
+   "M001": 42398,
+   "M023": 40158,
+   "M018": 37696,
+   "E002": 35513,
+   "A001": 34582,
+   "M025": 34214,
+   "M002": 30468,
+   "MA207": 29724,
+   "M021": 27556,
+   "M010": 22530,
+   "M022": 22131,
+   "M024": 21395,
+   "M006": 18684,
+   "M026": 18647,
+   "M019": 17866,
+   "M042": 16227,
+   "MA202": 16100,
+   "MA201": 15460,
+   "M043": 14771,
+   "M051": 13377,
+   "M028": 13215,
+   "M027": 12920,
+   "A002": 11683,
+   "D007": 10421,
+   "M029": 7922,
+   "M011": 5928,
+   "A003": 5906,
+   "M038": 5749,
+   "MA203": 5583,
+   "M031": 5523,
+   "LS207": 5237,
+   "M003": 5163,
+   "M012": 4943,
+   "T002": 4794,
+   "M041": 4082,
+   "LS202": 3754,
+   "M037": 3603,
+   "LS017": 3440,
+   "LS201": 3432,
+   "M005": 3384,
+   "SS004": 3373,
+   "T005": 3236,
+   "D009": 3107,
+   "T001": 3092,
+   "M039": 3047,
+   "D012": 2710,
+   "M040": 2560,
+   "I006": 2501,
+   "LS203": 2324,
+   "I010": 2293,
+   "T004": 2018,
+   "T003": 2008,
+   "M045": 1986,
+   "LS023": 1756,
+   "SS002": 1731,
+   "LS013": 1612,
+   "D010": 1540,
+   "LS016": 1513,
+   "D001": 1458,
+   "LS008": 1457,
+   "SS001": 1431,
+   "M035": 1414,
+   "LS015": 1364,
+   "M020": 1308,
+   "M048": 1291,
+   "M036": 1278,
+   "LS051": 1182,
+   "M032": 1149,
+   "LS024": 1086,
+   "LS018": 1069,
+   "M034": 1040,
+   "LL008": 1032,
+   "LS010": 1006,
+   "D005": 961,
+   "LS021": 950,
+   "LS019": 928,
+   "LS001": 917,
+   "M004": 863,
+   "LS002": 850,
+   "LS009": 817,
+   "SS003": 776,
+   "LS022": 739,
+   "Kitchen": 732,
+   "LS007": 731,
+   "LivingRoom": 711,
+   "M033": 655,
+   "M030": 622,
+   "I001": 616,
+   "M046": 573,
+   "LS012": 573,
+   "LS011": 561,
+   "LS006": 514,
+   "D003": 507,
+   "unknown": 504,
+   "M049": 493,
+   "M050": 492,
+   "M047": 490,
+   "LS042": 470,
+   "LS005": 463,
+   "D006": 447,
+   "M044": 409,
+   "D011": 400,
+   "LS026": 394,
+   "LL007": 366,
+   "D018": 357,
+   "I002": 346,
+   "LS204": 335,
+   "LS003": 318,
+   "LS014": 311,
+   "LL005": 304,
+   "LS206": 294,
+   "L005": 291,
+   "LS205": 289,
+   "LS037": 286,
+   "LS048": 285,
+   "MA204": 276,
+   "LS043": 260,
+   "LS033": 254,
+   "L007": 253,
+   "LS047": 240,
+   "LS031": 223,
+   "LS046": 221,
+   "LS049": 219,
+   "LS034": 213,
+   "SSunknown": 200,
+   "LS025": 200,
+   "L008": 199,
+   "LS029": 197,
+   "LS027": 196,
+   "D015": 191,
+   "LS035": 191,
+   "P002": 188,
+   "D014": 177,
+   "LS045": 176,
+   "LS032": 171,
+   "LL010": 170,
+   "LS050": 166,
+   "LS044": 161,
+   "SS010": 157,
+   "LS039": 156,
+   "LS004": 149,
+   "D016": 142,
+   "system": 139,
+   "LL002": 134,
+   "SS011": 132,
+   "T106": 127,
+   "R002": 113,
+   "R001": 100,
+   "D013": 96,
+   "L010": 96,
+   "D017": 94,
+   "LL009": 93,
+   "LS030": 92,
+   "D008": 83,
+   "LL006": 80,
+   "SS020": 71,
+   "E003": 67,
+   "T109": 66,
+   "LS036": 66,
+   "L002": 64,
+   "LL003": 56,
+   "T110": 55,
+   "SS018": 52,
+   "T102": 52,
+   "D004": 50,
+   "T101": 50,
+   "L009": 47,
+   "T104": 46,
+   "SS009": 45,
+   "T107": 43,
+   "D002": 40,
+   "SS008": 39,
+   "SS007": 34,
+   "SS019": 33,
+   "T111": 33,
+   "L003": 32,
+   "F002": 32,
+   "SS005": 32,
+   "L011": 31,
+   "LS028": 31,
+   "L004": 30,
+   "SS006": 30,
+   "T108": 27,
+   "SS012": 26,
+   "LL004": 26,
+   "F001": 25,
+   "023": 25,
+   "LL011": 25,
+   "T103": 24,
+   "I011": 18,
+   "SS021": 16,
+   "BATV202": 16,
+   "LS020": 16,
+   "L006": 15,
+   "BATV014": 14,
+   "BATV031": 14,
+   "BATV201": 14,
+   "BATP202": 14,
+   "BATV002": 14,
+   "BATV024": 13,
+   "BATV006": 13,
+   "BATV203": 13,
+   "BATV106": 13,
+   "BATV011": 13,
+   "BATV042": 13,
+   "BATV005": 13,
+   "I012": 12,
+   "BATV009": 12,
+   "BATP106": 12,
+   "BATV207": 12,
+   "BATV206": 12,
+   "BATV023": 12,
+   "BATV035": 11,
+   "BATV019": 11,
+   "BATV048": 11,
+   "BATV015": 11,
+   "BATV001": 11,
+   "BATV013": 11,
+   "BATV008": 11,
+   "BATV107": 11,
+   "BATV109": 11,
+   "BATV029": 11,
+   "BATV043": 11,
+   "BATV012": 10,
+   "BATP207": 10,
+   "BATV037": 10,
+   "BATV025": 10,
+   "BATP008": 10,
+   "BATV051": 10,
+   "BATV017": 10,
+   "T105": 10,
+   "BATV016": 10,
+   "BATV036": 9,
+   "BATP031": 9,
+   "BATV021": 9,
+   "BATV102": 9,
+   "LS038": 9,
+   "BATV110": 9,
+   "BATV049": 8,
+   "BATV026": 8,
+   "BATV032": 8,
+   "BATV018": 8,
+   "BATV111": 8,
+   "BATV205": 8,
+   "BATV010": 8,
+   "BATV204": 8,
+   "BATP201": 8,
+   "BATP017": 8,
+   "BATV003": 8,
+   "L001": 7,
+   "BATP006": 7,
+   "BATV007": 7,
+   "BATV050": 7,
+   "BATP203": 7,
+   "BATP204": 7,
+   "BATV030": 7,
+   "BATV039": 7,
+   "BATV046": 7,
+   "BATV022": 7,
+   "BATV045": 6,
+   "BATP024": 6,
+   "BATV108": 6,
+   "BATV047": 6,
+   "BATV034": 6,
+   "BATV101": 6,
+   "BATV027": 6,
+   "BATP002": 5,
+   "BATP015": 5,
+   "BATP025": 5,
+   "BATP001": 5,
+   "BATV038": 5,
+   "BATP023": 5,
+   "BATP107": 5,
+   "BATP108": 4,
+   "BATP009": 4,
+   "BATV033": 4,
+   "BATV020": 4,
+   "BATP050": 3,
+   "BATP048": 3,
+   "BATP010": 3,
+   "BATP111": 3,
+   "BATP051": 3,
+   "BATV004": 3,
+   "BATP206": 3,
+   "BATP016": 3,
+   "BATP036": 3,
+   "SS015": 3,
+   "SS017": 2,
+   "BATP021": 2,
+   "BATP012": 2,
+   "BATP035": 2,
+   "BATV044": 2,
+   "BATP004": 2,
+   "SS016": 2,
+   "MA205": 2,
+   "10:30:00.96211": 1,
+   "M": 1,
+   "BATP011": 1,
+   "BATP007": 1,
+   "BATP005": 1,
+   "BATP029": 1,
+   "BATP042": 1,
+   "BATP049": 1,
+   "BATP032": 1,
+   "BATP026": 1,
+   "BATP046": 1
+  },
+  "files_with_error_annotation": 194,
+  "error_annotations_raw": 885,
+  "error_annotations_by_mode": {
+   "time": 571,
+   "sensor": 314
+  },
+  "error_codes_by_task": {
+   "1": {
+    "1": 20,
+    "2": 8,
+    "3": 2,
+    "4": 17,
+    "5": 14,
+    "7": 2,
+    "8": 2,
+    "9": 10,
+    "10": 3,
+    "11": 5,
+    "12": 1,
+    "14": 2,
+    "15": 1,
+    "17": 1,
+    "18": 1,
+    "19": 9,
+    "20": 1,
+    "21": 22,
+    "23": 1,
+    "32": 1,
+    "35": 1,
+    "36": 2,
+    "37": 1,
+    "38": 2,
+    "39": 1,
+    "40": 2,
+    "41": 2,
+    "42": 2,
+    "44": 1,
+    "45": 1,
+    "47": 1,
+    "48": 1
+   },
+   "2": {
+    "50": 10,
+    "51": 3,
+    "52": 3,
+    "53": 8,
+    "54": 1,
+    "55": 19,
+    "56": 3,
+    "60": 1,
+    "61": 1,
+    "63": 2,
+    "65": 3,
+    "66": 1,
+    "69": 2,
+    "70": 1,
+    "73": 1,
+    "74": 1,
+    "75": 1,
+    "76": 1,
+    "78": 1,
+    "124": 1
+   },
+   "3": {
+    "68": 1,
+    "79": 4,
+    "80": 11,
+    "81": 1,
+    "82": 7,
+    "83": 3,
+    "84": 5,
+    "85": 6,
+    "86": 3,
+    "87": 2,
+    "88": 1,
+    "89": 1,
+    "90": 1,
+    "91": 14,
+    "92": 3,
+    "93": 16,
+    "95": 4,
+    "96": 1,
+    "97": 2,
+    "99": 1,
+    "100": 1,
+    "101": 1,
+    "102": 1,
+    "105": 1,
+    "124": 1
+   },
+   "4": {
+    "106": 5,
+    "107": 5,
+    "108": 1,
+    "109": 1,
+    "110": 5,
+    "111": 11,
+    "112": 10,
+    "113": 1,
+    "114": 1,
+    "115": 31,
+    "117": 1,
+    "120": 1,
+    "122": 1,
+    "123": 4,
+    "124": 62,
+    "125": 3,
+    "126": 1,
+    "127": 1,
+    "129": 3,
+    "132": 2,
+    "133": 2,
+    "136": 4,
+    "137": 2,
+    "138": 1,
+    "139": 1,
+    "140": 1,
+    "141": 1,
+    "142": 12,
+    "143": 3,
+    "144": 3,
+    "145": 1,
+    "146": 2
+   },
+   "5": {
+    "147": 2,
+    "148": 1,
+    "149": 1,
+    "150": 3,
+    "151": 1,
+    "152": 1,
+    "153": 1,
+    "155": 1,
+    "157": 1,
+    "159": 2,
+    "160": 1,
+    "161": 1,
+    "162": 1,
+    "164": 2,
+    "167": 1
+   },
+   "6": {
+    "168": 4,
+    "169": 1,
+    "170": 21,
+    "171": 1,
+    "172": 15,
+    "174": 1,
+    "175": 2,
+    "176": 1,
+    "178": 1,
+    "179": 1
+   },
+   "7": {
+    "118": 1,
+    "159": 2,
+    "181": 8,
+    "182": 2,
+    "183": 4,
+    "184": 1,
+    "185": 3,
+    "186": 1,
+    "187": 1,
+    "188": 34,
+    "189": 2,
+    "192": 1,
+    "193": 1,
+    "194": 3,
+    "195": 9,
+    "196": 1,
+    "197": 2,
+    "198": 1,
+    "199": 1,
+    "201": 2,
+    "202": 1,
+    "203": 2,
+    "204": 1,
+    "206": 1,
+    "213": 1,
+    "216": 1,
+    "219": 12,
+    "220": 1,
+    "221": 3,
+    "222": 5,
+    "224": 69,
+    "226": 1,
+    "227": 12,
+    "230": 2,
+    "231": 1,
+    "232": 1,
+    "233": 1,
+    "238": 1,
+    "244": 2,
+    "245": 1,
+    "250": 1,
+    "251": 2
+   },
+   "8": {
+    "259": 4,
+    "260": 5,
+    "261": 4,
+    "262": 65,
+    "263": 2,
+    "264": 2,
+    "265": 1,
+    "266": 17,
+    "267": 1,
+    "268": 3,
+    "269": 8,
+    "273": 1,
+    "275": 1,
+    "278": 1,
+    "279": 2,
+    "280": 3,
+    "281": 2,
+    "283": 2
+   }
+  },
+  "malformed_error_tokens": {
+   "error-124": 1
+  },
+  "multi_error_events": 35,
+  "detection_before_task_end": 864,
+  "detection_after_task_end": 9,
+  "detection_no_bounds": 0,
+  "detection_frac_of_task_duration": {
+   "n": 873,
+   "median": 0.61,
+   "share_in_last_10pct": 0.236,
+   "share_in_first_half": 0.416
+  },
+  "errors_outside_any_task": 12,
+  "first_detection_offset_s_by_task": {
+   "1": 94.4,
+   "2": 113.5,
+   "3": 172.1,
+   "4": 97.4,
+   "5": 23.4,
+   "6": 119.2,
+   "7": 220.0,
+   "8": 38.0
+  },
+  "error_code_table": [
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 1,
+    "annotations": 20,
+    "participants": 20,
+    "dev_participants": 13,
+    "holdout_participants": 7,
+    "by_diagnosis": {
+     "dementia": 5,
+     "old-old 75+": 4,
+     "MCI": 4,
+     "young-old 60-74": 2,
+     "watch/at risk": 2,
+     "younger adult": 2,
+     "middle age 45-59": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 2,
+    "annotations": 8,
+    "participants": 8,
+    "dev_participants": 7,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult": 1,
+     "young-old 60-74": 3,
+     "dementia": 2,
+     "MCI": 2
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 3,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 2
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 4,
+    "annotations": 17,
+    "participants": 17,
+    "dev_participants": 12,
+    "holdout_participants": 5,
+    "by_diagnosis": {
+     "young-old 60-74": 4,
+     "MCI": 2,
+     "younger adult": 3,
+     "old-old 75+": 2,
+     "dementia": 2,
+     "other medical": 1,
+     "watch/at risk": 2,
+     "middle age 45-59": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 5,
+    "annotations": 14,
+    "participants": 14,
+    "dev_participants": 11,
+    "holdout_participants": 3,
+    "by_diagnosis": {
+     "MCI": 3,
+     "younger adult": 3,
+     "old-old 75+": 2,
+     "dementia": 1,
+     "other medical": 1,
+     "middle age 45-59": 1,
+     "young-old 60-74": 2,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 7,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 8,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 1,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 9,
+    "annotations": 10,
+    "participants": 10,
+    "dev_participants": 7,
+    "holdout_participants": 3,
+    "by_diagnosis": {
+     "dementia": 1,
+     "MCI": 1,
+     "watch/at risk": 2,
+     "old-old 75+": 3,
+     "other medical": 1,
+     "younger adult": 1,
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 10,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 2,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1,
+     "younger adult": 1,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 11,
+    "annotations": 5,
+    "participants": 5,
+    "dev_participants": 4,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "old-old 75+": 1,
+     "dementia": 1,
+     "watch/at risk": 1,
+     "younger adult": 1,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 12,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 14,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1,
+     "dementia": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 15,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 17,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 18,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 19,
+    "annotations": 9,
+    "participants": 9,
+    "dev_participants": 7,
+    "holdout_participants": 2,
+    "by_diagnosis": {
+     "old-old 75+": 1,
+     "MCI": 2,
+     "dementia": 1,
+     "young-old 60-74": 3,
+     "watch/at risk": 1,
+     "middle age 45-59": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 20,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 21,
+    "annotations": 22,
+    "participants": 22,
+    "dev_participants": 17,
+    "holdout_participants": 5,
+    "by_diagnosis": {
+     "younger adult": 4,
+     "dementia": 2,
+     "young-old 60-74": 9,
+     "watch/at risk": 4,
+     "MCI": 3
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 23,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 32,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult, ESL": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 35,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 36,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1,
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 37,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 38,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "watch/at risk": 1,
+     "dementia": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 39,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 40,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 2
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 41,
+    "annotations": 2,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 42,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "other medical": 1,
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 44,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "younger adult, ESL": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 45,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 47,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 1,
+    "task_name": "Sweep & dust",
+    "error_code": 48,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 50,
+    "annotations": 10,
+    "participants": 10,
+    "dev_participants": 8,
+    "holdout_participants": 2,
+    "by_diagnosis": {
+     "dementia": 4,
+     "MCI": 3,
+     "old-old 75+": 2,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 51,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 2,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult": 1,
+     "old-old 75+": 1,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 52,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 2,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1,
+     "dementia": 2
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 53,
+    "annotations": 8,
+    "participants": 8,
+    "dev_participants": 7,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 2,
+     "dementia": 1,
+     "young-old 60-74": 1,
+     "other medical": 1,
+     "old-old 75+": 2,
+     "middle age 45-59": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 54,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 55,
+    "annotations": 19,
+    "participants": 18,
+    "dev_participants": 16,
+    "holdout_participants": 2,
+    "by_diagnosis": {
+     "middle age 45-59": 2,
+     "dementia": 2,
+     "MCI": 4,
+     "other medical": 1,
+     "old-old 75+": 3,
+     "young-old 60-74": 4,
+     "watch/at risk": 2
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 56,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 3,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1,
+     "younger adult": 1,
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 60,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 61,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 63,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 0,
+    "holdout_participants": 2,
+    "by_diagnosis": {
+     "younger adult, ESL": 1,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 65,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 2,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1,
+     "young-old 60-74": 1,
+     "younger adult": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 66,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 69,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 1,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "young-old 60-74": 1,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 70,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 73,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 74,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "younger adult": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 75,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 76,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 78,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 2,
+    "task_name": "Fill medication dispenser",
+    "error_code": 124,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 68,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 79,
+    "annotations": 4,
+    "participants": 4,
+    "dev_participants": 2,
+    "holdout_participants": 2,
+    "by_diagnosis": {
+     "dementia": 2,
+     "MCI": 2
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 80,
+    "annotations": 11,
+    "participants": 11,
+    "dev_participants": 8,
+    "holdout_participants": 3,
+    "by_diagnosis": {
+     "other medical": 1,
+     "dementia": 3,
+     "younger adult": 1,
+     "young-old 60-74": 2,
+     "old-old 75+": 2,
+     "MCI": 2
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 81,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 82,
+    "annotations": 7,
+    "participants": 7,
+    "dev_participants": 6,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "dementia": 2,
+     "younger adult": 2,
+     "old-old 75+": 1,
+     "young-old 60-74": 2
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 83,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 3,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "watch/at risk": 1,
+     "dementia": 1,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 84,
+    "annotations": 5,
+    "participants": 5,
+    "dev_participants": 4,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "young-old 60-74": 2,
+     "dementia": 2,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 85,
+    "annotations": 6,
+    "participants": 6,
+    "dev_participants": 4,
+    "holdout_participants": 2,
+    "by_diagnosis": {
+     "younger adult": 3,
+     "old-old 75+": 1,
+     "dementia": 1,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 86,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 1,
+    "holdout_participants": 2,
+    "by_diagnosis": {
+     "younger adult": 2,
+     "dementia": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 87,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 1,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult": 2
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 88,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult, ESL": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 89,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 90,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 91,
+    "annotations": 14,
+    "participants": 14,
+    "dev_participants": 9,
+    "holdout_participants": 5,
+    "by_diagnosis": {
+     "dementia": 2,
+     "young-old 60-74": 5,
+     "MCI": 2,
+     "middle age 45-59": 1,
+     "old-old 75+": 1,
+     "younger adult": 3
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 92,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 2,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "dementia": 2,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 93,
+    "annotations": 16,
+    "participants": 16,
+    "dev_participants": 12,
+    "holdout_participants": 4,
+    "by_diagnosis": {
+     "young-old 60-74": 2,
+     "MCI": 6,
+     "dementia": 2,
+     "old-old 75+": 2,
+     "watch/at risk": 1,
+     "other medical": 1,
+     "middle age 45-59": 2
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 95,
+    "annotations": 4,
+    "participants": 4,
+    "dev_participants": 4,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1,
+     "dementia": 1,
+     "MCI": 2
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 96,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 97,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 1,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult, ESL": 1,
+     "dementia": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 99,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 100,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 101,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 102,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult, ESL": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 105,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 3,
+    "task_name": "Birthday card + check",
+    "error_code": 124,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult, ESL": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 106,
+    "annotations": 5,
+    "participants": 5,
+    "dev_participants": 4,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "dementia": 4,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 107,
+    "annotations": 5,
+    "participants": 5,
+    "dev_participants": 4,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "dementia": 2,
+     "MCI": 2,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 108,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 109,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 110,
+    "annotations": 5,
+    "participants": 5,
+    "dev_participants": 4,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "dementia": 1,
+     "MCI": 3,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 111,
+    "annotations": 11,
+    "participants": 11,
+    "dev_participants": 9,
+    "holdout_participants": 2,
+    "by_diagnosis": {
+     "MCI": 5,
+     "dementia": 4,
+     "old-old 75+": 2
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 112,
+    "annotations": 10,
+    "participants": 10,
+    "dev_participants": 7,
+    "holdout_participants": 3,
+    "by_diagnosis": {
+     "MCI": 5,
+     "other medical": 1,
+     "dementia": 1,
+     "younger adult": 1,
+     "old-old 75+": 1,
+     "middle age 45-59": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 113,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "middle age 45-59": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 114,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 115,
+    "annotations": 31,
+    "participants": 31,
+    "dev_participants": 22,
+    "holdout_participants": 9,
+    "by_diagnosis": {
+     "dementia": 4,
+     "other medical": 2,
+     "watch/at risk": 3,
+     "old-old 75+": 6,
+     "middle age 45-59": 1,
+     "younger adult": 3,
+     "MCI": 5,
+     "young-old 60-74": 7
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 117,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 120,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 122,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 123,
+    "annotations": 4,
+    "participants": 4,
+    "dev_participants": 2,
+    "holdout_participants": 2,
+    "by_diagnosis": {
+     "MCI": 2,
+     "dementia": 1,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 124,
+    "annotations": 62,
+    "participants": 26,
+    "dev_participants": 13,
+    "holdout_participants": 13,
+    "by_diagnosis": {
+     "watch/at risk": 4,
+     "dementia": 5,
+     "old-old 75+": 5,
+     "young-old 60-74": 5,
+     "MCI": 6,
+     "other medical": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 125,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 2,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "old-old 75+": 1,
+     "other medical": 1,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 126,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 127,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 129,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 2,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1,
+     "old-old 75+": 2
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 132,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 1,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "young-old 60-74": 2
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 133,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1,
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 136,
+    "annotations": 4,
+    "participants": 4,
+    "dev_participants": 2,
+    "holdout_participants": 2,
+    "by_diagnosis": {
+     "younger adult": 1,
+     "MCI": 1,
+     "watch/at risk": 1,
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 137,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 1,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "young-old 60-74": 2
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 138,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 139,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 140,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 141,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 142,
+    "annotations": 12,
+    "participants": 10,
+    "dev_participants": 5,
+    "holdout_participants": 5,
+    "by_diagnosis": {
+     "young-old 60-74": 2,
+     "old-old 75+": 2,
+     "other medical": 1,
+     "MCI": 3,
+     "dementia": 1,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 143,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 3,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1,
+     "other medical": 1,
+     "dementia": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 144,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 2,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1,
+     "dementia": 1,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 145,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 4,
+    "task_name": "Find DVD, watch news clip",
+    "error_code": 146,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1,
+     "middle age 45-59": 1
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 147,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 2
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 148,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 149,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 150,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 3,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 3
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 151,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "middle age 45-59": 1
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 152,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 153,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 155,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 157,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult": 1
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 159,
+    "annotations": 2,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 160,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 161,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 162,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 164,
+    "annotations": 2,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 5,
+    "task_name": "Water plants",
+    "error_code": 167,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 6,
+    "task_name": "Answer phone (questions on clip)",
+    "error_code": 168,
+    "annotations": 4,
+    "participants": 4,
+    "dev_participants": 1,
+    "holdout_participants": 3,
+    "by_diagnosis": {
+     "old-old 75+": 1,
+     "MCI": 1,
+     "watch/at risk": 1,
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 6,
+    "task_name": "Answer phone (questions on clip)",
+    "error_code": 169,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 6,
+    "task_name": "Answer phone (questions on clip)",
+    "error_code": 170,
+    "annotations": 21,
+    "participants": 21,
+    "dev_participants": 16,
+    "holdout_participants": 5,
+    "by_diagnosis": {
+     "younger adult": 4,
+     "MCI": 3,
+     "old-old 75+": 5,
+     "young-old 60-74": 6,
+     "middle age 45-59": 1,
+     "other medical": 1,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 6,
+    "task_name": "Answer phone (questions on clip)",
+    "error_code": 171,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 6,
+    "task_name": "Answer phone (questions on clip)",
+    "error_code": 172,
+    "annotations": 15,
+    "participants": 15,
+    "dev_participants": 8,
+    "holdout_participants": 7,
+    "by_diagnosis": {
+     "MCI": 4,
+     "younger adult, ESL": 1,
+     "watch/at risk": 3,
+     "old-old 75+": 4,
+     "young-old 60-74": 2,
+     "younger adult": 1
+    }
+   },
+   {
+    "task": 6,
+    "task_name": "Answer phone (questions on clip)",
+    "error_code": 174,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 6,
+    "task_name": "Answer phone (questions on clip)",
+    "error_code": 175,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 6,
+    "task_name": "Answer phone (questions on clip)",
+    "error_code": 176,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult": 1
+    }
+   },
+   {
+    "task": 6,
+    "task_name": "Answer phone (questions on clip)",
+    "error_code": 178,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "other medical": 1
+    }
+   },
+   {
+    "task": 6,
+    "task_name": "Answer phone (questions on clip)",
+    "error_code": 179,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 118,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "other medical": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 159,
+    "annotations": 2,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 181,
+    "annotations": 8,
+    "participants": 8,
+    "dev_participants": 4,
+    "holdout_participants": 4,
+    "by_diagnosis": {
+     "MCI": 3,
+     "old-old 75+": 4,
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 182,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1,
+     "younger adult": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 183,
+    "annotations": 4,
+    "participants": 4,
+    "dev_participants": 3,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 2,
+     "young-old 60-74": 1,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 184,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 185,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 2,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "young-old 60-74": 1,
+     "middle age 45-59": 1,
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 186,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 187,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 188,
+    "annotations": 34,
+    "participants": 34,
+    "dev_participants": 18,
+    "holdout_participants": 16,
+    "by_diagnosis": {
+     "dementia": 2,
+     "younger adult": 5,
+     "MCI": 9,
+     "young-old 60-74": 12,
+     "middle age 45-59": 1,
+     "old-old 75+": 3,
+     "watch/at risk": 2
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 189,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 1,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "dementia": 1,
+     "younger adult": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 192,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 193,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 194,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 1,
+    "holdout_participants": 2,
+    "by_diagnosis": {
+     "younger adult": 2,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 195,
+    "annotations": 9,
+    "participants": 9,
+    "dev_participants": 4,
+    "holdout_participants": 5,
+    "by_diagnosis": {
+     "younger adult": 1,
+     "young-old 60-74": 2,
+     "other medical": 1,
+     "watch/at risk": 3,
+     "middle age 45-59": 1,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 196,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 197,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 1,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "young-old 60-74": 1,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 198,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 199,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "younger adult": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 201,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 1,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "middle age 45-59": 1,
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 202,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 203,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "old-old 75+": 1,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 204,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 206,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 213,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "middle age 45-59": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 216,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 219,
+    "annotations": 12,
+    "participants": 12,
+    "dev_participants": 7,
+    "holdout_participants": 5,
+    "by_diagnosis": {
+     "young-old 60-74": 2,
+     "younger adult": 1,
+     "MCI": 3,
+     "old-old 75+": 2,
+     "middle age 45-59": 3,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 220,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 221,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 2,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1,
+     "old-old 75+": 2
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 222,
+    "annotations": 5,
+    "participants": 4,
+    "dev_participants": 2,
+    "holdout_participants": 2,
+    "by_diagnosis": {
+     "MCI": 4
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 224,
+    "annotations": 69,
+    "participants": 59,
+    "dev_participants": 42,
+    "holdout_participants": 17,
+    "by_diagnosis": {
+     "younger adult": 8,
+     "younger adult, ESL": 1,
+     "MCI": 12,
+     "young-old 60-74": 19,
+     "middle age 45-59": 9,
+     "old-old 75+": 7,
+     "dementia": 1,
+     "watch/at risk": 1,
+     "other medical": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 226,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "other medical": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 227,
+    "annotations": 12,
+    "participants": 6,
+    "dev_participants": 5,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "dementia": 1,
+     "MCI": 3,
+     "old-old 75+": 1,
+     "middle age 45-59": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 230,
+    "annotations": 2,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 231,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 232,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "middle age 45-59": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 233,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 238,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 244,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 1,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "old-old 75+": 2
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 245,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 250,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "younger adult": 1
+    }
+   },
+   {
+    "task": 7,
+    "task_name": "Prepare cup of soup (microwave)",
+    "error_code": 251,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 1,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "old-old 75+": 1,
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 259,
+    "annotations": 4,
+    "participants": 4,
+    "dev_participants": 3,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult": 2,
+     "middle age 45-59": 1,
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 260,
+    "annotations": 5,
+    "participants": 5,
+    "dev_participants": 2,
+    "holdout_participants": 3,
+    "by_diagnosis": {
+     "young-old 60-74": 3,
+     "dementia": 1,
+     "middle age 45-59": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 261,
+    "annotations": 4,
+    "participants": 4,
+    "dev_participants": 2,
+    "holdout_participants": 2,
+    "by_diagnosis": {
+     "watch/at risk": 1,
+     "other medical": 1,
+     "dementia": 1,
+     "young-old 60-74": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 262,
+    "annotations": 65,
+    "participants": 65,
+    "dev_participants": 46,
+    "holdout_participants": 19,
+    "by_diagnosis": {
+     "young-old 60-74": 16,
+     "dementia": 4,
+     "younger adult": 8,
+     "MCI": 12,
+     "younger adult, ESL": 1,
+     "old-old 75+": 10,
+     "other medical": 2,
+     "watch/at risk": 9,
+     "middle age 45-59": 3
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 263,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 2,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "dementia": 1,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 264,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 1,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "younger adult": 1,
+     "younger adult, ESL": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 265,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 266,
+    "annotations": 17,
+    "participants": 17,
+    "dev_participants": 14,
+    "holdout_participants": 3,
+    "by_diagnosis": {
+     "watch/at risk": 2,
+     "younger adult": 5,
+     "dementia": 1,
+     "younger adult, ESL": 1,
+     "old-old 75+": 1,
+     "young-old 60-74": 3,
+     "other medical": 1,
+     "MCI": 2,
+     "middle age 45-59": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 267,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 268,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 2,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "old-old 75+": 1,
+     "young-old 60-74": 1,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 269,
+    "annotations": 8,
+    "participants": 8,
+    "dev_participants": 4,
+    "holdout_participants": 4,
+    "by_diagnosis": {
+     "young-old 60-74": 2,
+     "old-old 75+": 2,
+     "middle age 45-59": 1,
+     "MCI": 3
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 273,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "MCI": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 275,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "other medical": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 278,
+    "annotations": 1,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "watch/at risk": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 279,
+    "annotations": 2,
+    "participants": 2,
+    "dev_participants": 1,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "MCI": 1,
+     "old-old 75+": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 280,
+    "annotations": 3,
+    "participants": 3,
+    "dev_participants": 3,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 2,
+     "MCI": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 281,
+    "annotations": 2,
+    "participants": 1,
+    "dev_participants": 0,
+    "holdout_participants": 1,
+    "by_diagnosis": {
+     "dementia": 1
+    }
+   },
+   {
+    "task": 8,
+    "task_name": "Pick interview outfit",
+    "error_code": 283,
+    "annotations": 2,
+    "participants": 1,
+    "dev_participants": 1,
+    "holdout_participants": 0,
+    "by_diagnosis": {
+     "young-old 60-74": 1
+    }
+   }
+  ],
+  "distinct_error_codes": 194,
+  "error_codes_per_task": {
+   "1": 32,
+   "2": 20,
+   "3": 25,
+   "4": 32,
+   "5": 15,
+   "6": 10,
+   "7": 42,
+   "8": 18
+  },
+  "error_annotations_per_task": {
+   "1": 140,
+   "2": 64,
+   "3": 92,
+   "4": 183,
+   "5": 20,
+   "6": 48,
+   "7": 202,
+   "8": 124
+  },
+  "participants_with_error_by_task": {
+   "1": 78,
+   "2": 53,
+   "3": 58,
+   "4": 84,
+   "5": 12,
+   "6": 48,
+   "7": 121,
+   "8": 104
+  },
+  "participants_with_any_error": 194,
+  "participants_with_any_error_by_diag": {
+   "young-old 60-74": 49,
+   "younger adult": 32,
+   "younger adult, ESL": 2,
+   "old-old 75+": 27,
+   "middle age 45-59": 20,
+   "dementia": 11,
+   "MCI": 29,
+   "other medical": 6,
+   "watch/at risk": 18
+  },
+  "all_ce_participants_by_diag": {
+   "dementia": 16,
+   "young-old 60-74": 81,
+   "middle age 45-59": 31,
+   "watch/at risk": 27,
+   "old-old 75+": 39,
+   "other medical": 17,
+   "MCI": 54,
+   "diagnosis not available": 1,
+   "younger adult": 52,
+   "younger adult, ESL": 10
+  },
+  "detection_offset_summary_s": {
+   "1": {
+    "n": 140,
+    "median": 104.2,
+    "min": 0.0,
+    "max": 761.7
+   },
+   "2": {
+    "n": 64,
+    "median": 121.44999999999999,
+    "min": 0.0,
+    "max": 410.0
+   },
+   "3": {
+    "n": 92,
+    "median": 172.05,
+    "min": 0.0,
+    "max": 845.0
+   },
+   "4": {
+    "n": 183,
+    "median": 158.9,
+    "min": 0.0,
+    "max": 987.0
+   },
+   "5": {
+    "n": 20,
+    "median": 27.0,
+    "min": 0.0,
+    "max": 178.0
+   },
+   "6": {
+    "n": 48,
+    "median": 119.2,
+    "min": 1.2,
+    "max": 266.0
+   },
+   "7": {
+    "n": 202,
+    "median": 248.85,
+    "min": 0.0,
+    "max": 778.2
+   },
+   "8": {
+    "n": 124,
+    "median": 39.35,
+    "min": 7.4,
+    "max": 202.0
+   }
+  },
+  "sensor_types": {
+   "A": 52171,
+   "M": 1121225,
+   "P": 110519,
+   "T": 15681,
+   "I": 5786,
+   "D": 22781,
+   "E": 35580,
+   "R": 213,
+   "LivingRoom": 711,
+   "Kitchen": 732,
+   "L": 1065,
+   "SS": 7985,
+   "system": 139,
+   "unknown": 504,
+   "10:30:00.96211": 1,
+   "F": 57,
+   "SSunknown": 200,
+   "023": 25,
+   "LS": 44864,
+   "MA": 67145,
+   "BATV": 596,
+   "BATP": 177,
+   "LL": 2286
+  },
+  "distinct_sensors": 316,
+  "first_event_date_range": [
+   "2009-03-23",
+   "aaQA2010-04-22"
+  ],
+  "ErrorAnnotation_csv": {
+   "rows": 723,
+   "participants": 191,
+   "rows_by_activity": {
+    "1": 117,
+    "2": 60,
+    "3": 84,
+    "4": 90,
+    "5": 18,
+    "6": 46,
+    "7": 198,
+    "8": 110
+   },
+   "distinct_task_code_pairs": 170,
+   "pairs_not_in_raw": [],
+   "pairs_in_raw_not_in_csv": [
+    [
+     1,
+     32
+    ],
+    [
+     1,
+     41
+    ],
+    [
+     1,
+     48
+    ],
+    [
+     2,
+     78
+    ],
+    [
+     3,
+     105
+    ],
+    [
+     3,
+     124
+    ],
+    [
+     4,
+     124
+    ],
+    [
+     4,
+     125
+    ],
+    [
+     4,
+     126
+    ],
+    [
+     4,
+     127
+    ],
+    [
+     4,
+     137
+    ],
+    [
+     4,
+     138
+    ],
+    [
+     4,
+     140
+    ],
+    [
+     4,
+     141
+    ],
+    [
+     4,
+     142
+    ],
+    [
+     4,
+     143
+    ],
+    [
+     4,
+     144
+    ],
+    [
+     5,
+     164
+    ],
+    [
+     6,
+     176
+    ],
+    [
+     6,
+     179
+    ],
+    [
+     7,
+     186
+    ],
+    [
+     7,
+     187
+    ],
+    [
+     7,
+     192
+    ],
+    [
+     8,
+     281
+    ]
+   ]
+  },
+  "ErrorTypes_csv": {
+   "rows": 212,
+   "columns": 111,
+   "has_participant_id": false,
+   "by_type": {
+    "omission": 71,
+    "inefficient-action": 125,
+    "irrelevant-action": 9,
+    "substitution": 7
+   },
+   "by_activity_type": {
+    "card/inefficient-action": 1,
+    "card/omission": 1,
+    "cook/inefficient-action": 100,
+    "cook/omission": 27,
+    "cook/substitution": 2,
+    "dvd/irrelevant-action": 1,
+    "dvd/omission": 6,
+    "meds/inefficient-action": 5,
+    "meds/irrelevant-action": 1,
+    "meds/omission": 4,
+    "meds/substitution": 3,
+    "outfit/inefficient-action": 7,
+    "outfit/omission": 1,
+    "plants/inefficient-action": 3,
+    "plants/omission": 5,
+    "plants/substitution": 1,
+    "sweep/inefficient-action": 9,
+    "sweep/irrelevant-action": 7,
+    "sweep/omission": 27,
+    "sweep/substitution": 1
+   }
+  },
+  "Data_IndividualActivities": {
+   "card": {
+    "normal_files": 158,
+    "abnormal_files": 2,
+    "test_csv_files": 105,
+    "test_arff_files": 0,
+    "train_rows": 2787,
+    "train_participants": 157,
+    "test_rows": 2011,
+    "test_rows_labelled_error(?)": 2,
+    "train_test_participant_overlap": 0,
+    "has_train_arff": false
+   },
+   "cook": {
+    "normal_files": 48,
+    "abnormal_files": 88,
+    "test_csv_files": 88,
+    "test_arff_files": 88,
+    "train_rows": 2262,
+    "train_participants": 48,
+    "test_rows": 4752,
+    "test_rows_labelled_error(?)": 129,
+    "train_test_participant_overlap": 1,
+    "has_train_arff": true
+   },
+   "dvd": {
+    "normal_files": 124,
+    "abnormal_files": 43,
+    "test_csv_files": 73,
+    "test_arff_files": 72,
+    "train_rows": 6756,
+    "train_participants": 124,
+    "test_rows": 5274,
+    "test_rows_labelled_error(?)": 88,
+    "train_test_participant_overlap": 0,
+    "has_train_arff": true
+   },
+   "meds": {
+    "normal_files": 160,
+    "abnormal_files": 12,
+    "test_csv_files": 12,
+    "test_arff_files": 12,
+    "train_rows": 2364,
+    "train_participants": 158,
+    "test_rows": 244,
+    "test_rows_labelled_error(?)": 13,
+    "train_test_participant_overlap": 0,
+    "has_train_arff": true
+   },
+   "outfit": {
+    "normal_files": 112,
+    "abnormal_files": 6,
+    "test_csv_files": 151,
+    "test_arff_files": 151,
+    "train_rows": 2038,
+    "train_participants": 113,
+    "test_rows": 3591,
+    "test_rows_labelled_error(?)": 8,
+    "train_test_participant_overlap": 0,
+    "has_train_arff": true
+   },
+   "phone": {
+    "normal_files": 153,
+    "abnormal_files": 0,
+    "test_csv_files": 0,
+    "test_arff_files": 0,
+    "train_rows": 2259,
+    "train_participants": 143,
+    "test_rows": 0,
+    "test_rows_labelled_error(?)": 0,
+    "train_test_participant_overlap": 0,
+    "has_train_arff": true
+   },
+   "plants": {
+    "normal_files": 236,
+    "abnormal_files": 6,
+    "test_csv_files": 29,
+    "test_arff_files": 29,
+    "train_rows": 5758,
+    "train_participants": 236,
+    "test_rows": 828,
+    "test_rows_labelled_error(?)": 9,
+    "train_test_participant_overlap": 0,
+    "has_train_arff": true
+   },
+   "sweep": {
+    "normal_files": 143,
+    "abnormal_files": 32,
+    "test_csv_files": 32,
+    "test_arff_files": 32,
+    "train_rows": 7888,
+    "train_participants": 142,
+    "test_rows": 1645,
+    "test_rows_labelled_error(?)": 34,
+    "train_test_participant_overlap": 0,
+    "has_train_arff": true
+   }
+  }
+ },
+ "free_living_inventory": {
+  "15708568_floorplans_zip": {
+   "images": 55,
+   "names": [
+    "aruba.jpg",
+    "atmo1.jpg",
+    "atmo10.jpg",
+    "atmo2.jpg",
+    "atmo4.jpg",
+    "atmo5.jpg",
+    "atmo6.jpg",
+    "atmo7.jpg",
+    "atmo8.jpg",
+    "atmo9.jpg",
+    "cairo.jpg",
+    "hh101.png",
+    "hh102.png",
+    "hh103.png",
+    "hh104.png",
+    "hh105.png",
+    "hh106.png",
+    "hh107.png",
+    "hh108.png",
+    "hh109.png",
+    "hh110.png",
+    "hh111.png",
+    "hh112.png",
+    "hh113.png",
+    "hh114.png",
+    "hh115.png",
+    "hh116.png",
+    "hh117.png",
+    "hh118.png",
+    "hh119.png",
+    "hh120.png",
+    "hh121.png",
+    "hh122.png",
+    "hh123.png",
+    "hh124.png",
+    "hh125.jpg",
+    "hh126.jpg",
+    "hh127.jpg",
+    "hh128.jpg",
+    "hh129.jpg",
+    "hh130.jpg",
+    "kyoto.jpg",
+    "laval.jpg",
+    "milan.jpg",
+    "navan.jpg",
+    "paris.jpg",
+    "rw101.jpg",
+    "rw102.jpg",
+    "rw103.jpg",
+    "rw104.jpg",
+    "rw105.jpg",
+    "rw106.jpg",
+    "rw107.jpg",
+    "rw110.jpg",
+    "tulum.jpg"
+   ]
+  },
+  "16343844_translatefiles": {
+   "files": 41,
+   "homes": [
+    "aruba",
+    "atmo",
+    "cairo",
+    "hh101",
+    "hh102",
+    "hh103",
+    "hh104",
+    "hh105",
+    "hh106",
+    "hh107",
+    "hh108",
+    "hh109",
+    "hh110",
+    "hh111",
+    "hh112",
+    "hh113",
+    "hh114",
+    "hh115",
+    "hh116",
+    "hh117",
+    "hh118",
+    "hh119",
+    "hh120",
+    "hh121",
+    "hh122",
+    "hh123",
+    "hh124",
+    "hh125",
+    "hh126",
+    "hh127",
+    "hh128",
+    "hh129",
+    "hh130",
+    "kyoto",
+    "laval",
+    "milan",
+    "mv001",
+    "navan",
+    "rw",
+    "shib",
+    "tulum"
+   ],
+   "sensor_prefixes_in_translate": {
+    "BATP": 929,
+    "BATV": 921,
+    "LS": 745,
+    "M": 722,
+    "T": 336,
+    "MA": 195,
+    "D": 194,
+    "ZB": 159,
+    "L": 154,
+    "LL": 88,
+    "ButtonUp": 48,
+    "ButtonDown": 48,
+    "system": 34,
+    "R": 34,
+    "BAtV": 20,
+    "ZigbeeNetSecCounter": 17,
+    "ZigbeeMacAddr": 16,
+    "ZigbeeChannel": 16,
+    "BAtP": 16,
+    "AD": 14,
+    "F": 13,
+    "BatV": 12,
+    "A": 12,
+    "ZigbeeStructure": 11,
+    "ZBL": 11,
+    "KPUW": 10,
+    "r": 8,
+    "I": 7,
+    "unknown": 6,
+    "B": 6,
+    "Button": 6,
+    "OfficeADoor": 5,
+    "KitchenAArea": 4,
+    "KitchenASink": 4,
+    "Bed": 3,
+    "BathroomAArea": 3,
+    "BathroomASink": 3,
+    "BathroomATemp": 3,
+    "BathroomATemperature": 3,
+    "BathroomAToilet": 3,
+    "BathroomBArea": 3,
+    "BathroomBSink": 3,
+    "BathroomBToilet": 3,
+    "BedroomAArea": 3,
+    "BedroomABed": 3,
+    "BedroomADoor": 3,
+    "BedroomBArea": 3,
+    "BedroomBDoor": 3,
+    "FrontDoor": 3,
+    "FrontEntryway": 3,
+    "KitchenADiningChair": 3,
+    "KitchenArea": 3,
+    "KitchenARefrigerator": 3,
+    "KitchenAStove": 3,
+    "KitchenATemp": 3,
+    "KitchenRefrigerator": 3,
+    "KitchenSink": 3,
+    "KitchenTemperature": 3,
+    "LivingRoomAArea": 3,
+    "LivingRoomBArea": 3,
+    "LivingRoomArea": 3,
+    "LivingRoomChair": 3,
+    "MainDoor": 3,
+    "MainEntryway": 3,
+    "OfficeAArea": 3,
+    "OfficeAChair": 3,
+    "RelayA": 3,
+    "RelayB": 3,
+    "E": 3,
+    "P": 3,
+    "PS": 3,
+    "BackEntryway": 2,
+    "BathroomBTemp": 2,
+    "BathroomBTemperature": 2,
+    "BathroomCArea": 2,
+    "BathroomCSink": 2,
+    "BathroomCToilet": 2,
+    "BathroomCTemp": 2,
+    "BathroomCTemperature": 2,
+    "BedroomBBed": 2,
+    "BedroomABedA": 2,
+    "BedroomABedB": 2,
+    "BedroomCArea": 2,
+    "BedroomCDoor": 2,
+    "BedroomDArea": 2,
+    "BedroomEArea": 2,
+    "DiningRoomAArea": 2,
+    "DiningRoomBArea": 2,
+    "DiningRoomArea": 2,
+    "EntrywayA": 2,
+    "EntrywayB": 2,
+    "EntrywayC": 2,
+    "HallwayA": 2,
+    "HallwayB": 2,
+    "HallwayC": 2,
+    "HallwayD": 2,
+    "KitchenATemperature": 2,
+    "KitchenStove": 2,
+    "KitchenDiningChair": 2,
+    "LaundryRoomA": 2,
+    "LaundryRoomB": 2,
+    "LivingRoomAChair": 2,
+    "LivingRoomBChair": 2,
+    "LivingRoomCArea": 2,
+    "LivingRoomCChair": 2,
+    "OfficeBDoor": 2,
+    "OfficeBArea": 2,
+    "OfficeBChair": 2,
+    "RelayC": 2,
+    "Temp": 2,
+    "Card": 2,
+    "Master": 2,
+    "PD": 2,
+    "ENTERHOME": 1,
+    "LEAVEHOME": 1,
+    "Eating": 1,
+    "Meal": 1,
+    "Resperate": 1,
+    "Sleeping": 1,
+    "BedroomAWindowA": 1,
+    "BedroomAWindowB": 1,
+    "BedroomBWindow": 1,
+    "BedroomBWindowA": 1,
+    "BedroomBWindowB": 1,
+    "DiningRoomAWindowA": 1,
+    "DiningRoomAWindowB": 1,
+    "DiningRoomAWindowAA": 1,
+    "DiningRoomAWindowAB": 1,
+    "DiningRoomAWindowBA": 1,
+    "DiningRoomAWindowBB": 1,
+    "EntrywayDDoor": 1,
+    "EntrywayCDoorA": 1,
+    "EntrywayCDoorB": 1,
+    "UtilityArea": 1,
+    "LivingRoomAAreaA": 1,
+    "LivingRoomAAreaB": 1,
+    "EntrywayBDoor": 1,
+    "OfficeAWindowAA": 1,
+    "OfficeAWindowAB": 1,
+    "OfficeAWindowBA": 1,
+    "OfficeAWindowBB": 1,
+    "OfficeAChairA": 1,
+    "OfficeAChairB": 1,
+    "Wake": 1,
+    "Lunch": 1,
+    "Dinner": 1,
+    "Breakfast": 1,
+    "Chores": 1,
+    "Desk": 1,
+    "Dining": 1,
+    "Eve": 1,
+    "Guest": 1,
+    "Kitchen": 1,
+    "MD": 1,
+    "MP": 1,
+    "OfficeArea": 1,
+    "Group": 1
+   }
+  },
+  "15708568/data.zip": {
+   "entries": 189,
+   "uncompressed_bytes": 14696510326,
+   "extensions": {
+    ".csv": 189
+   },
+   "top_level_groups": 1,
+   "site_prefix_counts": {
+    "hh": 30,
+    "kyoto": 13,
+    "mn": 18,
+    "atmo": 8,
+    "tm": 37,
+    "shib": 12,
+    "ihs": 47,
+    "mb": 1,
+    "navan": 1,
+    "ras": 1,
+    "rw": 8,
+    "cairo": 1,
+    "shiblsdf": 1,
+    "mva": 4,
+    "lc": 1,
+    "milan": 1,
+    "tulum": 1,
+    "mv": 1,
+    "laval": 1,
+    "aruba": 1,
+    "paris": 1
+   },
+   "non_csv_members": [],
+   "sample_paths": [
+    "data/hh103.csv",
+    "data/kyoto20.csv",
+    "data/kyoto07.csv",
+    "data/mn59.csv",
+    "data/atmo6.csv",
+    "data/tm015.csv",
+    "data/shib015.csv",
+    "data/ihs37.csv",
+    "data/hh116.csv",
+    "data/tm004.csv",
+    "data/kyoto16.csv",
+    "data/ihs14.csv"
+   ]
+  },
+  "15708568/labeled_data.zip": {
+   "entries": 82,
+   "uncompressed_bytes": 1263863673,
+   "extensions": {
+    ".csv": 81,
+    ".txt": 1
+   },
+   "top_level_groups": 1,
+   "site_prefix_counts": {
+    "hh": 30,
+    "tm": 26,
+    "ihs": 5,
+    "mn": 8,
+    "rw": 7,
+    "mva": 4,
+    "mv": 2
+   },
+   "non_csv_members": [
+    "labeled/mv001.txt"
+   ],
+   "sample_paths": [
+    "labeled/hh103.csv",
+    "labeled/tm015.csv",
+    "labeled/hh116.csv",
+    "labeled/tm004.csv",
+    "labeled/hh115.csv",
+    "labeled/ihs09.csv",
+    "labeled/ihs08.csv",
+    "labeled/hh128.csv",
+    "labeled/tm020.csv",
+    "labeled/mn61.csv",
+    "labeled/tm002.csv",
+    "labeled/tm009.csv"
+   ]
+  },
+  "16343844/rawdata.zip": {
+   "entries": 49,
+   "uncompressed_bytes": 7253976118,
+   "extensions": {
+    ".txt": 49
+   },
+   "top_level_groups": 1,
+   "site_prefix_counts": {
+    "hh": 30,
+    "mva": 4,
+    "laval": 1,
+    "rw": 7,
+    "milan": 1,
+    "paris": 1,
+    "aruba": 1,
+    "mv": 1,
+    "tulum": 1,
+    "navan": 1,
+    "cairo": 1
+   },
+   "non_csv_members": [
+    "rawdata/hh108.txt",
+    "rawdata/hh123.txt",
+    "rawdata/hh124.txt",
+    "rawdata/mva004.txt",
+    "rawdata/hh127.txt",
+    "rawdata/hh117.txt",
+    "rawdata/hh116.txt",
+    "rawdata/hh121.txt",
+    "rawdata/hh129.txt",
+    "rawdata/hh106.txt"
+   ],
+   "sample_paths": [
+    "rawdata/hh108.txt",
+    "rawdata/hh123.txt",
+    "rawdata/hh124.txt",
+    "rawdata/mva004.txt",
+    "rawdata/hh127.txt",
+    "rawdata/hh117.txt",
+    "rawdata/hh116.txt",
+    "rawdata/hh121.txt",
+    "rawdata/hh129.txt",
+    "rawdata/hh106.txt",
+    "rawdata/hh101.txt",
+    "rawdata/hh119.txt"
+   ]
+  }
+ },
+ "split": {
+  "file": "data/splits/split_v0.csv",
+  "counts": {
+   "cognitive:dev": 509,
+   "cognitive:holdout": 219,
+   "adl:dev": 31,
+   "adl:holdout": 13
+  }
+ },
+ "generated": "2026-12-02T21:38:49"
+}

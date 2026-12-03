@@ -1,0 +1,4 @@
+data/raw/
+data/extracted/
+.DS_Store
+__pycache__/
