@@ -9,3 +9,5 @@
 {"time": "2026-12-03 10:33:11", "head": "5771592cfe6c96ef8f7dfdb71b32a931c43c49d1", "kind": "holdout", "event": "completed", "out_dir": "data/final/holdout"}
 {"time": "2026-12-03 11:41:54", "head": "5771592cfe6c96ef8f7dfdb71b32a931c43c49d1", "kind": "llm_holdout", "event": "started", "n_subset": 302, "cap_usd": 12.0, "prompt_hash": "5f7da38c6b70b88fc6466bd1683e2a8fed28f52ab405e59a6d9cd3a423fc5705"}
 {"time": "2026-12-03 11:44:56", "head": "5771592cfe6c96ef8f7dfdb71b32a931c43c49d1", "kind": "llm_holdout", "event": "completed"}
+{"time": "2026-12-03 11:54:28", "head": "6bdda27b97e1edccd41f0d784c9a9e9d19b41efc", "kind": "llm_holdout_extension", "event": "started", "n_activities": 158, "n_requests": 474, "estimate_usd": 6.316355999999993, "prompt_hash": "5f7da38c6b70b88fc6466bd1683e2a8fed28f52ab405e59a6d9cd3a423fc5705", "extends_batch": "msgbatch_01HTq3rC1NHNgV7WtJjM6dUM"}
+{"time": "2026-12-03 11:57:30", "head": "6bdda27b97e1edccd41f0d784c9a9e9d19b41efc", "kind": "llm_holdout_extension", "event": "completed"}

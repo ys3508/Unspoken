@@ -20,6 +20,8 @@ Every number below was copied from those files. There are no new analyses, re-th
 
 **Update, 2026-12-03 11:45:** the owner has since run the holdout LLM comparison once, from a worktree at `evaluation-v1`. Its results are in §5.1. Everything else in this report is unchanged.
 
+**Update, 2026-12-03 12:00:** under `docs/protocol-amendment-5.md`, the holdout LLM comparison was extended to the full primary holdout (460 activities). §5.1 now shows development, the prespecified 302-activity result (primary) and the 460-activity extension.
+
 **Development figures** come from:
 - Study A: Phase 2c, A2.a cross-fitted CV, `docs/phase2c-report.md`;
 - Study B: Phase 2e, `docs/phase2e-report.md`.
@@ -378,92 +380,109 @@ Neither the development nor the holdout LLM run has been done. The owner-run hol
 - **The holdout LLM comparison is still not run and stays reported as incomplete.**
 - **Holdout cap:** with the development spend known, `llm_cap()` gives USD 20 − 2.31 = USD 17.69, but only if `data/phase2c/llm_batch.json` is present in the working tree. It is not part of the `evaluation-v1` tag, so after `git checkout evaluation-v1` the file is absent and the script falls back to the conservative USD 12.
 
-### 5.1 Holdout LLM comparison (owner-run, 2026-12-03 11:41–11:45)
+### 5.1 LLM comparison: development, primary holdout (302) and holdout extension (460)
 
-**Run.**
-- **Where:** a separate git worktree at tag `evaluation-v1` (HEAD `5771592`, tracked tree clean). The git-ignored inputs were symlinked from the main folder.
-- **Command:** `scripts/evaluate_final.py llm --authorize-holdout --confirm`, then `llm-merge`.
-- **Batch:** `msgbatch_01HTq3rC1NHNgV7WtJjM6dUM`. 906 of 906 requests succeeded and every response parsed; there were no failures, so the frozen rule never had to drop an activity.
-- **Model and prompts:** model ID `claude-opus-5-5` on all responses. Prompt hash `5f7da38c…5705` on all responses, identical to the frozen hash and to the development run.
-- **Cap:** USD 12.
-- **Execution log:** one `llm_holdout` start and one completion, at 11:41:54 and 11:44:56. There was no repeat. The two lines were appended to `data/final/execution_log.jsonl` in main.
-- **Outputs:** `data/final/holdout/internal/llm_batch.json`, `llm_results.jsonl` and `llm_merge.json`, exactly as produced.
+**Three populations**
 
-**Population.**
-- **302 holdout activities: 88 error-positive (prevalence 0.291)**, 74 persons (40 with both classes), all 8 tasks.
-- The subset is the seeded task × label prefix of the primary Option A holdout activities that fits the cap.
-- **Baselines:** the task prior and task + full duration are the frozen S2 baselines, fitted on all development data, so they are out-of-sample here. M2 and M5 are their frozen fold models.
-- **Development comparison:** 199 activities (59 positive), with out-of-fold baselines; see `docs/phase2c-report.md` §5.1.
-
-**Scores.** Development values are in brackets. The 95% CIs are participant-clustered bootstrap CIs, from 2,000 resamples. On the holdout, top 10% is 31 activities and top 20% is 61.
-
-| Score | AUROC | AUPRC (prevalence 0.291; dev 0.296) | Top-10% recall / precision | Top-20% recall / precision |
-|---|---|---|---|---|
-| LLM A (task + duration) | 0.644 [0.580, 0.696] (0.646) | 0.413 [0.299, 0.529] (0.458) | 0.216 / 0.613 (0.186 / 0.550) | 0.341 / 0.492 (0.305 / 0.450) |
-| LLM B (raw sensor events) | 0.644 [0.571, 0.706] (0.586) | 0.495 [0.384, 0.595] (0.390) | 0.273 / 0.774 (0.169 / 0.500) | 0.341 / 0.492 (0.271 / 0.400) |
-| LLM C (instructions + sensor map + events) | 0.592 [0.526, 0.652] (0.540) | 0.400 [0.300, 0.508] (0.353) | 0.216 / 0.613 (0.119 / 0.350) | 0.284 / 0.410 (0.203 / 0.300) |
-| Task prior | 0.725 [0.673, 0.772] (0.700) | 0.511 [0.411, 0.614] (0.471) | 0.261 / 0.742 (0.220 / 0.650) | 0.386 / 0.557 (0.356 / 0.525) |
-| **Task + full duration** | **0.775 [0.720, 0.825]** (0.721) | **0.583 [0.459, 0.701]** (0.563) | 0.250 / 0.710 (0.254 / 0.750) | 0.420 / 0.607 (0.441 / 0.650) |
-| M2 final | 0.737 [0.671, 0.797] (0.785) | 0.570 [0.438, 0.686] (0.581) | 0.239 / 0.677 (0.237 / 0.700) | 0.398 / 0.574 (0.373 / 0.550) |
-| M5 final | 0.683 [0.610, 0.753] (0.731) | 0.508 [0.383, 0.624] (0.578) | 0.216 / 0.613 (0.203 / 0.600) | 0.398 / 0.574 (0.424 / 0.625) |
-
-Also on the holdout subset (AUROC):
-
-| Score | AUROC |
-|---|---|
-| Duration alone | 0.647 |
-| Random | 0.510 |
-
-The CIs for top-k recall and precision, and the precision differences, are in `llm_merge.json`.
-
-**Paired differences** (same 302 holdout activities; development values in brackets):
-
-| Difference | AUROC | AUPRC | Top-10% recall | Top-20% recall |
-|---|---|---|---|---|
-| **C − B** (knowledge grounding) | −0.052 [−0.106, 0.001] (−0.046 [−0.114, 0.031]) | −0.095 [−0.170, −0.014] (−0.038) | −0.057 [−0.130, 0.021] | −0.057 [−0.116, 0.036] |
-| **B − A** (raw sensor record) | −0.000 [−0.080, 0.079] (−0.059 [−0.168, 0.042]) | +0.082 [−0.005, 0.169] (−0.067) | +0.057 [−0.014, 0.121] | +0.000 [−0.104, 0.103] |
-| **A − task + duration** | −0.131 [−0.195, −0.072] (−0.075 [−0.180, 0.028]) | −0.170 [−0.260, −0.080] (−0.105) | −0.034 [−0.104, 0.031] | −0.080 [−0.175, 0.013] |
-| **B − task + duration** | −0.131 [−0.209, −0.061] (−0.135 [−0.226, −0.053]) | −0.088 [−0.188, 0.006] (−0.173) | +0.023 [−0.052, 0.083] | −0.080 [−0.169, 0.000] |
-| **C − task + duration** | −0.183 [−0.265, −0.109] (−0.181 [−0.281, −0.081]) | −0.183 [−0.287, −0.070] (−0.210) | −0.034 [−0.115, 0.040] | −0.136 [−0.211, −0.030] |
-| A − task prior | −0.081 [−0.149, −0.021] (−0.054) | −0.098 [−0.176, −0.013] | | |
-| B − task prior | −0.081 [−0.143, −0.022] (−0.113) | −0.016 [−0.099, 0.057] | | |
-| C − task prior | −0.133 [−0.199, −0.068] (−0.160) | −0.111 [−0.183, −0.026] | | |
-
-**Pairs not in the frozen holdout merge:** C − A, M2 − task + duration and M5 − task + duration were in the development merge but are not computed by `evaluate_final.py llm-merge`. They are not added after seeing the holdout results. On the full holdout S2 set (§1.6, 460 activities), M2 − task + duration is −0.018 [−0.068, 0.034].
-
-**Within person** (40 persons with both classes; share of persons whose top-ranked activity is an error; chance 0.44):
-
-| Score | Top-ranked hit rate | Mean within-person AUROC |
-|---|---|---|
-| Task + duration | 0.78 | 0.78 |
-| Task prior | 0.73 | 0.74 |
-| LLM A | 0.58 | 0.63 |
-| LLM B | 0.62 | 0.63 |
-| LLM C | 0.61 | 0.63 |
-
-**Score range.** The LLM scores span 25–75, with 12–14 distinct values and a median of 45 in every condition.
-
-**Cost and latency** (actual usage at USD 2 in / USD 10 out per million tokens):
-
-| Condition | Input tokens (mean per call) | Output tokens (mean per call) | Cost |
+| | Development | **Holdout, prespecified (primary)** | Holdout, extension (amendment 5) |
 |---|---|---|---|
-| A | 135,333 (448) | 29,250 (97) | USD 0.56 |
-| B | 396,648 (1,313) | 37,842 (125) | USD 1.17 |
-| C | 545,493 (1,806) | 61,185 (203) | USD 1.70 |
-| **Total** | 1,077,474 | 128,277 | **USD 3.44** (cap USD 12) |
+| Activities / error-positive / prevalence | 199 / 59 / 0.296 | **302 / 88 / 0.291** | 460 / 133 / 0.289 |
+| Persons (with both classes) | 127 (18) | 74 (40) | 74 (46) |
+| Top 10% / top 20% | 20 / 40 | 31 / 61 | 46 / 92 |
+| Baselines (task prior, task + full duration) | out-of-fold (A2.a) | frozen S2 baselines fitted on all development data, out-of-sample on the holdout | same |
+| Run | `msgbatch_01Ade1o4…`, USD 2.31 | `msgbatch_01HTq3rC…` at `evaluation-v1`, USD 3.44, cap USD 12 | the 302 above + `msgbatch_011Tga3d…` (158 new activities) at `evaluation-v1-llm-ext`, USD 1.80 |
+| Responses succeeded / parsed | 597 / 597 | 906 / 906 | 906 + 474 / all |
 
-- **Latency:** one batch, 177.8 s of batch processing. Per-condition latency is not recorded.
-- **Project LLM spend:** USD 2.31 (development) + USD 3.44 (holdout) = **USD 5.75 of USD 20.**
+- **All three runs** used model `claude-opus-5-5` and prompt hash `5f7da38c…5705` (frozen), with no parse failures; the frozen drop rule never applied.
+- **The 302-activity holdout subset is the prespecified, primary holdout LLM result.**
+  - The 460-activity result is a logged extension under `docs/protocol-amendment-5.md`. It was added after the budget cap was removed, and after Claude, though not the owner, had seen the 302-activity results (A5.c).
+  - Where the two differ, the 302-activity result governs.
+  - The 460 set is the full primary Option A holdout: the same 460 activities as S2 in §1.6.
+- **Total project LLM spend:** USD 7.55 (2.31 + 3.44 + 1.80).
+- **Development details:** `docs/phase2c-report.md` §5.1, including the condition C unconfirmed steps.
 
-**In plain words.** On 302 held-out activities, a general-purpose LLM ranked erroneous activities worse than the simple task-and-duration baseline in every condition. Adding task instructions and a sensor map did not help. No cause is claimed.
-- **Every condition was below task + full duration**, by 0.13–0.18 AUROC. All three AUROC intervals exclude 0.
-  - On the holdout this includes A (task and duration only). On development, A's interval had included 0.
-- **Knowledge grounding (C vs B):** no improvement. C was lower than B: AUROC −0.05 [−0.11, 0.00] and AUPRC −0.10 [−0.17, −0.01].
-- **The raw sensor record (B vs A):** no AUROC difference (0.00 [−0.08, 0.08]).
-  - B's AUPRC (+0.08) and top-10% recall (+0.06) were nominally higher than A's, with intervals that include 0.
-  - On development, B was nominally lower than A. Neither direction is established.
-- **Direction matches development** for C − B and for every condition − task + duration. The holdout intervals are narrower (88 positives vs 59).
-- **No LLM condition beat the task prior either.** All three AUROC intervals for condition − task prior exclude 0.
+**Table 1. Scores.** Each cell is AUROC [95% CI] / AUPRC [95% CI]. The CIs come from a participant-clustered bootstrap with 2,000 resamples.
+
+| Score | Development (199) | **Holdout primary (302)** | Holdout extension (460) |
+|---|---|---|---|
+| LLM A (task + duration) | 0.646 [0.562, 0.731] / 0.458 [0.341, 0.577] | **0.644 [0.580, 0.696] / 0.413 [0.299, 0.529]** | 0.644 [0.592, 0.691] / 0.433 [0.336, 0.528] |
+| LLM B (raw sensor events) | 0.586 [0.497, 0.667] / 0.390 [0.288, 0.510] | **0.644 [0.571, 0.706] / 0.495 [0.384, 0.595]** | 0.629 [0.580, 0.677] / 0.487 [0.401, 0.570] |
+| LLM C (instructions + sensor map + events) | 0.540 [0.459, 0.628] / 0.353 [0.261, 0.466] | **0.592 [0.526, 0.652] / 0.400 [0.300, 0.508]** | 0.576 [0.532, 0.617] / 0.371 [0.294, 0.453] |
+| Task prior | 0.700 [0.623, 0.774] / 0.471 [0.365, 0.609] | **0.725 [0.673, 0.772] / 0.511 [0.411, 0.614]** | 0.733 [0.690, 0.772] / 0.520 [0.433, 0.602] |
+| **Task + full duration** | 0.721 [0.641, 0.801] / 0.563 [0.441, 0.705] | **0.775 [0.720, 0.825] / 0.583 [0.459, 0.701]** | 0.760 [0.723, 0.794] / 0.564 [0.467, 0.655] |
+| M2 final | 0.785 [0.723, 0.843] / 0.581 [0.458, 0.707] | **0.737 [0.671, 0.797] / 0.570 [0.438, 0.686]** | 0.742 [0.692, 0.793] / 0.573 [0.473, 0.670] |
+| M5 final | 0.731 [0.663, 0.805] / 0.578 [0.453, 0.701] | **0.683 [0.610, 0.753] / 0.508 [0.383, 0.624]** | 0.675 [0.614, 0.739] / 0.493 [0.395, 0.597] |
+| Duration alone (AUROC) | 0.635 | 0.647 | 0.661 |
+| Random (AUROC) | 0.471 | 0.510 | 0.469 |
+
+**Table 2. Top-k recall / precision**
+
+| Score | Dev top 10% | Dev top 20% | **302 top 10%** | **302 top 20%** | 460 top 10% | 460 top 20% |
+|---|---|---|---|---|---|---|
+| LLM A | 0.186 / 0.550 | 0.305 / 0.450 | **0.216 / 0.613** | **0.341 / 0.492** | 0.226 / 0.652 | 0.346 / 0.500 |
+| LLM B | 0.169 / 0.500 | 0.271 / 0.400 | **0.273 / 0.774** | **0.341 / 0.492** | 0.263 / 0.761 | 0.323 / 0.467 |
+| LLM C | 0.119 / 0.350 | 0.203 / 0.300 | **0.216 / 0.613** | **0.284 / 0.410** | 0.180 / 0.522 | 0.263 / 0.380 |
+| Task prior | 0.220 / 0.650 | 0.356 / 0.525 | **0.261 / 0.742** | **0.386 / 0.557** | 0.256 / 0.739 | 0.391 / 0.565 |
+| Task + full duration | 0.254 / 0.750 | 0.441 / 0.650 | **0.250 / 0.710** | **0.420 / 0.607** | 0.226 / 0.652 | 0.414 / 0.598 |
+| M2 final | 0.237 / 0.700 | 0.373 / 0.550 | **0.239 / 0.677** | **0.398 / 0.574** | 0.256 / 0.739 | 0.406 / 0.587 |
+| M5 final | 0.203 / 0.600 | 0.424 / 0.625 | **0.216 / 0.613** | **0.398 / 0.574** | 0.195 / 0.565 | 0.361 / 0.522 |
+
+The CIs for the top-k metrics are in `llm_merge.json`, `llm_merge_full460.json` and `data/phase2c/llm_merge.json`.
+
+**Table 3. Paired differences, AUROC** (same activities within each column; 95% CI)
+
+| Difference | Development (199) | **Holdout primary (302)** | Holdout extension (460) |
+|---|---|---|---|
+| **C − B** (knowledge grounding) | −0.046 [−0.114, 0.031] | **−0.052 [−0.106, 0.001]** | −0.053 [−0.096, −0.014] |
+| **B − A** (raw sensor record) | −0.059 [−0.168, 0.042] | **−0.000 [−0.080, 0.079]** | −0.015 [−0.077, 0.052] |
+| **A − task + duration** | −0.075 [−0.180, 0.028] | **−0.131 [−0.195, −0.072]** | −0.115 [−0.167, −0.064] |
+| **B − task + duration** | −0.135 [−0.226, −0.053] | **−0.131 [−0.209, −0.061]** | −0.130 [−0.187, −0.076] |
+| **C − task + duration** | −0.181 [−0.281, −0.081] | **−0.183 [−0.265, −0.109]** | −0.184 [−0.241, −0.129] |
+| A − task prior | −0.054 [−0.154, 0.042] | **−0.081 [−0.149, −0.021]** | −0.089 [−0.142, −0.042] |
+| B − task prior | −0.113 [−0.207, −0.023] | **−0.081 [−0.143, −0.022]** | −0.104 [−0.153, −0.053] |
+| C − task prior | −0.160 [−0.257, −0.060] | **−0.133 [−0.199, −0.068]** | −0.157 [−0.210, −0.108] |
+
+**Table 4. Paired differences, AUPRC** (95% CI)
+
+| Difference | Development (199) | **Holdout primary (302)** | Holdout extension (460) |
+|---|---|---|---|
+| C − B | −0.038 [−0.127, 0.047] | **−0.095 [−0.170, −0.014]** | −0.116 [−0.172, −0.054] |
+| B − A | −0.067 [−0.174, 0.039] | **+0.082 [−0.005, 0.169]** | +0.054 [−0.024, 0.135] |
+| A − task + duration | −0.105 [−0.247, 0.008] | **−0.170 [−0.260, −0.080]** | −0.132 [−0.203, −0.053] |
+| B − task + duration | −0.173 [−0.298, −0.069] | **−0.088 [−0.188, 0.006]** | −0.078 [−0.157, −0.003] |
+| C − task + duration | −0.210 [−0.337, −0.108] | **−0.183 [−0.287, −0.070]** | −0.193 [−0.269, −0.110] |
+
+**Pairs not computed on the holdout.** C − A, M2 − task + duration and M5 − task + duration were in the development merge. They are not in the frozen holdout merge (nor in the extension merge, which uses the same pairs), and they are not added afterwards. On the full holdout S2 set (§1.6, the same 460 activities), M2 − task + duration is −0.018 [−0.068, 0.034].
+
+**Table 5. Within person** (persons with both classes; share of persons whose top-ranked activity is an error / mean within-person AUROC)
+
+| Score | Development (18 persons; chance 0.50) | **302 (40 persons; chance 0.44)** | 460 (46 persons; chance 0.40) |
+|---|---|---|---|
+| LLM A | 0.61 / 0.65 | **0.58 / 0.63** | 0.63 / 0.66 |
+| LLM B | 0.59 / 0.58 | **0.62 / 0.63** | 0.69 / 0.63 |
+| LLM C | 0.53 / 0.57 | **0.61 / 0.63** | 0.59 / 0.58 |
+| Task prior | 0.67 / 0.72 | **0.73 / 0.74** | 0.76 / 0.76 |
+| Task + full duration | 0.61 / 0.64 | **0.78 / 0.78** | 0.74 / 0.77 |
+
+**Table 6. Cost and latency** (actual usage at USD 2 in / USD 10 out per million tokens; latency is recorded per batch only)
+
+| Condition | Development | Holdout 302 | Extension (158) |
+|---|---|---|---|
+| A | USD 0.37 | USD 0.56 | USD 0.29 |
+| B | USD 0.79 | USD 1.17 | USD 0.62 |
+| C | USD 1.15 | USD 1.70 | USD 0.89 |
+| **Batch total** | USD 2.31 | USD 3.44 | USD 1.80 |
+| **Batch processing time** | 153.7 s | 177.8 s | 176.6 s |
+
+Mean tokens per call, input / output: A about 450 / 97; B about 1,300 / 125; C about 1,800 / 204, in every run. The LLM scores span 25–85, with medians 45–50 in every run and condition.
+
+**In plain words** (interpretation; no cause is claimed)
+- **Primary result (302 held-out activities).** A general-purpose LLM ranked erroneous activities worse than the simple task-and-duration baseline in every condition, by 0.13–0.18 AUROC. All three intervals exclude 0. Adding task instructions and a sensor map did not help: C was below B, AUROC −0.05 [−0.11, 0.00]. Adding the raw sensor record to task and duration made no AUROC difference (B − A 0.00 [−0.08, 0.08]).
+- **Development (199) agrees in direction.** It is less precise: A − task + duration had an interval including 0 there.
+- **The extension (460) agrees with the primary result on every comparison.**
+  - Its intervals are narrower. C − B now excludes 0 (−0.05 [−0.10, −0.01]), and B − A stays near 0.
+  - It is reported as a logged extension, not as the primary result.
+- **No LLM condition beat the task prior either,** in either holdout table.
 
 ## 6. Plain-language summary (interpretation)
 

@@ -40,8 +40,8 @@ Written 2026-12-03, on the project owner's instruction. It was committed before 
 - **The owner's own commands printed no metric.**
   - The `--confirm` step prints batch status, token counts and cost.
   - `llm-merge` prints only the number of merged activities ("merged on 302 activities").
-  - Whether the owner opened the result files is for the owner to state. Claude has no record of it.
-- **Consequence.** The decision to extend was made after holdout LLM results existed and had been seen by at least one party to the analysis. The extension therefore cannot be treated as blind to those results. This is the reason the 302-activity result stays primary (A5.b), and the 460-activity result is labelled an extension.
+  - Whether the owner opened the result files was for the owner to state. **The owner's statement (2026-12-03, after the extension run): "I did not open any holdout LLM result file before deciding to extend."**
+- **Consequence.** The decision to extend was made after holdout LLM results existed and had been seen by Claude, though not by the owner. The extension therefore cannot be treated as blind to those results. This is the reason the 302-activity result stays primary (A5.b), and the 460-activity result is labelled an extension.
 
 ## A5.d Implementation and safeguards
 
@@ -82,3 +82,13 @@ Their entries in `data/final/frozen_config.json` are re-hashed. The earlier hash
 - The earlier `llm_holdout` step is not repeated.
 - No Study A or Study B result changes.
 - The development LLM comparison is unchanged.
+
+## A5.f Run record (added after the extension run)
+
+- **Batch:** `msgbatch_011Tga3dZyV7HzQtNRnYvLq7`, run by the owner at tag `evaluation-v1-llm-ext` (commit `6bdda27`), from a separate worktree.
+- **Execution log:** `llm_holdout_extension` started at 11:54:28 and completed at 11:57:30. There was no repeat.
+- **Requests:** 158 activities × 3 conditions = 474 requests. All 474 succeeded and parsed, with model `claude-opus-5-5` and prompt hash `5f7da38c…5705`.
+- **No overlap:** none with the 302 activities or their 906 responses. Those earlier files are byte-identical before and after.
+- **Cost:** USD 1.80 (worst-case estimate USD 6.32; sanity limit USD 10).
+- **Merged:** `llm_merge_full460.json`, 460 activities, no failures.
+- **Results:** `docs/final-results.md` §5.1.
