@@ -62,7 +62,7 @@ def run_tests():
     t = time.time()
     p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=ROOT,
                        capture_output=True, text=True)
-    last = [ln for ln in p.stderr.splitlines() if ln.startswith("Ran ") or ln in ("OK",) or ln.startswith("FAILED")]
+    last = [ln for ln in p.stderr.splitlines() if ln.startswith(("Ran ", "OK", "FAILED"))]
     print(" ".join(last), f"({time.time() - t:.0f} s)")
     if p.returncode:
         print(p.stderr[-3000:])

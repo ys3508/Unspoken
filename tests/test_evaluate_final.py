@@ -93,6 +93,7 @@ class TestStudyBLock(unittest.TestCase):
             with self.assertRaises(U.HoldoutAccessError):
                 PB.holdout_counts()
 
+    @unittest.skipUnless(os.path.isdir(U.CE_RAW) and os.path.exists(U.CA_DIAG), "needs the CASAS raw data: run scripts/fetch_data.py")
     def test_dev_ca_loader_only_dev(self):
         split = {r[0]: "dev" for r in U.ca_person_list("dev")}
         first = U.ca_person_list("dev")[:2]

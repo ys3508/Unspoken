@@ -30,6 +30,7 @@ class TestEquivalence(unittest.TestCase):
         n = len(cls.ds["meta"])
         cls.outer = P.folds(cls.ds, np.arange(n), 5, P.SEED)
 
+    @unittest.skipUnless(os.path.isdir(U.CE_RAW) and os.path.exists(U.CA_DIAG), "needs the CASAS raw data: run scripts/fetch_data.py")
     def test_build_ds_reproduces_cache(self):
         dev = [a for a in U.load_instances("dev")]
         keep = {m["iid"] for m in self.ds["meta"]}

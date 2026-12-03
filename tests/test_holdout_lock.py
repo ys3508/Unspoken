@@ -44,6 +44,7 @@ class TestHoldoutLock(unittest.TestCase):
             with self.assertRaises(U.HoldoutAccessError):
                 U.load_instances("holdout", authorize_holdout=True)  # caller is this test, HEAD untagged
 
+    @unittest.skipUnless(os.path.isdir(U.CE_RAW) and os.path.exists(U.CA_DIAG), "needs the CASAS raw data: run scripts/fetch_data.py")
     def test_dev_loader_never_returns_holdout_persons(self):
         split, _ = U.load_split()
         files = U.person_files()
