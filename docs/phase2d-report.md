@@ -119,3 +119,71 @@ The full audit is in `docs/alternative-endpoints-feasibility.md`. Summary:
 **Verdicts:**
 - **(a) First-prompt anticipation (time-matched):** feasible as a small development experiment, pooled across tasks or for task 9. The expected AUROC CI width is about 0.09 on development and 0.15 on holdout.
 - **(b) Escalation at H = 20 s:** a development pilot at best (46 positives). The holdout cannot confirm it (at most 20 positives; CI width about 0.3).
+
+## Part C — M6, within-session pace personalisation (`scripts/phase2d_partC.py`, `data/phase2d/partC_results.json`)
+
+### C1. Audit
+
+**Session order.** 189 of 227 development sessions run tasks 1→8 in order. 18 skip task 6. Most other sessions miss one task, and one session swaps tasks 5 and 6.
+
+**Prior activities available** (activities by number of earlier activities in the session):
+
+| Prior activities | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| Activities | 156 | 137 | 150 | 145 | 168 | 141 | 114 | 120 |
+
+Task 1 never has a prior activity.
+
+**Ordering and fatigue effects.** The median relative duration by session position stays within 0.98–1.03, so there is no visible drift. Task and position are almost perfectly confounded, so fatigue cannot be separated from task.
+
+### C2–C4. Results
+
+**Setup.**
+- M6 = task + t + three features: number of prior activities, the median pace ratio of prior activities (duration over the training error-free median for that task), and t over the pace-adjusted expectation.
+- Durations only: no labels, scores or error status of earlier activities are used.
+- The selected configuration is C2.
+- A2.a calibration is used, so achieved burden is close to target.
+
+**Online, M1 vs M6:**
+
+| Budget | M1 sensitivity / burden / early | M6 sensitivity / burden / early |
+|---|---|---|
+| 5 | 0.130 / 4.0 / 0.028 | 0.043 / 5.8 / 0.062 |
+| 10 | **0.189** [0.143, 0.232] / 8.8 / 0.059 | **0.080** [0.050, 0.112] / 10.9 / 0.099 |
+| 20 | 0.257 / 19.4 / 0.149 | 0.136 / 20.9 / 0.189 |
+
+Cumulative detection F(30/60/120/300) at 10/100:
+
+| Method | F(30) | F(60) | F(120) | F(300) |
+|---|---|---|---|---|
+| M1 | 0.025 | 0.031 | 0.043 | 0.102 |
+| M6 | 0.015 | 0.025 | 0.037 | 0.071 |
+
+**Paired M6 − M1 at 10/100:**
+- sensitivity **−0.108 [−0.155, −0.060]**;
+- burden +2.1 [−0.8, 5.0];
+- early alerts +0.040 [0.003, 0.078].
+
+Per task, M6 loses sensitivity in DVD (0.64 → 0.22), Meds (0.14 → 0.06) and Phone. It moves unmatched alerts into Meds (4.0 → 13.0) and Outfit (2.6 → 16.9).
+
+**Slowest quarter of people** (46 persons, outcome-free pace grouping; 22% of error-free activities, 87 positives), at 10/100:
+
+| | M1 | M6 | M6 − M1 [CI] |
+|---|---|---|---|
+| Share of all unmatched alerts falling on this group | 35% | 30% | — |
+| Unmatched alerts per 100 in group | 14.2 [9.6, 18.8] | 14.8 [8.2, 22.1] | +0.6 [−6.4, 8.3] |
+| Sensitivity in group | 0.37 [0.29, 0.45] | 0.13 [0.06, 0.21] | **−0.24 [−0.34, −0.15]** |
+| Missed errors in group | 0.53 | 0.66 | +0.13 [−0.01, 0.26] |
+
+**Retrospective (AUROC):**
+- M6 scores 0.631 [0.599, 0.666].
+- Against M1: −0.027 [−0.065, 0.012].
+- Against task + full duration: −0.088 [−0.128, −0.045].
+- Against M5: −0.079.
+
+**Plain answer.** Adapting to a person's earlier pace **did not improve detection, and it lost sensitivity**, overall and especially for slow people.
+- Under M1, slow people already receive a disproportionate share of unmatched alerts: 35% of the alerts, for 22% of the error-free activities.
+- M6 lowers that share somewhat. However, the alert *rate* in the group is unchanged and its sensitivity falls by 0.24.
+- **No fairness improvement is claimed.**
+- Pace on earlier tasks shows no relation to errors (descriptive in-sample AUROC 0.49).
+- This is within-session adaptation only. It is not a long-term personal baseline.
