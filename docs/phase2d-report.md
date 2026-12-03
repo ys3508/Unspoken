@@ -187,3 +187,62 @@ Per task, M6 loses sensitivity in DVD (0.64 → 0.22), Meds (0.14 → 0.06) and 
 - **No fairness improvement is claimed.**
 - Pace on earlier tasks shows no relation to errors (descriptive in-sample AUROC 0.49).
 - This is within-session adaptation only. It is not a long-term personal baseline.
+
+## Part D — Direct observability, 2008 dataset (`scripts/phase2d_partD.py`, `data/phase2d/partD_results.json`)
+
+**Label.**
+- These are scripted errors: 20 error-run participants and 24 different normal-run participants.
+- **The two groups are disjoint**, so condition and person are confounded.
+- Tasks and hardware differ from the main study.
+- File boundaries are protocol-derived, so **all detection here is retrospective**. Every scripted error is a property of the whole run ("not turned off", "not brought", "without water"), so no online version is defined.
+- E01 experimenter events are excluded.
+- No clinical claim is made. Differences from the main study are not attributed to sensor coverage alone.
+
+### D1. Coverage and sensor verification
+
+**Which errors a direct appliance sensor covers:**
+
+| Task | Scripted error | Covered by a direct appliance sensor? |
+|---|---|---|
+| t2 | water not turned off | yes, water |
+| t3 | burner not turned off | yes, burner |
+| t5 | dishes cleaned without water | yes, water |
+| t1 | redial after wrong number | no; phone-use sensor only |
+| t4 | medicine container not brought | no appliance sensor. Item sensor I06 shows removal from its spot, not its destination |
+
+**Do the sensors measure what the documentation says?** No. The 2008 record text says AD1-A/B are water and AD1-C is the burner. In normal runs, however:
+- AD1-A reads almost only during Cook (573 of 577 readings);
+- AD1-B/C read during Wash hands and Clean.
+
+That matches the CE floor plan, where AD1-A is the burner and AD1-B/C are hot and cold water. The prespecified primary analysis used this verified mapping, and the record-text mapping was the sensitivity analysis. The t5 rule (below) confirms the choice: 20/20 detected under the verified mapping, 0/20 under the record text. The mapping is verified from occurrence patterns, not by physical calibration.
+
+### D2–D3. Detection per error type
+
+Prespecified rule (thresholds leave-one-participant-out from normal runs), with Wilson 95% CIs:
+
+| Error type | Rule | Detected | False alerts |
+|---|---|---|---|
+| t2 water left on | last water reading close to the end | **0/20** [0.00, 0.16] | 1/24 [0.01, 0.20] |
+| t3 burner left on | last burner reading close to the end | **0/20** [0.00, 0.16] | 0/24 [0.00, 0.14] |
+| t5 no water | fewer water readings than any other normal run | **20/20** [0.84, 1.00] | 1/24 [0.01, 0.20] |
+
+Small model (logistic regression, leave-one-participant-out, flag at p ≥ 0.5), with the duration-only logistic baseline:
+
+| Error type | Detected | False alerts | Model AUROC [CI] | Duration-only AUROC |
+|---|---|---|---|---|
+| t1 redial | 6/20 | 3/24 | 0.57 [0.38, 0.75] | 0.46 |
+| t2 water left on | 13/20 | 9/24 | 0.64 [0.46, 0.80] | 0.47 |
+| t3 burner left on | 12/20 | 5/24 | 0.66 [0.49, 0.83] | (0.00, see note) |
+| t4 medicine not brought | 17/20 | 2/24 | **0.98 [0.94, 1.00]** | (0.00, see note) |
+| t5 no water | 20/20 | 1/24 | **1.00 [1.00, 1.00]** | 0.95 [0.87, 1.00] |
+
+**Note on the 0.00 values.** A duration-only AUROC of 0.00 is a known leave-one-out artefact for an uninformative feature: holding out a run shifts the training class balance against that run's own class. Read it as "duration carries no information", not as perfect inverse prediction.
+
+**Note on t5.** Error runs are much shorter (median 65 s vs 261 s), so duration alone already separates that error type.
+
+**Plain answer.**
+- **A directly measured state supports reliable detection when the error is the *absence* of use** (no water while cleaning). However, duration alone almost matches it there.
+- **The "left on" errors were not detected by the prespecified end-gap rule.** The model detects them only modestly, with CIs reaching 0.5.
+- The appliance sensors appear to report on *change* rather than continuously. A device left on can therefore fall silent before the run ends, so "last reading near the end" is a poor proxy for "still on". This is our interpretation, not verified.
+- Error runs in Cook do contain many more burner readings (957 in 20 runs vs 573 in 24). That observation comes *after* the outcome was seen. It is not a tested rule, and it would need prespecification on new data.
+- The medicine-container error is detected well (AUROC 0.98) through item and timing features, even though no appliance sensor covers it.

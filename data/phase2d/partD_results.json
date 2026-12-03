@@ -1,0 +1,456 @@
+{
+ "n_runs": 220,
+ "error_persons": [
+  "p17",
+  "p18",
+  "p20",
+  "p21",
+  "p22",
+  "p23",
+  "p24",
+  "p26",
+  "p27",
+  "p29",
+  "p30",
+  "p31",
+  "p52",
+  "p53",
+  "p54",
+  "p55",
+  "p56",
+  "p57",
+  "p58",
+  "p59"
+ ],
+ "normal_persons": [
+  "p01",
+  "p02",
+  "p03",
+  "p04",
+  "p05",
+  "p06",
+  "p07",
+  "p08",
+  "p09",
+  "p10",
+  "p11",
+  "p12",
+  "p13",
+  "p14",
+  "p15",
+  "p16",
+  "p32",
+  "p40",
+  "p41",
+  "p42",
+  "p43",
+  "p49",
+  "p50",
+  "p51"
+ ],
+ "rule": {
+  "primary_verified": {
+   "2": {
+    "error_type": "water not turned off",
+    "detected": 0,
+    "n_error": 20,
+    "detection": 0.0,
+    "detection_ci": [
+     -1.3877787807814457e-17,
+     0.16113012549493322
+    ],
+    "false_alerts": 1,
+    "n_normal": 24,
+    "false_alert_rate": 0.041666666666666664,
+    "false_alert_ci": [
+     0.007393265354805126,
+     0.20242226248842232
+    ]
+   },
+   "3": {
+    "error_type": "burner not turned off",
+    "detected": 0,
+    "n_error": 20,
+    "detection": 0.0,
+    "detection_ci": [
+     -1.3877787807814457e-17,
+     0.16113012549493322
+    ],
+    "false_alerts": 0,
+    "n_normal": 24,
+    "false_alert_rate": 0.0,
+    "false_alert_ci": [
+     0.0,
+     0.13798057582897535
+    ]
+   },
+   "5": {
+    "error_type": "dishes cleaned without water",
+    "detected": 20,
+    "n_error": 20,
+    "detection": 1.0,
+    "detection_ci": [
+     0.8388698745050667,
+     1.0
+    ],
+    "false_alerts": 1,
+    "n_normal": 24,
+    "false_alert_rate": 0.041666666666666664,
+    "false_alert_ci": [
+     0.007393265354805126,
+     0.20242226248842232
+    ]
+   }
+  },
+  "sensitivity_record_text": {
+   "2": {
+    "error_type": "water not turned off",
+    "detected": 0,
+    "n_error": 20,
+    "detection": 0.0,
+    "detection_ci": [
+     -1.3877787807814457e-17,
+     0.16113012549493322
+    ],
+    "false_alerts": 1,
+    "n_normal": 24,
+    "false_alert_rate": 0.041666666666666664,
+    "false_alert_ci": [
+     0.007393265354805126,
+     0.20242226248842232
+    ]
+   },
+   "3": {
+    "error_type": "burner not turned off",
+    "detected": 0,
+    "n_error": 20,
+    "detection": 0.0,
+    "detection_ci": [
+     -1.3877787807814457e-17,
+     0.16113012549493322
+    ],
+    "false_alerts": 1,
+    "n_normal": 24,
+    "false_alert_rate": 0.041666666666666664,
+    "false_alert_ci": [
+     0.007393265354805126,
+     0.20242226248842232
+    ]
+   },
+   "5": {
+    "error_type": "dishes cleaned without water",
+    "detected": 0,
+    "n_error": 20,
+    "detection": 0.0,
+    "detection_ci": [
+     -1.3877787807814457e-17,
+     0.16113012549493322
+    ],
+    "false_alerts": 1,
+    "n_normal": 24,
+    "false_alert_rate": 0.041666666666666664,
+    "false_alert_ci": [
+     0.007393265354805126,
+     0.20242226248842232
+    ]
+   }
+  }
+ },
+ "model": {
+  "1": {
+   "error_type": "redial after wrong number",
+   "detected": 6,
+   "n_error": 20,
+   "detection": 0.3,
+   "detection_ci": [
+    0.14547527396899385,
+    0.5189767762289793
+   ],
+   "false_alerts": 3,
+   "n_normal": 24,
+   "false_alert_rate": 0.125,
+   "false_alert_ci": [
+    0.04344255039315584,
+    0.3100428814785757
+   ],
+   "auroc": 0.5729166666666666,
+   "auroc_ci": [
+    0.38302020772376505,
+    0.7494252873563219
+   ],
+   "median_duration_error_normal": [
+    151.92720149999877,
+    124.12688999999591
+   ]
+  },
+  "2": {
+   "error_type": "water not turned off",
+   "detected": 13,
+   "n_error": 20,
+   "detection": 0.65,
+   "detection_ci": [
+    0.43285051021946463,
+    0.8188104521320554
+   ],
+   "false_alerts": 9,
+   "n_normal": 24,
+   "false_alert_rate": 0.375,
+   "false_alert_ci": [
+    0.21159133433631458,
+    0.5729038096209293
+   ],
+   "auroc": 0.6354166666666666,
+   "auroc_ci": [
+    0.45891341635338345,
+    0.8021052631578947
+   ],
+   "median_duration_error_normal": [
+    39.641225499999564,
+    49.467250499998045
+   ]
+  },
+  "3": {
+   "error_type": "burner not turned off",
+   "detected": 12,
+   "n_error": 20,
+   "detection": 0.6,
+   "detection_ci": [
+    0.3865779423152061,
+    0.7811960325858074
+   ],
+   "false_alerts": 5,
+   "n_normal": 24,
+   "false_alert_rate": 0.20833333333333334,
+   "false_alert_ci": [
+    0.0924468910478809,
+    0.40470844485235474
+   ],
+   "auroc": 0.6645833333333334,
+   "auroc_ci": [
+    0.4906793069630598,
+    0.830253299689441
+   ],
+   "median_duration_error_normal": [
+    381.9004945000015,
+    382.4587019999999
+   ]
+  },
+  "4": {
+   "error_type": "medicine container not brought",
+   "detected": 17,
+   "n_error": 20,
+   "detection": 0.85,
+   "detection_ci": [
+    0.6395767041130426,
+    0.9476322080405041
+   ],
+   "false_alerts": 2,
+   "n_normal": 24,
+   "false_alert_rate": 0.08333333333333333,
+   "false_alert_ci": [
+    0.023158327842973503,
+    0.258492152014506
+   ],
+   "auroc": 0.9791666666666667,
+   "auroc_ci": [
+    0.9380143915645484,
+    1.0
+   ],
+   "median_duration_error_normal": [
+    61.94567399999869,
+    91.15355599999748
+   ]
+  },
+  "5": {
+   "error_type": "dishes cleaned without water",
+   "detected": 20,
+   "n_error": 20,
+   "detection": 1.0,
+   "detection_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "false_alerts": 1,
+   "n_normal": 24,
+   "false_alert_rate": 0.041666666666666664,
+   "false_alert_ci": [
+    0.007393265354805126,
+    0.20242226248842232
+   ],
+   "auroc": 1.0,
+   "auroc_ci": [
+    0.9999999999999999,
+    1.0
+   ],
+   "median_duration_error_normal": [
+    65.46451399999933,
+    261.40894099999787
+   ]
+  }
+ },
+ "duration_only": {
+  "1": {
+   "error_type": "redial after wrong number",
+   "detected": 4,
+   "n_error": 20,
+   "detection": 0.2,
+   "detection_ci": [
+    0.0806563532712,
+    0.41602172202575993
+   ],
+   "false_alerts": 3,
+   "n_normal": 24,
+   "false_alert_rate": 0.125,
+   "false_alert_ci": [
+    0.04344255039315584,
+    0.3100428814785757
+   ],
+   "auroc": 0.46458333333333335,
+   "auroc_ci": [
+    0.2836398486024844,
+    0.6418478260869565
+   ]
+  },
+  "2": {
+   "error_type": "water not turned off",
+   "detected": 1,
+   "n_error": 20,
+   "detection": 0.05,
+   "detection_ci": [
+    0.008881219432873136,
+    0.23613589351256675
+   ],
+   "false_alerts": 7,
+   "n_normal": 24,
+   "false_alert_rate": 0.2916666666666667,
+   "false_alert_ci": [
+    0.14914460334164278,
+    0.49168063658709704
+   ],
+   "auroc": 0.475,
+   "auroc_ci": [
+    0.30621902233115467,
+    0.6625258799171843
+   ]
+  },
+  "3": {
+   "error_type": "burner not turned off",
+   "detected": 0,
+   "n_error": 20,
+   "detection": 0.0,
+   "detection_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "false_alerts": 1,
+   "n_normal": 24,
+   "false_alert_rate": 0.041666666666666664,
+   "false_alert_ci": [
+    0.007393265354805126,
+    0.20242226248842232
+   ],
+   "auroc": 0.0,
+   "auroc_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "4": {
+   "error_type": "medicine container not brought",
+   "detected": 0,
+   "n_error": 20,
+   "detection": 0.0,
+   "detection_ci": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ],
+   "false_alerts": 2,
+   "n_normal": 24,
+   "false_alert_rate": 0.08333333333333333,
+   "false_alert_ci": [
+    0.023158327842973503,
+    0.258492152014506
+   ],
+   "auroc": 0.0,
+   "auroc_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "5": {
+   "error_type": "dishes cleaned without water",
+   "detected": 16,
+   "n_error": 20,
+   "detection": 0.8,
+   "detection_ci": [
+    0.5839782779742401,
+    0.9193436467288
+   ],
+   "false_alerts": 2,
+   "n_normal": 24,
+   "false_alert_rate": 0.08333333333333333,
+   "false_alert_ci": [
+    0.023158327842973503,
+    0.258492152014506
+   ],
+   "auroc": 0.9479166666666667,
+   "auroc_ci": [
+    0.8683035714285714,
+    0.9978632478632479
+   ]
+  }
+ },
+ "participants_disjoint": true,
+ "appliance_reading_counts": {
+  "t1_normal": {
+   "AD1-A": 0,
+   "AD1-B": 0,
+   "AD1-C": 0
+  },
+  "t1_error": {
+   "AD1-A": 0,
+   "AD1-B": 0,
+   "AD1-C": 0
+  },
+  "t2_normal": {
+   "AD1-A": 0,
+   "AD1-B": 95,
+   "AD1-C": 25
+  },
+  "t2_error": {
+   "AD1-A": 8,
+   "AD1-B": 113,
+   "AD1-C": 11
+  },
+  "t3_normal": {
+   "AD1-A": 573,
+   "AD1-B": 110,
+   "AD1-C": 33
+  },
+  "t3_error": {
+   "AD1-A": 957,
+   "AD1-B": 106,
+   "AD1-C": 28
+  },
+  "t4_normal": {
+   "AD1-A": 3,
+   "AD1-B": 31,
+   "AD1-C": 71
+  },
+  "t4_error": {
+   "AD1-A": 23,
+   "AD1-B": 24,
+   "AD1-C": 49
+  },
+  "t5_normal": {
+   "AD1-A": 1,
+   "AD1-B": 469,
+   "AD1-C": 196
+  },
+  "t5_error": {
+   "AD1-A": 3,
+   "AD1-B": 2,
+   "AD1-C": 3
+  }
+ }
+}
