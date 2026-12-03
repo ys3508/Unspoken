@@ -225,7 +225,8 @@
       const tag = (ev.target.tagName || "").toLowerCase();
       if (ev.altKey || ev.metaKey || ev.ctrlKey) return;
       if (ev.key === " " && !["button", "input", "a", "textarea"].includes(tag)) { setPlaying(!playing); ev.preventDefault(); return; }
-      if (tag === "input" || tag === "textarea") return;
+      // Text-like inputs keep their keys; the scrubber uses the documented 1 s / 10 s steps instead of its 0.1 s native step.
+      if ((tag === "input" && ev.target.id !== "scrub") || tag === "textarea") return;
       const step = ev.shiftKey ? 10 : 1;
       if (ev.key === "ArrowRight") { seek(t + step); ev.preventDefault(); }
       else if (ev.key === "ArrowLeft") { seek(t - step); ev.preventDefault(); }

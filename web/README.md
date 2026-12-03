@@ -45,7 +45,7 @@ To regenerate the data files from the committed research outputs (read-only on t
 node --test web/tests/*.test.mjs
 ```
 
-`test_site.py` checks provenance (every transcribed number against `docs/final-results.md`, and that exports are reproducible), privacy (no identifiers, diagnosis, paths or secrets in served files), research-status gating, links and page markup. `explain.test.mjs` checks the explanation contract, state gating and the shared helpers.
+`test_site.py` checks provenance (every transcribed number against `docs/final-results.md`, and that exports are reproducible), privacy (no identifiers, diagnosis, paths or secrets in served files), research-status gating, links, page markup, and that no result-style number is typed into a page. `explain.test.mjs` checks the explanation contract, state gating, the shared helpers and any shipped explanation file. `figures.test.mjs` checks that every in-prose figure renders from `evidence.json`.
 
 ## Research status
 
@@ -125,7 +125,7 @@ Both variants are a house outline with the wordmark "unspoken." in the serif. Ne
 
 ## Accessibility (tested)
 
-- **Home Replay keyboard:** Tab order is skip link → play → scrub → speed (one stop; arrows choose) → reveal.
+- **Home Replay keyboard:** Tab order is skip link → restart → play → scrub → speed (one stop; arrows choose) → reveal. The arrow keys use the same 1 s / 10 s steps when the scrubber has focus.
   - Space plays and pauses. ← → move 1 s, Shift + arrow 10 s, Home and End jump to the ends.
   - Reveal sets `aria-expanded`, seeks to the prompt and moves focus to the contrast section.
 - **Home Replay:** a Restart button replays from the start. Every sensor event is also listed as text in a table, and `?ev=N` highlights the cited event.

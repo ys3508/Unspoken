@@ -97,6 +97,8 @@ class Provenance(unittest.TestCase):
         self.assertIn(f"{b['persons']} persons: {b['prompted']} prompted, {b['unprompted']} unprompted", self.final)
         self.assertIn(f"All {b['hits']} P1 hits are in task 9", self.final)
         self.assertIn(f"({b['task9_hits']} of {b['task9_prompted']})", self.final)
+        s = self.ex.TRANSCRIBED["llm_spend_usd"]
+        self.assertIn(f"Total project LLM spend:** USD {s['total']:.2f}", self.final)
 
     def test_exports_are_reproducible(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -207,6 +209,18 @@ class Markup(unittest.TestCase):
                     continue
                 target = link.split("#")[0].split("?")[0]
                 self.assertTrue(os.path.exists(os.path.join(PUB, target)), f"{name}: broken link {link}")
+
+    def test_figures_come_from_data(self):
+        """Result-style numbers in page text must sit in a [data-fig] slot filled from evidence.json."""
+        keys = set(re.findall(r'^\s+"([a-z0-9_.]+)": \(e\)', open(os.path.join(PUB, "assets", "figures.js"), encoding="utf-8").read(), re.M))
+        result_like = re.compile(r"\d+\.\d+\s*%|\b0\.\d{2,}\b|\[\s*[−-]?\d+(\.\d+)?%?,|\bUSD \d|\b\d+ of \d+\b")
+        for name in PAGES:
+            src = open(os.path.join(PUB, name), encoding="utf-8").read()
+            used = set(re.findall(r'data-fig="([^"]+)"', src))
+            self.assertEqual(used - keys, set(), f"{name}: unknown figure keys")
+            body = re.sub(r"<(script|style|svg)\b.*?</\1>", "", src, flags=re.S)
+            body = re.sub(r"<[^>]+>", " ", body)
+            self.assertIsNone(result_like.search(body), f"{name}: hard-coded figure {result_like.search(body) and result_like.search(body).group(0)!r}")
 
     def test_required_statements(self):
         cr = open(os.path.join(PUB, "care-review.html"), encoding="utf-8").read()

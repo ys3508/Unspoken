@@ -14,13 +14,14 @@ web/
       site.css                 design tokens and every component style
       core.js                  ES module: data loading + states, research-status gating, formatting
       explain.js               ES module: explanation slot (state 1/2/3) and contract adapter
+      figures.js               ES module: fills every [data-fig] number in page prose from data/evidence.json
       care-review.js           ES module: Care Review page
       evidence.js              ES module: Evidence Lab page
       replay.js                classic script: Home Replay player
       logo*.svg, chinook-floorplan.jpg
     data/                      JSON read by the pages (inventory below)
   scripts/                     export scripts: research outputs → public/data (read-only on research files)
-  tests/                       test_site.py (unittest), explain.test.mjs (node --test)
+  tests/                       test_site.py (unittest), explain.test.mjs and figures.test.mjs (node --test)
   docs/                        this file, explanation-contract.md
   review/                      screenshots and the logo comparison page; not served as part of the site
 ```
@@ -28,7 +29,7 @@ web/
 ## Principles
 
 - **One place for research status.** `data/research-status.json` says what may be shown. Pages ask `makeStatus(cfg).approved(key)`. An unknown key counts as unavailable, never as approved.
-- **One place for numbers.** Every figure comes from `data/evidence.json`, written by `scripts/export_site_data.py` from committed research outputs. Values that exist only as text in `docs/final-results.md` are transcribed in one dictionary, and a test checks each against the document.
+- **One place for numbers.** Every figure comes from `data/evidence.json`, including numbers inside page prose: they are `<span data-fig="key">` slots that `figures.js` fills (a failed load shows "—", never a guess). A test rejects result-style numbers typed into a page. `data/evidence.json` is written by `scripts/export_site_data.py` from committed research outputs. Values that exist only as text in `docs/final-results.md` are transcribed in one dictionary, and a test checks each against the document.
 - **Every state is designed.** Loading, error, empty and unavailable states use `showState()`, which renders a neutral message with `role="status"` (or `alert` for errors).
 - **Isolated integration point.** Explanations go through `explain.js` only (see `explanation-contract.md`).
 - **No red/green.** Priority is shown by text and a three-bar glyph, with neutral colours.

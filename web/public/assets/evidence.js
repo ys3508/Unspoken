@@ -29,6 +29,10 @@ function tabs() {
   });
   const fromHash = list.find((t) => `#${t.id.replace("tab-", "")}` === location.hash);
   if (fromHash) select(fromHash);
+  window.addEventListener("hashchange", () => {   // back/forward or an edited URL on the same page
+    const t = list.find((x) => `#${x.id.replace("tab-", "")}` === location.hash);
+    if (t) select(t);
+  });
   document.querySelectorAll('a[href="#full"], a[href="#2min"], a[href="#30s"]').forEach((a) =>
     a.addEventListener("click", (e) => { e.preventDefault(); select($(`tab-${a.getAttribute("href").slice(1)}`), true); }));
 }
@@ -139,7 +143,7 @@ function llmPanel(ev, status) {
     }
     $("llm-diff").textContent = diff;
     $("llm-source").textContent = ext.checked
-      ? `Logged extension: ${X.n_activities} activities, ${X.n_error_positive} with an annotated error. Not independent validation; the 302-activity result is primary. Source: docs/final-results.md §5.1.`
+      ? `Logged extension: ${X.n_activities} activities, ${X.n_error_positive} with an annotated error. Not independent validation; the ${P.n_activities}-activity result is primary. Source: docs/final-results.md §5.1.`
       : `Prespecified primary comparison: ${P.n_activities} held-out activities, ${P.n_error_positive} with an annotated error. Source: docs/final-results.md §5.1.`;
   };
   document.querySelectorAll('input[name="llm"]').forEach((r) => r.addEventListener("change", draw));
@@ -180,7 +184,7 @@ function details(ev) {
     ul.appendChild(li);
   });
   const au = A.review_auroc_task_duration;
-  $("rr-auroc").textContent = `Its AUROC on the 460 held-out activities: ${num(au.value)} ${ciNum(au.ci95)}.`;
+  $("rr-auroc").textContent = `Its AUROC on the ${A.review_population.activities} held-out activities: ${num(au.value)} ${ciNum(au.ci95)}.`;
   table($("rr-table"), "Held-out activities with an annotated error, by part of the review order",
     ["Part of the order", "Activities", "With annotated error", "Share [95% CI]"],
     ["review_first", "review_next", "routine"].map((k) => { const b = A.review_bands[k]; return [b.label, String(b.n), String(b.n_error), `${pct(b.rate)} ${ci(b.ci95)}`]; }));

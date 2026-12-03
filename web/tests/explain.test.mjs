@@ -79,6 +79,9 @@ test("state resolution never goes past research status or a failed contract chec
   const bad = synthetic(); bad.contract_version = "9";
   assert.equal(resolveState(status(3), bad).state, 1);
   assert.equal(resolveState(status(3), synthetic()).state, 3);
+  assert.equal(resolveState(status(1), synthetic()).fallback, undefined, "a chosen state 1 is not a fallback");
+  assert.match(resolveState(status(3, "implemented_not_evaluated"), synthetic()).reason, /not approved/);
+  assert.equal(resolveState(status(3), null).fallback, true);
   assert.equal(resolveState(status(2, "approved_for_integration", "implemented_not_evaluated"), synthetic()).state, 1);
 });
 
@@ -115,4 +118,27 @@ test("loadJSON reports HTTP and parse failures as readable errors", async () => 
   await assert.rejects(loadJSON("x.json", async () => ({ ok: false, status: 404 })), /unavailable \(HTTP 404\)/);
   await assert.rejects(loadJSON("x.json", async () => ({ ok: true, json: async () => { throw new Error(); } })), /not valid data/);
   await assert.rejects(loadJSON("x.json", async () => { throw new Error(); }), /Could not reach/);
+});
+
+// Integration gate: any explanation file actually shipped in public/data must pass the contract and fit the real
+// review sample (known activity keys, event indexes inside that activity's timeline). Skipped while none is shipped.
+test("shipped explanation files pass the contract and match the review sample", async () => {
+  const { readFileSync, existsSync } = await import("node:fs");
+  const data = new URL("../public/data/", import.meta.url);
+  const sample = JSON.parse(readFileSync(new URL("review-sample.json", data)));
+  const byKey = Object.fromEntries(sample.activities.map((a) => [a.key, a]));
+  for (const [name, method] of [["explanations-e0.json", "E0"], ["explanations-e3.json", "E3"]]) {
+    const url = new URL(name, data);
+    if (!existsSync(url)) continue;
+    const file = JSON.parse(readFileSync(url));
+    const v = validateExplanationFile(file, method);
+    assert.ok(v.ok, `${name}: ${v.errors.join("; ")}`);
+    for (const e of file.explanations) {
+      const a = byKey[e.activity_ref];
+      assert.ok(a, `${name}: unknown activity_ref ${e.activity_ref}`);
+      for (const ev of e.evidence) {
+        if (ev.type === "event") assert.ok(ev.event_index >= 0 && ev.event_index < a.timeline.length, `${name}: ${e.activity_ref} event_index ${ev.event_index} out of range`);
+      }
+    }
+  }
 });

@@ -440,6 +440,10 @@
     }
    },
    "note": "logged extension (docs/protocol-amendment-5.md); the 302-activity result is primary"
+  },
+  "spend_usd": {
+   "source": "docs/final-results.md §5 (total project LLM spend)",
+   "total": 7.55
   }
  },
  "limitations": {

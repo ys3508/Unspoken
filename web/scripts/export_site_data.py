@@ -70,6 +70,7 @@ TRANSCRIBED = {
         "source": "scripts/run_llm_baseline.py (frozen prompts, prompt hash in data/final/frozen_config.json)",
         "model": "claude-opus-5-5",
     },
+    "llm_spend_usd": {"source": "docs/final-results.md §5 (total project LLM spend)", "total": 7.55},
 }
 
 
@@ -119,6 +120,7 @@ def evidence(res, agg):
             "inputs_source": TRANSCRIBED["llm_inputs"]["source"],
             "primary_302": llm["primary_prespecified_302"],
             "extension_460": llm["extension_460_amendment5"],
+            "spend_usd": TRANSCRIBED["llm_spend_usd"],
         },
         "limitations": res["limitations"],
     }

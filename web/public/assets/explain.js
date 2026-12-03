@@ -84,10 +84,10 @@ export function resolveState(status, file) {
   const wanted = status.explanationState();
   if (wanted === 1) return { state: 1, reason: "Research status selects existing evidence." };
   const key = STATUS_KEY[wanted];
-  if (!status.approved(key)) return { state: 1, reason: `${METHODS[wanted]} is not approved for integration (${status.label(key)}).` };
-  if (!file) return { state: 1, reason: `No approved ${METHODS[wanted]} file is available.` };
+  if (!status.approved(key)) return { state: 1, fallback: true, reason: `${METHODS[wanted]} is not approved for integration (${status.label(key)}).` };
+  if (!file) return { state: 1, fallback: true, reason: `No approved ${METHODS[wanted]} file is available.` };
   const v = validateExplanationFile(file, METHODS[wanted]);
-  if (!v.ok) return { state: 1, reason: `The ${METHODS[wanted]} file failed the contract check (${v.errors.length} problems).`, errors: v.errors };
+  if (!v.ok) return { state: 1, fallback: true, reason: `The ${METHODS[wanted]} file failed the contract check (${v.errors.length} problems).`, errors: v.errors };
   return { state: wanted, reason: `${METHODS[wanted]} ${file.algorithm_version}, approved for integration.` };
 }
 
@@ -182,7 +182,7 @@ export function renderExplanation(container, activity, ctx, resolved, file) {
   container.appendChild(group("What this cannot confirm", "xp--unconfirmed", facts.unconfirmed));
   const m = h("p", "xp__method");
   m.textContent = resolved.state === 1
-    ? "Method: existing evidence only. These are facts read from the record and plain comparisons, not a generated explanation."
+    ? `Method: existing evidence only. These are facts read from the record and plain comparisons, not a generated explanation.${resolved.fallback ? ` ${resolved.reason}` : ""}`
     : `Method: ${file.method}, version ${file.algorithm_version}. ${resolved.reason}`;
   container.appendChild(m);
 }

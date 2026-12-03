@@ -137,7 +137,7 @@
       <div>
         <div id="llm-plot"><p class="state state--loading">Loading…</p></div>
         <p id="llm-diff" class="yield__line" aria-live="polite"></p>
-        <label class="ext-toggle"><input type="checkbox" id="llm-ext"> Show the logged extension (460 activities) instead of the primary 302</label>
+        <label class="ext-toggle"><input type="checkbox" id="llm-ext"><span>Show the logged extension (<span data-fig="llm.n_extension">…</span> activities) instead of the primary <span data-fig="llm.n_primary">…</span></span></label>
         <p class="source" id="llm-source"></p>
       </div>
     </div>
@@ -149,13 +149,13 @@
     <div class="headline-note">
       <div class="budget__card budget__card--uniform">
         <p class="budget__who">Headline: per-task timer (M0)</p>
-        <p class="budget__big"><span class="figure-num">24.8%</span></p>
-        <p class="ci">[17.5%, 32.2%] at 8.0 unmatched alerts per 100</p>
+        <p class="budget__big"><span class="figure-num" data-fig="a.m0">…</span></p>
+        <p class="ci"><span data-fig="a.m0_ci">…</span> at <span data-fig="a.m0_alerts">…</span> unmatched alerts per 100</p>
       </div>
       <div class="budget__card budget__card--uniform">
         <p class="budget__who">Time-only model (M1), reported alongside</p>
-        <p class="budget__big"><span class="figure-num">29.3%</span></p>
-        <p class="ci">[23.0%, 35.2%] at 7.3 unmatched alerts per 100</p>
+        <p class="budget__big"><span class="figure-num" data-fig="a.m1">…</span></p>
+        <p class="ci"><span data-fig="a.m1_ci">…</span> at <span data-fig="a.m1_alerts">…</span> unmatched alerts per 100</p>
       </div>
     </div>
     <p>On the held-out data the time-only model scored higher than the timer. The timer stays the headline, because the rule was frozen before evaluation, and changing the headline after seeing the results would turn a test into a choice. The two intervals overlap. Neither method uses ambient sensors. <span class="source">Source: <code>docs/final-results.md</code> §1.1–1.2; the rule is in <code>docs/freeze-log.md</code>.</span></p>
@@ -165,13 +165,13 @@
     <h2 id="notbuilt-title">What we chose not to build</h2>
     <p class="section__lede">Each of these would have made a more impressive demo. Each is left out because of a result in the study.</p>
     <ul class="notbuilt">
-      <li><h3>Real-time error alarms</h3><p>While a task was under way, the timer caught 24.8% [17.5%, 32.2%] of errors, about 72% were missed, and the median detection came 396 seconds (about 6½ minutes) after the error began (§1.1).</p><p class="because">So Care Review orders finished activities instead of alerting during them.</p></li>
+      <li><h3>Real-time error alarms</h3><p>While a task was under way, the timer caught <span data-fig="a.m0">…</span> <span data-fig="a.m0_ci">…</span> of errors, about <span data-fig="a.m0_missed">…</span> were missed, and the median detection came <span data-fig="a.delay_s">…</span> seconds (about <span data-fig="a.delay_min">…</span> minutes) after the error began (§1.1).</p><p class="because">So Care Review orders finished activities instead of alerting during them.</p></li>
       <li><h3>Emergency or fall detection</h3><p>The study used scripted everyday tasks in a research apartment. Emergencies and falls were never studied, so nothing here can detect them (§6).</p><p class="because">So the product says plainly that it is not an emergency system.</p></li>
-      <li><h3>A sensor-heavy model</h3><p>We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines. Against task and duration, the sensor model's ranking differed by −0.018 [−0.068, 0.034] AUROC (§1.6).</p><p class="because">So the review order uses the task and its duration only.</p></li>
-      <li><h3>An "all clear" label</h3><p>In the bottom 70% of the order, 20% [15%, 24%] of activities still contained an annotated error (§1.7).</p><p class="because">So nothing is marked safe; low priority is only low priority.</p></li>
-      <li><h3>An AI reviewer</h3><p>An untrained general-purpose LLM ranked activities worse than task and duration in all three conditions, by 0.13 to 0.18 AUROC, each interval excluding 0 (§5.1).</p><p class="because">So no language model ranks activities, and no generated explanation appears unless an evaluation approves it.</p></li>
-      <li><h3>"Step in before they ask"</h3><p>The timer-style model anticipated 16.7% [7.5%, 27.3%] of experimenters' first prompts, and every hit was in a single task (§2.1).</p><p class="because">So prompt anticipation is not a feature.</p></li>
-      <li><h3>Step-by-step task tracking</h3><p>Only 7 of 53 documented task steps have a documented sensor (§6).</p><p class="because">So the product never claims to know which step went wrong.</p></li>
+      <li><h3>A sensor-heavy model</h3><p>We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines. Against task and duration, the sensor model's ranking differed by <span data-fig="a.s2_duration">…</span> AUROC (§1.6).</p><p class="because">So the review order uses the task and its duration only.</p></li>
+      <li><h3>An "all clear" label</h3><p>In the bottom 70% of the order, <span data-fig="a.routine_rate">…</span> <span data-fig="a.routine_ci">…</span> of activities still contained an annotated error (§1.7).</p><p class="because">So nothing is marked safe; low priority is only low priority.</p></li>
+      <li><h3>An AI reviewer</h3><p>An untrained general-purpose LLM ranked activities worse than task and duration in all three conditions, by <span data-fig="llm.gap_range">…</span> AUROC, each interval excluding 0 (§5.1).</p><p class="because">So no language model ranks activities, and no generated explanation appears unless an evaluation approves it.</p></li>
+      <li><h3>"Step in before they ask"</h3><p>The timer-style model anticipated <span data-fig="b.p1">…</span> <span data-fig="b.p1_ci">…</span> of experimenters' first prompts, and every hit was in a single task (§2.1).</p><p class="because">So prompt anticipation is not a feature.</p></li>
+      <li><h3>Step-by-step task tracking</h3><p>Only <span data-fig="steps.with_sensor">…</span> of <span data-fig="steps.total">…</span> documented task steps have a documented sensor (§6).</p><p class="because">So the product never claims to know which step went wrong.</p></li>
       <li><h3>Health or diagnostic judgements</h3><p>The study never tested clinical need or diagnosis, and a prompt is an experimenter's action, not a clinical judgement (§6).</p><p class="because">So the product makes no statement about anyone's health.</p></li>
     </ul>
   </section>
@@ -204,9 +204,9 @@
 
   <section class="section wrap" aria-labelledby="llmd-title">
     <h2 id="llmd-title">LLM comparison: every number</h2>
-    <p>The 302-activity holdout comparison was prespecified and is the headline. The 460-activity analysis is a logged extension under amendment 5, decided after the 302 results had been seen by Claude, not by the owner. It is not independent validation. Where they differ, the 302 result governs.</p>
+    <p>The <span data-fig="llm.n_primary">…</span>-activity holdout comparison was prespecified and is the headline. The <span data-fig="llm.n_extension">…</span>-activity analysis is a logged extension under amendment 5, decided after the 302 results had been seen by Claude, not by the owner. It is not independent validation. Where they differ, the <span data-fig="llm.n_primary">…</span> result governs.</p>
     <div class="table-wrap" id="llm-table"></div>
-    <p class="source">Source: <code>docs/final-results.md</code> §5.1. Model <code>claude-opus-5-5</code>, frozen prompts, no parse failures. Total LLM spend for the project: USD 7.55.</p>
+    <p class="source">Source: <code>docs/final-results.md</code> §5.1. Model <code>claude-opus-5-5</code>, frozen prompts, no parse failures. Total LLM spend for the project: <span data-fig="llm.spend">…</span>.</p>
   </section>
 
   <section class="section wrap" aria-labelledby="audit-title">
@@ -243,11 +243,11 @@
       <table class="claims">
         <thead><tr><th scope="col">Claim</th><th scope="col">Where</th><th scope="col">Reproduce (README.md)</th></tr></thead>
         <tbody>
-          <tr><td>A per-task timer catches about one error in four while the task is under way: 24.8% [17.5%, 32.2%], at 8.0 [5.0, 11.3] unmatched alerts per 100 error-free activities. About 72% of errors are missed.</td><td><code>docs/final-results.md</code> §1.1</td><td><code>python scripts/verify_results.py</code><br>section 4a</td></tr>
-          <tr><td>Ranking finished activities by task and duration puts annotated errors in 65% [50%, 78%] of the top tenth, against 20% [15%, 24%] of the bottom 70%.</td><td>§1.7</td><td><code>python scripts/verify_results.py</code><br>section 4b</td></tr>
+          <tr><td>A per-task timer catches about one error in four while the task is under way: <span data-fig="a.m0">…</span> <span data-fig="a.m0_ci">…</span>, at <span data-fig="a.m0_alerts">…</span> <span data-fig="a.m0_alerts_ci">…</span> unmatched alerts per 100 error-free activities. About <span data-fig="a.m0_missed">…</span> of errors are missed.</td><td><code>docs/final-results.md</code> §1.1</td><td><code>python scripts/verify_results.py</code><br>section 4a</td></tr>
+          <tr><td>Ranking finished activities by task and duration puts annotated errors in <span data-fig="a.top_rate">…</span> <span data-fig="a.top_ci">…</span> of the top tenth, against <span data-fig="a.routine_rate">…</span> <span data-fig="a.routine_ci">…</span> of the bottom 70%.</td><td>§1.7</td><td><code>python scripts/verify_results.py</code><br>section 4b</td></tr>
           <tr><td>We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines.</td><td>§1.2, §1.5, §1.6, §2.2</td><td><code>python scripts/verify_results.py</code><br>sections 4a, 4b, 4d</td></tr>
-          <tr><td>An untrained general-purpose LLM ranked erroneous activities worse than the trained task-and-duration baseline: AUROC 0.64 [0.58, 0.70], 0.64 [0.57, 0.71] and 0.59 [0.53, 0.65] for its three conditions, against 0.78 [0.72, 0.83].</td><td>§5.1, tables 1 and 3 (302 held-out activities)</td><td><code>python scripts/verify_results.py</code><br>section 4c</td></tr>
-          <tr><td>Only 7 of 53 documented task steps have a documented sensor.<br><span class="tag">development documentation</span></td><td>§6</td><td><code>python scripts/verify_results.py</code><br>section 4e</td></tr>
+          <tr><td>An untrained general-purpose LLM ranked erroneous activities worse than the trained task-and-duration baseline: AUROC <span data-fig="llm.a">…</span>, <span data-fig="llm.b">…</span> and <span data-fig="llm.c">…</span> for its three conditions, against <span data-fig="llm.baseline">…</span>.</td><td>§5.1, tables 1 and 3 (<span data-fig="llm.n_primary">…</span> held-out activities)</td><td><code>python scripts/verify_results.py</code><br>section 4c</td></tr>
+          <tr><td>Only <span data-fig="steps.with_sensor">…</span> of <span data-fig="steps.total">…</span> documented task steps have a documented sensor.<br><span class="tag">development documentation</span></td><td>§6</td><td><code>python scripts/verify_results.py</code><br>section 4e</td></tr>
           <tr><td>Slower participants received a disproportionate share of unmatched alerts.<br><span class="tag">development data only · not evaluated on held-out participants</span></td><td><code>docs/phase2d-report.md</code> Part C (not in the final results)</td><td><code>python scripts/verify_results.py</code><br>section 4e</td></tr>
         </tbody>
       </table>
@@ -280,6 +280,7 @@
   </div>
 </footer>
 
+<script type="module" src="assets/figures.js"></script>
 <script type="module" src="assets/evidence.js"></script>
 </body>
 </html>

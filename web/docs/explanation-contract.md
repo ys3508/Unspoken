@@ -13,7 +13,7 @@ This is an **interface proposal from the website**, not a description of TRACE a
 | 2, deterministic engine (E0) | Approved E0 outputs | `items.explanation_e0.status = "approved_for_integration"`, and `data/explanations-e0.json` passes the contract check |
 | 3, TRACE (E3) | Approved E3 outputs | `items.explanation_trace_e3.status = "approved_for_integration"`, and `data/explanations-e3.json` passes the contract check |
 
-If any requirement fails, the panel falls back to state 1 and says why, in neutral words. The site never generates, verifies, edits or rewrites an explanation. It displays approved files exactly as supplied.
+If any requirement fails, the panel falls back to state 1 and says why in its method line, in neutral words (for example "E3 is not approved for integration (Implemented but not evaluated)."). The site never generates, verifies, edits or rewrites an explanation. It displays approved files exactly as supplied.
 
 ## File format
 
@@ -63,6 +63,22 @@ One JSON file per method. **Unknown fields are rejected at every level.**
 - **"What this cannot confirm"** from state 1 is always shown as well, in every state.
 - An activity with no entry in an approved file shows *"No approved explanation exists for this activity."*
 - E2.5 or any unverified internal arm must never be supplied to the site.
+
+## Integration steps (E0 or E3)
+
+Do these only after the research owner has approved the method for integration. Nothing here evaluates or verifies an explanation; the site only displays an approved file.
+
+1. **Receive the file** from the producing team: `explanations-e0.json` or `explanations-e3.json`, in the format above. If their final contract differs, change only `validateExplanationFile` and `resolveState` in `public/assets/explain.js`, this document and `tests/explain.test.mjs`.
+2. **Check its keys.** `activity_ref` must be a journal key in `public/data/review-sample.json` (`r01`…`r16`). Each `event` item's `event_index` must index into that activity's `timeline`.
+3. **Place it** at `web/public/data/explanations-e0.json` or `web/public/data/explanations-e3.json`, exactly as supplied.
+4. **Set research status** in `web/public/data/research-status.json`:
+   - E0: `items.explanation_e0.status = "approved_for_integration"` and `explanation.state = 2`;
+   - E3: `items.explanation_trace_e3.status = "approved_for_integration"` and `explanation.state = 3`.
+5. **Run both test suites.** `explain.test.mjs` then validates the shipped file against this contract and the review sample, and `test_site.py` refuses an explanations file whose item is not approved.
+6. **Check in the browser.** Care Review: open several entries. Each should show the method, version and status line, "What this cannot confirm", and event chips that open Home Replay at the cited event. An activity without an entry should show "No approved explanation exists for this activity."
+7. **Update the Evidence Lab TRACE box by hand.** Its status tag follows the config, but its text states that TRACE has not been evaluated. Any reported TRACE performance must come through `scripts/export_site_data.py` and `data/evidence.json` with a provenance test, never typed into a page.
+
+To roll back, set `explanation.state` to 1 (or the item's status to anything other than approved). The panel returns to existing evidence; the file can stay or be removed.
 
 ## Tests
 
