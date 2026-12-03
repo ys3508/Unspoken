@@ -68,14 +68,19 @@ def _caller_script() -> str:
     return ""
 
 
+# evaluation-v1: the one-time holdout evaluation. evaluation-v1-llm-ext: amendment 5, the holdout LLM extension only
+# (evaluate_final.py itself restricts every other command to evaluation-v1).
+HOLDOUT_TAGS = ("evaluation-v1", "evaluation-v1-llm-ext")
+
+
 def check_holdout_access(authorize_holdout: bool, caller: str | None = None, tag: str | None = None) -> None:
     caller = caller if caller is not None else _caller_script()
     tag = tag if tag is not None else _git_tag_at_head()
     ok_caller = os.path.basename(caller) == "evaluate_final.py" and os.path.dirname(caller) == os.path.join(ROOT, "scripts")
-    if not (authorize_holdout is True and ok_caller and tag == "evaluation-v1"):
+    if not (authorize_holdout is True and ok_caller and tag in HOLDOUT_TAGS):
         raise HoldoutAccessError(
             "holdout access refused: requires authorize_holdout=True, caller scripts/evaluate_final.py "
-            f"and HEAD at tag evaluation-v1 (got flag={authorize_holdout!r}, caller={os.path.basename(caller)!r}, tag={tag!r})")
+            f"and HEAD at tag evaluation-v1 or evaluation-v1-llm-ext (got flag={authorize_holdout!r}, caller={os.path.basename(caller)!r}, tag={tag!r})")
 
 
 # ----------------------------------------------------------------------------- metadata (no records)

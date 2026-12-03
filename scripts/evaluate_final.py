@@ -57,6 +57,7 @@ LOG = os.path.join(FINAL, "execution_log.jsonl")
 SALT = os.path.join(FINAL, ".id_salt")          # git-ignored
 ASSIGNMENT = os.path.join(FINAL, "holdout_fold_assignment.csv")   # fixed before evaluation, IDs only
 TAG = "evaluation-v1"
+TAG_EXT = "evaluation-v1-llm-ext"     # amendment 5: holdout LLM extension only
 SEED = 20261202
 NB = 2000
 GRID = list(range(0, 560, 10)) + [558]
@@ -79,12 +80,13 @@ def sha256(path):
     return F.sha256_file(path)
 
 
-def check_tag_and_flag(authorize, tag=None):
+def check_tag_and_flag(authorize, tag=None, required=None):
+    required = required or TAG
     tag = tag if tag is not None else U._git_tag_at_head()
     if authorize is not True:
         raise RefusedError("refused: --authorize-holdout not given")
-    if tag != TAG:
-        raise RefusedError(f"refused: HEAD must be exactly at tag {TAG} (got {tag!r})")
+    if tag != required:
+        raise RefusedError(f"refused: HEAD must be exactly at tag {required} (got {tag!r})")
 
 
 def check_clean_tree():
@@ -629,9 +631,151 @@ def llm_merge(mode):
     print("LLM merged on", len(common), "activities; rerun the evaluation is NOT needed: llm_merge.json is the LLM table")
 
 
+# ----------------------------------------------------------------------------- amendment 5: holdout LLM extension
+EXT_KIND = "llm_holdout_extension"      # a separate owner-run step, never a repeat of "llm_holdout"
+EXT_EXPECTED = 158                      # primary holdout activities not in the 302-activity subset (amendment 5)
+EXT_SANITY_USD = 10.0                   # sanity check only: abort if the worst-case estimate exceeds it
+HOLD_INT = os.path.join(FINAL, "holdout", "internal")
+EXT_STATE = os.path.join(HOLD_INT, "llm_ext_batch.json")
+EXT_RESULTS = os.path.join(HOLD_INT, "llm_ext_results.jsonl")
+
+
+def plan_extension(pool_iids, prior_subset, prior_custom_ids, expected=EXT_EXPECTED):
+    """Activities to score in the extension: only those with no existing response in any condition.
+    Refuses if the earlier subset is not the leading prefix of the pool, if any request would repeat an
+    existing one, or if the count differs from the amendment."""
+    if list(pool_iids[:len(prior_subset)]) != list(prior_subset):
+        raise RefusedError("refused: the earlier holdout LLM subset is not the leading prefix of llm_pool")
+    scored = {cid.split("__", 1)[1] for cid in prior_custom_ids}
+    rest = [i for i in pool_iids if i not in scored and i not in set(prior_subset)]
+    clash = [f"{c}__{i}" for i in rest for c in "ABC" if f"{c}__{i}" in prior_custom_ids]
+    if clash:
+        raise RefusedError(f"refused: {len(clash)} extension requests already have a response")
+    if len(rest) != expected:
+        raise RefusedError(f"refused: {len(rest)} activities remain, amendment 5 expects {expected}")
+    return rest
+
+
+def _prior_llm():
+    st = json.load(open(os.path.join(HOLD_INT, "llm_batch.json")))
+    rows = [json.loads(x) for x in open(os.path.join(HOLD_INT, "llm_results.jsonl"))]
+    return st, rows
+
+
+def llm_extend(confirm=False, offline=False):
+    import run_llm_baseline as L
+    check_tag_and_flag(True, required=TAG_EXT)
+    check_clean_tree()
+    verify_frozen()
+    prior, prior_rows = _prior_llm()
+    if prior.get("prompt_hash") != L.prompt_hash() or any(r.get("prompt_hash") != L.prompt_hash() for r in prior_rows):
+        raise RefusedError("refused: prompt hash differs from the earlier holdout LLM run")
+    if os.path.exists(EXT_RESULTS):
+        raise RefusedError("refused: extension results already exist; nothing is resubmitted")
+    if confirm:
+        check_repeat(EXT_KIND, False)        # never acknowledged: a second extension start is refused
+    insts = U.load_instances("holdout", authorize_holdout=True)
+    pool = llm_pool(insts)
+    rest_ids = plan_extension([a.iid for a in pool], prior["subset"], {r["custom_id"] for r in prior_rows})
+    by = {a.iid: a for a in pool}
+    rest = [by[i] for i in rest_ids]
+    cl = None if offline else L.client()
+    if cl is None:
+        ratio = 0.5
+        print("offline: tokens/char ratio placeholder 0.5 (no API call)")
+    else:
+        model_id = L.check_model(cl)
+        if model_id != prior["model_id"]:
+            raise RefusedError(f"refused: model {model_id!r} differs from the earlier run's {prior['model_id']!r}")
+        worst = 0.0
+        for a in rest[:L.PILOT]:
+            for c in "ABC":
+                r = L.build_request(c, a)
+                worst = max(worst, L.count(cl, r) / (len(r["system"]) + len(r["messages"][0]["content"])))
+        ratio = worst * L.MARGIN
+    total = L.estimate(rest, ratio)[-1]
+    print(f"LLM holdout extension (amendment 5): {len(rest)} activities x 3 conditions = {3 * len(rest)} requests, "
+          f"{len({a.person for a in rest})} persons; already scored {len(prior['subset'])} (not resubmitted); "
+          f"worst case USD {total:.2f} (sanity limit USD {EXT_SANITY_USD:.2f}); prompt hash {L.prompt_hash()}")
+    if total > EXT_SANITY_USD:
+        raise RefusedError(f"ABORT: worst-case estimate USD {total:.2f} exceeds the USD {EXT_SANITY_USD:.2f} sanity check")
+    if not confirm or cl is None:
+        return rest_ids
+    if os.path.exists(EXT_STATE):
+        raise RefusedError("refused: an extension batch was already submitted (llm_ext_batch.json exists)")
+    log({"kind": EXT_KIND, "event": "started", "n_activities": len(rest), "n_requests": 3 * len(rest),
+         "estimate_usd": total, "prompt_hash": L.prompt_hash(), "extends_batch": prior["batch_id"]})
+    from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
+    from anthropic.types.messages.batch_create_params import Request
+    reqs = []
+    for a in rest:
+        for c in "ABC":
+            r = L.build_request(c, a)
+            r["model"] = model_id
+            reqs.append(Request(custom_id=f"{c}__{a.iid}", params=MessageCreateParamsNonStreaming(**r)))
+    b = cl.messages.batches.create(requests=reqs)
+    json.dump({"batch_id": b.id, "submitted_at": time.time(), "model_id": model_id, "n_requests": len(reqs),
+               "subset": rest_ids, "prompt_hash": L.prompt_hash(), "estimate_total_usd": total,
+               "extends_batch": prior["batch_id"]}, open(EXT_STATE, "w"), indent=1)
+    print(f"submitted extension batch {b.id} with {len(reqs)} requests")
+    L.STATE, L.RESULTS = EXT_STATE, EXT_RESULTS
+    L.poll_and_save(cl)
+    log({"kind": EXT_KIND, "event": "completed"})
+    return rest_ids
+
+
+def llm_extend_resume():
+    """Resume polling a submitted extension batch (no new submission)."""
+    import run_llm_baseline as L
+    check_tag_and_flag(True, required=TAG_EXT)
+    if not os.path.exists(EXT_STATE) or os.path.exists(EXT_RESULTS):
+        raise RefusedError("refused: nothing to resume")
+    L.STATE, L.RESULTS = EXT_STATE, EXT_RESULTS
+    L.poll_and_save(L.client())
+    log({"kind": EXT_KIND, "event": "completed", "resumed": True})
+
+
+def llm_extend_merge():
+    """Full-holdout (prespecified 302 + extension) LLM table; the 302-activity llm_merge.json stays the primary result."""
+    import phase2c_analyse as PA
+    check_tag_and_flag(True, required=TAG_EXT)
+    verify_frozen()
+    prior, prior_rows = _prior_llm()
+    ext = json.load(open(EXT_STATE))
+    ext_rows = [json.loads(x) for x in open(EXT_RESULTS)]
+    ids = [r["custom_id"] for r in prior_rows + ext_rows]
+    if len(ids) != len(set(ids)):
+        raise RefusedError("refused: duplicate responses across the earlier run and the extension")
+    sc = {c: {} for c in "ABC"}
+    fails = {c: 0 for c in "ABC"}
+    for r in prior_rows + ext_rows:
+        p = r.get("parsed")
+        if r["result_type"] == "succeeded" and isinstance(p, dict) and isinstance(p.get("review_score"), (int, float)):
+            sc[r["condition"]][r["iid"]] = float(p["review_score"])
+        else:
+            fails[r["condition"]] += 1
+    z = np.load(os.path.join(HOLD_INT, "retro_scores.npz"), allow_pickle=True)
+    iid = list(z["iid"])
+    subset = list(prior["subset"]) + list(ext["subset"])
+    common = [i for i in subset if all(i in sc[c] for c in "ABC")]
+    ix = np.array([iid.index(i) for i in common])
+    scores = {k: z[k][ix] for k in z.files if k not in ("iid", "y", "persons", "task")}
+    for c in "ABC":
+        scores[f"LLM_{c}"] = np.array([sc[c][i] for i in common])
+    pairs = [f"LLM_{c} - {b}" for c in "ABC" for b in ("task_plus_duration", "task_prior")] + ["LLM_B - LLM_A", "LLM_C - LLM_B"]
+    out = PA.retro_table(scores, z["y"][ix], z["persons"][ix], pairs)
+    out.update({"label": "amendment 5 extension: prespecified 302 + remaining primary holdout; the 302-activity result stays primary",
+                "n_subset": len(subset), "n_prespecified": len(prior["subset"]), "n_extension": len(ext["subset"]),
+                "n_common_scored": len(common), "failures": fails,
+                "cost_usd": {"prespecified": prior.get("cost_usd"), "extension": ext.get("cost_usd")},
+                "batch_ids": [prior["batch_id"], ext["batch_id"]]})
+    json.dump(clean(out), open(os.path.join(HOLD_INT, "llm_merge_full460.json"), "w"), indent=1)
+    print("LLM extension merged on", len(common), "activities (llm_merge_full460.json); no metric printed")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", nargs="?", default="evaluate", choices=["evaluate", "llm", "llm-merge"])
+    ap.add_argument("command", nargs="?", default="evaluate", choices=["evaluate", "llm", "llm-merge", "llm-extend", "llm-extend-resume", "llm-extend-merge"])
     ap.add_argument("--authorize-holdout", action="store_true")
     ap.add_argument("--dry-run-dev", action="store_true")
     ap.add_argument("--acknowledge-repeat", action="store_true")
@@ -647,6 +791,11 @@ def main(argv=None):
             run(mode, args.acknowledge_repeat, not args.no_robustness)
         elif args.command == "llm":
             llm(mode, args.confirm, args.offline)
+        elif args.command.startswith("llm-extend"):
+            if mode != "holdout" or args.acknowledge_repeat:
+                raise RefusedError("refused: the extension runs only with --authorize-holdout and never with --acknowledge-repeat")
+            {"llm-extend": lambda: llm_extend(args.confirm, args.offline), "llm-extend-resume": llm_extend_resume,
+             "llm-extend-merge": llm_extend_merge}[args.command]()
         else:
             llm_merge(mode)
     except RefusedError as e:
