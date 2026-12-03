@@ -120,13 +120,12 @@ To integrate an approved item:
 ## Data privacy concerns
 
 - `review-sample.json` (16 timelines) and `replay-example.json` (1 timeline) are **linkable** to public CASAS records. Hashed IDs are removed, but that is not anonymisation.
-- The sample also carries model-generated priorities. **These files need owner privacy approval before any public deployment** (redistribution review, option B).
+- The sample also carries model-generated priorities. **The owner approved publishing both files on 2026-12-03** (redistribution review, option B). Keep the sample small; adding examples needs a new approval.
 - Nothing else served is per-person. The privacy scan in `test_site.py` blocks identifiers, diagnosis fields, paths, salts and keys.
-- `web/` now has local commits. If the repository is ever pushed, these two files go with it: decide before pushing.
 
 ## Decisions requiring owner approval
 
-1. **Privacy:** publish the curated review sample and the replay example (option B), or replace them with fewer or coarsened examples.
+1. ~~**Privacy:** publish the curated review sample and the replay example (option B)~~. Approved 2026-12-03.
 2. **Logo:** variant A or B (`review/logo-variants.html`). B is in use, provisionally.
 3. **AI-use wording** in Evidence Lab ("Claude wrote much of the analysis code, documentation and this website…; ChatGPT reviewed some protocol documents; the owner approved budgets and ran every paid API command"). Please confirm it is accurate.
 4. **Deployment:** not authorised; nothing is hosted.

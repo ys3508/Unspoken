@@ -8,7 +8,7 @@
   "review_next": 0.394,
   "routine": 0.209
  },
- "privacy": "Hashed IDs removed and durations rounded. Timelines remain linkable to the public CASAS records; owner privacy approval is required before public deployment (docs/redistribution-review.md, option B).",
+ "privacy": "Hashed IDs removed and durations rounded. Timelines remain linkable to the public CASAS records; the owner approved publishing this curated sample (docs/redistribution-review.md, option B).",
  "fields_excluded": [
   "id",
   "location",

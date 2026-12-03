@@ -58,8 +58,8 @@ web/
 |---|---|---|---|
 | `research-status.json` | Status of every research-dependent item; explanation state | Hand-maintained (website) | Yes |
 | `evidence.json` | Frozen held-out aggregates with 95% CIs; LLM comparison (302 primary, 460 extension); limitation statements | `data/interface/results.json`, `data/final/holdout/results_studyA.json` (aggregates), transcribed values from `docs/final-results.md` | Yes: aggregates only |
-| `review-sample.json` | 16 development Study A activities: task, duration (whole seconds), typical range, out-of-fold score, priority band, band development error rate, event count, full task timeline | `data/interface/studyA_activities.json`, fixed score-independent rule | **Needs owner privacy approval** before public deployment: timelines are linkable to public CASAS records |
-| `replay-example.json` | One development Study B recording up to the first prompt, model ticks and alert | `data/interface/studyB_activities.json` via `scripts/export_replay.py` | Same caveat as above (one recording) |
+| `review-sample.json` | 16 development Study A activities: task, duration (whole seconds), typical range, out-of-fold score, priority band, band development error rate, event count, full task timeline | `data/interface/studyA_activities.json`, fixed score-independent rule | **Approved by the owner** (option B, 2026-12-03). Timelines remain linkable to public CASAS records |
+| `replay-example.json` | One development Study B recording up to the first prompt, model ticks and alert | `data/interface/studyB_activities.json` via `scripts/export_replay.py` | Approved under the same option (one recording) |
 | `sensor-layout.json` | Hand-read floor-plan positions of documented sensors | Published floor plan | Yes |
 
 **Never served:**

@@ -19,7 +19,7 @@ Curated sample rule (fixed, never looks at a score, band or outcome):
 
 Removed from every published record: the hashed ID. Durations are rounded to whole seconds.
 The sample still contains full task timelines, which can be linked to the public CASAS source records
-(docs/redistribution-review.md). It needs the owner's privacy approval before any public deployment.
+(docs/redistribution-review.md). The owner approved this curated sample (option B) on 2026-12-03.
 
 Run from the repository root:  .venv/bin/python web/scripts/export_site_data.py
 """
@@ -155,7 +155,7 @@ def review_sample(dev):
         "band_meaning": "Priority band from the score's rank within all 1,093 development activities: top 10% / next 20% / rest.",
         "band_rates_development": {k: round(v["development_error_rate"], 3) for k, v in dev["band_rates"].items()},
         "privacy": "Hashed IDs removed and durations rounded. Timelines remain linkable to the public CASAS records; "
-                   "owner privacy approval is required before public deployment (docs/redistribution-review.md, option B).",
+                   "the owner approved publishing this curated sample (docs/redistribution-review.md, option B).",
         "fields_excluded": ["id", "location", "error annotation (not in the export)", "diagnosis (never exported)"],
         "activities": out,
     }

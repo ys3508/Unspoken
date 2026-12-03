@@ -15,7 +15,7 @@
   "llm_extension_460": {"status": "frozen_approved", "owner": "research", "note": "Logged extension (amendment 5), not independent validation."},
   "review_bands_holdout": {"status": "frozen_approved", "owner": "research", "note": "docs/final-results.md §1.7."},
   "attention_yield_comparison": {"status": "evaluation_pending", "owner": "research", "note": "Per-ten yield comparison waits for the research team to confirm denominators, sampling assumptions and uncertainty (§1.6 and §1.7 differ by one activity in the top tenth)."},
-  "review_sample_public": {"status": "evaluation_pending", "owner": "owner", "note": "Curated development sample with timelines. Needs owner privacy approval before public deployment (redistribution review option B)."},
+  "review_sample_public": {"status": "approved_for_integration", "owner": "owner", "note": "Curated development sample with timelines and the single replay example. Owner approved redistribution review option B on 2026-12-03. Deployment itself is still not authorised."},
   "explanation_e0": {"status": "implemented_not_evaluated", "owner": "TRACE (Devin)", "note": "Deterministic E0 exists in the TRACE checkpoint; not evaluated, not selected."},
   "explanation_trace_e3": {"status": "implemented_not_evaluated", "owner": "TRACE (Devin)", "note": "Partial implementation; verifier not frozen or scored; no evaluation."},
   "external_validation": {"status": "unavailable", "owner": "research"},

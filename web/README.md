@@ -51,14 +51,15 @@ node --test web/tests/*.test.mjs
 
 `public/data/research-status.json` decides what may be presented. Statuses: frozen and approved; implemented but not evaluated; evaluation pending; approved for integration; not supported; unavailable. Change a status there, not in page code. Currently:
 - **Frozen and approved:** held-out results, the LLM comparison (302 primary, 460 extension) and the review bands.
-- **Evaluation pending:** the attention per-ten yield comparison, which waits for confirmed denominators, so the page shows no per-ten numbers or ratio. Also pending: public use of the review sample (owner privacy approval) and scientific audit corrections.
+- **Evaluation pending:** the attention per-ten yield comparison, which waits for confirmed denominators, so the page shows no per-ten numbers or ratio. Also pending: scientific audit corrections.
+- **Approved for integration:** public use of the curated review sample and the replay example (owner approved option B on 2026-12-03).
 - **Implemented but not evaluated:** E0 and TRACE explanations. Care Review shows state 1, existing evidence.
 - **Unavailable or not supported:** external validation, human decision experiment, caregiver interviews, usability observations, clinical effectiveness.
 
 ## Privacy
 
 - The site holds holdout **aggregates** only, plus development records: **one** Study B recording (`replay-example.json`) and a **curated sample of 16** Study A activities (`review-sample.json`, chosen by a fixed rule that never looks at a score, band or outcome). It holds no holdout record, no participant or session identifier, no hashed activity ID and no diagnosis.
-- **The review sample needs the owner's privacy approval before any public deployment.** Its timelines can be linked to the public CASAS records, and it carries model-generated priorities. This follows option B of `docs/redistribution-review.md`, which the owner has not yet formally chosen.
+- **The owner approved publishing the curated review sample and the replay example on 2026-12-03** (option B of `docs/redistribution-review.md`). Their timelines can still be linked to the public CASAS records, and they carry model-generated priorities; keep the sample small and keep the limitation statements on every view. Deployment itself has not been authorised.
 - The complete participant-level interface exports (`data/interface/*_activities.json`) are **not** copied into `web/` and must not be published.
 - **Removing or hashing identifiers is not anonymisation.** The source data is public, and every exported timeline is unique on its first 10 events. Anyone can match the replay recording to its CASAS source record, and from there to that participant's published diagnosis code. See `docs/redistribution-review.md`.
 - The pages never state or imply anything about a participant's health.
