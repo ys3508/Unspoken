@@ -1,0 +1,88 @@
+person_id,split,tier,source,exposure
+CA016,holdout,Q0_blank_row,activityscores.txt row (pre-split),"row shown, all values blank ('?')"
+CA036,holdout,Q0_blank_row,activityscores.txt row (pre-split),"row shown, all values blank ('?')"
+CA055,holdout,Q1_quarantined,activityscores.txt row (pre-split),non-blank score values
+CA057,holdout,Q1_quarantined,activityscores.txt row (pre-split),non-blank score values
+CA068,holdout,Q0_blank_row,activityscores.txt row (pre-split),"row shown, all values blank ('?')"
+CA102,holdout,Q0_blank_row,activityscores.txt row (pre-split),"row shown, all values blank ('?')"
+CA116,holdout,Q1_quarantined,activityscores.txt row (pre-split),non-blank score values
+CA125,holdout,Q0_blank_row,activityscores.txt row (pre-split),"row shown, all values blank ('?')"
+CA135,holdout,Q0_blank_row,activityscores.txt row (pre-split),"row shown, all values blank ('?')"
+CA168,holdout,Q0_blank_row,activityscores.txt row (pre-split),"row shown, all values blank ('?')"
+CA183,holdout,Q0_blank_row,activityscores.txt row (pre-split),"row shown, all values blank ('?')"
+CA198,holdout,Q0_blank_row,activityscores.txt row (pre-split),"row shown, all values blank ('?')"
+CA216,holdout,Q1_quarantined,cook/trainData.csv (pre-split),2 normal-class feature rows of CE P050 (cook)
+CA282,holdout,Q2_listing_only,"directory listing (pre-split), CE P007",dvd:TestData filename; dvd:abnormal/ filename
+CA143,holdout,Q2_listing_only,"directory listing (pre-split), CE P009",card:TestData filename; cook:TestData filename
+CA332,holdout,Q2_listing_only,"directory listing (pre-split), CE P021",sweep:TestData filename
+CA053,holdout,Q2_listing_only,"directory listing (pre-split), CE P022",cook:TestData filename; outfit:TestData filename; plants:TestData filename; plants:abnormal/ filename; sweep:TestData filename
+CA336,holdout,Q2_listing_only,"directory listing (pre-split), CE P026",cook:TestData filename; dvd:TestData filename; outfit:TestData filename; sweep:TestData filename
+CA022,holdout,Q2_listing_only,"directory listing (pre-split), CE P031",cook:TestData filename
+CA128,holdout,Q2_listing_only,"directory listing (pre-split), CE P035",card:TestData filename; cook:TestData filename; dvd:TestData filename
+CA256,holdout,Q2_listing_only,"directory listing (pre-split), CE P040",card:TestData filename; meds:TestData filename
+CA352,holdout,Q2_listing_only,"directory listing (pre-split), CE P041",dvd:TestData filename; outfit:TestData filename
+CA216,holdout,Q2_listing_only,"directory listing (pre-split), CE P050",dvd:TestData filename; outfit:TestData filename
+CA221,holdout,Q2_listing_only,"directory listing (pre-split), CE P055",cook:TestData filename; outfit:TestData filename
+CA269,holdout,Q2_listing_only,"directory listing (pre-split), CE P057",card:TestData filename; outfit:TestData filename
+CA161,holdout,Q2_listing_only,"directory listing (pre-split), CE P067",dvd:TestData filename; outfit:TestData filename
+CA010,holdout,Q2_listing_only,"directory listing (pre-split), CE P069",card:TestData filename
+CA107,holdout,Q2_listing_only,"directory listing (pre-split), CE P071",card:TestData filename; dvd:TestData filename; outfit:TestData filename
+CA089,holdout,Q2_listing_only,"directory listing (pre-split), CE P072",outfit:TestData filename
+CA099,holdout,Q2_listing_only,"directory listing (pre-split), CE P073",card:TestData filename; cook:TestData filename
+CA382,holdout,Q2_listing_only,"directory listing (pre-split), CE P077",card:TestData filename; cook:TestData filename; dvd:TestData filename; outfit:TestData filename
+CA328,holdout,Q2_listing_only,"directory listing (pre-split), CE P095",cook:TestData filename; dvd:TestData filename
+CA341,holdout,Q2_listing_only,"directory listing (pre-split), CE P098",dvd:TestData filename; outfit:TestData filename
+CA346,holdout,Q2_listing_only,"directory listing (pre-split), CE P102",dvd:TestData filename; outfit:TestData filename
+CA174,holdout,Q2_listing_only,"directory listing (pre-split), CE P103",dvd:TestData filename; outfit:TestData filename
+CA250,holdout,Q2_listing_only,"directory listing (pre-split), CE P106",cook:TestData filename
+CA381,holdout,Q2_listing_only,"directory listing (pre-split), CE P112",card:TestData filename; cook:TestData filename; dvd:TestData filename; outfit:TestData filename
+CA196,holdout,Q2_listing_only,"directory listing (pre-split), CE P115",outfit:TestData filename
+CA201,holdout,Q2_listing_only,"directory listing (pre-split), CE P119",cook:TestData filename; dvd:TestData filename
+CA270,holdout,Q2_listing_only,"directory listing (pre-split), CE P124",cook:TestData filename
+CA017,holdout,Q2_listing_only,"directory listing (pre-split), CE P126",card:TestData filename
+CA319,holdout,Q2_listing_only,"directory listing (pre-split), CE P128",outfit:TestData filename
+CA229,holdout,Q2_listing_only,"directory listing (pre-split), CE P129",dvd:TestData filename; sweep:TestData filename
+CA015,holdout,Q2_listing_only,"directory listing (pre-split), CE P132",outfit:TestData filename
+CA080,holdout,Q2_listing_only,"directory listing (pre-split), CE P136",card:TestData filename; cook:TestData filename; meds:TestData filename; outfit:TestData filename
+CA130,holdout,Q2_listing_only,"directory listing (pre-split), CE P142",card:TestData filename; cook:TestData filename; dvd:TestData filename; outfit:TestData filename
+CA160,holdout,Q2_listing_only,"directory listing (pre-split), CE P148",cook:TestData filename; outfit:TestData filename
+CA181,holdout,Q2_listing_only,"directory listing (pre-split), CE P152",card:TestData filename; cook:TestData filename; dvd:TestData filename; plants:TestData filename
+CA193,holdout,Q2_listing_only,"directory listing (pre-split), CE P158",outfit:TestData filename
+CA313,holdout,Q2_listing_only,"directory listing (pre-split), CE P159",plants:TestData filename
+CA276,holdout,Q2_listing_only,"directory listing (pre-split), CE P165",card:TestData filename; outfit:TestData filename; plants:TestData filename
+CA212,holdout,Q2_listing_only,"directory listing (pre-split), CE P167",card:TestData filename; outfit:TestData filename; plants:TestData filename
+CA307,holdout,Q2_listing_only,"directory listing (pre-split), CE P168",card:TestData filename; cook:TestData filename; dvd:TestData filename
+CA013,holdout,Q2_listing_only,"directory listing (pre-split), CE P170",cook:TestData filename; dvd:TestData filename; outfit:TestData filename; sweep:TestData filename
+CA055,holdout,Q2_listing_only,"directory listing (pre-split), CE P171",card:TestData filename; outfit:TestData filename
+CA324,holdout,Q2_listing_only,"directory listing (pre-split), CE P177",card:TestData filename; cook:TestData filename; dvd:TestData filename; outfit:TestData filename
+CA236,holdout,Q2_listing_only,"directory listing (pre-split), CE P181",cook:TestData filename; dvd:TestData filename; outfit:TestData filename
+CA072,holdout,Q2_listing_only,"directory listing (pre-split), CE P182",cook:TestData filename; dvd:TestData filename; outfit:TestData filename
+CA254,holdout,Q2_listing_only,"directory listing (pre-split), CE P183",card:TestData filename; cook:TestData filename
+CA035,holdout,Q2_listing_only,"directory listing (pre-split), CE P187",dvd:TestData filename; outfit:TestData filename; plants:TestData filename
+CA356,holdout,Q2_listing_only,"directory listing (pre-split), CE P188",card:TestData filename; dvd:TestData filename; outfit:TestData filename; plants:TestData filename
+CA182,holdout,Q2_listing_only,"directory listing (pre-split), CE P198",outfit:TestData filename
+CA288,holdout,Q2_listing_only,"directory listing (pre-split), CE P209",cook:TestData filename
+CA298,holdout,Q2_listing_only,"directory listing (pre-split), CE P222",outfit:TestData filename; plants:TestData filename
+CA007,holdout,Q2_listing_only,"directory listing (pre-split), CE P223",outfit:TestData filename
+CA234,holdout,Q2_listing_only,"directory listing (pre-split), CE P225",card:TestData filename; outfit:TestData filename
+CA334,holdout,Q2_listing_only,"directory listing (pre-split), CE P229",outfit:TestData filename
+CA386,holdout,Q2_listing_only,"directory listing (pre-split), CE P236",card:TestData filename; outfit:TestData filename
+CA142,holdout,Q2_listing_only,"directory listing (pre-split), CE P243",card:TestData filename
+CA384,holdout,Q2_listing_only,"directory listing (pre-split), CE P247",card:TestData filename; outfit:TestData filename; plants:TestData filename
+CA235,holdout,Q2_listing_only,"directory listing (pre-split), CE P264",outfit:TestData filename
+CA070,holdout,Q2_listing_only,"directory listing (pre-split), CE P265",outfit:TestData filename
+CA071,holdout,Q2_listing_only,"directory listing (pre-split), CE P277",card:TestData filename; dvd:TestData filename
+CA189,holdout,Q2_listing_only,"directory listing (pre-split), CE P279",card:TestData filename
+CA008,holdout,Q2_listing_only,"directory listing (pre-split), CE P281",outfit:TestData filename
+CA375,holdout,Q2_listing_only,"directory listing (pre-split), CE P283",card:TestData filename
+CA025,holdout,Q2_listing_only,"directory listing (pre-split), CE P284",outfit:TestData filename
+CA283,holdout,Q2_listing_only,"directory listing (pre-split), CE P289",dvd:TestData filename; outfit:TestData filename
+CA355,holdout,Q2_listing_only,"directory listing (pre-split), CE P293",card:TestData filename; dvd:TestData filename; outfit:TestData filename
+CA063,holdout,Q2_listing_only,"directory listing (pre-split), CE P294",card:TestData filename; outfit:TestData filename
+CA383,holdout,Q2_listing_only,"directory listing (pre-split), CE P307",cook:TestData filename
+CA391,holdout,Q2_listing_only,"directory listing (pre-split), CE P322",cook:TestData filename; sweep:TestData filename
+CA205,holdout,Q2_listing_only,"directory listing (pre-split), CE P327",cook:TestData filename
+CA358,holdout,Q2_listing_only,"directory listing (pre-split), CE P335",cook:TestData filename
+CA348,holdout,Q2_listing_only,"directory listing (pre-split), CE P340",sweep:TestData filename
+CA095,holdout,Q2_listing_only,"directory listing (pre-split), CE P342",cook:TestData filename
+CA039,holdout,Q2_listing_only,"directory listing (pre-split), CE P381",card:TestData filename; outfit:TestData filename

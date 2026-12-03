@@ -1,0 +1,815 @@
+{
+ "duplicates": {
+  "CA366": {
+   "ce_ids": [
+    "P011",
+    "P369"
+   ],
+   "identical_error_codes": false
+  },
+  "CA335": {
+   "ce_ids": [
+    "P065",
+    "P251"
+   ],
+   "identical_error_codes": false
+  }
+ },
+ "error_outside_tasks": 4,
+ "Q1": {
+  "persons": {
+   "dev": 227,
+   "holdout": 97,
+   "quarantine": 2
+  },
+  "sessions": {
+   "dev": 227,
+   "holdout": 97,
+   "quarantine": 2
+  },
+  "instances": {
+   "dev": 1816,
+   "holdout": 776,
+   "quarantine": 16
+  },
+  "instances_with_bounds": {
+   "dev": 1773,
+   "holdout": 751,
+   "quarantine": 14
+  },
+  "error_positive": {
+   "dev": 390,
+   "holdout": 171,
+   "quarantine": 3
+  },
+  "eligible_error_positive": {
+   "dev": 390,
+   "holdout": 171,
+   "quarantine": 3
+  },
+  "eligible_error_free": {
+   "dev": 770,
+   "holdout": 328,
+   "quarantine": 9
+  },
+  "error_instances_code_session": {
+   "dev": 570,
+   "holdout": 247,
+   "quarantine": 3
+  },
+  "by_split_and_diagnosis": {
+   "dev | MCI": {
+    "persons": 37,
+    "instances": 296,
+    "eligible_pos": 78,
+    "eligible_neg": 121
+   },
+   "dev | dementia": {
+    "persons": 12,
+    "instances": 96,
+    "eligible_pos": 53,
+    "eligible_neg": 11
+   },
+   "dev | diagnosis not available": {
+    "persons": 1,
+    "instances": 8,
+    "eligible_pos": 0,
+    "eligible_neg": 5
+   },
+   "dev | middle age 45-59": {
+    "persons": 20,
+    "instances": 160,
+    "eligible_pos": 22,
+    "eligible_neg": 117
+   },
+   "dev | old-old 75+": {
+    "persons": 28,
+    "instances": 224,
+    "eligible_pos": 63,
+    "eligible_neg": 102
+   },
+   "dev | other medical": {
+    "persons": 12,
+    "instances": 96,
+    "eligible_pos": 19,
+    "eligible_neg": 56
+   },
+   "dev | watch/at risk": {
+    "persons": 18,
+    "instances": 144,
+    "eligible_pos": 29,
+    "eligible_neg": 80
+   },
+   "dev | young-old 60-74": {
+    "persons": 56,
+    "instances": 448,
+    "eligible_pos": 84,
+    "eligible_neg": 278
+   },
+   "dev | younger adult": {
+    "persons": 35,
+    "instances": 280,
+    "eligible_pos": 40,
+    "eligible_neg": 0
+   },
+   "dev | younger adult, ESL": {
+    "persons": 8,
+    "instances": 64,
+    "eligible_pos": 2,
+    "eligible_neg": 0
+   },
+   "holdout | MCI": {
+    "persons": 17,
+    "instances": 136,
+    "eligible_pos": 36,
+    "eligible_neg": 60
+   },
+   "holdout | dementia": {
+    "persons": 4,
+    "instances": 32,
+    "eligible_pos": 4,
+    "eligible_neg": 0
+   },
+   "holdout | middle age 45-59": {
+    "persons": 10,
+    "instances": 80,
+    "eligible_pos": 13,
+    "eligible_neg": 52
+   },
+   "holdout | old-old 75+": {
+    "persons": 11,
+    "instances": 88,
+    "eligible_pos": 24,
+    "eligible_neg": 49
+   },
+   "holdout | other medical": {
+    "persons": 4,
+    "instances": 32,
+    "eligible_pos": 0,
+    "eligible_neg": 15
+   },
+   "holdout | watch/at risk": {
+    "persons": 9,
+    "instances": 72,
+    "eligible_pos": 20,
+    "eligible_neg": 40
+   },
+   "holdout | young-old 60-74": {
+    "persons": 23,
+    "instances": 184,
+    "eligible_pos": 42,
+    "eligible_neg": 112
+   },
+   "holdout | younger adult": {
+    "persons": 17,
+    "instances": 136,
+    "eligible_pos": 26,
+    "eligible_neg": 0
+   },
+   "holdout | younger adult, ESL": {
+    "persons": 2,
+    "instances": 16,
+    "eligible_pos": 6,
+    "eligible_neg": 0
+   },
+   "quarantine | other medical": {
+    "persons": 1,
+    "instances": 8,
+    "eligible_pos": 1,
+    "eligible_neg": 3
+   },
+   "quarantine | young-old 60-74": {
+    "persons": 1,
+    "instances": 8,
+    "eligible_pos": 2,
+    "eligible_neg": 6
+   }
+  },
+  "CA": {
+   "ids_in_diagnosis": 400,
+   "nonempty_sessions": 400,
+   "with_dot_scores": 210,
+   "with_dot_scores_and_nonempty": 210,
+   "with_all_task1_8_scores": 335
+  },
+  "by_task": {
+   "1": {
+    "instances": 326,
+    "with_bounds": 322,
+    "error_positive": 78,
+    "eligible_error_free": 142,
+    "no_code_but_not_in_normal_folder": 102,
+    "code_but_in_normal_folder": 1,
+    "folder_counts": {
+     "abnormal": 32,
+     "normal": 143,
+     "neither": 151
+    },
+    "positives_by_group": {
+     "dev": 57,
+     "holdout": 21
+    },
+    "negatives_by_group": {
+     "dev": 99,
+     "holdout": 42,
+     "quarantine": 1
+    }
+   },
+   "2": {
+    "instances": 326,
+    "with_bounds": 319,
+    "error_positive": 55,
+    "eligible_error_free": 155,
+    "no_code_but_not_in_normal_folder": 109,
+    "code_but_in_normal_folder": 4,
+    "folder_counts": {
+     "abnormal": 12,
+     "normal": 160,
+     "neither": 154
+    },
+    "positives_by_group": {
+     "dev": 44,
+     "holdout": 11
+    },
+    "negatives_by_group": {
+     "dev": 100,
+     "holdout": 53,
+     "quarantine": 2
+    }
+   },
+   "3": {
+    "instances": 326,
+    "with_bounds": 321,
+    "error_positive": 58,
+    "eligible_error_free": 154,
+    "no_code_but_not_in_normal_folder": 109,
+    "code_but_in_normal_folder": 2,
+    "folder_counts": {
+     "neither": 166,
+     "normal": 158,
+     "abnormal": 2
+    },
+    "positives_by_group": {
+     "dev": 40,
+     "holdout": 18
+    },
+    "negatives_by_group": {
+     "dev": 105,
+     "holdout": 48,
+     "quarantine": 1
+    }
+   },
+   "4": {
+    "instances": 326,
+    "with_bounds": 316,
+    "error_positive": 84,
+    "eligible_error_free": 121,
+    "no_code_but_not_in_normal_folder": 111,
+    "code_but_in_normal_folder": 1,
+    "folder_counts": {
+     "neither": 159,
+     "normal": 124,
+     "abnormal": 43
+    },
+    "positives_by_group": {
+     "dev": 55,
+     "holdout": 28,
+     "quarantine": 1
+    },
+    "negatives_by_group": {
+     "dev": 90,
+     "holdout": 31
+    }
+   },
+   "5": {
+    "instances": 326,
+    "with_bounds": 325,
+    "error_positive": 13,
+    "eligible_error_free": 235,
+    "no_code_but_not_in_normal_folder": 77,
+    "code_but_in_normal_folder": 1,
+    "folder_counts": {
+     "abnormal": 6,
+     "normal": 236,
+     "neither": 84
+    },
+    "positives_by_group": {
+     "dev": 9,
+     "holdout": 4
+    },
+    "negatives_by_group": {
+     "dev": 164,
+     "holdout": 69,
+     "quarantine": 2
+    }
+   },
+   "6": {
+    "instances": 326,
+    "with_bounds": 293,
+    "error_positive": 48,
+    "eligible_error_free": 142,
+    "no_code_but_not_in_normal_folder": 103,
+    "code_but_in_normal_folder": 0,
+    "folder_counts": {
+     "neither": 173,
+     "normal": 153
+    },
+    "positives_by_group": {
+     "dev": 30,
+     "holdout": 18
+    },
+    "negatives_by_group": {
+     "dev": 99,
+     "holdout": 41,
+     "quarantine": 2
+    }
+   },
+   "7": {
+    "instances": 326,
+    "with_bounds": 317,
+    "error_positive": 121,
+    "eligible_error_free": 47,
+    "no_code_but_not_in_normal_folder": 149,
+    "code_but_in_normal_folder": 1,
+    "folder_counts": {
+     "abnormal": 87,
+     "normal": 48,
+     "neither": 191
+    },
+    "positives_by_group": {
+     "dev": 80,
+     "holdout": 41
+    },
+    "negatives_by_group": {
+     "dev": 36,
+     "holdout": 10,
+     "quarantine": 1
+    }
+   },
+   "8": {
+    "instances": 326,
+    "with_bounds": 325,
+    "error_positive": 107,
+    "eligible_error_free": 111,
+    "no_code_but_not_in_normal_folder": 107,
+    "code_but_in_normal_folder": 1,
+    "folder_counts": {
+     "neither": 208,
+     "normal": 112,
+     "abnormal": 6
+    },
+    "positives_by_group": {
+     "dev": 75,
+     "holdout": 30,
+     "quarantine": 2
+    },
+    "negatives_by_group": {
+     "dev": 77,
+     "holdout": 34
+    }
+   }
+  }
+ },
+ "Step2": {
+  "quarantined_persons_Q1": [
+   "CA055",
+   "CA057",
+   "CA116",
+   "CA216"
+  ],
+  "blank_row_only_holdout_persons": [
+   "CA016",
+   "CA036",
+   "CA068",
+   "CA102",
+   "CA125",
+   "CA135",
+   "CA168",
+   "CA183",
+   "CA198"
+  ],
+  "listing_only_holdout_persons_count": 74,
+  "holdout_eligible_error_positive_instances_all": 174,
+  "after_excluding_Q1": 171,
+  "after_excluding_Q1_and_blank_rows": 171,
+  "after_excluding_Q1_and_listing_persons": 15,
+  "holdout_eligible_error_free_after_Q1": 328,
+  "holdout_persons_after_Q1": 97
+ },
+ "Q3": {
+  "distinct_task_code_pairs": 200,
+  "codes_used_in_>1_session": 93,
+  "max_sessions_per_code": 65,
+  "same_code_number_in_different_tasks": [
+   90,
+   92,
+   124,
+   159,
+   238,
+   239
+  ],
+  "code_session_pairs_marked_on_>1_event": 39,
+  "of_which_on_adjacent_events": 7,
+  "median_event_gap_between_repeats": 16,
+  "instances_code_per_session_total": 820,
+  "mode_counts_instances": {
+   "time": 567,
+   "sensor": 253
+  },
+  "code_ranges_by_task": {
+   "1": [
+    1,
+    48
+   ],
+   "2": [
+    50,
+    124
+   ],
+   "3": [
+    68,
+    124
+   ],
+   "4": [
+    106,
+    146
+   ],
+   "5": [
+    147,
+    239
+   ],
+   "6": [
+    168,
+    239
+   ],
+   "7": [
+    118,
+    251
+   ],
+   "8": [
+    259,
+    283
+   ]
+  }
+ },
+ "Q4": {
+  "sweep": {
+   "ErrorTypes_rows": 44,
+   "raw_code_session_instances": 139,
+   "raw_marked_events": 140,
+   "raw_error_positive_activity_instances": 78,
+   "abnormal_folder_files": 32,
+   "TestData_rows_labelled_?": 34
+  },
+  "meds": {
+   "ErrorTypes_rows": 13,
+   "raw_code_session_instances": 65,
+   "raw_marked_events": 66,
+   "raw_error_positive_activity_instances": 55,
+   "abnormal_folder_files": 12,
+   "TestData_rows_labelled_?": 13
+  },
+  "card": {
+   "ErrorTypes_rows": 2,
+   "raw_code_session_instances": 92,
+   "raw_marked_events": 92,
+   "raw_error_positive_activity_instances": 58,
+   "abnormal_folder_files": 2,
+   "TestData_rows_labelled_?": 2
+  },
+  "dvd": {
+   "ErrorTypes_rows": 7,
+   "raw_code_session_instances": 146,
+   "raw_marked_events": 183,
+   "raw_error_positive_activity_instances": 84,
+   "abnormal_folder_files": 43,
+   "TestData_rows_labelled_?": 88
+  },
+  "plants": {
+   "ErrorTypes_rows": 9,
+   "raw_code_session_instances": 19,
+   "raw_marked_events": 21,
+   "raw_error_positive_activity_instances": 13,
+   "abnormal_folder_files": 6,
+   "TestData_rows_labelled_?": 9
+  },
+  "phone": {
+   "ErrorTypes_rows": 0,
+   "raw_code_session_instances": 50,
+   "raw_marked_events": 50,
+   "raw_error_positive_activity_instances": 48,
+   "abnormal_folder_files": 0,
+   "TestData_rows_labelled_?": 0
+  },
+  "cook": {
+   "ErrorTypes_rows": 129,
+   "raw_code_session_instances": 184,
+   "raw_marked_events": 202,
+   "raw_error_positive_activity_instances": 121,
+   "abnormal_folder_files": 88,
+   "TestData_rows_labelled_?": 129
+  },
+  "outfit": {
+   "ErrorTypes_rows": 8,
+   "raw_code_session_instances": 125,
+   "raw_marked_events": 127,
+   "raw_error_positive_activity_instances": 107,
+   "abnormal_folder_files": 6,
+   "TestData_rows_labelled_?": 8
+  }
+ },
+ "Q5": {
+  "has_step_label_on_onset_event": 271,
+  "onset_sensor_ambient": 531,
+  "total": 570
+ },
+ "Q6": {
+  "dev_error_instances": 570,
+  "share_with_discrete_ambient_event_within_10s_of_onset": 0.977,
+  "ci95_participant_bootstrap": [
+   0.963,
+   0.99
+  ],
+  "time_mode_instances": 371,
+  "time_mode_seconds_since_previous_discrete_ambient_event": {
+   "median": 2.5,
+   "p90": 24.1
+  }
+ },
+ "Q7": {
+  "events": 1678,
+  "sessions_with_prompts": 222,
+  "per_session": {
+   "mean": 7.56,
+   "median": 4.5,
+   "p90": 16,
+   "max": 33
+  },
+  "by_enclosing_task": {
+   "6": 1,
+   "9": 210,
+   "10": 10,
+   "11": 120,
+   "12": 87,
+   "13": 17,
+   "14": 77,
+   "15": 23,
+   "16": 31,
+   "None": 1102
+  },
+  "message_kinds": {
+   "AudioCues": 1276,
+   "MPEGII": 328,
+   "<do>idle</do>": 74
+  },
+  "distinct_media_files": 105,
+  "top_files": [
+   [
+    "AudioCues/L1111.wav",
+    125
+   ],
+   [
+    "AudioCues/L1121.wav",
+    92
+   ],
+   [
+    "AudioCues/K2121.wav",
+    68
+   ],
+   [
+    "MPEGII/L1.avi",
+    67
+   ],
+   [
+    "AudioCues/K2221.wav",
+    65
+   ],
+   [
+    "AudioCues/K2321.wav",
+    65
+   ],
+   [
+    "AudioCues/K2421.wav",
+    61
+   ],
+   [
+    "AudioCues/K2422.wav",
+    59
+   ],
+   [
+    "AudioCues/K2621.wav",
+    53
+   ],
+   [
+    "MPEGII/L2.avi",
+    52
+   ],
+   [
+    "MPEGII/L3.avi",
+    51
+   ],
+   [
+    "AudioCues/K1221.wav",
+    51
+   ],
+   [
+    "AudioCues/K2622.wav",
+    50
+   ],
+   [
+    "AudioCues/L1321.wav",
+    47
+   ],
+   [
+    "AudioCues/L1521.wav",
+    47
+   ],
+   [
+    "AudioCues/L1421.wav",
+    46
+   ],
+   [
+    "AudioCues/K2521.wav",
+    46
+   ],
+   [
+    "MPEGII/L1131.mpg",
+    39
+   ],
+   [
+    "MPEGII/K1231.mpg",
+    23
+   ],
+   [
+    "AudioCues/K6411.wav",
+    23
+   ],
+   [
+    "AudioCues/K3811.wav",
+    23
+   ],
+   [
+    "AudioCues/L4321.wav",
+    22
+   ],
+   [
+    "AudioCues/L1621.wav",
+    21
+   ],
+   [
+    "MPEGII/L1331.mpg",
+    21
+   ],
+   [
+    "MPEGII/L1431.mpg",
+    21
+   ]
+  ],
+  "episodes_gap60s": 504,
+  "episodes_by_task": {
+   "6": 1,
+   "9": 129,
+   "10": 8,
+   "11": 61,
+   "12": 55,
+   "13": 16,
+   "14": 50,
+   "15": 13,
+   "16": 18,
+   "None": 153
+  },
+  "events_per_episode": {
+   "1": 257,
+   "3": 47,
+   "12": 9,
+   "2": 84,
+   "14": 15,
+   "13": 21,
+   "5": 33,
+   "8": 3,
+   "4": 10,
+   "15": 3,
+   "7": 4,
+   "11": 6,
+   "6": 3,
+   "16": 2,
+   "10": 4,
+   "17": 1,
+   "18": 1,
+   "28": 1
+  },
+  "prompt_events_within_30s_after_E002_START": 110,
+  "file_prefix_by_task": {
+   "6": {
+    "K81": 1
+   },
+   "9": {
+    "L11": 159,
+    "K12": 12,
+    "L15": 10,
+    "L14": 3,
+    "K22": 3,
+    "K26": 3,
+    "K10": 3,
+    "L13": 2
+   },
+   "10": {
+    "K23": 6,
+    "K26": 2,
+    "K21": 2
+   },
+   "11": {
+    "K33": 27,
+    "K38": 25,
+    "K37": 22,
+    "K34": 15,
+    "K35": 11,
+    "K32": 7,
+    "K31": 6,
+    "L37": 3
+   },
+   "12": {
+    "L43": 40,
+    "L42": 21,
+    "L41": 11,
+    "L44": 4,
+    "L1": 2,
+    "L2": 2,
+    "L3": 2,
+    "L46": 1
+   },
+   "13": {
+    "L52": 10,
+    "L51": 7
+   },
+   "14": {
+    "K64": 31,
+    "K63": 16,
+    "K65": 7,
+    "K68": 6,
+    "K62": 6,
+    "K67": 4,
+    "K66": 2,
+    "K61": 2
+   },
+   "15": {
+    "L71": 12,
+    "L72": 2,
+    "L1": 2,
+    "L2": 2,
+    "L3": 2,
+    "L82": 1
+   },
+   "16": {
+    "K81": 15,
+    "L82": 14,
+    "L81": 1,
+    "L83": 1
+   },
+   "None": {
+    "K24": 121,
+    "K26": 106,
+    "L11": 97,
+    "K12": 72,
+    "K21": 67,
+    "L13": 66,
+    "L14": 65,
+    "K23": 65
+   }
+  }
+ },
+ "Q8": {
+  "dev_error_instances": 390,
+  "followed_by_prompt_in_instance": 0,
+  "after_a_prompt_in_instance": 0,
+  "instances_containing_any_prompt": 0,
+  "dev_instances_tasks1_8": 1773,
+  "secs_onset_to_next_prompt": null
+ },
+ "Q9": {
+  "instances_with_bounds": 2538,
+  "ambient_events_per_instance": {
+   "median": 65.0,
+   "p95": 215,
+   "max": 760
+  },
+  "duration_s": {
+   "median": 202.0,
+   "p95": 592.6
+  },
+  "rendering_chars_full_instance": {
+   "median": 1061.0,
+   "p95": 3618
+  },
+  "approx_tokens_full_instance_chars_div_3": {
+   "median": 354,
+   "p95": 1206
+  },
+  "calls_at_10s_schedule_all_bounded_instances": 64133,
+  "approx_prefix_input_tokens_all_calls": 20621941,
+  "by_group_calls": {
+   "dev": 44651,
+   "holdout": 19143,
+   "quarantine": 339
+  }
+ }
+}
