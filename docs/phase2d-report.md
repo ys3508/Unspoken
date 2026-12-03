@@ -246,3 +246,69 @@ Small model (logistic regression, leave-one-participant-out, flag at p ≥ 0.5),
 - The appliance sensors appear to report on *change* rather than continuously. A device left on can therefore fall silent before the run ends, so "last reading near the end" is a poor proxy for "still on". This is our interpretation, not verified.
 - Error runs in Cook do contain many more burner readings (957 in 20 runs vs 573 in 24). That observation comes *after* the outcome was seen. It is not a tested rule, and it would need prespecification on new data.
 - The medicine-container error is detected well (AUROC 0.98) through item and timing features, even though no appliance sensor covers it.
+
+## Synthesis
+
+**Does more detailed activity information improve detection, and which information matters most?**
+- **On development data, not beyond what is already available.** Retrospectively:
+  - human step annotations (O1) beat elapsed time alone (+0.062 AUROC);
+  - they equal task + full duration (+0.000 [−0.032, 0.035]);
+  - they do not beat ambient sensing (M5: +0.009; M2 is better than O1).
+- Step information mattered visibly only for Sweep, a multi-step task whose omissions leave steps unannotated.
+- The annotations are tied to sensor events and are absent for low-sensor steps. This experiment cannot say what *perfect* step sensing would give, and it is not a ceiling.
+- Online step visibility could not be tested validly: annotation timing is undocumented and annotators were not blind to errors.
+
+**Do tasks 9–16 support experiments (a) and (b)?**
+- **(a) First-prompt anticipation:** yes, as a small development experiment. It needs a negative set restricted to the 155 sessions with prompt-system evidence (221 prompted vs 981 unprompted activities). The expected AUROC CI width is about 0.09 on development and 0.15 on holdout.
+- **(b) Escalation:** a development pilot only (46 escalations at H = 20 s). The holdout is too small to confirm it.
+- For both:
+  - prompts are experimenter actions, not clinical need;
+  - unprompted activities in sessions without prompt-system events cannot be called unassisted;
+  - completion and abandonment cannot be told apart.
+
+**Does adapting to a person's earlier pace help?**
+- **No.** M6 lost sensitivity: −0.108 [−0.155, −0.060] at 10/100.
+- For the slowest quarter of people it lost 0.24 sensitivity, with an unchanged alert rate.
+- M1 already loads slow people with a disproportionate share of unmatched alerts (35% of alerts for 22% of error-free activities). M6 does not fix that.
+
+**Do directly measured physical states support reliable detection of the errors they cover?**
+- **Partly, in a small scripted study with disjoint participants.**
+- The absence of water use is detected reliably: 20/20 with 1/24 false alerts. Duration nearly matches it.
+- "Left on" errors were missed by the prespecified rule, and the model detects them only modestly.
+- The sensor documentation itself was wrong: verification from normal runs reversed the burner and water mapping.
+
+### Capabilities
+
+**Supported (development evidence):**
+- calibrated online alerting at a fixed burden under A2.a (Phase 2c);
+- monotone retrospective risk ranking;
+- detection of a scripted "no water used" error from a direct water sensor;
+- a recorded prompt stream for tasks 9–16, decoded from filenames.
+
+**Uncertain:**
+- anticipating first prompts from ambient sensors (untested);
+- "left on" detection with change-reporting appliance sensors;
+- whether step-level sensing would help, given that the annotations here are sensor-bound and possibly hindsight-assigned.
+
+**Need more data:**
+- escalation prediction;
+- per-task online detection for low-prevalence tasks (Plants, and Meds where no signal was shown);
+- anything about slow or impaired people as a subgroup.
+
+### What I would run next, and what I would freeze
+
+**Next:**
+1. Experiment (a) on development data, with its sample and baseline prespecified in a further amendment.
+2. A prespecified count- or duration-of-use rule for "left on" errors, on data not used here.
+3. Nothing further on tasks 1–8 modelling.
+
+**Freeze, for the project owner to decide; not tagged:**
+- the Phase 2c state (A2.a calibration, selection rule → M0, S1 and S2);
+- M5, M6 and O1 recorded as reported-only, with O1 labelled as a non-deployable annotation experiment;
+- this report and `docs/alternative-endpoints-feasibility.md` as the record of Phase 2d.
+
+**Not claimed:**
+- fundamental sensor invisibility;
+- validated assistance needs;
+- verified awareness of blind spots;
+- quantified benefits from installing untested sensors.
