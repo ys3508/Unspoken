@@ -1,0 +1,816 @@
+{
+ "selected": {
+  "M0": "M0__-",
+  "M1": "M1__C3",
+  "M2": "M2__C3",
+  "M3": "M3__C3",
+  "M4": "M4__C3",
+  "OC": "OC__nu0.05"
+ },
+ "all_configs": {
+  "M0__-": {
+   "5": {
+    "sensitivity": 0.10526315789473684,
+    "unmatched_alerts_per_100": 4.675324675324675,
+    "early_alert_rate": 0.015479876160990712
+   },
+   "10": {
+    "sensitivity": 0.17647058823529413,
+    "unmatched_alerts_per_100": 9.090909090909092,
+    "early_alert_rate": 0.030959752321981424
+   },
+   "20": {
+    "sensitivity": 0.23529411764705882,
+    "unmatched_alerts_per_100": 20.0,
+    "early_alert_rate": 0.06811145510835913
+   }
+  },
+  "M1__C1": {
+   "5": {
+    "sensitivity": 0.13312693498452013,
+    "unmatched_alerts_per_100": 4.675324675324675,
+    "early_alert_rate": 0.02786377708978328
+   },
+   "10": {
+    "sensitivity": 0.18575851393188855,
+    "unmatched_alerts_per_100": 9.090909090909092,
+    "early_alert_rate": 0.058823529411764705
+   },
+   "20": {
+    "sensitivity": 0.25386996904024767,
+    "unmatched_alerts_per_100": 19.09090909090909,
+    "early_alert_rate": 0.15789473684210525
+   }
+  },
+  "M1__C2": {
+   "5": {
+    "sensitivity": 0.12693498452012383,
+    "unmatched_alerts_per_100": 4.415584415584416,
+    "early_alert_rate": 0.02476780185758514
+   },
+   "10": {
+    "sensitivity": 0.19504643962848298,
+    "unmatched_alerts_per_100": 8.96103896103896,
+    "early_alert_rate": 0.05263157894736842
+   },
+   "20": {
+    "sensitivity": 0.26006191950464397,
+    "unmatched_alerts_per_100": 18.961038961038962,
+    "early_alert_rate": 0.15789473684210525
+   }
+  },
+  "M1__C3": {
+   "5": {
+    "sensitivity": 0.1393188854489164,
+    "unmatched_alerts_per_100": 4.675324675324675,
+    "early_alert_rate": 0.030959752321981424
+   },
+   "10": {
+    "sensitivity": 0.19814241486068113,
+    "unmatched_alerts_per_100": 9.480519480519481,
+    "early_alert_rate": 0.05263157894736842
+   },
+   "20": {
+    "sensitivity": 0.22910216718266255,
+    "unmatched_alerts_per_100": 19.22077922077922,
+    "early_alert_rate": 0.15479876160990713
+   }
+  },
+  "M2__C1": {
+   "5": {
+    "sensitivity": 0.11764705882352941,
+    "unmatched_alerts_per_100": 3.896103896103896,
+    "early_alert_rate": 0.06811145510835913
+   },
+   "10": {
+    "sensitivity": 0.17647058823529413,
+    "unmatched_alerts_per_100": 7.532467532467533,
+    "early_alert_rate": 0.1021671826625387
+   },
+   "20": {
+    "sensitivity": 0.28792569659442724,
+    "unmatched_alerts_per_100": 15.844155844155845,
+    "early_alert_rate": 0.18575851393188855
+   }
+  },
+  "M2__C2": {
+   "5": {
+    "sensitivity": 0.14241486068111456,
+    "unmatched_alerts_per_100": 4.415584415584416,
+    "early_alert_rate": 0.06191950464396285
+   },
+   "10": {
+    "sensitivity": 0.17337461300309598,
+    "unmatched_alerts_per_100": 7.662337662337662,
+    "early_alert_rate": 0.1021671826625387
+   },
+   "20": {
+    "sensitivity": 0.28792569659442724,
+    "unmatched_alerts_per_100": 17.01298701298701,
+    "early_alert_rate": 0.19195046439628483
+   }
+  },
+  "M2__C3": {
+   "5": {
+    "sensitivity": 0.1021671826625387,
+    "unmatched_alerts_per_100": 3.896103896103896,
+    "early_alert_rate": 0.06811145510835913
+   },
+   "10": {
+    "sensitivity": 0.18575851393188855,
+    "unmatched_alerts_per_100": 8.181818181818182,
+    "early_alert_rate": 0.10835913312693499
+   },
+   "20": {
+    "sensitivity": 0.28173374613003094,
+    "unmatched_alerts_per_100": 18.051948051948052,
+    "early_alert_rate": 0.18885448916408668
+   }
+  },
+  "M3__C1": {
+   "5": {
+    "sensitivity": 0.04643962848297214,
+    "unmatched_alerts_per_100": 1.948051948051948,
+    "early_alert_rate": 0.034055727554179564
+   },
+   "10": {
+    "sensitivity": 0.12693498452012383,
+    "unmatched_alerts_per_100": 6.623376623376624,
+    "early_alert_rate": 0.08359133126934984
+   },
+   "20": {
+    "sensitivity": 0.25386996904024767,
+    "unmatched_alerts_per_100": 15.194805194805195,
+    "early_alert_rate": 0.19814241486068113
+   }
+  },
+  "M3__C2": {
+   "5": {
+    "sensitivity": 0.021671826625386997,
+    "unmatched_alerts_per_100": 2.3376623376623376,
+    "early_alert_rate": 0.034055727554179564
+   },
+   "10": {
+    "sensitivity": 0.07120743034055728,
+    "unmatched_alerts_per_100": 5.324675324675325,
+    "early_alert_rate": 0.07739938080495357
+   },
+   "20": {
+    "sensitivity": 0.24148606811145512,
+    "unmatched_alerts_per_100": 12.727272727272727,
+    "early_alert_rate": 0.14241486068111456
+   }
+  },
+  "M3__C3": {
+   "5": {
+    "sensitivity": 0.02476780185758514,
+    "unmatched_alerts_per_100": 1.2987012987012987,
+    "early_alert_rate": 0.015479876160990712
+   },
+   "10": {
+    "sensitivity": 0.13312693498452013,
+    "unmatched_alerts_per_100": 6.363636363636363,
+    "early_alert_rate": 0.07739938080495357
+   },
+   "20": {
+    "sensitivity": 0.21362229102167182,
+    "unmatched_alerts_per_100": 13.116883116883116,
+    "early_alert_rate": 0.16718266253869968
+   }
+  },
+  "M4__C1": {
+   "5": {
+    "sensitivity": 0.018575851393188854,
+    "unmatched_alerts_per_100": 0.5194805194805194,
+    "early_alert_rate": 0.006191950464396285
+   },
+   "10": {
+    "sensitivity": 0.12074303405572756,
+    "unmatched_alerts_per_100": 5.714285714285714,
+    "early_alert_rate": 0.06811145510835913
+   },
+   "20": {
+    "sensitivity": 0.23839009287925697,
+    "unmatched_alerts_per_100": 14.285714285714286,
+    "early_alert_rate": 0.17956656346749225
+   }
+  },
+  "M4__C2": {
+   "5": {
+    "sensitivity": 0.034055727554179564,
+    "unmatched_alerts_per_100": 2.5974025974025974,
+    "early_alert_rate": 0.034055727554179564
+   },
+   "10": {
+    "sensitivity": 0.04024767801857585,
+    "unmatched_alerts_per_100": 3.6363636363636362,
+    "early_alert_rate": 0.04643962848297214
+   },
+   "20": {
+    "sensitivity": 0.21671826625386997,
+    "unmatched_alerts_per_100": 12.597402597402597,
+    "early_alert_rate": 0.1826625386996904
+   }
+  },
+  "M4__C3": {
+   "5": {
+    "sensitivity": 0.04643962848297214,
+    "unmatched_alerts_per_100": 2.0779220779220777,
+    "early_alert_rate": 0.02786377708978328
+   },
+   "10": {
+    "sensitivity": 0.14551083591331268,
+    "unmatched_alerts_per_100": 6.233766233766234,
+    "early_alert_rate": 0.08359133126934984
+   },
+   "20": {
+    "sensitivity": 0.20123839009287925,
+    "unmatched_alerts_per_100": 12.207792207792208,
+    "early_alert_rate": 0.17647058823529413
+   }
+  },
+  "OC__nu0.05": {
+   "5": {
+    "sensitivity": 0.01238390092879257,
+    "unmatched_alerts_per_100": 2.727272727272727,
+    "early_alert_rate": 0.01238390092879257
+   },
+   "10": {
+    "sensitivity": 0.02476780185758514,
+    "unmatched_alerts_per_100": 6.363636363636363,
+    "early_alert_rate": 0.021671826625386997
+   },
+   "20": {
+    "sensitivity": 0.06501547987616099,
+    "unmatched_alerts_per_100": 13.116883116883116,
+    "early_alert_rate": 0.05572755417956656
+   }
+  },
+  "OC__nu0.10": {
+   "5": {
+    "sensitivity": 0.006191950464396285,
+    "unmatched_alerts_per_100": 2.207792207792208,
+    "early_alert_rate": 0.01238390092879257
+   },
+   "10": {
+    "sensitivity": 0.021671826625386997,
+    "unmatched_alerts_per_100": 4.545454545454546,
+    "early_alert_rate": 0.01238390092879257
+   },
+   "20": {
+    "sensitivity": 0.11455108359133127,
+    "unmatched_alerts_per_100": 15.194805194805195,
+    "early_alert_rate": 0.07739938080495357
+   }
+  },
+  "OC__nu0.20": {
+   "5": {
+    "sensitivity": 0.009287925696594427,
+    "unmatched_alerts_per_100": 1.8181818181818181,
+    "early_alert_rate": 0.006191950464396285
+   },
+   "10": {
+    "sensitivity": 0.021671826625386997,
+    "unmatched_alerts_per_100": 4.935064935064935,
+    "early_alert_rate": 0.018575851393188854
+   },
+   "20": {
+    "sensitivity": 0.1393188854489164,
+    "unmatched_alerts_per_100": 17.142857142857142,
+    "early_alert_rate": 0.08668730650154799
+   }
+  }
+ },
+ "table": {
+  "M0": {
+   "5": {
+    "sensitivity": 0.10526315789473684,
+    "achieved_per_100": 4.675324675324675,
+    "early": 0.015479876160990712,
+    "missed": 0.8792569659442725,
+    "delay_median_s": 313.2138524999973,
+    "ci": null,
+    "phase2_sensitivity": 0.1021671826625387,
+    "phase2_achieved_per_100": 4.805194805194805,
+    "phase2_config": "M0__-",
+    "config": "M0__-"
+   },
+   "10": {
+    "sensitivity": 0.17647058823529413,
+    "achieved_per_100": 9.090909090909092,
+    "early": 0.030959752321981424,
+    "missed": 0.7925696594427245,
+    "delay_median_s": 288.4980099999957,
+    "ci": {
+     "sensitivity": [
+      0.12758620689655173,
+      0.22590361445783133
+     ],
+     "unmatched_alerts_per_100": [
+      6.734434561626429,
+      11.615487316421897
+     ],
+     "early_alert_rate": [
+      0.014234875444839857,
+      0.049342105263157895
+     ],
+     "delay_median_s": [
+      237.9219310000044,
+      356.9705549999999
+     ]
+    },
+    "phase2_sensitivity": 0.17956656346749225,
+    "phase2_achieved_per_100": 9.74025974025974,
+    "phase2_config": "M0__-",
+    "config": "M0__-"
+   },
+   "20": {
+    "sensitivity": 0.23529411764705882,
+    "achieved_per_100": 20.0,
+    "early": 0.06811145510835913,
+    "missed": 0.6965944272445821,
+    "delay_median_s": 237.6331644999991,
+    "ci": null,
+    "phase2_sensitivity": 0.23529411764705882,
+    "phase2_achieved_per_100": 20.25974025974026,
+    "phase2_config": "M0__-",
+    "config": "M0__-"
+   },
+   "per_fold_achieved_10": [
+    10.759493670886076,
+    8.088235294117647,
+    6.802721088435374,
+    14.634146341463415,
+    4.848484848484849
+   ]
+  },
+  "M1": {
+   "5": {
+    "sensitivity": 0.1393188854489164,
+    "achieved_per_100": 4.675324675324675,
+    "early": 0.030959752321981424,
+    "missed": 0.8297213622291022,
+    "delay_median_s": 340.9944470000046,
+    "ci": null,
+    "phase2_sensitivity": 0.13622291021671826,
+    "phase2_achieved_per_100": 4.1558441558441555,
+    "phase2_config": "M1__C3",
+    "config": "M1__C3"
+   },
+   "10": {
+    "sensitivity": 0.19814241486068113,
+    "achieved_per_100": 9.480519480519481,
+    "early": 0.05263157894736842,
+    "missed": 0.7492260061919505,
+    "delay_median_s": 268.8999094999963,
+    "ci": {
+     "sensitivity": [
+      0.15673981191222572,
+      0.23839009287925697
+     ],
+     "unmatched_alerts_per_100": [
+      7.585335018963337,
+      11.5
+     ],
+     "early_alert_rate": [
+      0.031446540880503145,
+      0.0778816199376947
+     ],
+     "delay_median_s": [
+      211.89310000000114,
+      351.96384399999806
+     ]
+    },
+    "phase2_sensitivity": 0.2043343653250774,
+    "phase2_achieved_per_100": 10.38961038961039,
+    "phase2_config": "M1__C3",
+    "config": "M1__C3"
+   },
+   "20": {
+    "sensitivity": 0.22910216718266255,
+    "achieved_per_100": 19.22077922077922,
+    "early": 0.15479876160990713,
+    "missed": 0.6160990712074303,
+    "delay_median_s": 233.50506450000103,
+    "ci": null,
+    "phase2_sensitivity": 0.21671826625386997,
+    "phase2_achieved_per_100": 18.181818181818183,
+    "phase2_config": "M1__C3",
+    "config": "M1__C3"
+   },
+   "per_fold_achieved_10": [
+    5.69620253164557,
+    8.823529411764707,
+    10.884353741496598,
+    11.585365853658537,
+    10.303030303030303
+   ]
+  },
+  "M2": {
+   "5": {
+    "sensitivity": 0.1021671826625387,
+    "achieved_per_100": 3.896103896103896,
+    "early": 0.06811145510835913,
+    "missed": 0.8297213622291022,
+    "delay_median_s": 232.0496740000017,
+    "ci": null,
+    "phase2_sensitivity": 0.11764705882352941,
+    "phase2_achieved_per_100": 4.025974025974026,
+    "phase2_config": "M2__C3",
+    "config": "M2__C3"
+   },
+   "10": {
+    "sensitivity": 0.18575851393188855,
+    "achieved_per_100": 8.181818181818182,
+    "early": 0.10835913312693499,
+    "missed": 0.7058823529411765,
+    "delay_median_s": 175.53440649999902,
+    "ci": {
+     "sensitivity": [
+      0.1458966565349544,
+      0.2271186440677966
+     ],
+     "unmatched_alerts_per_100": [
+      6.233766233766234,
+      10.32258064516129
+     ],
+     "early_alert_rate": [
+      0.07590759075907591,
+      0.142433234421365
+     ],
+     "delay_median_s": [
+      135.82107750000068,
+      242.97116500000266
+     ]
+    },
+    "phase2_sensitivity": 0.18885448916408668,
+    "phase2_achieved_per_100": 8.831168831168831,
+    "phase2_config": "M2__C3",
+    "config": "M2__C3"
+   },
+   "20": {
+    "sensitivity": 0.28173374613003094,
+    "achieved_per_100": 18.051948051948052,
+    "early": 0.18885448916408668,
+    "missed": 0.5294117647058824,
+    "delay_median_s": 87.1568999999945,
+    "ci": null,
+    "phase2_sensitivity": 0.2755417956656347,
+    "phase2_achieved_per_100": 19.350649350649352,
+    "phase2_config": "M2__C3",
+    "config": "M2__C3"
+   },
+   "per_fold_achieved_10": [
+    3.7974683544303796,
+    10.294117647058824,
+    10.204081632653061,
+    7.317073170731708,
+    9.696969696969697
+   ]
+  },
+  "M3": {
+   "5": {
+    "sensitivity": 0.02476780185758514,
+    "achieved_per_100": 1.2987012987012987,
+    "early": 0.015479876160990712,
+    "missed": 0.9597523219814241,
+    "delay_median_s": 139.8162850000008,
+    "ci": null,
+    "phase2_sensitivity": 0.0804953560371517,
+    "phase2_achieved_per_100": 3.6363636363636362,
+    "phase2_config": "M3__C3",
+    "config": "M3__C3"
+   },
+   "10": {
+    "sensitivity": 0.13312693498452013,
+    "achieved_per_100": 6.363636363636363,
+    "early": 0.07739938080495357,
+    "missed": 0.7894736842105263,
+    "delay_median_s": 79.99033899999631,
+    "ci": {
+     "sensitivity": [
+      0.09428571428571429,
+      0.17183098591549295
+     ],
+     "unmatched_alerts_per_100": [
+      4.1891891891891895,
+      9.240506329113924
+     ],
+     "early_alert_rate": [
+      0.04524886877828054,
+      0.11501597444089456
+     ],
+     "delay_median_s": [
+      35.966535999999905,
+      185.18265900000551
+     ]
+    },
+    "phase2_sensitivity": 0.14551083591331268,
+    "phase2_achieved_per_100": 7.2727272727272725,
+    "phase2_config": "M3__C3",
+    "config": "M3__C3"
+   },
+   "20": {
+    "sensitivity": 0.21362229102167182,
+    "achieved_per_100": 13.116883116883116,
+    "early": 0.16718266253869968,
+    "missed": 0.6191950464396285,
+    "delay_median_s": 60.0,
+    "ci": null,
+    "phase2_sensitivity": 0.23219814241486067,
+    "phase2_achieved_per_100": 14.415584415584416,
+    "phase2_config": "M3__C3",
+    "config": "M3__C3"
+   },
+   "per_fold_achieved_10": [
+    2.5316455696202533,
+    11.764705882352942,
+    10.884353741496598,
+    3.048780487804878,
+    4.848484848484849
+   ]
+  },
+  "M4": {
+   "5": {
+    "sensitivity": 0.04643962848297214,
+    "achieved_per_100": 2.0779220779220777,
+    "early": 0.02786377708978328,
+    "missed": 0.9256965944272446,
+    "delay_median_s": 95.9665359999999,
+    "ci": null,
+    "phase2_sensitivity": 0.08359133126934984,
+    "phase2_achieved_per_100": 3.2467532467532467,
+    "phase2_config": "M4__C3",
+    "config": "M4__C3"
+   },
+   "10": {
+    "sensitivity": 0.14551083591331268,
+    "achieved_per_100": 6.233766233766234,
+    "early": 0.08359133126934984,
+    "missed": 0.7708978328173375,
+    "delay_median_s": 62.03689600000507,
+    "ci": {
+     "sensitivity": [
+      0.10746268656716418,
+      0.1846590909090909
+     ],
+     "unmatched_alerts_per_100": [
+      3.9215686274509802,
+      9.151193633952255
+     ],
+     "early_alert_rate": [
+      0.051829268292682924,
+      0.11971830985915492
+     ],
+     "delay_median_s": [
+      40.10396000000037,
+      150.99444700000458
+     ]
+    },
+    "phase2_sensitivity": 0.15479876160990713,
+    "phase2_achieved_per_100": 6.623376623376624,
+    "phase2_config": "M4__C3",
+    "config": "M4__C3"
+   },
+   "20": {
+    "sensitivity": 0.20123839009287925,
+    "achieved_per_100": 12.207792207792208,
+    "early": 0.17647058823529413,
+    "missed": 0.6222910216718266,
+    "delay_median_s": 60.0,
+    "ci": null,
+    "phase2_sensitivity": 0.21362229102167182,
+    "phase2_achieved_per_100": 13.896103896103897,
+    "phase2_config": "M4__C3",
+    "config": "M4__C3"
+   },
+   "per_fold_achieved_10": [
+    4.430379746835443,
+    11.029411764705882,
+    9.523809523809524,
+    1.2195121951219512,
+    6.0606060606060606
+   ]
+  },
+  "OC": {
+   "5": {
+    "sensitivity": 0.01238390092879257,
+    "achieved_per_100": 2.727272727272727,
+    "early": 0.01238390092879257,
+    "missed": 0.9752321981424149,
+    "delay_median_s": 21.987356500001624,
+    "ci": null,
+    "phase2_sensitivity": 0.009287925696594427,
+    "phase2_achieved_per_100": 1.948051948051948,
+    "phase2_config": "OC__nu0.20",
+    "config": "OC__nu0.05"
+   },
+   "10": {
+    "sensitivity": 0.02476780185758514,
+    "achieved_per_100": 6.363636363636363,
+    "early": 0.021671826625386997,
+    "missed": 0.9535603715170279,
+    "delay_median_s": 48.08594399999856,
+    "ci": {
+     "sensitivity": [
+      0.010238907849829351,
+      0.040955631399317405
+     ],
+     "unmatched_alerts_per_100": [
+      4.822335025380711,
+      8.062418725617686
+     ],
+     "early_alert_rate": [
+      0.006711409395973154,
+      0.03859649122807018
+     ],
+     "delay_median_s": [
+      20.0,
+      127.9458550000054
+     ]
+    },
+    "phase2_sensitivity": 0.02786377708978328,
+    "phase2_achieved_per_100": 5.324675324675325,
+    "phase2_config": "OC__nu0.20",
+    "config": "OC__nu0.05"
+   },
+   "20": {
+    "sensitivity": 0.06501547987616099,
+    "achieved_per_100": 13.116883116883116,
+    "early": 0.05572755417956656,
+    "missed": 0.8792569659442725,
+    "delay_median_s": 47.921931000004406,
+    "ci": null,
+    "phase2_sensitivity": 0.14241486068111456,
+    "phase2_achieved_per_100": 16.883116883116884,
+    "phase2_config": "OC__nu0.20",
+    "config": "OC__nu0.05"
+   },
+   "per_fold_achieved_10": [
+    10.759493670886076,
+    5.882352941176471,
+    4.761904761904762,
+    4.2682926829268295,
+    6.0606060606060606
+   ]
+  }
+ },
+ "stop_rule_violations": [
+  "M3 at budget 5: achieved 1.3",
+  "M3 at budget 10: achieved 6.4",
+  "M3 at budget 20: achieved 13.1",
+  "M4 at budget 10: achieved 6.2",
+  "M4 at budget 20: achieved 12.2",
+  "OC at budget 10: achieved 6.4",
+  "OC at budget 20: achieved 13.1"
+ ],
+ "selection": {
+  "best_by_sensitivity": "M1",
+  "paired_vs_simpler": {
+   "M1-M0": {
+    "diff": 0.021671826625386997,
+    "ci": [
+     -0.017699115044247787,
+     0.063768115942029
+    ]
+   }
+  },
+  "selected_method": "M0",
+  "selected_config": "M0__-"
+ },
+ "curves_10": {
+  "M0": [
+   {
+    "s": 30,
+    "cum_detected": 0.0030959752321981426
+   },
+   {
+    "s": 60,
+    "cum_detected": 0.009287925696594427
+   },
+   {
+    "s": 120,
+    "cum_detected": 0.034055727554179564
+   },
+   {
+    "s": 300,
+    "cum_detected": 0.09287925696594428
+   }
+  ],
+  "M1": [
+   {
+    "s": 30,
+    "cum_detected": 0.02476780185758514
+   },
+   {
+    "s": 60,
+    "cum_detected": 0.03715170278637771
+   },
+   {
+    "s": 120,
+    "cum_detected": 0.04953560371517028
+   },
+   {
+    "s": 300,
+    "cum_detected": 0.12074303405572756
+   }
+  ],
+  "M2": [
+   {
+    "s": 30,
+    "cum_detected": 0.021671826625386997
+   },
+   {
+    "s": 60,
+    "cum_detected": 0.030959752321981424
+   },
+   {
+    "s": 120,
+    "cum_detected": 0.06501547987616099
+   },
+   {
+    "s": 300,
+    "cum_detected": 0.14241486068111456
+   }
+  ],
+  "M3": [
+   {
+    "s": 30,
+    "cum_detected": 0.04024767801857585
+   },
+   {
+    "s": 60,
+    "cum_detected": 0.06191950464396285
+   },
+   {
+    "s": 120,
+    "cum_detected": 0.07739938080495357
+   },
+   {
+    "s": 300,
+    "cum_detected": 0.11145510835913312
+   }
+  ],
+  "M4": [
+   {
+    "s": 30,
+    "cum_detected": 0.04953560371517028
+   },
+   {
+    "s": 60,
+    "cum_detected": 0.07120743034055728
+   },
+   {
+    "s": 120,
+    "cum_detected": 0.09287925696594428
+   },
+   {
+    "s": 300,
+    "cum_detected": 0.12074303405572756
+   }
+  ],
+  "OC": [
+   {
+    "s": 30,
+    "cum_detected": 0.01238390092879257
+   },
+   {
+    "s": 60,
+    "cum_detected": 0.01238390092879257
+   },
+   {
+    "s": 120,
+    "cum_detected": 0.018575851393188854
+   },
+   {
+    "s": 300,
+    "cum_detected": 0.02476780185758514
+   }
+  ]
+ },
+ "S1_dev": {
+  "F60_M3": 0.06191950464396285,
+  "F60_M1": 0.03715170278637771,
+  "diff": 0.02476780185758514,
+  "ci": [
+   -0.011662660051489266,
+   0.06363636363636363
+  ],
+  "sens_early_paired": {
+   "sensitivity": {
+    "diff": -0.06501547987616099,
+    "ci": [
+     -0.11730205278592376,
+     -0.009287925696594423
+    ]
+   },
+   "early_alert_rate": {
+    "diff": 0.024767801857585148,
+    "ci": [
+     -0.009287925696594423,
+     0.062314540059347175
+    ]
+   }
+  }
+ }
+}
