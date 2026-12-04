@@ -8,6 +8,7 @@ import { FIGURES, fillFigures } from "../public/assets/figures.js";
 const ev = JSON.parse(readFileSync(new URL("../public/data/evidence.json", import.meta.url)));
 // The loader in figures.js attaches the separate longitudinal aggregates the same way.
 ev.longitudinal = JSON.parse(readFileSync(new URL("../public/data/longitudinal-results.json", import.meta.url)));
+ev.canonical = JSON.parse(readFileSync(new URL("../public/data/canonical-reporting.json", import.meta.url)));
 
 test("every figure renders from evidence.json", () => {
   for (const [key, fn] of Object.entries(FIGURES)) {

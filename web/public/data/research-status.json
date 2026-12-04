@@ -1,6 +1,6 @@
 {
  "_comment": "Single source of truth for what the site may present. Change a status here, never in page code. Only 'frozen_approved' and 'approved_for_integration' items may be shown publicly as results.",
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "status_labels": {
   "frozen_approved": "Frozen and approved",
   "implemented_not_evaluated": "Implemented but not evaluated",
@@ -70,6 +70,11 @@
    "status": "unavailable",
    "owner": "owner",
    "note": "Usability questions prepared; no session run."
+  },
+  "canonical_reporting_evidence_lab": {
+   "status": "approved_for_integration",
+   "owner": "owner",
+   "note": "Owner decision 2026-12-04: data/canonical-reporting.json, a byte-identical copy of closeout/public_docs/CANONICAL_REPORTING.json, is approved for the homepage and Evidence Lab. Covers the Prioritize one-activity-per-person top-one hit rates (P-*; points prespecified, intervals post hoc), the TRACE S2 single locked run (T-*; internally authored cases) and the TRACE-Synthetic pilots (S*; invented scenarios, not a formal evaluation). Display only, with each claim's denominator and limitations; deployment itself is still not authorised."
   },
   "longitudinal_results": {
    "status": "frozen_approved",
