@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="724" role="img">
+<title>Interval score difference: M1 minus M0; lower favors M1</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="12" y="22">M1 - M0, mean interval score (log seconds); lower favors M1</text>
+<path d="M620.0 30 V704" stroke="gray" stroke-dasharray="3 3"/>
+<text x="12" y="54">aruba</text>
+<circle cx="488.88329198146636" cy="50" r="4" fill="#256451"/>
+<text x="640" y="54">-0.412</text>
+<text x="12" y="76">hh101</text>
+<circle cx="432.4147504000891" cy="72" r="4" fill="#256451"/>
+<text x="640" y="76">-0.589</text>
+<text x="12" y="98">hh102</text>
+<circle cx="510.10661560446744" cy="94" r="4" fill="#256451"/>
+<text x="640" y="98">-0.345</text>
+<text x="12" y="120">hh103</text>
+<circle cx="346.908027016972" cy="116" r="4" fill="#256451"/>
+<text x="640" y="120">-0.858</text>
+<text x="12" y="142">hh104</text>
+<circle cx="290.17976141116674" cy="138" r="4" fill="#256451"/>
+<text x="640" y="142">-1.036</text>
+<text x="12" y="164">hh105</text>
+<circle cx="512.4212350975008" cy="160" r="4" fill="#256451"/>
+<text x="640" y="164">-0.338</text>
+<text x="12" y="186">hh106</text>
+<circle cx="596.1009731089047" cy="182" r="4" fill="#256451"/>
+<text x="640" y="186">-0.075</text>
+<text x="12" y="208">hh108</text>
+<circle cx="145.3420054376622" cy="204" r="4" fill="#256451"/>
+<text x="640" y="208">-1.491</text>
+<text x="12" y="230">hh109</text>
+<circle cx="457.5056463961419" cy="226" r="4" fill="#256451"/>
+<text x="640" y="230">-0.511</text>
+<text x="12" y="252">hh110</text>
+<circle cx="507.7691531395254" cy="248" r="4" fill="#256451"/>
+<text x="640" y="252">-0.353</text>
+<text x="12" y="274">hh111</text>
+<circle cx="563.2357683193325" cy="270" r="4" fill="#256451"/>
+<text x="640" y="274">-0.178</text>
+<text x="12" y="296">hh112</text>
+<circle cx="443.917595393476" cy="292" r="4" fill="#256451"/>
+<text x="640" y="296">-0.553</text>
+<text x="12" y="318">hh113</text>
+<circle cx="120.0" cy="314" r="4" fill="#256451"/>
+<text x="640" y="318">-1.571</text>
+<text x="12" y="340">hh114</text>
+<circle cx="619.7856077913436" cy="336" r="4" fill="#256451"/>
+<text x="640" y="340">-0.001</text>
+<text x="12" y="362">hh115</text>
+<circle cx="470.23787953477546" cy="358" r="4" fill="#256451"/>
+<text x="640" y="362">-0.471</text>
+<text x="12" y="384">hh116</text>
+<circle cx="420.87603275790394" cy="380" r="4" fill="#256451"/>
+<text x="640" y="384">-0.626</text>
+<text x="12" y="406">hh117</text>
+<circle cx="559.3719288507643" cy="402" r="4" fill="#256451"/>
+<text x="640" y="406">-0.190</text>
+<text x="12" y="428">hh118</text>
+<circle cx="382.735421394785" cy="424" r="4" fill="#256451"/>
+<text x="640" y="428">-0.745</text>
+<text x="12" y="450">hh119</text>
+<circle cx="537.6356945802238" cy="446" r="4" fill="#256451"/>
+<text x="640" y="450">-0.259</text>
+<text x="12" y="472">hh120</text>
+<circle cx="235.05157244112013" cy="468" r="4" fill="#256451"/>
+<text x="640" y="472">-1.210</text>
+<text x="12" y="494">hh122</text>
+<circle cx="560.1935531314705" cy="490" r="4" fill="#256451"/>
+<text x="640" y="494">-0.188</text>
+<text x="12" y="516">hh123</text>
+<circle cx="540.8326116011344" cy="512" r="4" fill="#256451"/>
+<text x="640" y="516">-0.249</text>
+<text x="12" y="538">hh125</text>
+<circle cx="567.7683930619291" cy="534" r="4" fill="#256451"/>
+<text x="640" y="538">-0.164</text>
+<text x="12" y="560">hh126</text>
+<circle cx="502.9089513207743" cy="556" r="4" fill="#256451"/>
+<text x="640" y="560">-0.368</text>
+<text x="12" y="582">hh127</text>
+<circle cx="581.3088112456808" cy="578" r="4" fill="#256451"/>
+<text x="640" y="582">-0.122</text>
+<text x="12" y="604">hh128</text>
+<circle cx="509.0799157066643" cy="600" r="4" fill="#256451"/>
+<text x="640" y="604">-0.349</text>
+<text x="12" y="626">hh129</text>
+<circle cx="366.9620103652594" cy="622" r="4" fill="#256451"/>
+<text x="640" y="626">-0.795</text>
+<text x="12" y="648">hh130</text>
+<circle cx="517.007100129965" cy="644" r="4" fill="#256451"/>
+<text x="640" y="648">-0.324</text>
+<text x="12" y="670">Overall</text>
+<circle cx="456.6621538293036" cy="666" r="4" fill="#256451"/>
+<text x="640" y="670">-0.513</text>
+<path d="M406.1440888126597 666 H501.2710185141754" stroke="#256451" stroke-width="3"/>
+</svg>

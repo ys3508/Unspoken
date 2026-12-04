@@ -50,6 +50,35 @@ export const FIGURES = {
   // Limitations (§6)
   "steps.with_sensor": (e) => steps(e)[1],
   "steps.total": (e) => steps(e)[2],
+  // Longitudinal household study (data/longitudinal-results.json: approved aggregate, tag longitudinal-protocol-v1).
+  // Differences are M1 (personal) minus M0 (population). Values are shown at the approved precision.
+  "lg.households": (e) => String(e.longitudinal.households),
+  "lg.activities": (e) => e.longitudinal.common_activities.toLocaleString("en-US"),
+  "lg.min_history": (e) => String(e.longitudinal.min_personal_history),
+  "lg.favouring": (e) => String(e.longitudinal.primary.households_point_estimate_favouring_personal),
+  "lg.is_m0": (e) => e.longitudinal.primary.interval_score.m0.toFixed(3),
+  "lg.is_m1": (e) => e.longitudinal.primary.interval_score.m1.toFixed(3),
+  "lg.is_diff": (e) => signed(e.longitudinal.primary.interval_score.diff, 3),
+  "lg.is_diff_ci": (e) => ciSigned(e.longitudinal.primary.interval_score.ci95, 3),
+  "lg.is_relative": (e) => `${e.longitudinal.derived.relative_is_difference_pct.toFixed(1)}%`,
+  "lg.gap_m0": (e) => e.longitudinal.secondary.abs_calibration_gap_pp.m0.toFixed(2),
+  "lg.gap_m1": (e) => e.longitudinal.secondary.abs_calibration_gap_pp.m1.toFixed(2),
+  "lg.gap_diff": (e) => signed(e.longitudinal.secondary.abs_calibration_gap_pp.diff, 2),
+  "lg.gap_diff_ci": (e) => ciSigned(e.longitudinal.secondary.abs_calibration_gap_pp.ci95, 2),
+  "lg.target": (e) => `${e.longitudinal.target_coverage_pct}%`,
+  "lg.coverage_m0": (e) => `${e.longitudinal.secondary.coverage_pct.m0.toFixed(2)}%`,
+  "lg.coverage_m1": (e) => `${e.longitudinal.secondary.coverage_pct.m1.toFixed(2)}%`,
+  "lg.flags_diff": (e) => signed(e.longitudinal.secondary.flags_per_week.diff, 2),
+  "lg.flags_diff_ci": (e) => ciSigned(e.longitudinal.secondary.flags_per_week.ci95, 2),
+  "lg.cv_diff": (e) => signed(e.longitudinal.secondary.weekly_cv.diff, 3),
+  "lg.cv_diff_ci": (e) => ciSigned(e.longitudinal.secondary.weekly_cv.ci95, 3),
+  "lg.abstain_n": (e) => e.longitudinal.availability.personal_abstentions_pooled.toLocaleString("en-US"),
+  "lg.abstain_rate": (e) => `${e.longitudinal.availability.personal_abstention_pooled_pct.toFixed(2)}%`,
+  "lg.abstain_home_mean": (e) => `${e.longitudinal.availability.personal_abstention_household_mean_pct.toFixed(2)}%`,
+  "lg.valid": (e) => e.longitudinal.valid_activities.toLocaleString("en-US"),
+  "lg.hc_total": (e) => String(e.longitudinal.household_category.comparisons),
+  "lg.hc_unfav": (e) => String(e.longitudinal.household_category.unfavourable_to_personal),
+  "lg.tag": (e) => e.longitudinal.provenance.tag,
 };
 
 /** Fill [data-fig] elements under root. Returns the keys that failed. */
@@ -72,5 +101,10 @@ export function fillFigures(root, ev) {
 }
 
 if (typeof document !== "undefined") {
-  loadJSON("data/evidence.json").then((ev) => fillFigures(document, ev), () => fillFigures(document, null));
+  // Lab aggregates and longitudinal aggregates are separate files; a missing one leaves only its own figures as "—".
+  Promise.allSettled([loadJSON("data/evidence.json"), loadJSON("data/longitudinal-results.json")]).then(([a, b]) => {
+    const ev = a.status === "fulfilled" ? a.value : {};
+    if (b.status === "fulfilled") ev.longitudinal = b.value;
+    fillFigures(document, ev);
+  });
 }

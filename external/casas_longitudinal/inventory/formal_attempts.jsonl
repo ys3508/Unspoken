@@ -1,1 +1,3 @@
 {"time": "2026-12-03T22:36:02.069323+00:00", "status": "stopped", "reason": "no approved longitudinal protocol tag; no archive opened"}
+{"time": "2026-12-03T23:35:53.223363+00:00", "status": "formal_started", "commit": "3eeca27c00b7a0283bbead975a4e672fcd0a4ab4", "config_sha256": "dd6f89ee24d0a1741e1947c64dd2ba91e0f8e2745bde6a000a98204ede2c7679"}
+{"time": "2026-12-03T23:36:55.245688+00:00", "status": "formal_completed", "commit": "3eeca27c00b7a0283bbead975a4e672fcd0a4ab4"}
