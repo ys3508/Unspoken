@@ -37,22 +37,284 @@
     <p class="lede lede--quiet">We wrote the rules for the test before running it, set aside participants that no model ever saw, and evaluated on them once. We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines. That finding shaped the product.</p>
   </section>
 
-  <div class="wrap">
-    <div class="depths" role="tablist" aria-label="Reading depth">
-      <button type="button" role="tab" id="tab-30s" aria-controls="depth-30s" aria-selected="true">30 seconds<span>The findings</span></button>
-      <button type="button" role="tab" id="tab-2min" aria-controls="depth-2min" aria-selected="false" tabindex="-1">2 minutes<span>How and why, interactively</span></button>
-      <button type="button" role="tab" id="tab-full" aria-controls="depth-full" aria-selected="false" tabindex="-1">Full detail<span>Every result, limit and source</span></button>
-    </div>
-  </div>
+  <nav class="wrap qnav" aria-label="On this page">
+    <ol>
+      <li><a href="#q1">Does personalization improve activity references?</a></li>
+      <li><a href="#q2">Can we prioritize completed activities for review?</a></li>
+      <li><a href="#q3">Does more sensor context help a general-purpose LLM?</a></li>
+      <li><a href="#q4">Can explanations respect evidence boundaries?</a></li>
+      <li><a href="#q5">Where does sensing fall short?</a></li>
+    </ol>
+    <p><a href="#didnt-work">What didn't work, and why it matters</a> · <a href="#full">The full record</a> · <a href="#sources">Protocol, reproduction, data and limitations</a></p>
+  </nav>
 
-  <!-- ===================================================== depth 1 -->
-  <section class="wrap depth" id="depth-30s" role="tabpanel" aria-labelledby="tab-30s" tabindex="0">
-    <ol class="overview" id="overview"><li><p class="state state--loading">Loading…</p></li></ol>
-    <p class="source">Laboratory figures: frozen held-out results, <code>docs/final-results.md</code>; brackets are 95% intervals from a bootstrap that resamples participants. Household figures: longitudinal study, households resampled (<a href="#full">Full detail</a>).</p>
+  <section class="section wrap question" id="q1" aria-labelledby="q1-title">
+    <p class="question__num" id="longitudinal">Question 1</p>
+    <h2 id="q1-title">Does personalization improve activity references?</h2>
+    <p class="question__answer">Yes, on average, in this study. Across <span data-fig="lg.households">…</span> older-adult households, a reference range built from the person's own history fitted their activity durations better than a range from other households, on the prespecified primary interval score (lower is better). It was not better in every case.</p>
+    <ul class="keynums">
+      <li><strong><span data-fig="lg.households">…</span></strong> households</li>
+      <li><strong><span data-fig="lg.activities">…</span></strong> annotated activities where both references were available and scored</li>
+      <li>Interval score: population <strong><span data-fig="lg.is_m0">…</span></strong>, personal <strong><span data-fig="lg.is_m1">…</span></strong>; lower is better</li>
+      <li>Difference, personal minus population: <strong><span data-fig="lg.is_diff">…</span></strong>, 95% CI <span data-fig="lg.is_diff_ci">…</span></li>
+    </ul>
+    <figure class="qchart">
+      <div class="qbars">
+        <div class="qbar"><span class="qbar__label">Population reference</span><span class="qbar__track" data-bar="lg.is_m0" data-max="5"><span class="qbar__fill"></span></span><span class="qbar__val"><span data-fig="lg.is_m0">…</span></span></div>
+        <div class="qbar"><span class="qbar__label">Personal reference</span><span class="qbar__track" data-bar="lg.is_m1" data-max="5"><span class="qbar__fill"></span></span><span class="qbar__val"><span data-fig="lg.is_m1">…</span></span></div>
+      </div>
+      <figcaption>Mean interval score on log seconds, prespecified primary outcome; lower is better. Axis from 0 to 5.</figcaption>
+    </figure>
+    <details class="question__more">
+      <summary>Methods, results and limitations</summary>
+<div class="qsub" aria-labelledby="long-title">
+    <h3 id="long-title">Longitudinal household study (for Notice)</h3>
+    <p><span class="status-tag" data-status="longitudinal_results" data-prefix="Results: ">…</span> <span class="status-tag" data-status="notice_switching_rule" data-prefix="Switching rule: ">…</span> <span class="status-tag" data-status="notice_demo_day" data-prefix="Real example day: ">…</span></p>
+    <p class="section__lede">Does a reference range built from a person's own history describe their daily activity durations better than a range built from other households? Two references were compared on the same activities: a population reference from a fixed set of other (donor) households, set offline, and a personal reference from the same household's earlier activities.</p>
+    <div class="lfind">
+      <p class="lfind__claim">Personal reference ranges better fit an individual's daily activity patterns.</p>
+      <ul>
+        <li><span class="lfind__tag">Primary</span> Interval score, prespecified, lower is better: population <span data-fig="lg.is_m0">…</span>, personal <span data-fig="lg.is_m1">…</span>. Paired household-level difference, personal minus population: <span data-fig="lg.is_diff">…</span>, 95% CI <span data-fig="lg.is_diff_ci">…</span>, across <span data-fig="lg.households">…</span> older-adult households.</li>
+        <li>All <span data-fig="lg.favouring">…</span> household-level point estimates favoured the personal reference. This does not mean every household showed a significant difference on its own.</li>
+        <li><span class="lfind__tag">Secondary</span> Both references were close to the <span data-fig="lg.target">…</span> target coverage on average (population <span data-fig="lg.coverage_m0">…</span>, personal <span data-fig="lg.coverage_m1">…</span>). Household-level calibration deviation from target was larger for the population reference: <span data-fig="lg.gap_m0">…</span> vs <span data-fig="lg.gap_m1">…</span> percentage points; paired difference <span data-fig="lg.gap_diff">…</span> points, 95% CI <span data-fig="lg.gap_diff_ci">…</span>.</li>
+        <li><span class="lfind__tag">Derived</span> The mean interval score was <span data-fig="lg.is_relative">…</span> lower with personal references. A descriptive ratio of the two means, with no confidence interval; the primary result is the paired difference above.</li>
+      </ul>
+    </div>
+    <details class="ldetail" open>
+      <summary>What the study covered, and what it did not show</summary>
+      <dl>
+        <dt>Data compared</dt><dd><span data-fig="lg.households">…</span> households; <span data-fig="lg.activities">…</span> annotated activities where both references were available and scored.</dd>
+        <dt>Population reference</dt><dd>Fixed offline from other donor households (at least five, each with at least 20 valid activities of that kind), never from the household being scored, as the frozen protocol specifies. It is retrospective: it does not show that such a table would be available when a new home starts. The intervals do not include the uncertainty of choosing a different set of donor households.</dd>
+        <dt>Cold start</dt><dd>The personal reference needs <span data-fig="lg.min_history">…</span> earlier activities of the same kind. Before that it abstains: <span data-fig="lg.abstain_n">…</span> of <span data-fig="lg.valid">…</span> valid activities, <span data-fig="lg.abstain_rate">…</span> pooled over all activities (the average of the households' own rates is <span data-fig="lg.abstain_home_mean">…</span>; the two are different measures). Those activities are not in the comparison. The population reference never abstained.</dd>
+        <dt>Not uniformly better</dt><dd>In <span data-fig="lg.hc_unfav">…</span> of <span data-fig="lg.hc_total">…</span> household-by-category comparisons the personal reference had the higher (worse) interval score.</dd>
+        <dt>Weekly flags</dt><dd>No conclusive evidence of fewer weekly out-of-range durations with personal references: difference <span data-fig="lg.flags_diff">…</span> per week, 95% CI <span data-fig="lg.flags_diff_ci">…</span>. The week-to-week variability of those counts was higher with personal references (coefficient of variation <span data-fig="lg.cv_diff">…</span>, 95% CI <span data-fig="lg.cv_diff_ci">…</span>). Secondary intervals are descriptive, not further hypothesis tests.</dd>
+        <dt>Activity boundaries</dt><dd>Start and end of each activity come from annotators, not from the sensors alone. Sleep can be annotated as several episodes in one night.</dd>
+        <dt>Switching rule</dt><dd>Notice shows the personal reference where available and the population reference otherwise. The study compared the two only where both were available; the combined rule was not evaluated end to end.</dd>
+        <dt>Not shown</dt><dd>No demonstrated detection of clinical errors, no prediction of a need for assistance, no reduction of caregiver workload.</dd>
+      </dl>
+      <p class="source">Source: frozen protocol tag <code data-fig="lg.tag">…</code>; approved aggregate exported by <code>web/scripts/export_longitudinal.py</code>. Retrospective comparison on annotated activities; it does not show that a system can recognise or segment activities on its own, or work prospectively in a home. Kept apart from the research-apartment recordings used on Prioritize and Explain, and from the synthetic scenario on Notice.</p>
+      <p class="source">Data: Diane Cook and the CASAS team, Washington State University. CASAS Smart Home dataset, free living (v1), <a href="https://doi.org/10.5281/zenodo.15708568">doi:10.5281/zenodo.15708568</a>; CASAS Smart Home dataset (aruba, cairo, milan, tulum) (v1), <a href="https://doi.org/10.5281/zenodo.17180309">doi:10.5281/zenodo.17180309</a>. Cook, Crandall, Thomas &amp; Krishnan (2013), CASAS: A Smart Home in a Box, IEEE Computer 46(7), <a href="https://doi.org/10.1109/MC.2012.328">doi:10.1109/MC.2012.328</a>. Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes by Unspoken: subset selection, event de-duplication, activity-label harmonisation, quality exclusions, duration reference intervals, rounded aggregate metrics. No endorsement implied.</p>
+    </details>
+  </div>
+    </details>
   </section>
 
-  <!-- ===================================================== depth 2 -->
-  <div class="depth" id="depth-2min" role="tabpanel" aria-labelledby="tab-2min" tabindex="0" hidden>
+  <section class="section wrap question" id="q2" aria-labelledby="q2-title">
+    <p class="question__num">Question 2</p>
+    <h2 id="q2-title">Can we prioritize completed activities for review?</h2>
+    <p class="question__answer">Retrospectively, yes: ranking finished activities by task and duration put an activity with an annotated error first for more people than random selection would. This is retrospective ranking, not real-time prediction. The ranking leans on the task type: task alone reached a higher point estimate, and adding duration did not establish an additional gain.</p>
+    <ul class="keynums">
+      <li>Random selection (expected): <strong><span data-fig="p.random">…</span></strong> <span data-fig="p.random_ci">…</span></li>
+      <li>Task only: <strong><span data-fig="p.t">…</span></strong> <span data-fig="p.t_ci">…</span></li>
+      <li>Task and duration: <strong><span data-fig="p.td">…</span></strong> <span data-fig="p.td_ci">…</span></li>
+      <li>Denominator: <span data-fig="p.n">…</span> people with both labels (of <span data-fig="p.persons">…</span>); not the <span data-fig="a.top_n">…</span> top-decile activities</li>
+      <li>Task and duration minus task only: <strong><span data-fig="p.td_minus_t">…</span></strong> <span data-fig="p.td_minus_t_ci">…</span></li>
+    </ul>
+    <figure class="qchart">
+      <div class="qbars">
+        <div class="qbar"><span class="qbar__label">Random selection</span><span class="qbar__track" data-bar="p.random" data-max="100"><span class="qbar__fill"></span></span><span class="qbar__val"><span data-fig="p.random">…</span> <span data-fig="p.random_ci">…</span></span></div>
+        <div class="qbar"><span class="qbar__label">Task only</span><span class="qbar__track" data-bar="p.t" data-max="100"><span class="qbar__fill"></span></span><span class="qbar__val"><span data-fig="p.t">…</span> <span data-fig="p.t_ci">…</span></span></div>
+        <div class="qbar"><span class="qbar__label">Task and duration</span><span class="qbar__track" data-bar="p.td" data-max="100"><span class="qbar__fill"></span></span><span class="qbar__val"><span data-fig="p.td">…</span> <span data-fig="p.td_ci">…</span></span></div>
+      </div>
+      <figcaption>Top-one hit rate: for each person, whether the activity ranked first had an annotated error, averaged over people. The line is the 95% interval. Axis from 0 to 100%.</figcaption>
+    </figure>
+    <details class="question__more">
+      <summary>Methods, results and limitations</summary>
+      <div class="qsub">
+        <h3>If only one activity per person is chosen</h3>
+        <p>Same held-out Study A cohort, restricted to the <span data-fig="p.n">…</span> of <span data-fig="p.persons">…</span> people who had both an activity with an annotated error and one without. For each person, the method's top-ranked activity either had an annotated error or did not; random selection is that person's share of activities with an error, the expectation of one uniform choice.</p>
+        <ul>
+          <li>Task and duration minus random: <span data-fig="p.td_minus_c">…</span> <span data-fig="p.td_minus_c_ci">…</span>. Task only minus random: <span data-fig="p.t_minus_c">…</span> <span data-fig="p.t_minus_c_ci">…</span>.</li>
+          <li>Task and duration minus task only (the direct paired contrast): <span data-fig="p.td_minus_t">…</span> <span data-fig="p.td_minus_t_ci">…</span>. It spans zero: no established incremental top-one value from adding duration, and no claim of superiority, equivalence or non-inferiority. Do not compare the overlap of the separate intervals as a test.</li>
+          <li>Point estimates were prespecified; the intervals and the direct contrast are post hoc and exploratory (paired participant bootstrap, 2,000 draws). Fixed predictions; six marginal intervals, not multiplicity adjusted. No new ranker was selected.</li>
+        </ul>
+        <p class="source">Source: <code>release-prep/final-research/REPORTING.md</code> §2 and <code>posthoc/results.json</code>; canonical table <code>closeout/public_docs/CANONICAL_REPORTING.md</code> (rows P-H_T to P-H_TD_minus_H_T).</p>
+      </div>
+<div class="qsub" aria-labelledby="rr-title">
+    <h3 id="rr-title">Retrospective ranking of finished activities</h3>
+    <p>After an activity ends, a model ranks it for review. The product uses the task-and-duration ranking. <span id="rr-auroc"></span></p>
+    <div class="table-wrap" id="rr-table"></div>
+    <p class="source">Source: <code>docs/final-results.md</code> §1.6–§1.7. The review bands are descriptive.</p>
+  </div>
+    </details>
+  </section>
+
+  <section class="section wrap question" id="q3" aria-labelledby="q3-title">
+    <p class="question__num">Question 3</p>
+    <h2 id="q3-title">Does more sensor context help a general-purpose LLM?</h2>
+    <p class="question__answer">Not in this comparison. Giving the LLM the ordered sensor events, or the task documentation and sensor map as well, did not improve its ranking, and all three LLM conditions ranked worse than the trained task-and-duration baseline. One model, frozen prompts, no training: this cannot be generalised to all LLMs or care settings.</p>
+    <ul class="keynums">
+      <li>Trained baseline (task and duration): <strong><span data-fig="llm.baseline">…</span></strong></li>
+      <li>LLM A, task and duration in the prompt: <strong><span data-fig="llm.a">…</span></strong></li>
+      <li>LLM B, task and sensor events: <strong><span data-fig="llm.b">…</span></strong></li>
+      <li>LLM C, adds steps and sensor map: <strong><span data-fig="llm.c">…</span></strong></li>
+      <li>AUROC, 95% CI, on <span data-fig="llm.n_primary">…</span> held-out activities</li>
+    </ul>
+    <p class="section__lede">Choose a method to see what it was given and how well it ranked held-out activities with an annotated error. The baseline learned from labelled development data; the LLM was zero-shot. That difference is part of what is compared.</p>
+    <div class="panel llm" id="llm-panel">
+      <div>
+        <fieldset class="choice choice--stack" id="llm-choice">
+          <legend>Method</legend>
+          <label><input type="radio" name="llm" value="task_plus_duration" checked><span>Trained statistical baseline</span></label>
+          <label><input type="radio" name="llm" value="LLM_A"><span>LLM-A · task and duration</span></label>
+          <label><input type="radio" name="llm" value="LLM_B"><span>LLM-B · task and sensor events</span></label>
+          <label><input type="radio" name="llm" value="LLM_C"><span>LLM-C · adds steps and sensor map</span></label>
+        </fieldset>
+        <div id="llm-desc" aria-live="polite"></div>
+      </div>
+      <div>
+        <div id="llm-plot"><p class="state state--loading">Loading…</p></div>
+        <p id="llm-diff" class="yield__line" aria-live="polite"></p>
+        <label class="ext-toggle"><input type="checkbox" id="llm-ext"><span>Show the logged extension (<span data-fig="llm.n_extension">…</span> activities) instead of the primary <span data-fig="llm.n_primary">…</span></span></label>
+        <p class="source" id="llm-source"></p>
+      </div>
+    </div>
+    <details class="question__more">
+      <summary>Methods, results and limitations</summary>
+<div class="qsub" aria-labelledby="llmd-title">
+    <h3 id="llmd-title">LLM comparison: every number</h3>
+    <p>The <span data-fig="llm.n_primary">…</span>-activity holdout comparison was prespecified and is the headline. The <span data-fig="llm.n_extension">…</span>-activity analysis is a logged extension under amendment 5, decided after the 302 results had been seen by Claude, not by the owner. It is not independent validation. Where they differ, the <span data-fig="llm.n_primary">…</span> result governs.</p>
+    <div class="table-wrap" id="llm-table"></div>
+    <p class="source">Source: <code>docs/final-results.md</code> §5.1. Model <code>claude-opus-5-5</code>, frozen prompts, no parse failures. Total LLM spend for the project: <span data-fig="llm.spend">…</span>.</p>
+  </div>
+    </details>
+  </section>
+
+  <section class="section wrap question" id="q4" aria-labelledby="q4-title">
+    <p class="question__num">Question 4</p>
+    <h2 id="q4-title">Can explanations respect evidence boundaries?</h2>
+    <p class="question__answer">In internal design tests, yes: in a single locked run the verifier accepted <span data-fig="t.boundary">…</span> boundary-crossing test claims (95% Wilson upper bound <span data-fig="t.boundary_upper">…</span>). These are internal design tests, not real-world clinical safety. The cases were written by the team on development-derived evidence, and this does not establish a false-acceptance rate below 2%.</p>
+    <ul class="keynums">
+      <li>Boundary-crossing claims accepted: <strong><span data-fig="t.boundary">…</span></strong>, <span data-fig="t.boundary_ci">…</span></li>
+      <li>Perturbed claims accepted: <strong><span data-fig="t.perturbed">…</span></strong>, <span data-fig="t.perturbed_ci">…</span></li>
+      <li>True claims rejected: <strong><span data-fig="t.reject">…</span></strong>, <span data-fig="t.reject_ci">…</span></li>
+      <li>Output-level misclassifications: <strong><span data-fig="t.output">…</span></strong>, <span data-fig="t.output_ci">…</span></li>
+      <li><span class="tag">internal design tests, not real-world clinical safety</span></li>
+    </ul>
+    <figure class="qchart">
+      <div class="qbars">
+        <div class="qbar"><span class="qbar__label">Boundary-crossing claims accepted</span><span class="qbar__track" data-bar="t.boundary" data-max="15"><span class="qbar__fill"></span></span><span class="qbar__val"><span data-fig="t.boundary_ci">…</span></span></div>
+        <div class="qbar"><span class="qbar__label">Perturbed claims accepted</span><span class="qbar__track" data-bar="t.perturbed" data-max="15"><span class="qbar__fill"></span></span><span class="qbar__val"><span data-fig="t.perturbed_ci">…</span></span></div>
+        <div class="qbar"><span class="qbar__label">True claims rejected</span><span class="qbar__track" data-bar="t.reject" data-max="15"><span class="qbar__fill"></span></span><span class="qbar__val"><span data-fig="t.reject_ci">…</span></span></div>
+        <div class="qbar"><span class="qbar__label">Output-level misclassifications</span><span class="qbar__track" data-bar="t.output" data-max="15"><span class="qbar__fill"></span></span><span class="qbar__val"><span data-fig="t.output_ci">…</span></span></div>
+      </div>
+      <figcaption>Every observed error count was 0; the line is the 95% Wilson interval, which shows how large the true rate could still be. Axis from 0 to 15%.</figcaption>
+    </figure>
+    <details class="question__more">
+      <summary>Methods, results and limitations</summary>
+      <div class="qsub">
+        <h3>The locked test (TRACE S2)</h3>
+        <p>A secondary engineering endpoint, run once under post-holdout amendment 6. Prespecified thresholds: under 2% boundary-crossing claims accepted, under 5% perturbed claims accepted, under 5% true claims rejected, and every output correct. The cases were authored internally on development-derived evidence (<span data-fig="t.dev_acts">…</span> activities, <span data-fig="t.dev_persons">…</span> participants); the boundary result's precision does not exclude 2%. The real-data comparison of explanation methods has not run.</p>
+        <p class="source">Source: <code>docs/protocol-amendment-6-trace.md</code>; canonical table <code>closeout/public_docs/CANONICAL_REPORTING.md</code> (rows T-*).</p>
+      </div>
+      <div class="qsub">
+        <h3>Two synthetic engineering pilots</h3>
+        <p>Both used the same <span data-fig="s.scenarios">…</span> invented scenarios, not real records. Neither is a formal evaluation, and they are not pooled.</p>
+        <ul>
+          <li><strong>First pilot.</strong> <span data-fig="s.first_ok">…</span> of <span data-fig="s.first_n">…</span> requests succeeded; every E3 request failed because the provider grammar was too large.</li>
+          <li><strong>Corrective pilot.</strong> <span data-fig="s.corr_ok">…</span> of <span data-fig="s.corr_n">…</span> requests succeeded with an amended E3 transport. E3 proposed <span data-fig="s.e3_proposed">…</span> candidate claims; the deterministic verifier accepted <span data-fig="s.e3_accepted">…</span>, rejected <span data-fig="s.e3_rejected">…</span> and attached a caveat to <span data-fig="s.e3_caveat">…</span>. The model produced no invalid claim, so rejection of naturally generated invalid claims was not exercised.</li>
+          <li><strong>Key facts covered</strong> (automatic check against the author's own reference key, not an independent semantic evaluation): E0 <span data-fig="s.key_e0">…</span>, E2.5 <span data-fig="s.key_e25">…</span>, E3 <span data-fig="s.key_e3">…</span>.</li>
+        </ul>
+        <p class="source">Source: <code>trace-synthetic/results/pilot_report.json</code>, <code>trace-synthetic/results/corrective/pilot_report.json</code>.</p>
+      </div>
+<div class="qsub" aria-labelledby="trace-title">
+    <h3 id="trace-title">In development: TRACE</h3>
+    <div class="trace">
+      <p><span class="status-tag" id="trace-status"></span></p>
+      <p>TRACE (Traceable Reasoning and Auditable Claims Engine) is a proposed method, separate from the frozen study, for explaining why an activity might deserve review. It would build an evidence ledger from the record, accept only claims that an independent verifier can trace to that evidence, and say plainly what cannot be confirmed.</p>
+      <p>Its verifier and deterministic renderer are frozen. Its explanations have not been evaluated against people or against the plain record view. Nothing on this site is a TRACE output; the only TRACE results reported are the internal design tests and the synthetic engineering pilots in this question, and it will appear in Explain only if its evaluation supports it and the owner approves it. Until then, E0, a deterministic explanation engine, is the provisional explanation mechanism (<span id="e0-status"></span>), and Explain shows facts read from the record.</p>
+      <p><strong>How its output will be shown.</strong> Notice, Prioritize and Explain already share one presentation with four kinds of information: what was recorded or annotated, what was computed against a reference, what the ranking actually used, and what is not known. TRACE statements would be placed into it word for word, each with its citations and the limitations of the evidence it cites in the same block, and with the mandatory qualification in full. A sensor that recorded nothing keeps the frozen wording ("This does not show that the step was skipped"), and no "cannot confirm" statement is written by the site from a silent sensor on its own. Presentation tests with synthetic inputs check these rules; they are not clinical or human-subject validation.</p>
+      <p class="final-message">Unspoken defines not only what it can infer, but what it is not allowed to infer.</p>
+    </div>
+  </div>
+    </details>
+  </section>
+
+  <section class="section wrap question" id="q5" aria-labelledby="q5-title">
+    <p class="question__num">Question 5</p>
+    <h2 id="q5-title">Where does sensing fall short?</h2>
+    <p class="question__answer">In several places, and these are gaps for further study, not proven causes. Most documented task steps have no documented sensor, and the headline method for catching errors while a task was under way, a per-task timer that reads no sensor events, caught about one error in four; no sensor method did conclusively better.</p>
+    <ul class="keynums">
+      <li>Documented task steps with a documented sensor: <strong><span data-fig="steps.with_sensor">…</span> of <span data-fig="steps.total">…</span></strong> (development documentation, tasks 1–8)</li>
+      <li>Study A primary: the timer detected <strong><span data-fig="a.m0">…</span></strong> <span data-fig="a.m0_ci">…</span> of <span data-fig="a.m0_n">…</span> annotated errors while the task was under way, at <span data-fig="a.m0_alerts">…</span> unmatched alerts per 100 error-free activities</li>
+      <li><span class="tag">gaps for further study, not proven causes</span></li>
+    </ul>
+    <figure class="qchart">
+      <div class="qbars">
+        <div class="qbar"><span class="qbar__label">Errors detected during the task (per-task timer)</span><span class="qbar__track" data-bar="a.m0" data-max="100"><span class="qbar__fill"></span></span><span class="qbar__val"><span data-fig="a.m0">…</span> <span data-fig="a.m0_ci">…</span></span></div>
+        <div class="qbar"><span class="qbar__label">Task steps with a documented sensor</span><span class="qbar__track" data-bar="steps" data-max="100"><span class="qbar__fill"></span></span><span class="qbar__val"><span data-fig="steps.with_sensor">…</span> of <span data-fig="steps.total">…</span></span></div>
+      </div>
+      <figcaption>Two different measures from the same laboratory study, shown on one axis from 0 to 100%. The line is the 95% interval where the source has one.</figcaption>
+    </figure>
+    <details class="question__more">
+      <summary>Methods, results and limitations</summary>
+<div class="qsub" aria-labelledby="sa-title">
+    <h3 id="sa-title">Study A: detecting errors while a task is under way</h3>
+    <p>Tasks 1–8 in a research apartment. A method raises an alert during the task; the budget fixes how many alerts may fall on activities with no annotated error (unmatched alerts per 100). <span id="sa-pop"></span></p>
+    <div class="table-wrap" id="sa-table"></div>
+    <p class="source" id="sa-source"></p>
+    <h4>Prespecified secondary claims: not supported</h4>
+    <ul id="sa-claims"></ul>
+  </div>
+<div class="qsub" aria-labelledby="headline-title">
+    <h3 id="headline-title">We kept our prespecified headline</h3>
+    <p class="section__lede">Before the evaluation we froze a rule for choosing the headline method: take the simplest method unless a more complex one is clearly better on the development data. That rule chose the per-task timer.</p>
+    <div class="headline-note">
+      <div class="budget__card budget__card--uniform">
+        <p class="budget__who">Headline: per-task timer (M0)</p>
+        <p class="budget__big"><span class="figure-num" data-fig="a.m0">…</span></p>
+        <p class="ci"><span data-fig="a.m0_ci">…</span> at <span data-fig="a.m0_alerts">…</span> unmatched alerts per 100</p>
+      </div>
+      <div class="budget__card budget__card--uniform">
+        <p class="budget__who">Time-only model (M1), reported alongside</p>
+        <p class="budget__big"><span class="figure-num" data-fig="a.m1">…</span></p>
+        <p class="ci"><span data-fig="a.m1_ci">…</span> at <span data-fig="a.m1_alerts">…</span> unmatched alerts per 100</p>
+      </div>
+    </div>
+    <p>On the held-out data the time-only model scored higher than the timer. The timer stays the headline, because the rule was frozen before evaluation, and changing the headline after seeing the results would turn a test into a choice. The two intervals overlap. Neither method uses ambient sensors. <span class="source">Source: <code>docs/final-results.md</code> §1.1–1.2; the rule is in <code>docs/freeze-log.md</code>.</span></p>
+  </div>
+<div class="qsub" aria-labelledby="sb-title">
+    <h3 id="sb-title">Study B: anticipating an observer's first prompt</h3>
+    <p>In tasks 9, 11, 12, 13, 14 and 16, an experimenter watching on video could prompt the participant. A method should alert shortly before the first prompt. A prompt is a recorded experimenter action, not a measure of clinical need. <span id="sb-pop"></span></p>
+    <div class="table-wrap" id="sb-table"></div>
+    <p class="source" id="sb-source"></p>
+  </div>
+<div class="qsub" aria-labelledby="audit-title">
+    <h3 id="audit-title">Data audit and sensing gaps</h3>
+    <ul>
+      <li id="audit-steps"></li>
+      <li>Sensor locations come only from the published floor plan. Motion sensor and burner/water identities are matched to the plan by their names; that matching is an inference.</li>
+      <li>Participants were split into development and held-out groups before modelling. The held-out group was evaluated once, under a lock, at tag <code>evaluation-v1</code>. Three disclosures about earlier exposure are listed in <code>docs/timeline.md</code>.</li>
+    </ul>
+  </div>
+    </details>
+  </section>
+
+  <section class="section wrap" id="didnt-work" aria-labelledby="didnt-title">
+    <h2 id="didnt-title">What didn't work, and why it matters</h2>
+    <p class="section__lede">The research changed what we built, including the results that went against what we expected.</p>
+    <div class="table-wrap">
+      <table class="claims didnt">
+        <thead><tr><th scope="col">Finding</th><th scope="col">What it meant for the product</th></tr></thead>
+        <tbody>
+          <tr><td>Real-time error detection sensitivity was low: the per-task timer detected <span data-fig="a.m0">…</span> <span data-fig="a.m0_ci">…</span> of <span data-fig="a.m0_n">…</span> annotated errors while the task was under way.</td><td>Unspoken is not positioned as a real-time alert tool.</td></tr>
+          <tr><td>Complex models did not show a conclusive gain: against task and duration, the sensor model's ranking differed by <span data-fig="a.s2_duration">…</span> AUROC.</td><td>The simple, transparent baseline was kept.</td></tr>
+          <tr><td>Adding duration did not establish an additional ranking gain: task and duration minus task only, <span data-fig="p.td_minus_t">…</span> <span data-fig="p.td_minus_t_ci">…</span> (top-one hit rate, post hoc).</td><td>Reported as is; no model was re-selected on the held-out set.</td></tr>
+          <tr><td>The LLM showed no gain over the deterministic template: in the synthetic pilot, E0 covered <span data-fig="s.key_e0">…</span> key facts and the LLM conditions E2.5 and E3 covered <span data-fig="s.key_e25">…</span> and <span data-fig="s.key_e3">…</span> (automatic check, not an independent evaluation).</td><td>Explanations show recorded facts only. E0 is <span data-status="explanation_e0">…</span> and is not enabled.</td></tr>
+          <tr><td>The TRACE pilot produced no claim that needed rejecting: the verifier rejected <span data-fig="s.e3_rejected">…</span> of <span data-fig="s.e3_proposed">…</span> E3 claims, because the model produced no invalid claim.</td><td>The verifier's real correction effect is not overstated.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section wrap" id="full" aria-labelledby="full-title">
+    <h2 id="full-title">The full record</h2>
+    <p class="section__lede">Everything else the Evidence Lab reports: the findings in brief, how the system is built, how the research maps to the product, what we chose not to build, every negative finding, the safety and privacy limits, and how to check each claim.</p>
+    <h3>The findings in brief</h3>
+    <ol class="overview" id="overview"><li><p class="state state--loading">Loading…</p></li></ol>
+    <p class="source">Laboratory figures: frozen held-out results, <code>docs/final-results.md</code>; brackets are 95% intervals from a bootstrap that resamples participants. Household figures: longitudinal study, households resampled (<a href="#q1">question 1</a>).</p>
+  </section>
+
   <section class="section wrap" aria-labelledby="arch-title">
     <h2 id="arch-title">How the system is built</h2>
     <p class="section__lede">Five layers, from the public dataset to the product capabilities it supports. Three families of methods were evaluated side by side by the same engine.</p>
@@ -126,45 +388,20 @@
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="llm-title">
-    <h2 id="llm-title">A trained baseline against a general-purpose LLM</h2>
-    <p class="section__lede">Choose a method to see what it was given and how well it ranked held-out activities with an annotated error. The baseline learned from labelled development data; the LLM was zero-shot. That difference is part of what is compared.</p>
-    <div class="panel llm" id="llm-panel">
-      <div>
-        <fieldset class="choice choice--stack" id="llm-choice">
-          <legend>Method</legend>
-          <label><input type="radio" name="llm" value="task_plus_duration" checked><span>Trained statistical baseline</span></label>
-          <label><input type="radio" name="llm" value="LLM_A"><span>LLM-A · task and duration</span></label>
-          <label><input type="radio" name="llm" value="LLM_B"><span>LLM-B · task and sensor events</span></label>
-          <label><input type="radio" name="llm" value="LLM_C"><span>LLM-C · adds steps and sensor map</span></label>
-        </fieldset>
-        <div id="llm-desc" aria-live="polite"></div>
-      </div>
-      <div>
-        <div id="llm-plot"><p class="state state--loading">Loading…</p></div>
-        <p id="llm-diff" class="yield__line" aria-live="polite"></p>
-        <label class="ext-toggle"><input type="checkbox" id="llm-ext"><span>Show the logged extension (<span data-fig="llm.n_extension">…</span> activities) instead of the primary <span data-fig="llm.n_primary">…</span></span></label>
-        <p class="source" id="llm-source"></p>
-      </div>
+  <section class="section wrap" aria-labelledby="map-title">
+    <h2 id="map-title">How the research maps to the product</h2>
+    <p class="section__lede">The product has three capabilities and one safety boundary. The studies below are the evidence behind them. They are research components, not separate products.</p>
+    <div class="table-wrap">
+      <table class="claims map">
+        <thead><tr><th scope="col">Product</th><th scope="col">Research behind it</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Notice</th><td>Longitudinal household study: whether a personal reference range fits a person's activity durations better than a population range (<a href="#q1">question 1</a>)</td><td><span class="map__who">Results</span> <span class="status-tag" data-status="longitudinal_results">…</span><br><span class="map__who">Synthetic scenario</span> <span class="status-tag" data-status="notice_synthetic_scenario">…</span><br><span class="map__who">Real example day</span> <span class="status-tag" data-status="notice_demo_day">…</span></td></tr>
+          <tr><th scope="row">Prioritize</th><td>Retrospective ranking of finished activities (Study A, review bands); the trained baseline against a general-purpose LLM</td><td><span class="status-tag" data-status="review_bands_holdout">…</span></td></tr>
+          <tr><th scope="row">Explain</th><td>Facts read from the record (in use); E0, the provisional explanation mechanism; TRACE, the traceable claims engine (<a href="#q4">question 4</a>)</td><td><span class="map__who">E0</span> <span class="status-tag" data-status="explanation_e0">…</span><br><span class="map__who">TRACE</span> <span class="status-tag" data-status="explanation_trace_e3">…</span></td></tr>
+          <tr><th scope="row">Know the limits</th><td>Detection while a task is under way (Study A), anticipating an observer's first prompt (Study B), data audit and sensing gaps</td><td><span class="status-tag" data-status="holdout_results">…</span></td></tr>
+        </tbody>
+      </table>
     </div>
-  </section>
-
-  <section class="section wrap" aria-labelledby="headline-title">
-    <h2 id="headline-title">We kept our prespecified headline</h2>
-    <p class="section__lede">Before the evaluation we froze a rule for choosing the headline method: take the simplest method unless a more complex one is clearly better on the development data. That rule chose the per-task timer.</p>
-    <div class="headline-note">
-      <div class="budget__card budget__card--uniform">
-        <p class="budget__who">Headline: per-task timer (M0)</p>
-        <p class="budget__big"><span class="figure-num" data-fig="a.m0">…</span></p>
-        <p class="ci"><span data-fig="a.m0_ci">…</span> at <span data-fig="a.m0_alerts">…</span> unmatched alerts per 100</p>
-      </div>
-      <div class="budget__card budget__card--uniform">
-        <p class="budget__who">Time-only model (M1), reported alongside</p>
-        <p class="budget__big"><span class="figure-num" data-fig="a.m1">…</span></p>
-        <p class="ci"><span data-fig="a.m1_ci">…</span> at <span data-fig="a.m1_alerts">…</span> unmatched alerts per 100</p>
-      </div>
-    </div>
-    <p>On the held-out data the time-only model scored higher than the timer. The timer stays the headline, because the rule was frozen before evaluation, and changing the headline after seeing the results would turn a test into a choice. The two intervals overlap. Neither method uses ambient sensors. <span class="source">Source: <code>docs/final-results.md</code> §1.1–1.2; the rule is in <code>docs/freeze-log.md</code>.</span></p>
   </section>
 
   <section class="section wrap" aria-labelledby="notbuilt-title">
@@ -179,94 +416,6 @@
       <li><h3>"Step in before they ask"</h3><p>The timer-style model anticipated <span data-fig="b.p1">…</span> <span data-fig="b.p1_ci">…</span> of experimenters' first prompts, and every hit was in a single task (§2.1).</p><p class="because">So prompt anticipation is not a feature.</p></li>
       <li><h3>Step-by-step task tracking</h3><p>Only <span data-fig="steps.with_sensor">…</span> of <span data-fig="steps.total">…</span> documented task steps have a documented sensor (§6).</p><p class="because">So the product never claims to know which step went wrong.</p></li>
       <li><h3>Health or diagnostic judgements</h3><p>The study never tested clinical need or diagnosis, and a prompt is an experimenter's action, not a clinical judgement (§6).</p><p class="because">So the product makes no statement about anyone's health.</p></li>
-    </ul>
-  </section>
-  </div>
-
-  <!-- ===================================================== depth 3 -->
-  <div class="depth detail" id="depth-full" role="tabpanel" aria-labelledby="tab-full" tabindex="0" hidden>
-  <section class="section wrap" aria-labelledby="map-title">
-    <h2 id="map-title">How the research maps to the product</h2>
-    <p class="section__lede">The product has three capabilities and one safety boundary. The studies below are the evidence behind them. They are research components, not separate products.</p>
-    <div class="table-wrap">
-      <table class="claims map">
-        <thead><tr><th scope="col">Product</th><th scope="col">Research behind it</th><th scope="col">Status</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Notice</th><td>Longitudinal household study: whether a personal reference range fits a person's activity durations better than a population range (<a href="#longitudinal">below</a>)</td><td><span class="map__who">Results</span> <span class="status-tag" data-status="longitudinal_results">…</span><br><span class="map__who">Synthetic scenario</span> <span class="status-tag" data-status="notice_synthetic_scenario">…</span><br><span class="map__who">Real example day</span> <span class="status-tag" data-status="notice_demo_day">…</span></td></tr>
-          <tr><th scope="row">Prioritize</th><td>Retrospective ranking of finished activities (Study A, review bands); the trained baseline against a general-purpose LLM</td><td><span class="status-tag" data-status="review_bands_holdout">…</span></td></tr>
-          <tr><th scope="row">Explain</th><td>Facts read from the record (in use); E0, the provisional explanation mechanism; TRACE, the traceable claims engine (<a href="#trace-title">below</a>)</td><td><span class="map__who">E0</span> <span class="status-tag" data-status="explanation_e0">…</span><br><span class="map__who">TRACE</span> <span class="status-tag" data-status="explanation_trace_e3">…</span></td></tr>
-          <tr><th scope="row">Know the limits</th><td>Detection while a task is under way (Study A), anticipating an observer's first prompt (Study B), data audit and sensing gaps</td><td><span class="status-tag" data-status="holdout_results">…</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="section wrap" id="longitudinal" aria-labelledby="long-title">
-    <h2 id="long-title">Longitudinal household study (for Notice)</h2>
-    <p><span class="status-tag" data-status="longitudinal_results" data-prefix="Results: ">…</span> <span class="status-tag" data-status="notice_switching_rule" data-prefix="Switching rule: ">…</span> <span class="status-tag" data-status="notice_demo_day" data-prefix="Real example day: ">…</span></p>
-    <p class="section__lede">Does a reference range built from a person's own history describe their daily activity durations better than a range built from other households? Two references were compared on the same activities: a population reference from a fixed set of other (donor) households, set offline, and a personal reference from the same household's earlier activities.</p>
-    <div class="lfind">
-      <p class="lfind__claim">Personal reference ranges better fit an individual's daily activity patterns.</p>
-      <ul>
-        <li><span class="lfind__tag">Primary</span> Interval score, prespecified, lower is better: population <span data-fig="lg.is_m0">…</span>, personal <span data-fig="lg.is_m1">…</span>. Paired household-level difference, personal minus population: <span data-fig="lg.is_diff">…</span>, 95% CI <span data-fig="lg.is_diff_ci">…</span>, across <span data-fig="lg.households">…</span> older-adult households.</li>
-        <li>All <span data-fig="lg.favouring">…</span> household-level point estimates favoured the personal reference. This does not mean every household showed a significant difference on its own.</li>
-        <li><span class="lfind__tag">Secondary</span> Both references were close to the <span data-fig="lg.target">…</span> target coverage on average (population <span data-fig="lg.coverage_m0">…</span>, personal <span data-fig="lg.coverage_m1">…</span>). Household-level calibration deviation from target was larger for the population reference: <span data-fig="lg.gap_m0">…</span> vs <span data-fig="lg.gap_m1">…</span> percentage points; paired difference <span data-fig="lg.gap_diff">…</span> points, 95% CI <span data-fig="lg.gap_diff_ci">…</span>.</li>
-        <li><span class="lfind__tag">Derived</span> The mean interval score was <span data-fig="lg.is_relative">…</span> lower with personal references. A descriptive ratio of the two means, with no confidence interval; the primary result is the paired difference above.</li>
-      </ul>
-    </div>
-    <details class="ldetail" open>
-      <summary>What the study covered, and what it did not show</summary>
-      <dl>
-        <dt>Data compared</dt><dd><span data-fig="lg.households">…</span> households; <span data-fig="lg.activities">…</span> annotated activities where both references were available and scored.</dd>
-        <dt>Population reference</dt><dd>Fixed offline from other donor households (at least five, each with at least 20 valid activities of that kind), never from the household being scored, as the frozen protocol specifies. It is retrospective: it does not show that such a table would be available when a new home starts. The intervals do not include the uncertainty of choosing a different set of donor households.</dd>
-        <dt>Cold start</dt><dd>The personal reference needs <span data-fig="lg.min_history">…</span> earlier activities of the same kind. Before that it abstains: <span data-fig="lg.abstain_n">…</span> of <span data-fig="lg.valid">…</span> valid activities, <span data-fig="lg.abstain_rate">…</span> pooled over all activities (the average of the households' own rates is <span data-fig="lg.abstain_home_mean">…</span>; the two are different measures). Those activities are not in the comparison. The population reference never abstained.</dd>
-        <dt>Not uniformly better</dt><dd>In <span data-fig="lg.hc_unfav">…</span> of <span data-fig="lg.hc_total">…</span> household-by-category comparisons the personal reference had the higher (worse) interval score.</dd>
-        <dt>Weekly flags</dt><dd>No conclusive evidence of fewer weekly out-of-range durations with personal references: difference <span data-fig="lg.flags_diff">…</span> per week, 95% CI <span data-fig="lg.flags_diff_ci">…</span>. The week-to-week variability of those counts was higher with personal references (coefficient of variation <span data-fig="lg.cv_diff">…</span>, 95% CI <span data-fig="lg.cv_diff_ci">…</span>). Secondary intervals are descriptive, not further hypothesis tests.</dd>
-        <dt>Activity boundaries</dt><dd>Start and end of each activity come from annotators, not from the sensors alone. Sleep can be annotated as several episodes in one night.</dd>
-        <dt>Switching rule</dt><dd>Notice shows the personal reference where available and the population reference otherwise. The study compared the two only where both were available; the combined rule was not evaluated end to end.</dd>
-        <dt>Not shown</dt><dd>No demonstrated detection of clinical errors, no prediction of a need for assistance, no reduction of caregiver workload.</dd>
-      </dl>
-      <p class="source">Source: frozen protocol tag <code data-fig="lg.tag">…</code>; approved aggregate exported by <code>web/scripts/export_longitudinal.py</code>. Retrospective comparison on annotated activities; it does not show that a system can recognise or segment activities on its own, or work prospectively in a home. Kept apart from the research-apartment recordings used on Prioritize and Explain, and from the synthetic scenario on Notice.</p>
-      <p class="source">Data: Diane Cook and the CASAS team, Washington State University. CASAS Smart Home dataset, free living (v1), <a href="https://doi.org/10.5281/zenodo.15708568">doi:10.5281/zenodo.15708568</a>; CASAS Smart Home dataset (aruba, cairo, milan, tulum) (v1), <a href="https://doi.org/10.5281/zenodo.17180309">doi:10.5281/zenodo.17180309</a>. Cook, Crandall, Thomas &amp; Krishnan (2013), CASAS: A Smart Home in a Box, IEEE Computer 46(7), <a href="https://doi.org/10.1109/MC.2012.328">doi:10.1109/MC.2012.328</a>. Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes by Unspoken: subset selection, event de-duplication, activity-label harmonisation, quality exclusions, duration reference intervals, rounded aggregate metrics. No endorsement implied.</p>
-    </details>
-  </section>
-
-  <section class="section wrap" aria-labelledby="sa-title">
-    <h2 id="sa-title">Study A: detecting errors while a task is under way</h2>
-    <p>Tasks 1–8 in a research apartment. A method raises an alert during the task; the budget fixes how many alerts may fall on activities with no annotated error (unmatched alerts per 100). <span id="sa-pop"></span></p>
-    <div class="table-wrap" id="sa-table"></div>
-    <p class="source" id="sa-source"></p>
-    <h3>Prespecified secondary claims: not supported</h3>
-    <ul id="sa-claims"></ul>
-  </section>
-
-  <section class="section wrap" aria-labelledby="rr-title">
-    <h2 id="rr-title">Retrospective ranking of finished activities</h2>
-    <p>After an activity ends, a model ranks it for review. The product uses the task-and-duration ranking. <span id="rr-auroc"></span></p>
-    <div class="table-wrap" id="rr-table"></div>
-    <p class="source">Source: <code>docs/final-results.md</code> §1.6–§1.7. The review bands are descriptive.</p>
-  </section>
-
-  <section class="section wrap" aria-labelledby="sb-title">
-    <h2 id="sb-title">Study B: anticipating an observer's first prompt</h2>
-    <p>In tasks 9, 11, 12, 13, 14 and 16, an experimenter watching on video could prompt the participant. A method should alert shortly before the first prompt. A prompt is a recorded experimenter action, not a measure of clinical need. <span id="sb-pop"></span></p>
-    <div class="table-wrap" id="sb-table"></div>
-    <p class="source" id="sb-source"></p>
-  </section>
-
-  <section class="section wrap" aria-labelledby="llmd-title">
-    <h2 id="llmd-title">LLM comparison: every number</h2>
-    <p>The <span data-fig="llm.n_primary">…</span>-activity holdout comparison was prespecified and is the headline. The <span data-fig="llm.n_extension">…</span>-activity analysis is a logged extension under amendment 5, decided after the 302 results had been seen by Claude, not by the owner. It is not independent validation. Where they differ, the <span data-fig="llm.n_primary">…</span> result governs.</p>
-    <div class="table-wrap" id="llm-table"></div>
-    <p class="source">Source: <code>docs/final-results.md</code> §5.1. Model <code>claude-opus-5-5</code>, frozen prompts, no parse failures. Total LLM spend for the project: <span data-fig="llm.spend">…</span>.</p>
-  </section>
-
-  <section class="section wrap" aria-labelledby="audit-title">
-    <h2 id="audit-title">Data audit and sensing gaps</h2>
-    <ul>
-      <li id="audit-steps"></li>
-      <li>Sensor locations come only from the published floor plan. Motion sensor and burner/water identities are matched to the plan by their names; that matching is an inference.</li>
-      <li>Participants were split into development and held-out groups before modelling. The held-out group was evaluated once, under a lock, at tag <code>evaluation-v1</code>. Three disclosures about earlier exposure are listed in <code>docs/timeline.md</code>.</li>
     </ul>
   </section>
 
@@ -315,17 +464,15 @@
     </ul>
   </section>
 
-  <section class="section wrap" aria-labelledby="trace-title">
-    <h2 id="trace-title">In development: TRACE</h2>
-    <div class="trace">
-      <p><span class="status-tag" id="trace-status"></span></p>
-      <p>TRACE (Traceable Reasoning and Auditable Claims Engine) is a proposed method, separate from the frozen study, for explaining why an activity might deserve review. It would build an evidence ledger from the record, accept only claims that an independent verifier can trace to that evidence, and say plainly what cannot be confirmed.</p>
-      <p>Its verifier and deterministic renderer are frozen. Its explanations have not been evaluated against people or against the plain record view. Nothing on this site is a TRACE output, no TRACE performance is reported, and it will appear in Explain only if its evaluation supports it and the owner approves it. Until then, E0, a deterministic explanation engine, is the provisional explanation mechanism (<span id="e0-status"></span>), and Explain shows facts read from the record.</p>
-      <p><strong>How its output will be shown.</strong> Notice, Prioritize and Explain already share one presentation with four kinds of information: what was recorded or annotated, what was computed against a reference, what the ranking actually used, and what is not known. TRACE statements would be placed into it word for word, each with its citations and the limitations of the evidence it cites in the same block, and with the mandatory qualification in full. A sensor that recorded nothing keeps the frozen wording ("This does not show that the step was skipped"), and no "cannot confirm" statement is written by the site from a silent sensor on its own. Presentation tests with synthetic inputs check these rules; they are not clinical or human-subject validation.</p>
-      <p class="final-message">Unspoken defines not only what it can infer, but what it is not allowed to infer.</p>
-    </div>
+  <section class="section wrap" id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Protocol, reproduction, data and limitations</h2>
+    <ul class="srclist">
+      <li><strong>Protocol.</strong> <code>docs/protocol.md</code>, the freeze log <code>docs/freeze-log.md</code>, amendments <code>docs/protocol-amendment-1.md</code> to <code>docs/protocol-amendment-6-trace.md</code>, and the longitudinal protocol at tag <code data-fig="lg.tag">…</code>.</li>
+      <li><strong>Reproduction.</strong> <code>README.md</code> sections 1 to 3 (<code>python scripts/verify_results.py</code>) and <code>closeout/public_docs/REPRODUCIBILITY.md</code>. Results: <code>docs/final-results.md</code>; corrections: <code>docs/errata.md</code>; canonical reporting table: <code>closeout/public_docs/CANONICAL_REPORTING.md</code>.</li>
+      <li><strong>Data sources.</strong> CASAS smart-home datasets by Diane Cook and the CASAS team, Washington State University, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: <a href="https://doi.org/10.5281/zenodo.15716889">doi:10.5281/zenodo.15716889</a> (Study A), <a href="https://doi.org/10.5281/zenodo.15717153">doi:10.5281/zenodo.15717153</a> (Study B), <a href="https://doi.org/10.5281/zenodo.15708568">doi:10.5281/zenodo.15708568</a> and <a href="https://doi.org/10.5281/zenodo.17180309">doi:10.5281/zenodo.17180309</a> (longitudinal households).</li>
+      <li><strong>Limitations.</strong> <a href="limits.html">Know the limits</a>, and <code>docs/final-results.md</code> §6.</li>
+    </ul>
   </section>
-  </div>
 </main>
 
 <footer class="foot">
