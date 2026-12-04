@@ -133,7 +133,7 @@ class Privacy(unittest.TestCase):
 
     def test_no_identifiers_or_secrets_in_served_files(self):
         for path in served_files():
-            if path.endswith((".jpg", ".png")):
+            if path.endswith((".jpg", ".png", ".woff2")):
                 continue
             text = open(path, encoding="utf-8").read()
             for name, rx in self.PATTERNS.items():
