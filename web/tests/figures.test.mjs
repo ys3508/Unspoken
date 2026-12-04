@@ -6,6 +6,8 @@ import { readFileSync } from "node:fs";
 import { FIGURES, fillFigures } from "../public/assets/figures.js";
 
 const ev = JSON.parse(readFileSync(new URL("../public/data/evidence.json", import.meta.url)));
+// The loader in figures.js attaches the separate longitudinal aggregates the same way.
+ev.longitudinal = JSON.parse(readFileSync(new URL("../public/data/longitudinal-results.json", import.meta.url)));
 
 test("every figure renders from evidence.json", () => {
   for (const [key, fn] of Object.entries(FIGURES)) {
@@ -29,6 +31,21 @@ test("figures match the frozen results as previously published", () => {
   assert.equal(f("llm.baseline"), "0.78 [0.72, 0.82]");
   assert.equal(f("llm.spend"), "USD 7.55");
   assert.equal(f("steps.with_sensor") + "/" + f("steps.total"), "7/53");
+});
+
+test("longitudinal figures read as the owner's final integration decision states them", () => {
+  const f = (k) => FIGURES[k](ev);
+  assert.equal(f("lg.households"), "28");
+  assert.equal(f("lg.activities"), "85,801");
+  assert.equal(f("lg.is_m0") + " vs " + f("lg.is_m1"), "4.035 vs 3.522");
+  assert.equal(f("lg.is_diff"), "−0.513");
+  assert.equal(f("lg.is_diff_ci"), "[−0.672, −0.373]");
+  assert.equal(f("lg.gap_m0") + " vs " + f("lg.gap_m1"), "5.29 vs 1.63");
+  assert.equal(f("lg.gap_diff") + " " + f("lg.gap_diff_ci"), "−3.65 [−4.95, −2.35]");
+  assert.equal(f("lg.is_relative"), "12.7%");
+  assert.equal(f("lg.hc_unfav") + "/" + f("lg.hc_total"), "61/278");
+  assert.equal(f("lg.flags_diff_ci"), "[−9.92, +1.43]");
+  assert.equal(f("lg.abstain_rate") + " / " + f("lg.abstain_home_mean"), "6.83% / 11.67%");
 });
 
 test("missing data shows a dash, never a guess", () => {

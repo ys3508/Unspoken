@@ -11,6 +11,7 @@ import importlib.util
 import json
 import os
 import re
+import sys
 import tempfile
 import unittest
 import warnings
@@ -21,7 +22,7 @@ WEB = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 ROOT = os.path.dirname(WEB)
 PUB = os.path.join(WEB, "public")
 FINAL = os.path.join(ROOT, "docs", "final-results.md")
-PAGES = ["index.html", "care-review.html", "evidence.html"]
+PAGES = ["index.html", "notice.html", "prioritize.html", "explain.html", "limits.html", "evidence.html", "care-review.html"]
 
 
 def load_export():
@@ -121,6 +122,104 @@ class Provenance(unittest.TestCase):
             self.assertAlmostEqual(b["n_error"] / b["n"], b["rate"], places=9)
 
 
+class LongitudinalProvenance(unittest.TestCase):
+    """data/longitudinal-results.json: the approved aggregate (handoff public/aggregate.json), nothing per household."""
+
+    def setUp(self):
+        with open(os.path.join(PUB, "data", "longitudinal-results.json")) as f:
+            self.lg = json.load(f)
+        sys.path.insert(0, os.path.join(ROOT, "web", "scripts"))
+        import export_longitudinal
+        self.ex = export_longitudinal
+
+    def test_reproducible_from_approved_aggregate(self):
+        if not os.path.exists(self.ex.HANDOFF):
+            self.skipTest("longitudinal handoff ZIP is not in this checkout (it is never committed)")
+        self.assertEqual(self.ex.build(), self.lg)
+
+    def test_consistent_with_formal_run(self):
+        if not os.path.exists(self.ex.FORMAL_RESULTS):
+            self.skipTest("formal results not in this checkout")
+        with open(self.ex.FORMAL_RESULTS) as f:
+            r = json.load(f)
+        is_ = self.lg["primary"]["interval_score"]
+        self.assertAlmostEqual(is_["diff"], r["primary_delta"]["mean"], places=3)
+        self.assertAlmostEqual(is_["ci95"][0], r["primary_delta"]["ci95"][0], places=3)
+        gap = self.lg["secondary"]["abs_calibration_gap_pp"]
+        self.assertAlmostEqual(gap["m0"], 100 * r["secondary_arm_means"]["m0_abs_coverage_gap"]["mean"], places=2)
+        self.assertEqual(self.lg["common_activities"], r["qc_counts"]["common_analyzed"])
+
+    def test_aggregates_only(self):
+        text = json.dumps(self.lg)
+        self.assertNotRegex(text, r"\bhh\d+", "household identifier in export")
+        self.assertNotRegex(text, r"\d{4}-\d{2}-\d{2}", "calendar date in export")
+        self.assertEqual(self.lg["provenance"]["tag"], "longitudinal-protocol-v1")
+
+    def test_values_presented_on_the_site(self):
+        """The figures in the owner's final integration decision (2026-12-03)."""
+        lg = self.lg
+        self.assertEqual(lg["households"], 28)
+        self.assertEqual(lg["common_activities"], 85801)
+        is_ = lg["primary"]["interval_score"]
+        self.assertEqual((is_["m0"], is_["m1"], is_["diff"], is_["ci95"]), (4.035, 3.522, -0.513, [-0.672, -0.373]))
+        self.assertEqual(lg["primary"]["households_point_estimate_favouring_personal"], 28)
+        self.assertIs(lg["primary"]["individual_significance_established"], False)
+        gap = lg["secondary"]["abs_calibration_gap_pp"]
+        self.assertEqual((gap["m0"], gap["m1"], gap["diff"], gap["ci95"]), (5.29, 1.63, -3.65, [-4.95, -2.35]))
+        self.assertEqual(lg["household_category"], {"comparisons": 278, "unfavourable_to_personal": 61})
+        self.assertIsNone(lg["derived"]["ci95"], "the derived relative difference has no CI")
+        lo, hi = lg["secondary"]["flags_per_week"]["ci95"]
+        self.assertTrue(lo < 0 < hi, "weekly flag CI includes zero: no conclusive reduction")
+
+
+class NoticeData(unittest.TestCase):
+    """Synthetic scenario kept apart from results; restricted handoff material never served."""
+
+    def test_synthetic_scenario_is_labelled_and_separate(self):
+        with open(os.path.join(PUB, "data", "notice-synthetic.json")) as f:
+            syn = json.load(f)
+        self.assertEqual(syn["data_kind"], "synthetic_illustration")
+        self.assertIn("synthetic", syn["label"].lower())
+        self.assertIn("Not derived from any household record", syn["provenance"])
+        with open(os.path.join(PUB, "assets", "notice.js")) as f:
+            self.assertIn('"Illustrative synthetic scenario. Research findings are based on real CASAS data."', f.read())
+        with open(os.path.join(PUB, "assets", "figures.js")) as f:
+            self.assertNotIn("notice-synthetic", f.read(), "results must never read the synthetic file")
+
+    def test_synthetic_file_reproducible(self):
+        sys.path.insert(0, os.path.join(ROOT, "web", "scripts"))
+        import make_notice_synthetic as m
+        with open(os.path.join(PUB, "data", "notice-synthetic.json")) as f:
+            self.assertEqual(m.build(), json.load(f))
+
+    def test_restricted_handoff_material_never_served(self):
+        names = {os.path.basename(p) for p in served_files()}
+        for bad in ("demo.json", "aggregate.json", "INTERNAL_HANDOFF.md", "README.md", "longitudinal-website-handoff.zip",
+                    "longitudinal-website-public-v2.zip", "longitudinal-website-public-v3.zip"):
+            self.assertNotIn(bad, names)
+        for path in served_files():
+            self.assertNotIn("review_only", path)
+
+    def test_v3_public_members_served_verbatim(self):
+        """The real Notice day and its attribution are the approved v3 public/ members, byte for byte."""
+        sys.path.insert(0, os.path.join(ROOT, "web", "scripts"))
+        import export_longitudinal as ex
+        if not os.path.exists(ex.HANDOFF):
+            self.skipTest("v3 public handoff ZIP not in this checkout (it is never committed)")
+        for member, raw in ex.verbatim().items():
+            with open(os.path.join(PUB, "data", ex.VERBATIM[member]), "rb") as f:
+                self.assertEqual(f.read(), raw, member)
+
+    def test_v3_day_has_only_rounded_fields(self):
+        with open(os.path.join(PUB, "data", "longitudinal-demo-v3.json"), encoding="utf-8") as f:
+            text = f.read()
+        self.assertNotRegex(text, r"\d{2}:\d{2}:\d{2}", "no exact timestamps")
+        self.assertNotRegex(text, r"\d+\.\d{2,} min", "durations at one decimal")
+        d = json.loads(text)
+        self.assertEqual(len(d["episodes"]), 22)
+        self.assertEqual([e["order"] for e in d["episodes"]], list(range(1, 23)))
+
+
 class Privacy(unittest.TestCase):
     PATTERNS = {
         "CASAS participant id": re.compile(r"\bCA\d{3}\b"),  # P001 is also a sensor ID, so P-numbers are not pattern-checked
@@ -171,7 +270,8 @@ class StatusGating(unittest.TestCase):
     def test_unapproved_items_are_not_marked_approved(self):
         items = self.cfg["items"]
         for k in ("explanation_trace_e3", "explanation_e0", "external_validation", "human_decision_experiment",
-                  "caregiver_interviews", "clinical_effectiveness", "usability_observations"):
+                  "caregiver_interviews", "clinical_effectiveness", "usability_observations",
+                  "notice_switching_rule"):
             self.assertNotIn(items[k]["status"], ("frozen_approved", "approved_for_integration"), k)
         if self.cfg["explanation"]["state"] > 1:
             key = {2: "explanation_e0", 3: "explanation_trace_e3"}[self.cfg["explanation"]["state"]]
@@ -185,6 +285,23 @@ class StatusGating(unittest.TestCase):
             text = open(os.path.join(PUB, f), encoding="utf-8").read()
             for bad in ("2.25", "6.5 of every", "2.9 of every", "≈13.3", "times as many"):
                 self.assertNotIn(bad, text, f"{bad} in {f}")
+
+    def test_no_notice_day_shipped_unless_approved(self):
+        """The real day is served only while notice_demo_day is approved."""
+        if self.cfg["items"]["notice_demo_day"]["status"] != "approved_for_integration":
+            self.assertFalse(os.path.exists(os.path.join(PUB, self.cfg["notice"]["file"])), "Notice day file present but not approved")
+
+    def test_longitudinal_results_only_if_approved(self):
+        if self.cfg["items"]["longitudinal_results"]["status"] not in ("frozen_approved", "approved_for_integration"):
+            self.assertFalse(os.path.exists(os.path.join(PUB, "data", "longitudinal-results.json")))
+
+    def test_unsanitized_demo_never_served(self):
+        """formal/demo.json carries a household id, a calendar date and exact timestamps: never in public/."""
+        for path in served_files():
+            with open(path, encoding="utf-8", errors="ignore") as fh:
+                text = fh.read()
+            self.assertNotRegex(text, r"\bhh1\d\d\b", path)
+            self.assertNotIn("2012-05-20", text, path)
 
     def test_no_explanation_files_shipped_unless_approved(self):
         for key, fname in (("explanation_e0", "explanations-e0.json"), ("explanation_trace_e3", "explanations-e3.json")):
@@ -223,9 +340,18 @@ class Markup(unittest.TestCase):
             self.assertIsNone(result_like.search(body), f"{name}: hard-coded figure {result_like.search(body) and result_like.search(body).group(0)!r}")
 
     def test_required_statements(self):
-        cr = open(os.path.join(PUB, "care-review.html"), encoding="utf-8").read()
+        cr = open(os.path.join(PUB, "prioritize.html"), encoding="utf-8").read()
         self.assertIn("Lower review priority does not mean the activity was error-free or that the person was safe.", cr)
         self.assertIn("Based on the held-out study results, not a test of caregiver behaviour.", cr)
+        home = open(os.path.join(PUB, "index.html"), encoding="utf-8").read()
+        for phrase in ("Care should not depend on the ability to ask for it.", "Help, even when you cannot ask.",
+                       "AI should make uncertainty visible, not hide it.", "Know the limits"):
+            self.assertIn(phrase, home)
+        for name in ("index.html", "prioritize.html", "explain.html"):
+            text = open(os.path.join(PUB, name), encoding="utf-8").read()
+            self.assertIn("not a real person's day", text.lower(), f"{name}: laboratory demonstration must be labelled")
+        notice = open(os.path.join(PUB, "notice.html"), encoding="utf-8").read()
+        self.assertIn("It does not establish an error, an emergency, a diagnosis or a need for help.", notice)
         for name in PAGES:
             text = open(os.path.join(PUB, name), encoding="utf-8").read()
             self.assertIn("CC BY 4.0", text, name)
