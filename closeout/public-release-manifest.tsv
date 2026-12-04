@@ -1,0 +1,31 @@
+path_or_pattern	decision	reason	basis
+.env	NEVER	API credential file (git-ignored)	.gitignore
+.devin/config.local.json	NEVER	local tool config (git-ignored via .git/info/exclude)	.git/info/exclude
+.claude/	NEVER	local tool launch config, untracked	this audit
+data/final/.id_salt	NEVER	salt for hashed activity IDs; publishing it makes IDs reversible against public keys	README §3.3, .gitignore
+data/raw/, data/extracted/	NEVER (redistribute via Zenodo DOI only)	raw CASAS archives; users fetch with scripts/fetch_data.py	README §3.2
+external/casas_longitudinal/cache/	NEVER	raw CASAS longitudinal archives (236 MB + 33 MB); fetch from Zenodo 15708568 / 17180309	external/casas_longitudinal/.gitignore
+external/casas_longitudinal/review_only/, longitudinal-website-handoff.zip, longitudinal-website-public-v2.zip	NEVER	superseded or review-only longitudinal handoffs	owner decision 2026-12-03 (.git/info/exclude)
+external/casas_longitudinal/longitudinal-website-public-v3.zip	PUBLIC ONLY public/ members via website	owner-approved de-identified derivative; residual linkage risk accepted by owner; not the whole ZIP	external/casas_longitudinal/README.md
+external/casas_longitudinal/formal/demo.json, demo.html, REPORT.md, REPORT_ZH.md	HOLD	contain the un-rounded demo day (exact timestamps and durations); public form is the rounded v3 public/demo.json	external/casas_longitudinal/README.md
+external/casas_longitudinal/formal/results.json, exclusions*.csv, forest.svg, per_home.csv, home_class_contrasts.csv	HOLD pending owner	aggregate or per-home summaries keyed to public CASAS home IDs; not reviewed for release by owner	this audit (conservative)
+release-prep/	NEVER as a directory	internal handoff, privacy packet, release plan; git-ignored	release-prep/final-research/EXECUTION.md
+release-prep/final-research/REPORTING.md, claims.json, posthoc/results.json	SAFE (aggregate)	aggregate numbers only, no participant rows; publish as copies, not the package	release-prep/final-research/EXECUTION.md
+release-prep/final-research/privacy/, trace-privacy-review.zip	NEVER publicly	for the independent privacy steward only	release-prep/final-research/EXECUTION.md
+data/final/holdout/internal/retro_scores.npz (+ dev copies)	OWNER DECISION	460 raw CAxxx-tN IDs with labels and scores; needed by quick verification	release-prep/PLAN.md §2c
+data/final/holdout/internal/llm_results.jsonl, llm_ext_results.jsonl, data/phase2c/llm_results.jsonl	REWRITE before release	custom_id embeds source participant/task key (1,977/1,977); also batch_id, raw text	release-prep/PLAN.md §2b; docs/errata.md E4
+data/final/holdout/internal/llm_batch.json, llm_ext_batch.json, data/phase2c/llm_batch.json	REWRITE before release	provider batch IDs and timestamps	release-prep/PLAN.md §2b
+data/final/{holdout,dryrun}/per_instance_study{A,B}.csv	REWRITE before release	drop diag_group column	release-prep/PLAN.md §2b
+data/phase2/ticks_dev_meta.pkl, data/phase2e/studyb_dev_ds.pkl, data/phase2c/events_dev.pkl, data/phase2d/sessions_dev.pkl, data/phase2d/oracle_dev.pkl, data/interface/study{A,B}_activities.json	REMOVE before release	per-person derived records (ID + diagnosis group or event data)	release-prep/PLAN.md §2a
+docs/open-questions.md L157-161, data/phase1/dev_error_examples.txt, README.md tie note, docs/timeline.md L39	REWRITE before release	ID + diagnosis-code pairing in prose	release-prep/PLAN.md §2b
+data/trace/suite/suite_{dev,test}.jsonl	OWNER DECISION	40 synthetic diagnosis claims attached to real activity IDs; frozen suite	release-prep/PLAN.md §2b decision 4
+../Unspoken-trace data/trace/private/, real_dev.json, real_freeze.json, real_test.json, local_*.json	NEVER publicly (aggregates may be quoted)	participant-derived TRACE evaluation files; only the aggregate S2 counts are public wording	release-prep/final-research/privacy/trace-integration-handoff.md
+trace-synthetic/answers/evaluation.json, manifests/evaluation.json, receipts/outbound_evaluation.jsonl	HOLD	answer key and requests of the locked, unrun 60-scenario evaluation; releasing them would contaminate any future formal run	trace-synthetic/locks/scope.json
+trace-synthetic/packets/*_KEY_DO_NOT_SHARE.json	NEVER	blinding key for human raters	trace-synthetic/HUMAN_REVIEW.md
+trace-synthetic/results/pilot_submitted.json, pilot_batch_timing.json, pilot_errors.jsonl	REWRITE before release	provider batch ID and request IDs (account metadata); content is synthetic	same policy as historical LLM batch files
+trace-synthetic/manifests/pilot.json, answers/pilot.json, results/pilot_responses.jsonl, pilot_arms.json, pilot_autocheck.json, pilot_report.json, PILOT_RESULTS.md	SAFE after owner review	invented scenarios only (privacy audit passed); labelled preliminary engineering evidence	trace-synthetic/PRIVACY_AUDIT.md
+docs/protocol*.md, docs/final-results.md, docs/errata.md, docs/freeze-log.md, docs/timeline.md, docs/phase*-report.md	SAFE (after PLAN.md §2b rewrites)	protocols, frozen reports, corrections	release-prep/PLAN.md
+scripts/, tests/, requirements*.txt, LICENSE, data/final/frozen_config.json, thresholds.json, models/, results_study{A,B}.json	SAFE	code, frozen config and aggregate results needed by quick verification	release-prep/PLAN.md §2c
+docs/unspoken_devpost-draft_v*.md, docs/unspoken_video-script_v1.md, docs/unspoken_*.md drafts	OWNER DECISION	untracked drafts; wording not approved for publication	this audit
+web/	OUT OF SCOPE	website files not modified or assessed in this closeout	closeout restriction
+RESEARCH_CLOSEOUT.md, closeout/	SAFE	aggregate closeout record and read-only verifier; no participant rows	this audit

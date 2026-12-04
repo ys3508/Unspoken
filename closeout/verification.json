@@ -1,0 +1,99 @@
+{
+ "git_head": "3eeca27c00b7a0283bbead975a4e672fcd0a4ab4",
+ "historical_api_metadata": {
+  "data/final/holdout/internal/llm_ext_results.jsonl": {
+   "custom_id_with_CASAS_key": 474,
+   "rows": 474
+  },
+  "data/final/holdout/internal/llm_results.jsonl": {
+   "custom_id_with_CASAS_key": 906,
+   "rows": 906
+  },
+  "data/phase2c/llm_results.jsonl": {
+   "custom_id_with_CASAS_key": 597,
+   "rows": 597
+  }
+ },
+ "longitudinal": {
+  "attempts": [
+   "stopped",
+   "formal_started",
+   "formal_completed"
+  ],
+  "formal_outputs": {
+   "files": 10,
+   "mismatch": []
+  },
+  "freeze_mismatch": []
+ },
+ "posthoc_rerun": {
+  "denominator": 46,
+  "exact_means": {
+   "C": "1543/3864",
+   "H_T": "35/46",
+   "H_TD": "17/23",
+   "H_TD_minus_C": "1313/3864",
+   "H_TD_minus_H_T": "-1/46",
+   "H_T_minus_C": "1397/3864"
+  },
+  "identical_except": [
+   "numpy"
+  ],
+  "numpy_now": "2.5.5",
+  "numpy_recorded": "2.5.2",
+  "results_identical": true,
+  "tied_maxima": {
+   "H_T": 0,
+   "H_TD": 0
+  }
+ },
+ "prioritize_package": {
+  "files": 11,
+  "mismatch": []
+ },
+ "trace_s2": {
+  "cases": 746,
+  "groups": {
+   "false_accept_boundary": "0/80",
+   "false_accept_perturbed": "0/268",
+   "false_reject": "0/372",
+   "output": "0/26"
+  },
+  "passes": true,
+  "precision_crosses_threshold": {
+   "false_accept_boundary": true,
+   "false_accept_perturbed": false,
+   "false_reject": false
+  },
+  "real_freeze_files": 56,
+  "real_freeze_mismatch": [],
+  "synthetic_core_copy_mismatch": []
+ },
+ "trace_synthetic_first_pilot": {
+  "computed_cost_usd_batch": 0.291532,
+  "design_freeze_mismatch": [],
+  "error_messages": {
+   "The compiled grammar is too large, which": 12
+  },
+  "first_pilot_files_changed_since_preservation": [],
+  "key_facts_covered": {
+   "E0": "35/36",
+   "E2.5": "0/36",
+   "E3": "0/36"
+  },
+  "requests": 36,
+  "submission_markers": [
+   "pilot_submitted.json"
+  ],
+  "tally": {
+   "E1:succeeded": 12,
+   "E2:succeeded": 12,
+   "E3:errored": 12
+  },
+  "unique_custom_ids": 36,
+  "usage_tokens": {
+   "input": 55376,
+   "output": 18078
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "stage": "pilot",
+ "requests": 36,
+ "request_set_sha256": "08a874f733dd3fc80502b29a53be6be7371c948ec583de7472380c1083dbe1ac",
+ "model": "claude-opus-5-5",
+ "endpoint": "POST https://api.anthropic.com/v1/messages/batches",
+ "synthetic_only": true,
+ "approved_by_role": "project owner",
+ "decision_reference": "Owner directive in Claude Code session, 2026-12-03: explicitly authorizes the 36-request synthetic pilot and its API costs; does not attest to unverified account settings; directs that unverified settings be recorded accurately and not block this synthetic pilot; one submission attempt, no retry.",
+ "date": "2026-12-03",
+ "account_settings_verified": {
+  "workspace_identified": "unverified",
+  "batch_api_enabled_for_workspace": "unverified",
+  "model_available_in_workspace": "unverified",
+  "data_retention_terms_reviewed": "unverified",
+  "training_use_setting_reviewed": "unverified",
+  "console_access_limited_to_approved_roles": "unverified",
+  "inference_geo_reviewed": "unverified"
+ },
+ "cost_authorized_by_owner": true,
+ "unverified_account_settings_accepted_for_synthetic_pilot": true,
+ "credentials": "existing ANTHROPIC_API_KEY from the owner's shell, passed as TSYN_ANTHROPIC_KEY at run time; value not recorded"
+}

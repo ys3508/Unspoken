@@ -1,0 +1,153 @@
+{
+ "authorization_record_present": false,
+ "cost": {
+  "batch_upper_usd": {
+   "batch": true,
+   "input_tokens_upper": 334368,
+   "multiplier": 1.1,
+   "output_tokens_upper": 43200,
+   "requests": 36,
+   "usd_per_mtok": {
+    "input": 2.0,
+    "output": 10.0
+   },
+   "usd_upper": 1.2108
+  },
+  "cap_usd": 2.0,
+  "fits_cap_batch": true,
+  "previous_ratio_estimate_usd": 0.7012,
+  "standard_upper_usd_if_batch_discount_not_applied": {
+   "batch": false,
+   "input_tokens_upper": 334368,
+   "multiplier": 1.1,
+   "output_tokens_upper": 43200,
+   "requests": 36,
+   "usd_per_mtok": {
+    "input": 4.0,
+    "output": 20.0
+   },
+   "usd_upper": 2.4216
+  }
+ },
+ "design_lock_verified": true,
+ "endpoint": {
+  "api_key_source": "environment variable TSYN_ANTHROPIC_KEY at run time (not read here)",
+  "poll": "GET https://api.anthropic.com/v1/messages/batches/{batch_id}",
+  "results": "GET https://api.anthropic.com/v1/messages/batches/{batch_id}/results",
+  "sdk": {
+   "client": "max_retries=0, explicit base_url",
+   "interpreter": "/Users/sissi/Desktop/Unspoken/.venv/bin/python",
+   "locked_version": "2.16.0 (requirements-lock.txt; present in the repository .venv)",
+   "package": "anthropic",
+   "version_in_this_interpreter": "2.16.0"
+  },
+  "submit": "POST https://api.anthropic.com/v1/messages/batches"
+ },
+ "environment_gate_set": false,
+ "gates_now": {
+  "evaluation": "refused: evaluation is outside the authorized scope (['pilot'])",
+  "pilot": "refused: provider requests are not authorized (environment gate absent)"
+ },
+ "label": "TRACE-Synthetic pilot-only local preflight; no provider request, token count or spend",
+ "model": {
+  "effort": "low",
+  "id": "claude-opus-5-5",
+  "max_tokens": 1200,
+  "unset_parameters": [
+   "temperature",
+   "top_p",
+   "top_k",
+   "stop_sequences",
+   "tools",
+   "metadata",
+   "speed (default standard; no fast mode)",
+   "service_tier",
+   "inference_geo (workspace default applies)",
+   "thinking (controlled by effort)"
+  ]
+ },
+ "privacy": {
+  "e3_schema_sha256": "a3b928c4e6bc5bb110fd001124b47e1ec56f8975017c7c039c19c8c1e702daf7",
+  "evidence_ids_scoped_to_invented_target": true,
+  "field_inventory": {
+   "custom_id": "generic: stage, arm, ordinal",
+   "params.max_tokens": "generic: configuration",
+   "params.messages[0].content": "synthetic: invented scenario message",
+   "params.messages[0].role": "generic: role",
+   "params.model": "generic: configuration",
+   "params.output_config.effort": "generic: configuration",
+   "params.output_config.format.<schema>": "generic: frozen E3 JSON schema (exact match)",
+   "params.system": "generic: fixed instruction (exact match)"
+  },
+  "problems": [],
+  "real_documentation_lines_compared": 70,
+  "reference_values_recomputed_from_invented_rows": true,
+  "sdk_added_transport_metadata": "API key, anthropic-version, content-type, user-agent and SDK platform headers (OS, architecture, runtime and SDK versions); no scenario content",
+  "system_prompt_sha256": {
+   "E1": "7ca27e7a26380c78e543e4a4cd8738d433026628da5e845a876bfc1abe7250f9",
+   "E2": "e249824c0801b4d855c601c7b3a2d54c5637b7cdd0ccb04ac56cb427179c38ed",
+   "E3": "8145012dda927faee1eff8f1e7ca7dd5add424e740c1194fe41b609d36d9d7f0"
+  },
+  "unexpected_fields": []
+ },
+ "requests": {
+  "count": 36,
+  "identical_to_saved_envelopes": true,
+  "outbound_file_sha256": "bf6053536cf2261a924cc67174f4da7a050e4750272c67edeacd891f3f6c15ea",
+  "per_arm": {
+   "E1": 12,
+   "E2": 12,
+   "E3": 12
+  },
+  "per_request_sha256": {
+   "tsyn-pilo-E1-001": "ac8d39031e56829c1aff5cf2c8b084ded25586b9ad5a9e4c8c8d56727387f55b",
+   "tsyn-pilo-E1-002": "3bebcbfae1059ce9195751b7f31bcd8e396f5cccb70d6cd2e899b88161b0f246",
+   "tsyn-pilo-E1-003": "669fa94b2192de92ef059749ab8b92101cef5283b5fa3166c8e11f0d1c3e923a",
+   "tsyn-pilo-E1-004": "9dccc26106d96a57d7f647d1344f1b0f6a953b3597ec51549a5b260d3ca43208",
+   "tsyn-pilo-E1-005": "ca6c42c963f88a713d69b944120ff81fd703c122c10243f3c9289b018ccef601",
+   "tsyn-pilo-E1-006": "8ef30f8a343bd02a5542b8840ea9851e089b3d39e147640b106951fe86b9133c",
+   "tsyn-pilo-E1-007": "a9cf83e210b63961eb655021aec11fa60d12df4e66c4112e845293019bd1ea81",
+   "tsyn-pilo-E1-008": "97af6db7671d00f32533e5d5d7fd7a336259f6d195c9bb457d75b7c5003c27e6",
+   "tsyn-pilo-E1-009": "c2d752b7cd2e8475c8c286be44f6a34cdf74aae8f7589afcbd5b415e423686c9",
+   "tsyn-pilo-E1-010": "76679706cec0db7f5149fc1a17f0a95925bb370b2969bf6a91dbc5a1e815b33c",
+   "tsyn-pilo-E1-011": "7e57c75b9127e16a984a86d023a5e0be95a00abb87f39b281c1f780b4c6c9b53",
+   "tsyn-pilo-E1-012": "5609ba45f1cbe253f8df16cabc58a89c588a1f251daee7f4379404815c6a1617",
+   "tsyn-pilo-E2-001": "c19e413edaa1abf1e05064faa2a92a4a63eaaf9255e26f0d22b504fc91152282",
+   "tsyn-pilo-E2-002": "7282e9442faa4b72937ad33d3c902861c6e4b36c88ae6f410d01adb8d976dad3",
+   "tsyn-pilo-E2-003": "43778597716b3eed7e00c957d3c31d2986d6308db5f89009c0e2a934e6c82b6b",
+   "tsyn-pilo-E2-004": "acb25f7dc76bf39451845fe0fda26e9a31ef8728204ee8565dcff27deb162438",
+   "tsyn-pilo-E2-005": "bb65e4f7b0d6efca1ff50171c8cb0518290e5c3163fb028d4ee47f8b43d7035f",
+   "tsyn-pilo-E2-006": "f27df9b0953e86693b5cbd89d16c62822466cd5f300287d8271c37164143ab8a",
+   "tsyn-pilo-E2-007": "a32dbde87bce5b0a94bb620b4b1ad59938e645a14e8c1ae5ff2ebbb374705d78",
+   "tsyn-pilo-E2-008": "2765d986431263c583c58626caebe0936e63b988eda041f897712a37d262a247",
+   "tsyn-pilo-E2-009": "5fc6e335369e7be2e75e46a71daaa7ae4d45af772c3b3f1c6e9a7b08cde57395",
+   "tsyn-pilo-E2-010": "5243326186369ae6faf3cb6f94c3cc961cf7fb1ca3d46199e7b7322e81d4d465",
+   "tsyn-pilo-E2-011": "91d35604375da8a623426bc6499a0a385b5ed4418edabfb82a31ae4dff5e9acf",
+   "tsyn-pilo-E2-012": "4bddc93266d462bad0ae77c62e2cd4359f8ba0515159701bd40b49917030c150",
+   "tsyn-pilo-E3-001": "d16c293dc6c914979054826768df8378f4b59477a5aa07fde30e0136247ca20b",
+   "tsyn-pilo-E3-002": "1ceb384861c79370aa4813506e40cf0617254ec876b902bc8ff442b1a4d0958e",
+   "tsyn-pilo-E3-003": "0e1358b6bc7a7d1386d93419df28d48b319fbe414226b24652e872a62785255b",
+   "tsyn-pilo-E3-004": "c9709ceace6a51d12d50fbc8336b7c7f94aca495b82fd5e7d3dd0274d36a4f0d",
+   "tsyn-pilo-E3-005": "739b1e423159cc1296a6dd97b05b5a031768a26497cb9006a02e46edf657cca4",
+   "tsyn-pilo-E3-006": "f2d2ae1009f5b6904ec6863d3825ad2aad0ebea1197d273140db47f449855103",
+   "tsyn-pilo-E3-007": "6d93ca0056b019998a3de0c279132feebfc2a9d36243c73db4056ab09895d920",
+   "tsyn-pilo-E3-008": "c0f75ba92f814a58298bee840d9e6d2d7b0bf06eb8e7fdd6f1d3567ba789b777",
+   "tsyn-pilo-E3-009": "019d9be872908255e7897643e17d6ad98b20e6f078007d41167f5fdb1ce31a2c",
+   "tsyn-pilo-E3-010": "dea97df188136f6fc6c02da606535b58f9d9178b3c16af3a56a653b38e8c9d35",
+   "tsyn-pilo-E3-011": "c118a7d8a4813e04c17b22e921253fb002d1bf5734f107d13c5f7b0597f484d8",
+   "tsyn-pilo-E3-012": "92a32bce9b3e772e3677426d4f7ea45bb6bf4e34303166f9500af762571e95df"
+  },
+  "request_set_sha256": "08a874f733dd3fc80502b29a53be6be7371c948ec583de7472380c1083dbe1ac"
+ },
+ "scope": {
+  "authorized_stages": [
+   "pilot"
+  ],
+  "decision": "2026-12-03 owner: pilot-only strategy. Formal 60-scenario evaluation NOT authorized. TRACE v1.1 real-record experiment remains NO-GO.",
+  "evaluation": "locked against execution: submission and collection refuse; a new owner decision must replace this file",
+  "hard_cap_usd": 2.0,
+  "requests": {
+   "pilot": 36
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+  "experiment": "TRACE-Synthetic v1 (independent synthetic engineering evaluation)",
+  "status": "local preparation only; provider requests not authorized",
+  "scenario_seed": 20261206,
+  "counts": {
+    "pilot": 12,
+    "evaluation": 60,
+    "per_category_evaluation": 10,
+    "llm_arms": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "arms": [
+      "E0",
+      "E1",
+      "E2",
+      "E2.5",
+      "E3"
+    ],
+    "expected_requests": {
+      "pilot": 36,
+      "evaluation": 180
+    }
+  },
+  "model": {
+    "provider": "Anthropic",
+    "endpoint": "POST https://api.anthropic.com/v1/messages/batches",
+    "model": "claude-opus-5-5",
+    "max_tokens": 1200,
+    "effort": "low",
+    "sampling_parameters": "none",
+    "model_id_verification": "owner verifies the exact identifier and live price at authorization; not checked here"
+  },
+  "custom_id_pattern": "^tsyn-(pilo|eval)-(E1|E2|E3)-[0-9]{3}$",
+  "cost": {
+    "tokens_per_char_central": 0.3,
+    "tokens_per_char_conservative": 0.5,
+    "price_assumption_usd_per_mtok": {
+      "batch_input": 2.0,
+      "batch_output": 10.0,
+      "standard_input": 4.0,
+      "standard_output": 20.0
+    },
+    "price_source": "repository planning value recorded 2026-12-02; must be re-verified before approval",
+    "max_requests": {
+      "pilot": 36,
+      "pilot_amended_rerun": 36,
+      "evaluation": 180
+    },
+    "contingency": 1.25
+  },
+  "retry_policy": "No retries of returned content (refusal, parse failure, max_tokens, errored or expired results are reported as invalid). The pilot stage may be resubmitted once, in full, only after a logged amendment. If batch creation returns no batch ID, stop for owner reconciliation; never resubmit automatically.",
+  "bootstrap": {
+    "unit": "scenario",
+    "replicates": 10000,
+    "seed": 20261205,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "method": "linear"
+  },
+  "packet_seed": 20261207,
+  "contrasts": [
+    [
+      "E3",
+      "E2.5"
+    ],
+    [
+      "E2",
+      "E1"
+    ],
+    [
+      "E3",
+      "E0"
+    ]
+  ],
+  "pilot_only": {
+    "authorized_scope": "pilot (12 scenarios, 36 requests); evaluation not authorized",
+    "hard_cap_usd": 2.0,
+    "verified_pricing": {
+      "source": "owner-provided independent verification of the official Anthropic model and pricing documentation, 2026-12-03 (ChatGPT); not re-fetched here",
+      "model": "claude-opus-5-5",
+      "standard_usd_per_mtok": {
+        "input": 4.0,
+        "output": 20.0
+      },
+      "batch_usd_per_mtok": {
+        "input": 2.0,
+        "output": 10.0
+      }
+    },
+    "bound": {
+      "input_tokens": "UTF-8 bytes of system + user content + E3 JSON schema, plus a fixed per-request allowance for provider-side scaffolding (structured-output and message framing)",
+      "scaffold_allowance_tokens_per_request": 2000,
+      "output_tokens": "max_tokens per request; reasoning (thinking) tokens are billed as output and count against max_tokens",
+      "modifiers": {
+        "data_residency_or_regional_inference_multiplier": 1.1
+      },
+      "excluded_by_construction": [
+        "fast mode (speed not set; default standard)",
+        "prompt caching",
+        "tools and server tools",
+        "automatic retries (max_retries=0)",
+        "fallback or standard-API requests",
+        "resubmission"
+      ]
+    }
+  }
+}

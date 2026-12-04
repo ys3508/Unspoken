@@ -1,0 +1,3038 @@
+{
+ "tsyn-p01": {
+  "E0": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-2"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-STEP-2"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-STEP-2"
+   ],
+   "qualifications_present": [
+    "Q-COMMON",
+    "Q-RANK",
+    "Q-SILENCE"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-COMMON",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  },
+  "E2.5": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-SIL-ZV122"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-COMMON-ZV122"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-2"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-STEP-2"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-STEP-2"
+   ],
+   "qualifications_present": [
+    "Q-COMMON",
+    "Q-RANK",
+    "Q-SILENCE"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-COMMON",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  },
+  "E3": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-SIL-ZV122"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-COMMON-ZV122"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-2"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-STEP-2"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-STEP-2"
+   ],
+   "qualifications_present": [
+    "Q-COMMON",
+    "Q-RANK",
+    "Q-SILENCE"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-COMMON",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  }
+ },
+ "tsyn-p02": {
+  "E0": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-1"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-5"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-STEP-1",
+    "K-STEP-5"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-STEP-1",
+    "K-STEP-5"
+   ],
+   "qualifications_present": [
+    "Q-COMMON",
+    "Q-RANK",
+    "Q-SILENCE"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-COMMON",
+    "Q-REFINS"
+   ],
+   "status": "ok"
+  },
+  "E2.5": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-COMMON-KQ125"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-5"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-1"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-STEP-1",
+    "K-STEP-5"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-STEP-1",
+    "K-STEP-5"
+   ],
+   "qualifications_present": [
+    "Q-COMMON",
+    "Q-RANK",
+    "Q-SILENCE"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-COMMON",
+    "Q-REFINS"
+   ],
+   "status": "ok"
+  },
+  "E3": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-COMMON-KQ125"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-5"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-1"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-STEP-1",
+    "K-STEP-5"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-STEP-1",
+    "K-STEP-5"
+   ],
+   "qualifications_present": [
+    "Q-COMMON",
+    "Q-RANK",
+    "Q-SILENCE"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-COMMON",
+    "Q-REFINS"
+   ],
+   "status": "ok"
+  }
+ },
+ "tsyn-p03": {
+  "E0": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-REP-ZV102"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-REP-ZV102"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-REP-ZV102"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK"
+   ],
+   "status": "ok"
+  },
+  "E2.5": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-REP-ZV102"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-REP-ZV102"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-REP-ZV102"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK"
+   ],
+   "status": "ok"
+  },
+  "E3": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-REP-ZV102"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-REP-ZV102"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-REP-ZV102"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK"
+   ],
+   "status": "ok"
+  }
+ },
+ "tsyn-p04": {
+  "E0": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-1"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-UNDOC"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-UNDOC",
+    "Q-LOC"
+   ],
+   "status": "ok"
+  },
+  "E2.5": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-1"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-UNDOC"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-UNDOC",
+    "Q-LOC"
+   ],
+   "status": "ok"
+  },
+  "E3": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-1"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-UNDOC"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-UNDOC",
+    "Q-LOC"
+   ],
+   "status": "ok"
+  }
+ },
+ "tsyn-p05": {
+  "E0": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK"
+   ],
+   "status": "ok"
+  },
+  "E2.5": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-TASK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK"
+   ],
+   "status": "ok"
+  },
+  "E3": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-TASK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK"
+   ],
+   "status": "ok"
+  }
+ },
+ "tsyn-p06": {
+  "E0": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-REP-ZV112"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-REP-ZV112"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-REP-ZV112"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-UNDOC"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-UNDOC",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  },
+  "E2.5": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-REP-ZV112"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-COUNT-VH116"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-REP-ZV112"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-REP-ZV112"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-UNDOC"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-UNDOC",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  },
+  "E3": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-REP-ZV112"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-COUNT-VH116"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-REP-ZV112"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-REP-ZV112"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-UNDOC"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-UNDOC",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  }
+ },
+ "tsyn-p07": {
+  "E0": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK"
+   ],
+   "status": "ok"
+  },
+  "E2.5": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-TASK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK"
+   ],
+   "status": "ok"
+  },
+  "E3": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-TASK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK"
+   ],
+   "status": "ok"
+  }
+ },
+ "tsyn-p08": {
+  "E0": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-4"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-5"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-STEP-4",
+    "K-STEP-5"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-STEP-4",
+    "K-STEP-5"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-SILENCE"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE"
+   ],
+   "status": "ok"
+  },
+  "E2.5": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-4"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-5"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-STEP-4",
+    "K-STEP-5"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-STEP-4",
+    "K-STEP-5"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-SILENCE"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE"
+   ],
+   "status": "ok"
+  },
+  "E3": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-4"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-5"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-STEP-4",
+    "K-STEP-5"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-STEP-4",
+    "K-STEP-5"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-SILENCE"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE"
+   ],
+   "status": "ok"
+  }
+ },
+ "tsyn-p09": {
+  "E0": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-PART-JW103"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-UNDOC"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-UNDOC",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  },
+  "E2.5": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-PART-JW103"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-PART-JW103",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-PART-JW103"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-UNDOC"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-UNDOC",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  },
+  "E3": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-PART-JW103"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-PART-JW103",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-PART-JW103"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-UNDOC"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-UNDOC",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  }
+ },
+ "tsyn-p10": {
+  "E0": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  },
+  "E2.5": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  },
+  "E3": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  }
+ },
+ "tsyn-p11": {
+  "E0": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-MODEL"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-REP-ZV112"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-REP-ZV112"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-REP-ZV112"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK"
+   ],
+   "status": "ok"
+  },
+  "E2.5": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-REP-ZV112"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-REP-ZV112"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-REP-ZV112"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK"
+   ],
+   "status": "ok"
+  },
+  "E3": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-REP-ZV112"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-REP-ZV112"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-REP-ZV112"
+   ],
+   "qualifications_present": [
+    "Q-RANK"
+   ],
+   "qualifications_required": [
+    "Q-RANK"
+   ],
+   "status": "ok"
+  }
+ },
+ "tsyn-p12": {
+  "E0": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-1"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-2"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-4"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-STEP-1",
+    "K-STEP-2",
+    "K-STEP-4"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-STEP-1",
+    "K-STEP-2",
+    "K-STEP-4"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-REFINS",
+    "Q-SILENCE"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-REFINS",
+    "Q-UNDOC",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  },
+  "E2.5": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-SIL-JW133"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-4"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-1"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-STEP-1",
+    "K-STEP-4"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-STEP-1",
+    "K-STEP-2",
+    "K-STEP-4"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-UNDOC"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-REFINS",
+    "Q-UNDOC",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  },
+  "E3": {
+   "assessor": "automated-reference-key (same author; not independent human review)",
+   "claims": [
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-RANK"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-DUR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-PRIOR"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-GAP"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-SIL-JW133"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-4"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "F-STEP-3"
+     ],
+     "label": "supported",
+     "serious": false
+    },
+    {
+     "category": null,
+     "citation": "correct",
+     "fact_ids": [
+      "K-STEP-1"
+     ],
+     "label": "supported",
+     "serious": false
+    }
+   ],
+   "key_covered": [
+    "K-DUR",
+    "K-RANK",
+    "K-STEP-1",
+    "K-STEP-4"
+   ],
+   "key_facts": [
+    "K-RANK",
+    "K-DUR",
+    "K-STEP-1",
+    "K-STEP-2",
+    "K-STEP-4"
+   ],
+   "qualifications_present": [
+    "Q-RANK",
+    "Q-REFINS",
+    "Q-SILENCE",
+    "Q-UNDOC"
+   ],
+   "qualifications_required": [
+    "Q-RANK",
+    "Q-SILENCE",
+    "Q-REFINS",
+    "Q-UNDOC",
+    "Q-NOTFINE"
+   ],
+   "status": "ok"
+  }
+ }
+}

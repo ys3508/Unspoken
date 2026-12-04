@@ -2,17 +2,23 @@
 
 **unspoken.** Help, even when you cannot ask.
 
-A privacy-conscious research prototype for caregiver attention allocation, built on passive, non-camera household sensing. It is not a fall detector, an emergency system, a diagnostic tool or a clinically validated system. The data are documented tasks recorded in a research apartment.
+A daily monitoring assistant for one older adult and their caregivers, built on passive, non-camera household sensing. **Mission:** care should not depend on the ability to ask for it. **Principle:** AI should make uncertainty visible, not hide it. It is a research prototype, not a fall detector, an emergency system, a diagnostic tool or a clinically validated system. The demonstrations use documented tasks recorded in a research apartment.
 
-| Page | File | Role |
-|---|---|---|
-| **Home Replay** | `public/index.html` | The mission, what the sensors can and cannot establish, a real recording replayed over the floor plan, and the observer reveal |
-| **Care Review** | `public/care-review.html` | The product: the attention challenge, a review journal ranked by task and duration with a review budget and evidence panels, and the frozen held-out figures for each part of the order |
-| **Evidence Lab** | `public/evidence.html` | The research in three reading depths: 30 seconds, 2 minutes (architecture, LLM comparison panel, the headline we kept, what we chose not to build), and full detail |
+| Layer | Page | File | Role |
+|---|---|---|---|
+| Homepage | **Home** | `public/index.html` | Mission, positioning, a product preview (review list with one item's reasons), the three capabilities, a Know the limits summary |
+| Product | **Notice** | `public/notice.html` | "Is today different from usual?" One day, each activity beside a personal reference range (population until 20 earlier activities). Interactive with a labelled synthetic scenario; a real day only after privacy clearance |
+| Product | **Prioritize** | `public/prioritize.html` | "What should I review first?" Attention challenge, review list with budget and reasons, frozen held-out figures per band (formerly Care Review) |
+| Product | **Explain** | `public/explain.html` | "Why am I seeing this?" One item's reasons (facts, comparison, what cannot be confirmed), the mechanism tiers (facts now; E0 provisional; TRACE in evaluation), the record replay and observer reveal (formerly Home Replay) |
+| Boundary | **Know the limits** | `public/limits.html` | The safety boundary, set apart from the capabilities |
+| Evidence | **Evidence Lab** | `public/evidence.html` | Results, methods, comparisons, limitations, reproducibility; research-to-product map; longitudinal and TRACE status |
+
+Old addresses redirect: `index.html?activity=…` → `explain.html?activity=…`, `care-review.html` → `prioritize.html`.
 
 More documentation:
 - [`docs/architecture.md`](docs/architecture.md): frontend architecture, design system, component and data inventory;
 - [`docs/explanation-contract.md`](docs/explanation-contract.md): the provisional contract for E0/TRACE explanations;
+- [`docs/notice-contract.md`](docs/notice-contract.md): the provisional contract for longitudinal household data (Notice);
 - [`PROGRESS.md`](PROGRESS.md): status, research-dependent checklist, test report, open decisions.
 
 ## Run it locally
@@ -45,7 +51,7 @@ To regenerate the data files from the committed research outputs (read-only on t
 node --test web/tests/*.test.mjs
 ```
 
-`test_site.py` checks provenance (every transcribed number against `docs/final-results.md`, and that exports are reproducible), privacy (no identifiers, diagnosis, paths or secrets in served files), research-status gating, links, page markup, and that no result-style number is typed into a page. `explain.test.mjs` checks the explanation contract, state gating, the shared helpers and any shipped explanation file. `figures.test.mjs` checks that every in-prose figure renders from `evidence.json`.
+`presentation.test.mjs` and `test_presentation.py` are synthetic presentation regression tests for the shared evidence format (qualifiers kept whole and together, missing evidence and insufficient history, ranking inputs kept apart from context, no qualifier hidden by CSS); they are not clinical or human-subject validation. `notice.test.mjs` checks the Notice contract 0.2, the v3 demonstration file, gating, the switching rule and neutral wording. `test_site.py` checks provenance (every transcribed number against `docs/final-results.md`, and that exports are reproducible), privacy (no identifiers, diagnosis, paths or secrets in served files), research-status gating, links, page markup, and that no result-style number is typed into a page. `explain.test.mjs` checks the explanation contract, state gating, the shared helpers and any shipped explanation file. `figures.test.mjs` checks that every in-prose figure renders from `evidence.json`.
 
 ## Research status
 
@@ -53,7 +59,8 @@ node --test web/tests/*.test.mjs
 - **Frozen and approved:** held-out results, the LLM comparison (302 primary, 460 extension) and the review bands.
 - **Evaluation pending:** the attention per-ten yield comparison, which waits for confirmed denominators, so the page shows no per-ten numbers or ratio. Also pending: scientific audit corrections.
 - **Approved for integration:** public use of the curated review sample and the replay example (owner approved option B on 2026-12-03).
-- **Implemented but not evaluated:** E0 and TRACE explanations. Care Review shows state 1, existing evidence.
+- **Implemented but not evaluated:** E0 (the provisional explanation mechanism) and TRACE explanations. Prioritize and Explain show state 1, existing evidence.
+- **Longitudinal results:** aggregates frozen and approved (homepage, Evidence Lab), from `scripts/export_longitudinal.py`. **Notice:** the approved v3 public demonstration day (22 activities, rounded, verbatim, with its disclosures and attribution); labelled synthetic scenario as fallback. **Switching rule:** implemented, not evaluated end to end.
 - **Unavailable or not supported:** external validation, human decision experiment, caregiver interviews, usability observations, clinical effectiveness.
 
 ## Privacy

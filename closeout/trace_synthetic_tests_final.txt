@@ -1,0 +1,35 @@
+test_e0_runs_on_every_scenario_in_memory (tests.test_tsyn.Arms.test_e0_runs_on_every_scenario_in_memory) ... ok
+test_e25_and_e3_use_the_same_bytes_and_verification_differs (tests.test_tsyn.Arms.test_e25_and_e3_use_the_same_bytes_and_verification_differs) ... ok
+test_failures_are_invalid_not_success (tests.test_tsyn.Arms.test_failures_are_invalid_not_success) ... ok
+test_no_real_data_module_is_loaded (tests.test_tsyn.Core.test_no_real_data_module_is_loaded) ... ok
+test_reused_files_match_frozen_trace_hashes (tests.test_tsyn.Core.test_reused_files_match_frozen_trace_hashes) ... ok
+test_design_freeze_matches_current_files (tests.test_tsyn.Gates.test_design_freeze_matches_current_files) ... ok
+test_original_real_record_experiment_is_blocked (tests.test_tsyn.Gates.test_original_real_record_experiment_is_blocked) ... ok
+test_provider_refuses_by_default (tests.test_tsyn.Gates.test_provider_refuses_by_default) ... ok
+test_closed_execution_refuses (tests.test_tsyn.Isolation.test_closed_execution_refuses) ... ok
+test_paths_point_to_a_temporary_directory (tests.test_tsyn.Isolation.test_paths_point_to_a_temporary_directory) ... ok
+test_sandbox_refuses_before_any_marker_even_when_fully_authorized (tests.test_tsyn.Isolation.test_sandbox_refuses_before_any_marker_even_when_fully_authorized) ... ok
+test_second_layer_blocks_the_client_if_the_sandbox_flag_were_missing (tests.test_tsyn.Isolation.test_second_layer_blocks_the_client_if_the_sandbox_flag_were_missing) ... ok
+test_blinded_randomized_packet (tests.test_tsyn.Packet.test_blinded_randomized_packet) ... ok
+test_scope_is_pilot_only_and_evaluation_is_locked (tests.test_tsyn.PilotOnly.test_scope_is_pilot_only_and_evaluation_is_locked) ... ok
+test_strict_bound_fits_the_cap_and_preflight_receipt_matches (tests.test_tsyn.PilotOnly.test_strict_bound_fits_the_cap_and_preflight_receipt_matches) ... ok
+test_template_cannot_authorize (tests.test_tsyn.PilotOnly.test_template_cannot_authorize) ... ok
+test_audit_flags_real_looking_content (tests.test_tsyn.Requests.test_audit_flags_real_looking_content) ... ok
+test_cost_estimate_is_local_and_bounded (tests.test_tsyn.Requests.test_cost_estimate_is_local_and_bounded) ... ok
+test_request_count_envelope_and_privacy (tests.test_tsyn.Requests.test_request_count_envelope_and_privacy) ... ok
+test_answer_keys_are_separate_and_complete (tests.test_tsyn.Scenarios.test_answer_keys_are_separate_and_complete) ... ok
+test_counts_categories_and_determinism (tests.test_tsyn.Scenarios.test_counts_categories_and_determinism) ... ok
+test_independent_oracle_agrees_with_frozen_ledger_values (tests.test_tsyn.Scenarios.test_independent_oracle_agrees_with_frozen_ledger_values) ... ok
+test_invented_identifiers_only (tests.test_tsyn.Scenarios.test_invented_identifiers_only) ... ok
+test_pilot_and_evaluation_are_disjoint_and_not_duplicated (tests.test_tsyn.Scenarios.test_pilot_and_evaluation_are_disjoint_and_not_duplicated) ... ok
+test_automated_labels_and_prespecified_outcomes (tests.test_tsyn.Scoring.test_automated_labels_and_prespecified_outcomes) ... ok
+test_empty_refusal_and_invalid_count_against_completeness (tests.test_tsyn.Scoring.test_empty_refusal_and_invalid_count_against_completeness) ... ok
+test_decoding_is_lossless_and_verification_identical (tests.test_tsyn.Transport.test_decoding_is_lossless_and_verification_identical) ... ok
+test_invalid_transport_claims_are_kept_and_rejected_not_repaired (tests.test_tsyn.Transport.test_invalid_transport_claims_are_kept_and_rejected_not_repaired) ... ok
+test_original_requests_unchanged_and_only_e3_differs (tests.test_tsyn.Transport.test_original_requests_unchanged_and_only_e3_differs) ... ok
+test_transport_schema_has_no_union_or_optional_parameter (tests.test_tsyn.Transport.test_transport_schema_has_no_union_or_optional_parameter) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.977s
+
+OK

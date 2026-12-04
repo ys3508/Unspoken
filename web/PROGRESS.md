@@ -2,6 +2,48 @@
 
 Updated 2026-12-03. Owner: the website session. Scope: `web/` only. Nothing has been deployed or pushed.
 
+## Final product and release-readiness pass (2026-12-03)
+
+Presentation-only quality pass for judges and tomorrow's comprehension study; full record in `RELEASE-CHECKLIST.md`. Hero states who/problem/sensing limits with a **Try the demo** button. There is a numbered Notice → Prioritize → Explain route with Next/Back links on each product page. Notice status tags are moved into a collapsed panel, and the duration and the annotated activity name are now told apart. Prioritize states retrospective review and separates Ranked on / Compared / Context rows. Explain's replay copy states the video-vs-sensor distinction and that observer annotations were never model inputs. The evidence audit against `release-prep/final-research/claims.json` found no incorrect figure. Tests 27/27, 2/2, 33/33; no console errors; no overflow at 320/375 px. Screenshots: `review/release/`.
+
+## Final technical integration decision: shared evidence format (2026-12-03)
+
+- **Shared format** (`public/assets/evidence-format.js`, new): Notice, Prioritize and Explain show four kinds of information, always labelled and never blended: *Ranking inputs* (only task and duration, the actual ranking inputs), *Recorded* (observed or annotated), *Compared* (computed comparison with a reference), *Not known* (unknown or unconfirmed). Every statement is one block holding its text, its citations and its qualifiers in full. Under "Ranking inputs", the line "Recorded context below was not an input to the ranking." appears whenever recorded context follows.
+- **TRACE:** verifier and renderer frozen and untouched. `traceToItems()` takes the frozen `trace-display/1` output, refuses it if anything is unexpected (changed qualification, unknown evidence citation, sentences on a failed output), and maps sentence types to kinds without changing a word. Missing-sensor sentences keep the frozen "This does not show that the step was skipped." The site never writes a CANNOT_CONFIRM_STEP statement of its own (tested). No TRACE output is shown on public pages (explanation state stays 1); the review harness `review/presentation/` uses `tests/fixtures/trace-display-synthetic.json`, the frozen code's output on TRACE's own synthetic fixture.
+- **Notice:** now shows the approved v3 public demonstration (`data/longitudinal-demo-v3.json`, all 22 activities, strings and positions verbatim, nothing recomputed), with the rounding note (`display_note`), risk disclosure, owner decision, `notice` text and attribution (`data/longitudinal-attribution.txt`, verbatim). Each row separates the annotated duration, the computed reference comparison(s) and "Why this duration differs is not known from the record." Insufficient personal history is stated, never filled in. The synthetic scenario remains as the labelled fallback. Only `public/demo.json` and `public/ATTRIBUTION.txt` of the v3 ZIP are copied; `review_only/`, the ZIP and its README are never served (tested).
+- **Final message** on the homepage limits band, the limits page and the Evidence Lab TRACE section: "Unspoken defines not only what it can infer, but what it is not allowed to infer."
+- **Tests** (synthetic presentation regression tests; not clinical or human-subject validation): `tests/presentation.test.mjs` (qualifier preservation, missing evidence and insufficient history, ranking/context separation, no site-generated cannot-confirm statements), `tests/test_presentation.py` (no CSS truncation or hiding on qualifier selectors). Rendered check at 1280, 375 and 320 px: no qualifier hidden, clipped or overflowing. Node 33/33, Python 29/29.
+- Screenshots: `review/presentation-format/` (12).
+
+## Final longitudinal integration decision (2026-12-03)
+
+- **Aggregates:** now exported from the handoff's approved `public/aggregate.json` (read in memory from the ZIP; `review_only/` never opened). Approved precision on every page: interval score 4.035 vs 3.522, difference −0.513 [−0.672, −0.373]; calibration deviation 5.29 vs 1.63 pp, difference −3.65 [−4.95, −2.35]; pooled (6.83%) and per-household mean (11.67%) abstention both labelled. `longitudinal_results` is frozen and approved. CASAS longitudinal attribution added (Evidence Lab, Notice footer, homepage footer).
+- **Notice:** real 22-episode day stays restricted (`notice_demo_day` unavailable). New `notice_synthetic_scenario` (approved): 14 hand-written episodes (`scripts/make_notice_synthetic.py`) showing personal vs population, both disagreement directions, a wider personal range, cold start and segmented sleep, under the fixed banner "Illustrative synthetic scenario. Research findings are based on real CASAS data." The real-day slot still works and takes precedence once approved.
+- Tests: `test_site.py` 25/25, node 26/26. Screenshots: `review/notice-synthetic/` (the earlier `review/notice-integration/` shots show the superseded precision and a throwaway fixture).
+
+## Notice integration and longitudinal results (2026-12-03, owner's final Notice addendum)
+
+- **Aggregates:** `scripts/export_longitudinal.py` writes `public/data/longitudinal-results.json` from `external/casas_longitudinal/formal/` (tag `longitudinal-protocol-v1`) after checking SHA-256 against its `SHA256SUMS`. Aggregates only, rounded. `figures.js` fills `lg.*` slots from it.
+- **Homepage:** evidence message "Personal reference ranges better fit an individual's daily activity patterns." with three points (28 households, all point estimates; primary −0.51 [−0.67, −0.37]; secondary calibration 5.3 vs 1.6 pp). 12.7% is not on the homepage.
+- **Notice:** rebuilt for contract 0.2 (one household day, 22 ordered episodes, coarse time of day, personal/population/compare, cold-start fallback, SLEEP note, switching-rule disclosure, not an alert queue, nothing into Prioritize). No day file: shows the layout text and status. Layout reviewed with a temporary SYNTHETIC fixture, then deleted.
+- **Evidence Lab:** longitudinal section with primary, secondary, derived 12.7% (no CI) and every required disclosure; 30-second overview item; map row.
+- **Status:** `longitudinal_results` approved for integration; `notice_demo_day` unavailable; `notice_switching_rule` implemented, not evaluated. Old `longitudinal_history`/`longitudinal_reference_range` removed.
+- Tests: `test_site.py` 21/21 (reproducibility skips without `formal/`), node 22/22. Screenshots: `review/notice-integration/`.
+
+## Restructure around Notice / Prioritize / Explain (2026-12-03, after acceptance)
+
+The owner locked the positioning (daily monitoring assistant for one older adult and their caregivers; tagline, mission and principle as on the homepage). The site was reorganised into three layers, keeping the visual identity and every working function:
+
+- **Homepage** (`index.html`, new): mission, positioning, principle, a live product preview (first three review-list items, the first with its reasons), the three capabilities with honest status, a Know the limits summary, an Evidence Lab teaser with no forced numbers.
+- **Product:** `notice.html` (new; integration point, shows no data), `prioritize.html` (Care Review renamed; caregiver wording; "Why am I seeing this?" / "See the record"), `explain.html` (the former Home Replay page, with the selected item's reasons and the E0/TRACE tiers added above the unchanged replay and observer reveal).
+- **Know the limits** (`limits.html`, new): eight limits with frozen figures from `evidence.json`. Separate nav item in the observer colour.
+- **Evidence Lab:** research-to-product map, longitudinal study status, architecture layer 5 now Notice / Prioritize / Explain, TRACE text points to Explain and names E0 as the provisional mechanism.
+- **Integration points:** `research-status.json` gains `longitudinal_history` and `longitudinal_reference_range` (both evaluation pending) and `longitudinal.file`. `notice.js` validates and renders the file (`docs/notice-contract.md`). The explanation integration is unchanged (`explain.js`), with shared helpers now used by Prioritize, Explain and the homepage.
+- **Unchanged:** replay behaviour, observer reveal (seek to prompt, focus to contrast), `?activity=&ev=` deep links, research gating, the explanation contract, every data file except `research-status.json`, all frozen figures.
+
+Checked in the browser (port 4317): every page at 1280 px; 375 px and 320 px with no horizontal overflow; all 60 figure slots filled; no console errors; WCAG AA contrast on about 1,100 text elements; reasons panel, budget, replay links, observer reveal and both redirects. The Notice gating was tested end to end with a temporary SYNTHETIC file and temporary statuses, then restored and deleted (history-only and history-plus-range both render as specified). Tests: `test_site.py` 16/16, node 22/22. Screenshots: `review/restructure/`.
+
+
 **Status: pre-integration acceptance complete. The website is ready for final integration. Development is stopped.** No new features were added in the acceptance pass; only frontend defects were fixed.
 
 ## Run it

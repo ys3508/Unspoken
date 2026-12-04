@@ -1,0 +1,18 @@
+{
+  "kind": "design",
+  "files": {
+    "PROTOCOL.md": "9d26889c2dd874753ea6898c092da8f7fc5e1cf35a936688ddce21139e9c0e6b",
+    "RUBRIC.md": "5a4041af4c7919ad8d293a5c4848a580c955551c6666b9e5f790d6c1de0c9c1e",
+    "HUMAN_REVIEW.md": "9c50525eadc75d03792e3c6e55ffe6a2e49c7a084dc511693607c55768e21f78",
+    "FREEZE.md": "ec13396d0dc5debc013c4b727184c6e35c75127aed3fa5fa9f8123707f7ba4dd",
+    "manifests/evaluation.json": "279cc5cb633843991675de3dae7e0a78d7e04686ca55f23468cfa41b526a5211",
+    "answers/evaluation.json": "97003441a50b4164d828e356f8857a77b24fddcf070b02720e0eb5cbf0a730e8",
+    "tsyn/world.py": "55f1c8ecdb48a5399f8bbf4397460cda74872fdd33c850fff4c062fbf5e6b409",
+    "tsyn/oracle.py": "ca5fe663d7fba5d378d401dfdc52e4858873c3b9aeee3529da6e4a2d29665600",
+    "tsyn/metrics.py": "e361760009d8948d6cced266ad33ccca863fc4feb9478aa50c077e5a555375d1",
+    "tsyn/autocheck.py": "f484852d8b41cbab903750d9079f4b4c5272dbf34e9d51c5d0bb135acfbfa05f",
+    "locks/core.json": "06689e65e49fc5e406ceb02fac6514504e1822a5969d85bf89fd8b0d9a55ed91",
+    "core/trace_engine/data.py": "a119b919e3c504c0a2cab6c202c961cf6498c56efed95ae85e7647abaad1fa4c"
+  },
+  "locked_config_sha256": "1a8b755f8924a088ffe4a192c6065fbd140dc8f07319323b495c23fc8485058d"
+}

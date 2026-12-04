@@ -1,0 +1,216 @@
+{
+ "root": "",
+ "findings": 24,
+ "unexplained": [],
+ "allowed": [
+  {
+   "path": ".gitignore",
+   "rule": "salt_file",
+   "count": 1,
+   "examples": [
+    ".id_\u2026"
+   ]
+  },
+  {
+   "path": "docs/data-audit.md",
+   "rule": "ce_participant_file",
+   "count": 2,
+   "examples": [
+    "P001\u2026",
+    "P388\u2026"
+   ]
+  },
+  {
+   "path": "docs/data-manifest.md",
+   "rule": "household_id",
+   "count": 2,
+   "examples": [
+    "hh10\u2026",
+    "hh13\u2026"
+   ]
+  },
+  {
+   "path": "docs/final-evaluation-checklist.md",
+   "rule": "salt_file",
+   "count": 1,
+   "examples": [
+    ".id_\u2026"
+   ]
+  },
+  {
+   "path": "docs/open-questions.md",
+   "rule": "ce_participant_file",
+   "count": 1,
+   "examples": [
+    "P001\u2026"
+   ]
+  },
+  {
+   "path": "docs/trace/trace-handover.md",
+   "rule": "salt_file",
+   "count": 1,
+   "examples": [
+    ".id_\u2026"
+   ]
+  },
+  {
+   "path": "longitudinal/config.yaml",
+   "rule": "household_id",
+   "count": 27,
+   "examples": [
+    "hh10\u2026",
+    "hh11\u2026",
+    "hh12\u2026"
+   ]
+  },
+  {
+   "path": "longitudinal/fetch.py",
+   "rule": "household_id",
+   "count": 6,
+   "examples": [
+    "hh10\u2026",
+    "hh12\u2026",
+    "hh13\u2026"
+   ]
+  },
+  {
+   "path": "longitudinal/inventory.py",
+   "rule": "household_id",
+   "count": 6,
+   "examples": [
+    "hh10\u2026",
+    "hh12\u2026",
+    "hh13\u2026"
+   ]
+  },
+  {
+   "path": "longitudinal/test_analysis.py",
+   "rule": "household_id",
+   "count": 13,
+   "examples": [
+    "hh10\u2026"
+   ]
+  },
+  {
+   "path": "public_verify/screen_allow.json",
+   "rule": "casas_participant_id",
+   "count": 3,
+   "examples": [
+    "CA00\u2026",
+    "CA10\u2026",
+    "CA99\u2026"
+   ]
+  },
+  {
+   "path": "public_verify/screen_allow.json",
+   "rule": "ce_participant_file",
+   "count": 3,
+   "examples": [
+    "P001\u2026",
+    "P388\u2026"
+   ]
+  },
+  {
+   "path": "public_verify/screen_allow.json",
+   "rule": "absolute_user_path",
+   "count": 1,
+   "examples": [
+    "/Use\u2026"
+   ]
+  },
+  {
+   "path": "public_verify/screen_release.py",
+   "rule": "salt_file",
+   "count": 1,
+   "examples": [
+    ".id_\u2026"
+   ]
+  },
+  {
+   "path": "scripts/evaluate_final.py",
+   "rule": "salt_file",
+   "count": 1,
+   "examples": [
+    ".id_\u2026"
+   ]
+  },
+  {
+   "path": "scripts/make_split.py",
+   "rule": "ce_participant_file",
+   "count": 2,
+   "examples": [
+    "P001\u2026",
+    "P388\u2026"
+   ]
+  },
+  {
+   "path": "scripts/phase1_open_questions.py",
+   "rule": "ce_participant_file",
+   "count": 48,
+   "examples": [
+    "P001\u2026",
+    "P002\u2026",
+    "P003\u2026"
+   ]
+  },
+  {
+   "path": "scripts/unspoken_data.py",
+   "rule": "ce_participant_file",
+   "count": 44,
+   "examples": [
+    "P001\u2026",
+    "P002\u2026",
+    "P003\u2026"
+   ]
+  },
+  {
+   "path": "tests/test_evaluate_final.py",
+   "rule": "casas_participant_id",
+   "count": 5,
+   "examples": [
+    "CA00\u2026",
+    "CA99\u2026"
+   ]
+  },
+  {
+   "path": "tests/test_evaluate_final.py",
+   "rule": "activity_key",
+   "count": 3,
+   "examples": [
+    "CA00\u2026"
+   ]
+  },
+  {
+   "path": "tests/test_llm_extension.py",
+   "rule": "ce_participant_file",
+   "count": 2,
+   "examples": [
+    "P008\u2026"
+   ]
+  },
+  {
+   "path": "trace-synthetic/tests/test_tsyn.py",
+   "rule": "casas_participant_id",
+   "count": 1,
+   "examples": [
+    "CA10\u2026"
+   ]
+  },
+  {
+   "path": "trace-synthetic/tests/test_tsyn.py",
+   "rule": "activity_key",
+   "count": 1,
+   "examples": [
+    "CA10\u2026"
+   ]
+  },
+  {
+   "path": "trace-synthetic/tests/test_tsyn.py",
+   "rule": "absolute_user_path",
+   "count": 1,
+   "examples": [
+    "/Use\u2026"
+   ]
+  }
+ ]
+}

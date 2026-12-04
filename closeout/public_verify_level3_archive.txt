@@ -1,0 +1,25 @@
+[L1] PASS                       release manifest: every file present with its recorded SHA-256  220 files
+[L1] PASS                       public derivatives are labelled with their source and original SHA-256  24 derivatives
+[L1] PASS                       canonical reporting table: every value re-read from its aggregate source  40 claims
+[L1] PASS                       Study A M0: 33 detected + 4 early + 96 no alert = 133; not detected 100/133 = 75.2%  
+[L1] PASS                       review bands: 46 + 92 + 322 = 460 activities, 30 + 40 + 63 = 133 errors, rates = counts  
+[L1] PASS                       Prioritize six estimates: exact fractions, denominators (46), paired differences, CI ordering  bootstrap draws need the private score file (Level 3)
+[L1] PASS                       TRACE S2: group denominators sum to 746; Wilson upper bounds recomputed from counts  
+[L1] PASS                       synthetic pilot cost recomputed from returned usage (results)  $0.2915 (estimate, not billing)
+[L1] PASS                       synthetic pilot cost recomputed from returned usage (corrective)  $0.4305 (estimate, not billing)
+[L1] PASS                       corrective pilot E3: 80 proposed = 80 accepted + 0 rejected; 5 caveats  
+[L1] PASS                       estimated total API spend 7.55 + pilots  $8.2720
+[L1] PASS                       longitudinal: 28 homes, primary CI entirely negative (favours M1), 28/28 homes  
+[L1] NOT_RUN_WITHHELD           software tests  --skip-tests given
+[L2] NOT_RUN_NEEDS_PUBLIC_DATA  CASAS archives present and checksummed  run `python scripts/fetch_data.py --meta` (about 56 MB from Zenodo), then rerun this script
+[L2] NOT_RUN_NEEDS_PUBLIC_DATA  development pipeline and final models (README Level 2 table)  documented commands; about 75 min; hashed IDs differ without the private salt
+[L2] NOT_RUN_NEEDS_PUBLIC_DATA  longitudinal formal run (longitudinal/run.py --download)  also needs longitudinal/timezone_sources.csv (household-level source metadata, withheld pending owner decision)
+[L3] PASS                       frozen artefacts present here match their frozen SHA-256  80 of 80
+[L3] UNAVAILABLE_PRIVATE        holdout per-activity outputs and scores (verify_results.py §4a–4b)  not executed by this script; inside the private archive run scripts/verify_results.py (last result ALL CHECKS PASSED, 2026-12-03)
+[L3] UNAVAILABLE_PRIVATE        LLM tables recomputed from cached responses (verify_results.py §4c)  not executed by this script; inside the private archive run scripts/verify_results.py (last result ALL CHECKS PASSED, 2026-12-03)
+[L3] UNAVAILABLE_PRIVATE        Prioritize bootstrap draws (posthoc/analysis.py on retro_scores.npz)  not executed by this script; inside the private archive run scripts/verify_results.py (last result ALL CHECKS PASSED, 2026-12-03)
+[L3] UNAVAILABLE_PRIVATE        TRACE S2 re-scoring on the participant-linked suite  not executed by this script; inside the private archive run scripts/verify_results.py (last result ALL CHECKS PASSED, 2026-12-03)
+[L3] UNAVAILABLE_PRIVATE        longitudinal per-home outputs (formal/SHA256SUMS)  not executed by this script; inside the private archive run scripts/verify_results.py (last result ALL CHECKS PASSED, 2026-12-03)
+
+SUMMARY {"NOT_RUN_NEEDS_PUBLIC_DATA": 3, "NOT_RUN_WITHHELD": 1, "PASS": 13, "UNAVAILABLE_PRIVATE": 5}
+RESULT: PUBLIC LEVEL-1 CHECKS PASSED; LEVEL 2/3 CHECKS LISTED ABOVE WERE NOT EXECUTED

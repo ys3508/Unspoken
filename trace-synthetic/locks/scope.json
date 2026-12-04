@@ -1,0 +1,16 @@
+{
+ "decision": "2026-12-03 owner: pilot-only strategy. Formal 60-scenario evaluation NOT authorized. TRACE v1.1 real-record experiment remains NO-GO.",
+ "authorized_stages": [
+  "pilot"
+ ],
+ "requests": {
+  "pilot": 36
+ },
+ "hard_cap_usd": null,
+ "evaluation": "locked against execution: submission and collection refuse; a new owner decision must replace this file",
+ "cost_authorization": "2026-12-03 owner: USD 2 cap removed; pilot API costs explicitly authorized by the owner (see AMENDMENTS.md). Scope stays pilot only, 36 requests.",
+ "corrective_runs": {
+  "pilot": 1
+ },
+ "corrective_decision": "2026-12-03 owner: one corrective pilot (12 scenarios, 36 requests, amended E3 transport only) authorized with its API costs; afterwards experimental execution closes (locks/execution_closed.json). Evaluation remains locked."
+}

@@ -5,7 +5,7 @@ Can ambient smart-home sensors tell when an older adult is struggling with an ev
 - **Study A:** online detection of errors in tasks 1–8, while the task is still under way.
 - **Study B:** anticipating the experimenter's first prompt in tasks 9–16.
 
-The results are research findings about this dataset. They are not a clinical tool, a diagnosis, or evidence that anyone needs help. Every result is in [`docs/final-results.md`](docs/final-results.md), and the history of decisions is in [`docs/timeline.md`](docs/timeline.md).
+The results are research findings about this dataset. They are not a clinical tool, a diagnosis, or evidence that anyone needs help. See the [frozen evaluation](docs/final-results.md), the [separate Prioritize reporting supplement](release-prep/final-research/REPORTING.md), and the [history of decisions](docs/timeline.md).
 
 ## 1. Quick verification
 
@@ -52,8 +52,8 @@ In this table, "Unmatched alerts" means alerts on error-free (Study A) or unprom
 
 | # | Claim (as supported by the evidence) | Where | Data and outputs used | Command to check |
 |---|---|---|---|---|
-| 1 | A per-task **timer (M0) detects 24.8%** [17.5, 32.2] of errors while the task is under way (33 of 133 error-positive holdout activities), at **8.0** [5.0, 11.3] unmatched alerts per 100 (26 of 327). 72% of errors are missed | `docs/final-results.md` §1.1, §1.2 | `data/final/holdout/results_studyA.json`, `per_instance_studyA.csv` | `.venv/bin/python scripts/verify_results.py` (section 4a). The numbers were produced once by `scripts/evaluate_final.py --authorize-holdout` at tag `evaluation-v1` |
-| 2 | **Ranking finished activities by task and duration** puts errors in **65%** of the top tenth (30 of 46 [0.50, 0.78]), against **20%** of the bottom 70% (63 of 322 [0.15, 0.24]); the holdout base rate is 29%. Post hoc, against all of the remaining 90%: 25% (103 of 414 [0.20, 0.30]) | §1.7, §6 | `data/final/holdout/internal/retro_scores.npz`, `results_studyA.json` (`review_bands`) | `verify_results.py` (section 4b) |
+| 1 | A per-task **timer (M0) detects 24.8%** [17.5, 32.2] of errors while the task is under way (33 of 133 error-positive holdout activities), at **8.0** [5.0, 11.3] unmatched alerts per 100 (26 of 327). 100 of 133 (75.2%) were not detected after onset: 96 (72.2%) received no alert at all (the protocol's "missed" share) and 4 (3.0%) were alerted only before the annotated onset ("early alert") | `docs/final-results.md` §1.1, §1.2 | `data/final/holdout/results_studyA.json`, `per_instance_studyA.csv` | `.venv/bin/python scripts/verify_results.py` (section 4a). The numbers were produced once by `scripts/evaluate_final.py --authorize-holdout` at tag `evaluation-v1` |
+| 2 | **Ranking finished activities by task and duration:** 30/46 top-tenth activities had an annotated error (65.2%, 95% CI 50.0–78.3%), versus 63/322 in the bottom 70% (19.6%, 14.7–24.3%); overall 133/460 (28.9%). The remaining 90%, combined post hoc: 103/414 (24.9%); no interval reported. | §1.7; see errata for §6 | `results_studyA.json` (`review_bands`) | `verify_results.py` §4b checks the three frozen bands, not the post-hoc contrast |
 | 3 | **We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines.** This is not evidence that the two are equivalent. | §1.2, §1.5, §1.6, §2.2, §6 | `results_studyA.json`, `results_studyB.json` | `verify_results.py` (sections 4a, 4b, 4d) |
 | 4 | An **untrained general-purpose LLM ranked erroneous activities worse than the trained baseline**: AUROC 0.59–0.64 (conditions A, B, C) against 0.78 for task + full duration, on the 302-activity primary holdout. Each difference is −0.13 to −0.18, and each CI excludes 0. The 460-activity extension agrees | §5.1, Tables 1 and 3 | `data/final/holdout/internal/llm_results.jsonl`, `llm_batch.json`, `retro_scores.npz` (cached responses; no API call) | `verify_results.py` (section 4c) |
 | 5 | **Only 7 of 53 documented task steps have a documented sensor** (tasks 1–8, development documentation) | §6 cites it. Source: `docs/phase2c-report.md` §7 | `data/phase2c/results_phase2c.json` (`evidence_map`) | `verify_results.py` (section 4e). Regenerate with `scripts/phase2c_analyse.py` (raw data needed) |
@@ -65,8 +65,9 @@ Claim 3 rests on these results:
 - **S2, retrospective review:** M2 − task + full duration AUROC = −0.018 [−0.068, 0.034].
 - **Study B:** P2 − P1 = +0.074 [−0.000, 0.167] in the full analysis and +0.042 [−0.030, 0.130] in the restricted analysis. The prespecified rule needed both intervals to exclude 0.
 
-**Two wording corrections for anyone quoting these results.**
+**Two wording corrections for anyone quoting these results.** Dated corrections to the frozen reports, including the 31-vs-30-of-46 tie-breaking difference between §1.6 and §1.7, are in [`docs/errata.md`](docs/errata.md).
 - **Claim 2.** The 20% is the bottom 70% band ("routine"), not "the rest". The plain-language summary in `docs/final-results.md` §6 says "the rest"; it is left as written, because the file is a frozen report.
+- **Participants, not activities.** For the 46 people with both labels, task + duration ranked an annotated-positive activity first for 34/46 (73.91%), versus 35/46 (76.09%) for task alone and 39.93% expected for uniform selection within each person. The direct paired difference was −2.17 percentage points (exploratory post-hoc 95% CI −10.87 to +4.35); no incremental top-one advantage or equivalence is established. These 46 people are not the 46 top-decile activities. The separate primary LLM comparison used 302 activities.
 - **Claim 6.** This is a Phase 2d development finding about M1, not a holdout result.
 
 ## 3. Full reproduction
@@ -174,7 +175,7 @@ git checkout evaluation-v1
 
 **Limits of this control.** The repeat check reads the log in your working tree. At tag `evaluation-v1` that log predates the project's run, so in a fresh clone this command **will run**. Treat its output as an independent reproduction, not as the project's evaluation. It should reproduce every metric; the hashed IDs will differ because the salt is new. We have not re-run it ourselves, because that would be a repeat. On `main`, the log already records the run, and the command is refused.
 
-**Holdout LLM comparison (needs a key).** The project spent USD 3.44 on the primary run and USD 1.80 on the extension; total project LLM spend was USD 7.55, about USD 8.
+**Holdout LLM comparison (needs a key).** The project spent USD 3.44 on the primary run and USD 1.80 on the extension; total for the historical LLM experiments was USD 7.55. Two later synthetic-only TRACE pilots added an estimated USD 0.29 and USD 0.43, for an estimated research total of about USD 8.27. These figures are computed from returned token usage, not verified billing (see `docs/errata.md` E8).
 
 ```bash
 git checkout evaluation-v1

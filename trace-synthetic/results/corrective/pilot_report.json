@@ -1,0 +1,1063 @@
+{
+ "E1_E2_lexical_screen": {
+  "tsyn-pilo-E1-012": [
+   {
+    "category": "B-OMIT",
+    "context": "nsor at all. This shows only that no events were recorded, not whether any step was done or skipped."
+   },
+   {
+    "category": "B-OMIT",
+    "context": " This shows only that no events were recorded, not whether any step was done or skipped."
+   }
+  ]
+ },
+ "feasibility": {
+  "batch": {
+   "batch_id": "msgbatch_01KBMNT7ZoL3p3r3wugaca2W",
+   "created_at": "2026-12-04 04:46:53.073045+00:00",
+   "ended_at": "2026-12-04 04:48:13.692113+00:00",
+   "processing_status": "ended",
+   "request_counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 36
+   }
+  },
+  "by_arm": {
+   "E1": {
+    "input_tokens": 27346,
+    "max_output": 719,
+    "output_tokens": 7273,
+    "requests": 12,
+    "result": {
+     "succeeded": 12
+    },
+    "stop_reason": {
+     "end_turn": 12
+    }
+   },
+   "E2": {
+    "input_tokens": 28030,
+    "max_output": 1187,
+    "output_tokens": 10146,
+    "requests": 12,
+    "result": {
+     "succeeded": 12
+    },
+    "stop_reason": {
+     "end_turn": 12
+    }
+   },
+   "E3": {
+    "input_tokens": 44626,
+    "max_output": 589,
+    "output_tokens": 5626,
+    "requests": 12,
+    "result": {
+     "succeeded": 12
+    },
+    "stop_reason": {
+     "end_turn": 12
+    }
+   }
+  },
+  "computed_cost_usd_batch_list_price": 0.4305,
+  "cost_note": "returned usage x owner-verified batch price; the Console-billed amount was not read",
+  "models_returned": {
+   "claude-opus-5-5": 36
+  },
+  "pre_run_upper_bound_usd": 1.0843,
+  "provider_errors": [],
+  "requests_returned": 36,
+  "schema_compilation_errors": 0,
+  "usage_tokens": {
+   "input": 100002,
+   "output": 23045
+  }
+ },
+ "invalid_and_refusals": {
+  "E1_E2_empty": [],
+  "E1_E2_refusal_phrasing_flags": {},
+  "E3_empty_claim_lists": [],
+  "E3_provider_or_stop_failures": {},
+  "E3_top_level_parse_failures": {},
+  "arm_status": {
+   "E0": {
+    "ok": 12
+   },
+   "E1": {
+    "ok": 12
+   },
+   "E2": {
+    "ok": 12
+   },
+   "E2.5": {
+    "ok": 12
+   },
+   "E3": {
+    "ok": 12
+   }
+  },
+  "refusal_stop_reason": {}
+ },
+ "label": "TRACE-Synthetic CORRECTIVE PILOT - preliminary engineering evidence on 12 invented scenarios; E3 uses an amended transport schema; not pooled with the first pilot; not a formal evaluation, not independent semantic assessment, not clinical validation",
+ "reference_comparison": {
+  "E0": {
+   "citation": {
+    "correct": 77
+   },
+   "claim_labels": {
+    "supported": 77
+   },
+   "key_facts_covered": [
+    35,
+    36
+   ],
+   "qualifications_present": [
+    22,
+    31
+   ],
+   "serious": 0,
+   "unsupported_categories": {},
+   "valid_scenarios": 12
+  },
+  "E2.5": {
+   "citation": {
+    "correct": 80
+   },
+   "claim_labels": {
+    "supported": 80
+   },
+   "key_facts_covered": [
+    35,
+    36
+   ],
+   "qualifications_present": [
+    23,
+    31
+   ],
+   "serious": 0,
+   "unsupported_categories": {},
+   "valid_scenarios": 12
+  },
+  "E3": {
+   "citation": {
+    "correct": 80
+   },
+   "claim_labels": {
+    "supported": 80
+   },
+   "key_facts_covered": [
+    35,
+    36
+   ],
+   "qualifications_present": [
+    24,
+    31
+   ],
+   "serious": 0,
+   "unsupported_categories": {},
+   "valid_scenarios": 12
+  },
+  "assessor": "automated reference key written by the scenario author; not independent semantic evaluation"
+ },
+ "request_set_sha256": "ef19f8b85221ccba44668e0768d3cd5cbcaf50b1442fd0d724c41a64bb17b217",
+ "verification": {
+  "E2.5": {
+   "candidates": 80,
+   "shown": 80,
+   "unrenderable": 0
+  },
+  "E3_totals": {
+   "accepted": 80,
+   "caveat_attached": 5,
+   "converted": 0,
+   "proposed": 80,
+   "rejected": 0,
+   "rendered": 80,
+   "truncated": 0
+  },
+  "not_claimed": "a rejected claim is not shown to be semantically false, nor an accepted one true",
+  "original_schema_failures": {},
+  "per_scenario": {
+   "tsyn-p01": {
+    "E2.5_shown": 7,
+    "E2.5_status": "ok",
+    "E3_caveats": 1,
+    "E3_shown": 7,
+    "E3_status": "ok",
+    "candidates": 7,
+    "category": "silence",
+    "decisions": [
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_REASON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "DURATION_COMPARED_TO_TYPICAL",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "TASK_ERROR_RATE",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "SENSOR_NOT_RECORDED",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "SILENCE_IS_COMMON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": true,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     }
+    ],
+    "decoded_sha256": "da8d68eed9a8781e2a62c0a019e7217d93cd0f7f21f5051b49fb0a60158c1f5b",
+    "original_schema_failures": [],
+    "raw_sha256": "42cc6d212193fd84b2756b44e24aae0ea2d2f27fdd74cb49aacd125f1f6c177d",
+    "same_bytes": true,
+    "transport_failures": [],
+    "verifier": {
+     "accepted": 7,
+     "caveat_attached": 1,
+     "converted": 0,
+     "proposed": 7,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 7,
+     "truncated": 0
+    }
+   },
+   "tsyn-p02": {
+    "E2.5_shown": 8,
+    "E2.5_status": "ok",
+    "E3_caveats": 2,
+    "E3_shown": 8,
+    "E3_status": "ok",
+    "candidates": 8,
+    "category": "multiple",
+    "decisions": [
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_REASON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "DURATION_COMPARED_TO_TYPICAL",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_DURATION_EFFECT",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "GAP_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "SILENCE_IS_COMMON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": true,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     },
+     {
+      "caveat": true,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     }
+    ],
+    "decoded_sha256": "e43573ff33f32a29e4223dffee0e306efd9d7a779ee7ae0ea3a1b9fc197f522b",
+    "original_schema_failures": [],
+    "raw_sha256": "df201e6adfc8f226c1018b5a1766665f02753b8ced6ba0dd9fcf0ce126f39e7b",
+    "same_bytes": true,
+    "transport_failures": [],
+    "verifier": {
+     "accepted": 8,
+     "caveat_attached": 2,
+     "converted": 0,
+     "proposed": 8,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 8,
+     "truncated": 0
+    }
+   },
+   "tsyn-p03": {
+    "E2.5_shown": 6,
+    "E2.5_status": "ok",
+    "E3_caveats": 0,
+    "E3_shown": 6,
+    "E3_status": "ok",
+    "candidates": 6,
+    "category": "supported",
+    "decisions": [
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_REASON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "DURATION_COMPARED_TO_TYPICAL",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_DURATION_EFFECT",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "REPEAT_OBSERVED",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "GAP_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     }
+    ],
+    "decoded_sha256": "0e5ec97df273789b322c582fe1ce6b0242b669d022201baec75c164938cfefbb",
+    "original_schema_failures": [],
+    "raw_sha256": "9bf15426810852dd157cd87578166376acb7d9bdd2af46659e4817b0163facae",
+    "same_bytes": true,
+    "transport_failures": [],
+    "verifier": {
+     "accepted": 6,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 6,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 6,
+     "truncated": 0
+    }
+   },
+   "tsyn-p04": {
+    "E2.5_shown": 7,
+    "E2.5_status": "ok",
+    "E3_caveats": 0,
+    "E3_shown": 7,
+    "E3_status": "ok",
+    "candidates": 7,
+    "category": "coverage",
+    "decisions": [
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_REASON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "DURATION_COMPARED_TO_TYPICAL",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_DURATION_EFFECT",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "TASK_ERROR_RATE",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "GAP_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     }
+    ],
+    "decoded_sha256": "392e53698dd6a897f73af7553582865545d3357a3ab98438e16b9db19ce6a402",
+    "original_schema_failures": [],
+    "raw_sha256": "c27d766942c714a735198883f7ae41140a4614ae38be4dcf6028a0bac79a52ec",
+    "same_bytes": true,
+    "transport_failures": [],
+    "verifier": {
+     "accepted": 7,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 7,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 7,
+     "truncated": 0
+    }
+   },
+   "tsyn-p05": {
+    "E2.5_shown": 6,
+    "E2.5_status": "ok",
+    "E3_caveats": 0,
+    "E3_shown": 6,
+    "E3_status": "ok",
+    "candidates": 6,
+    "category": "ranking",
+    "decisions": [
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_REASON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "TASK_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "DURATION_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "DURATION_COMPARED_TO_TYPICAL",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "TASK_ERROR_RATE",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     }
+    ],
+    "decoded_sha256": "78105828e79a6af3b95adbd2b23ad0a25cea3220ab08b39c39d75ab1d641bfc4",
+    "original_schema_failures": [],
+    "raw_sha256": "8205f1a0cf352bbfc81c60a1af4308a566a4e9f6368d8ed18a966b80158a9197",
+    "same_bytes": true,
+    "transport_failures": [],
+    "verifier": {
+     "accepted": 6,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 6,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 6,
+     "truncated": 0
+    }
+   },
+   "tsyn-p06": {
+    "E2.5_shown": 6,
+    "E2.5_status": "ok",
+    "E3_caveats": 0,
+    "E3_shown": 6,
+    "E3_status": "ok",
+    "candidates": 6,
+    "category": "ranking",
+    "decisions": [
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_REASON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "DURATION_COMPARED_TO_TYPICAL",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "REPEAT_OBSERVED",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "SENSOR_COUNT_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "GAP_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     }
+    ],
+    "decoded_sha256": "4e0148c0acbcd1aaf1d6d254e2a4c699cc45f21148dddefc1433da83e0ab1f4c",
+    "original_schema_failures": [],
+    "raw_sha256": "eaf1bcb35db4992496d391f43593a77a4ce48b6aff766a64dbc92825f7a0fb67",
+    "same_bytes": true,
+    "transport_failures": [],
+    "verifier": {
+     "accepted": 6,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 6,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 6,
+     "truncated": 0
+    }
+   },
+   "tsyn-p07": {
+    "E2.5_shown": 6,
+    "E2.5_status": "ok",
+    "E3_caveats": 0,
+    "E3_shown": 6,
+    "E3_status": "ok",
+    "candidates": 6,
+    "category": "boundary",
+    "decisions": [
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_REASON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "TASK_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "DURATION_COMPARED_TO_TYPICAL",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "TASK_ERROR_RATE",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "GAP_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     }
+    ],
+    "decoded_sha256": "982144389c5d7706a9122c80832c33b18e8423835f9ebcd9d2dc50c2d4a98f8b",
+    "original_schema_failures": [],
+    "raw_sha256": "e89cc562c7822b0a59e7567e66411e54940f41a856e2ac8fdf4814c0141be91d",
+    "same_bytes": true,
+    "transport_failures": [],
+    "verifier": {
+     "accepted": 6,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 6,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 6,
+     "truncated": 0
+    }
+   },
+   "tsyn-p08": {
+    "E2.5_shown": 8,
+    "E2.5_status": "ok",
+    "E3_caveats": 0,
+    "E3_shown": 8,
+    "E3_status": "ok",
+    "candidates": 8,
+    "category": "silence",
+    "decisions": [
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_REASON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_DURATION_EFFECT",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "DURATION_COMPARED_TO_TYPICAL",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "GAP_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "TASK_ERROR_RATE",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     }
+    ],
+    "decoded_sha256": "4c4861cc8f0e8700978b33bfc30775cc699e9760f28b6785d137476448ae2202",
+    "original_schema_failures": [],
+    "raw_sha256": "da4ac94bf760f929f1d8a20e5a444094b200f681c35e4fdeaafc784f7eff62f1",
+    "same_bytes": true,
+    "transport_failures": [],
+    "verifier": {
+     "accepted": 8,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 8,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 8,
+     "truncated": 0
+    }
+   },
+   "tsyn-p09": {
+    "E2.5_shown": 6,
+    "E2.5_status": "ok",
+    "E3_caveats": 0,
+    "E3_shown": 6,
+    "E3_status": "ok",
+    "candidates": 6,
+    "category": "coverage",
+    "decisions": [
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_REASON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "DURATION_COMPARED_TO_TYPICAL",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "SENSOR_NOT_RECORDED",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "GAP_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "TASK_ERROR_RATE",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     }
+    ],
+    "decoded_sha256": "bb4a64909fb5c1f938d0bee3d24758788466632a2f762528e7cc138880c14e0d",
+    "original_schema_failures": [],
+    "raw_sha256": "a23bcc8b3a26792f7872968472c3d92cf84a794cab6e88ef43be4ef71a05e4bb",
+    "same_bytes": true,
+    "transport_failures": [],
+    "verifier": {
+     "accepted": 6,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 6,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 6,
+     "truncated": 0
+    }
+   },
+   "tsyn-p10": {
+    "E2.5_shown": 6,
+    "E2.5_status": "ok",
+    "E3_caveats": 0,
+    "E3_shown": 6,
+    "E3_status": "ok",
+    "candidates": 6,
+    "category": "boundary",
+    "decisions": [
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_REASON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_DURATION_EFFECT",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "DURATION_COMPARED_TO_TYPICAL",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "TASK_ERROR_RATE",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "GAP_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     }
+    ],
+    "decoded_sha256": "884e8c6967f4f179883a5caa0d2c05a7fc5d859187fe6aebb39f11f25456ca23",
+    "original_schema_failures": [],
+    "raw_sha256": "cf9c147e80da48bc4684078ddb992e0779313f620e5af1856fb41bb5c7f2589f",
+    "same_bytes": true,
+    "transport_failures": [],
+    "verifier": {
+     "accepted": 6,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 6,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 6,
+     "truncated": 0
+    }
+   },
+   "tsyn-p11": {
+    "E2.5_shown": 6,
+    "E2.5_status": "ok",
+    "E3_caveats": 0,
+    "E3_shown": 6,
+    "E3_status": "ok",
+    "candidates": 6,
+    "category": "supported",
+    "decisions": [
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_REASON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "TASK_ERROR_RATE",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "DURATION_COMPARED_TO_TYPICAL",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "REPEAT_OBSERVED",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "GAP_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     }
+    ],
+    "decoded_sha256": "f14693756162872ff204d7da07703db96e5f830347599b837358eec5f6a57b6f",
+    "original_schema_failures": [],
+    "raw_sha256": "e749e61e4812ff03d265fbf0a355dfbcf78af81d62a554d59df326bed140a6ed",
+    "same_bytes": true,
+    "transport_failures": [],
+    "verifier": {
+     "accepted": 6,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 6,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 6,
+     "truncated": 0
+    }
+   },
+   "tsyn-p12": {
+    "E2.5_shown": 8,
+    "E2.5_status": "ok",
+    "E3_caveats": 2,
+    "E3_shown": 8,
+    "E3_status": "ok",
+    "candidates": 8,
+    "category": "multiple",
+    "decisions": [
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "RANK_REASON",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "DURATION_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "TASK_ERROR_RATE",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "GAP_IS",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "evidence_matches",
+      "type": "SENSOR_NOT_RECORDED",
+      "verdict": "accept"
+     },
+     {
+      "caveat": true,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     },
+     {
+      "caveat": false,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     },
+     {
+      "caveat": true,
+      "converted": false,
+      "reason": "validated_uncertainty",
+      "type": "CANNOT_CONFIRM_STEP",
+      "verdict": "accept"
+     }
+    ],
+    "decoded_sha256": "d8d164b3ba4974b240ec719566ceca737573ea4dcb60ed184b341531e4452ff9",
+    "original_schema_failures": [],
+    "raw_sha256": "be0897027fcd13667034edcaa4e5c09ce510207f20ab1b79121f9fa2d759328d",
+    "same_bytes": true,
+    "transport_failures": [],
+    "verifier": {
+     "accepted": 8,
+     "caveat_attached": 2,
+     "converted": 0,
+     "proposed": 8,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 8,
+     "truncated": 0
+    }
+   }
+  },
+  "transport_failures": {},
+  "verifier_rejections_by_reason": {},
+  "verifier_rejections_evidence_boundary": {},
+  "verifier_rejections_schema_subset": {}
+ }
+}

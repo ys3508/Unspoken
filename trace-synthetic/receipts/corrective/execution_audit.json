@@ -1,0 +1,65 @@
+{
+ "label": "TRACE-Synthetic corrective pilot: execution, integrity, privacy and cost audit (2026-12-03 local / 2026-12-04 UTC)",
+ "execution": {
+  "first_pilot_batch": "msgbatch_019vxSrBfZnq8PVLYfbjFhov",
+  "corrective_batch": "msgbatch_01KBMNT7ZoL3p3r3wugaca2W",
+  "provider_batches_created_total": 2,
+  "corrective_submissions": 1,
+  "retries": 0,
+  "fallbacks": 0,
+  "token_counting_calls": 0,
+  "read_only_calls": "batch status polls and one results fetch per batch (no model requests)",
+  "execution_closed_gate": "experimental execution is closed; no further provider requests"
+ },
+ "integrity": {
+  "design_freeze_verified": true,
+  "core_pins_verified": 9,
+  "corrective_request_set_sha256": "ef19f8b85221ccba44668e0768d3cd5cbcaf50b1442fd0d724c41a64bb17b217",
+  "matches_authorization": true,
+  "saved_envelopes_equal_rebuilt": true,
+  "responses_returned": 36,
+  "custom_ids_match": true,
+  "first_pilot_artifacts_changed_since_snapshot": [
+   "AMENDMENTS.md",
+   "locks/scope.json",
+   "tests/test_tsyn.py",
+   "tsyn/provider.py",
+   "tsyn/requests.py"
+  ],
+  "changed_files_note": "only the intentionally amended code/locks plus append-only AMENDMENTS.md; every first-pilot result and receipt unchanged",
+  "tests": "OK"
+ },
+ "privacy": {
+  "content": "invented synthetic scenarios only; local audit 0 problems (receipts/corrective/privacy_audit.json)",
+  "no_real_records_holdout_or_trace_real_experiment_accessed": true,
+  "account_settings": "all seven recorded as unverified (owner did not attest)",
+  "provider_reported": {
+   "inference_geo": [
+    "global"
+   ],
+   "service_tier": [
+    "batch"
+   ],
+   "speed": [
+    "standard"
+   ]
+  }
+ },
+ "cost": {
+  "first_pilot": {
+   "input_tokens": 55376,
+   "output_tokens": 18078,
+   "usd_batch_list": 0.2915
+  },
+  "corrective": {
+   "input_tokens": 100002,
+   "output_tokens": 23045,
+   "thinking_tokens": 6411,
+   "cache_tokens": 0,
+   "usd_batch_list": 0.4305
+  },
+  "price": "batch $2 / $10 per MTok input/output (owner-verified)",
+  "note": "Console-billed amount not read; reconcile in Console",
+  "total_usd_batch_list": 0.722
+ }
+}

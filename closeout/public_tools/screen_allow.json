@@ -1,0 +1,73 @@
+{
+ "_reasons": {
+  "ce_participant_file": "Public CE dataset file-name range (P001–P388), the file-name template, the power-sensor reading `P001 1700`, exposure-quarantine constants that the split code needs (public file names; no labels or predictions), or a synthetic test value",
+  "household_id": "Public CASAS household archive names used as dataset configuration (eligible-home list, archive members); no behaviour records",
+  "salt_file": "Mentions the git-ignored salt file name; the salt itself is not included",
+  "casas_participant_id": "Synthetic test values (CA001, CA999, CA101) used to test ID hashing and leakage screens",
+  "activity_key": "Synthetic test values, as above",
+  "absolute_user_path": "Synthetic leak-screen test string '/Users/x/data.csv'",
+  "self_reference": ".gitignore names the salt file to ignore it; screen_allow.json quotes example values in its own reason text"
+ },
+ "docs/data-audit.md": [
+  "ce_participant_file"
+ ],
+ "docs/open-questions.md": [
+  "ce_participant_file"
+ ],
+ "docs/data-manifest.md": [
+  "household_id"
+ ],
+ "docs/final-evaluation-checklist.md": [
+  "salt_file"
+ ],
+ "docs/trace/trace-handover.md": [
+  "salt_file"
+ ],
+ "longitudinal/config.yaml": [
+  "household_id"
+ ],
+ "longitudinal/fetch.py": [
+  "household_id"
+ ],
+ "longitudinal/inventory.py": [
+  "household_id"
+ ],
+ "longitudinal/test_analysis.py": [
+  "household_id"
+ ],
+ "public_verify/screen_release.py": [
+  "salt_file"
+ ],
+ "scripts/evaluate_final.py": [
+  "salt_file"
+ ],
+ "scripts/make_split.py": [
+  "ce_participant_file"
+ ],
+ "scripts/phase1_open_questions.py": [
+  "ce_participant_file"
+ ],
+ "scripts/unspoken_data.py": [
+  "ce_participant_file"
+ ],
+ "tests/test_evaluate_final.py": [
+  "casas_participant_id",
+  "activity_key"
+ ],
+ "tests/test_llm_extension.py": [
+  "ce_participant_file"
+ ],
+ "trace-synthetic/tests/test_tsyn.py": [
+  "casas_participant_id",
+  "activity_key",
+  "absolute_user_path"
+ ],
+ ".gitignore": [
+  "salt_file"
+ ],
+ "public_verify/screen_allow.json": [
+  "casas_participant_id",
+  "ce_participant_file",
+  "absolute_user_path"
+ ]
+}

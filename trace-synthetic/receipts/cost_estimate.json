@@ -1,0 +1,61 @@
+{
+ "assumptions": {
+  "expected_output_tokens_per_request": {
+   "E1": 350,
+   "E2": 450,
+   "E3": 700
+  },
+  "price_source": "repository planning value recorded 2026-12-02; must be re-verified before approval",
+  "prices_usd_per_mtok": {
+   "batch_input": 2.0,
+   "batch_output": 10.0,
+   "standard_input": 4.0,
+   "standard_output": 20.0
+  },
+  "tokens_per_char": [
+   0.3,
+   0.5
+  ],
+  "worst_case_output": "max_tokens on every request"
+ },
+ "planned_maximum": {
+  "basis": "pilot + one amended pilot rerun + evaluation, conservative tokens, every request at max_tokens, standard (non-batch) prices, x contingency",
+  "proposed_cap_usd": 13,
+  "requests": 252,
+  "worst_usd": 9.84
+ },
+ "stages": {
+  "evaluation": {
+   "central": {
+    "expected_usd_batch": 1.7134,
+    "input_tokens": 406684,
+    "worst_usd_batch": 2.9734,
+    "worst_usd_standard": 5.9467
+   },
+   "chars": 1355334,
+   "conservative": {
+    "expected_usd_batch": 2.2554,
+    "input_tokens": 677724,
+    "worst_usd_batch": 3.5154,
+    "worst_usd_standard": 7.0309
+   },
+   "requests": 180
+  },
+  "pilot": {
+   "central": {
+    "expected_usd_batch": 0.3415,
+    "input_tokens": 80767,
+    "worst_usd_batch": 0.5935,
+    "worst_usd_standard": 1.1871
+   },
+   "chars": 269172,
+   "conservative": {
+    "expected_usd_batch": 0.4492,
+    "input_tokens": 134592,
+    "worst_usd_batch": 0.7012,
+    "worst_usd_standard": 1.4024
+   },
+   "requests": 36
+  }
+ }
+}
