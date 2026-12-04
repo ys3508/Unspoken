@@ -222,7 +222,7 @@
     #hero .hero__arc--b, #hero .hero__flow--b { cx: 50%; cy: 122%; rx: 110%; ry: 30%; }
     #hero .hero__chip--1 { offset-path: ellipse(80% 22% at 50% 108%); offset-anchor: 50% 100%; --hero-from: 73%; --hero-to: 77%; }
     #hero .hero__chip--2 { display: none; }
-    #hero .hero__chip--3 { offset-path: ellipse(110% 30% at 50% 122%); offset-anchor: 50% 0%; --hero-from: 73%; --hero-to: 77%; }
+    #hero .hero__chip--3 { offset-path: ellipse(110% 30% at 50% 122%); offset-distance: 75%; offset-anchor: 50% 0%; --hero-from: 73%; --hero-to: 77%; }
     #hero .hero__chip .m-caption, #hero .hero__chip .m-caption-2 { font-size: 0.8125rem; }
   }
 }
@@ -930,7 +930,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <ul class="voices__col" data-8b-items=":scope > li">
           <li class="m-card"><p class="m-text">Personal reference ranges better fit an individual's daily activity patterns. Paired interval-score difference across <span data-fig="lg.households">…</span> households: <span data-fig="lg.is_diff">…</span>, 95% CI <span data-fig="lg.is_diff_ci">…</span>. Lower is better.</p><p class="m-text-6">Household study · the basis for Notice</p></li>
           <li class="m-card"><p class="m-text">Every household's average interval score favoured the personal reference: <span data-fig="lg.favouring">…</span> of <span data-fig="lg.households">…</span> (point estimates; not each household separately significant).</p><p class="m-text-6">Household study</p></li>
-          <li class="m-card"><p class="m-text">Population references were well calibrated on average but deviated more within households: <span data-fig="lg.gap_m0">…</span> vs <span data-fig="lg.gap_m1">…</span> percentage points.</p><p class="m-text-6">Household study · secondary</p></li>
+          <li class="m-card"><p class="m-text">Population references were well calibrated on average but deviated more within households: <span data-fig="lg.gap_m0">…</span> vs <span data-fig="lg.gap_m1">…</span> percentage points (difference <span data-fig="lg.gap_diff">…</span>, 95% CI <span data-fig="lg.gap_diff_ci">…</span>).</p><p class="m-text-6">Household study · secondary</p></li>
           <li class="m-card"><p class="m-text">Ranked by task and duration, <span data-fig="a.top_rate">…</span> <span data-fig="a.top_ci">…</span> of the top tenth had an annotated error, against <span data-fig="a.routine_rate">…</span> <span data-fig="a.routine_ci">…</span> of the bottom 70%.</p><p class="m-text-6">Laboratory study · <span data-fig="a.activities">…</span> held-out activities, <span data-fig="a.persons">…</span> participants</p></li>
         </ul>
         <ul class="voices__col" data-8b-items=":scope > li">

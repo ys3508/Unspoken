@@ -47,6 +47,7 @@ h1, .h1, .section h2, .contrast h2, .about h2, .intro h1 { font-family: var(--se
 
 /* pill buttons */
 .btn, .btn--quiet, .choice, .choice span, .speed, .speed__opt, .nmode__opt { border-radius: 999px; }
+.choice--stack { border-radius: var(--radius); }
 .btn--primary, .btn--play { background: var(--color-4); color: var(--color-1); }
 .btn--primary:hover, .btn--play:hover { background: color-mix(in srgb, var(--color-4) 85%, var(--color-1)); color: var(--color-1); }
 .btn--ghost { border-color: var(--color-1); color: var(--color-1); }
