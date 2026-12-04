@@ -38,7 +38,7 @@ function tabs() {
 }
 
 // ---------------------------------------------------------------- overview (30 seconds)
-function overview(ev) {
+function overview(ev, lg) {
   const A = ev.studyA, B = ev.studyB, L = ev.llm.primary_302;
   const m0 = A.headline_M0, al = A.headline_M0_alerts, bands = A.review_bands;
   const items = [
@@ -55,6 +55,12 @@ function overview(ev) {
     ["The sensors cannot see most task steps.",
       `${ev.limitations.documented_steps_with_documented_sensor.replace(" (tasks 1-8)", "")}. A missing sensor event cannot show that a step was skipped.`],
   ];
+  // Longitudinal household study (separate data, separate file); only when its aggregates are approved and loaded.
+  if (lg) {
+    const d = lg.primary.interval_score;
+    items.unshift(["Personal reference ranges better fit an individual's daily activity patterns.",
+      `In ${lg.households} older-adult households, the paired interval-score difference (personal minus population, prespecified primary) was ${signed(d.diff, 3)} ${ciSigned(d.ci95, 3)} (personal ${d.m1.toFixed(3)} vs population ${d.m0.toFixed(3)}); all ${lg.primary.households_point_estimate_favouring_personal} household point estimates favoured the personal reference. Separate household data, the basis for Notice.`]);
+  }
   const ol = $("overview");
   ol.textContent = "";
   for (const [h, p] of items) {
@@ -229,10 +235,14 @@ async function main() {
     ["overview", "llm-plot", "sa-table"].forEach((id) => showState($(id), "unavailable", "These results are not available."));
     return;
   }
-  overview(ev);
+  let lg = null;
+  if (status.approved("longitudinal_results")) { try { lg = await loadJSON("data/longitudinal-results.json"); } catch (e) { lg = null; } }
+  overview(ev, lg);
   llmPanel(ev, status);
   details(ev);
   $("trace-status").textContent = `Status: ${status.label("explanation_trace_e3")}`;
+  const e0 = $("e0-status"); if (e0) e0.textContent = status.label("explanation_e0").toLowerCase();
+  document.querySelectorAll("[data-status]").forEach((el) => { el.textContent = `${el.dataset.prefix || ""}${status.label(el.dataset.status)}`; });
 }
 
 main();

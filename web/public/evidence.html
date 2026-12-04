@@ -17,8 +17,13 @@
     <p class="wordmark"><a href="index.html"><img src="assets/logo.svg" alt="unspoken. Home" width="165" height="34"></a></p>
     <p class="masthead__line">Help, even when you cannot ask.</p>
     <nav class="nav" aria-label="Site">
-      <a href="index.html">Home Replay</a>
-      <a href="care-review.html">Care Review</a>
+      <a href="index.html">Home</a>
+      <span class="nav__group" role="group" aria-label="Product">
+        <a href="notice.html">Notice</a>
+        <a href="prioritize.html">Prioritize</a>
+        <a href="explain.html">Explain</a>
+      </span>
+      <a href="limits.html" class="nav__limits">Know the limits</a>
       <a href="evidence.html" aria-current="page">Evidence Lab</a>
     </nav>
   </div>
@@ -28,7 +33,7 @@
   <section class="intro wrap" aria-labelledby="intro-title">
     <p class="eyebrow">Evidence Lab · why it is designed this way</p>
     <h1 id="intro-title">What the study supports, and what it does not</h1>
-    <p class="lede">The question: can intelligence compensate for what a home cannot see? The intended use: helping a person with limited time decide which finished activities deserve a closer look first. Not detecting emergencies, not judging health.</p>
+    <p class="lede">The question: can intelligence compensate for what a home cannot see? The intended use: a daily monitoring assistant that helps an older adult's caregivers notice what changed, decide what to review first, and see why. Not detecting emergencies, not judging health.</p>
     <p class="lede lede--quiet">We wrote the rules for the test before running it, set aside participants that no model ever saw, and evaluated on them once. We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines. That finding shaped the product.</p>
   </section>
 
@@ -43,18 +48,18 @@
   <!-- ===================================================== depth 1 -->
   <section class="wrap depth" id="depth-30s" role="tabpanel" aria-labelledby="tab-30s" tabindex="0">
     <ol class="overview" id="overview"><li><p class="state state--loading">Loading…</p></li></ol>
-    <p class="source">All figures: frozen held-out results, <code>docs/final-results.md</code>. Brackets are 95% intervals from a bootstrap that resamples participants.</p>
+    <p class="source">Laboratory figures: frozen held-out results, <code>docs/final-results.md</code>; brackets are 95% intervals from a bootstrap that resamples participants. Household figures: longitudinal study, households resampled (<a href="#full">Full detail</a>).</p>
   </section>
 
   <!-- ===================================================== depth 2 -->
   <div class="depth" id="depth-2min" role="tabpanel" aria-labelledby="tab-2min" tabindex="0" hidden>
   <section class="section wrap" aria-labelledby="arch-title">
     <h2 id="arch-title">How the system is built</h2>
-    <p class="section__lede">Five layers, from the public dataset to the product decisions it supports. Three families of methods were evaluated side by side by the same engine.</p>
+    <p class="section__lede">Five layers, from the public dataset to the product capabilities it supports. Three families of methods were evaluated side by side by the same engine.</p>
     <div class="panel arch">
       <svg viewBox="0 0 960 660" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
         <title id="arch-svg-title">Technical architecture, five layers</title>
-        <desc id="arch-svg-desc">Layer 1, CASAS research dataset: ambient sensor events and observer annotations. Layer 2, data integrity layer: participant grouping, leakage audit, eligibility, holdout lock. Layer 3, three method families side by side: statistical (task and time), machine learning (sensor features and sequences), and LLM (A, B, C grounding). Layer 4, evaluation engine: cross-fitting, alert budgets, cluster bootstrap, locked one-time evaluation. Layer 5, evidence-supported product decisions: Home Replay, Care Review, Evidence Lab.</desc>
+        <desc id="arch-svg-desc">Layer 1, CASAS research dataset: ambient sensor events and observer annotations. Layer 2, data integrity layer: participant grouping, leakage audit, eligibility, holdout lock. Layer 3, three method families side by side: statistical (task and time), machine learning (sensor features and sequences), and LLM (A, B, C grounding). Layer 4, evaluation engine: cross-fitting, alert budgets, cluster bootstrap, locked one-time evaluation. Layer 5, evidence-supported product capabilities: Notice (personal reference ranges, from the separate longitudinal household study), Prioritize, and Explain.</desc>
         <defs>
           <marker id="arch-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8173"/></marker>
         </defs>
@@ -97,16 +102,16 @@
         <!-- 5 decisions -->
         <rect class="arch-layer arch-layer--decide" x="60" y="492" width="880" height="156" rx="10"/>
         <text class="arch-num arch-on-dark" x="28" y="576" text-anchor="middle" style="fill:#8A8173">5</text>
-        <text class="arch-title arch-on-dark" x="500" y="524" text-anchor="middle">Evidence-supported product decisions</text>
-        <rect x="90" y="544" width="260" height="84" rx="8" fill="none" stroke="#F5F2EA" stroke-opacity=".5"/>
-        <text class="arch-title arch-on-dark" x="220" y="578" text-anchor="middle">Home Replay</text>
-        <text class="arch-sub arch-on-dark" x="220" y="602" text-anchor="middle">understand the problem</text>
+        <text class="arch-title arch-on-dark" x="500" y="524" text-anchor="middle">Evidence-supported product capabilities</text>
+        <rect x="90" y="544" width="260" height="84" rx="8" fill="none" stroke="#F5F2EA" stroke-opacity=".5" stroke-dasharray="6 5"/>
+        <text class="arch-title arch-on-dark" x="220" y="578" text-anchor="middle">Notice</text>
+        <text class="arch-sub arch-on-dark" x="220" y="602" text-anchor="middle">personal reference ranges</text>
         <rect x="370" y="544" width="260" height="84" rx="8" fill="#F5F2EA"/>
-        <text class="arch-title" x="500" y="578" text-anchor="middle">Care Review</text>
-        <text class="arch-sub" x="500" y="602" text-anchor="middle">the product: review order</text>
+        <text class="arch-title" x="500" y="578" text-anchor="middle">Prioritize</text>
+        <text class="arch-sub" x="500" y="602" text-anchor="middle">review order: task + duration</text>
         <rect x="650" y="544" width="260" height="84" rx="8" fill="none" stroke="#F5F2EA" stroke-opacity=".5"/>
-        <text class="arch-title arch-on-dark" x="780" y="578" text-anchor="middle">Evidence Lab</text>
-        <text class="arch-sub arch-on-dark" x="780" y="602" text-anchor="middle">why it is designed this way</text>
+        <text class="arch-title arch-on-dark" x="780" y="578" text-anchor="middle">Explain</text>
+        <text class="arch-sub arch-on-dark" x="780" y="602" text-anchor="middle">facts now · E0 · TRACE</text>
       </svg>
       <details class="textalt">
         <summary>The diagram as text</summary>
@@ -115,7 +120,7 @@
           <li><strong>Data integrity layer:</strong> participant grouping, leakage audit, eligibility, holdout lock.</li>
           <li><strong>Three method families, side by side:</strong> statistical (task and time); machine learning (sensor features and sequences); LLM (A, B, C grounding).</li>
           <li><strong>Evaluation engine:</strong> cross-fitting, alert budgets, cluster bootstrap, locked one-time evaluation.</li>
-          <li><strong>Evidence-supported product decisions:</strong> Home Replay, Care Review, Evidence Lab.</li>
+          <li><strong>Evidence-supported product capabilities:</strong> Notice (personal reference ranges, from the separate longitudinal household study), Prioritize (review order from task and duration), Explain (facts from the record now; E0 and TRACE once approved).</li>
         </ol>
       </details>
     </div>
@@ -166,7 +171,7 @@
     <h2 id="notbuilt-title">What we chose not to build</h2>
     <p class="section__lede">Each of these would have made a more impressive demo. Each is left out because of a result in the study.</p>
     <ul class="notbuilt">
-      <li><h3>Real-time error alarms</h3><p>While a task was under way, the timer caught <span data-fig="a.m0">…</span> <span data-fig="a.m0_ci">…</span> of errors, about <span data-fig="a.m0_missed">…</span> were missed, and the median detection came <span data-fig="a.delay_s">…</span> seconds (about <span data-fig="a.delay_min">…</span> minutes) after the error began (§1.1).</p><p class="because">So Care Review orders finished activities instead of alerting during them.</p></li>
+      <li><h3>Real-time error alarms</h3><p>While a task was under way, the timer caught <span data-fig="a.m0">…</span> <span data-fig="a.m0_ci">…</span> of errors, about <span data-fig="a.m0_missed">…</span> were missed, and the median detection came <span data-fig="a.delay_s">…</span> seconds (about <span data-fig="a.delay_min">…</span> minutes) after the error began (§1.1).</p><p class="because">So Prioritize orders finished activities instead of alerting during them.</p></li>
       <li><h3>Emergency or fall detection</h3><p>The study used scripted everyday tasks in a research apartment. Emergencies and falls were never studied, so nothing here can detect them (§6).</p><p class="because">So the product says plainly that it is not an emergency system.</p></li>
       <li><h3>A sensor-heavy model</h3><p>We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines. Against task and duration, the sensor model's ranking differed by <span data-fig="a.s2_duration">…</span> AUROC (§1.6).</p><p class="because">So the review order uses the task and its duration only.</p></li>
       <li><h3>An "all clear" label</h3><p>In the bottom 70% of the order, <span data-fig="a.routine_rate">…</span> <span data-fig="a.routine_ci">…</span> of activities still contained an annotated error (§1.7).</p><p class="because">So nothing is marked safe; low priority is only low priority.</p></li>
@@ -180,6 +185,52 @@
 
   <!-- ===================================================== depth 3 -->
   <div class="depth detail" id="depth-full" role="tabpanel" aria-labelledby="tab-full" tabindex="0" hidden>
+  <section class="section wrap" aria-labelledby="map-title">
+    <h2 id="map-title">How the research maps to the product</h2>
+    <p class="section__lede">The product has three capabilities and one safety boundary. The studies below are the evidence behind them. They are research components, not separate products.</p>
+    <div class="table-wrap">
+      <table class="claims map">
+        <thead><tr><th scope="col">Product</th><th scope="col">Research behind it</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Notice</th><td>Longitudinal household study: whether a personal reference range fits a person's activity durations better than a population range (<a href="#longitudinal">below</a>)</td><td><span class="map__who">Results</span> <span class="status-tag" data-status="longitudinal_results">…</span><br><span class="map__who">Synthetic scenario</span> <span class="status-tag" data-status="notice_synthetic_scenario">…</span><br><span class="map__who">Real example day</span> <span class="status-tag" data-status="notice_demo_day">…</span></td></tr>
+          <tr><th scope="row">Prioritize</th><td>Retrospective ranking of finished activities (Study A, review bands); the trained baseline against a general-purpose LLM</td><td><span class="status-tag" data-status="review_bands_holdout">…</span></td></tr>
+          <tr><th scope="row">Explain</th><td>Facts read from the record (in use); E0, the provisional explanation mechanism; TRACE, the traceable claims engine (<a href="#trace-title">below</a>)</td><td><span class="map__who">E0</span> <span class="status-tag" data-status="explanation_e0">…</span><br><span class="map__who">TRACE</span> <span class="status-tag" data-status="explanation_trace_e3">…</span></td></tr>
+          <tr><th scope="row">Know the limits</th><td>Detection while a task is under way (Study A), anticipating an observer's first prompt (Study B), data audit and sensing gaps</td><td><span class="status-tag" data-status="holdout_results">…</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section wrap" id="longitudinal" aria-labelledby="long-title">
+    <h2 id="long-title">Longitudinal household study (for Notice)</h2>
+    <p><span class="status-tag" data-status="longitudinal_results" data-prefix="Results: ">…</span> <span class="status-tag" data-status="notice_switching_rule" data-prefix="Switching rule: ">…</span> <span class="status-tag" data-status="notice_demo_day" data-prefix="Real example day: ">…</span></p>
+    <p class="section__lede">Does a reference range built from a person's own history describe their daily activity durations better than a range built from other households? Two references were compared on the same activities: a population reference from a fixed set of other (donor) households, set offline, and a personal reference from the same household's earlier activities.</p>
+    <div class="lfind">
+      <p class="lfind__claim">Personal reference ranges better fit an individual's daily activity patterns.</p>
+      <ul>
+        <li><span class="lfind__tag">Primary</span> Interval score, prespecified, lower is better: population <span data-fig="lg.is_m0">…</span>, personal <span data-fig="lg.is_m1">…</span>. Paired household-level difference, personal minus population: <span data-fig="lg.is_diff">…</span>, 95% CI <span data-fig="lg.is_diff_ci">…</span>, across <span data-fig="lg.households">…</span> older-adult households.</li>
+        <li>All <span data-fig="lg.favouring">…</span> household-level point estimates favoured the personal reference. This does not mean every household showed a significant difference on its own.</li>
+        <li><span class="lfind__tag">Secondary</span> Both references were close to the <span data-fig="lg.target">…</span> target coverage on average (population <span data-fig="lg.coverage_m0">…</span>, personal <span data-fig="lg.coverage_m1">…</span>). Household-level calibration deviation from target was larger for the population reference: <span data-fig="lg.gap_m0">…</span> vs <span data-fig="lg.gap_m1">…</span> percentage points; paired difference <span data-fig="lg.gap_diff">…</span> points, 95% CI <span data-fig="lg.gap_diff_ci">…</span>.</li>
+        <li><span class="lfind__tag">Derived</span> The mean interval score was <span data-fig="lg.is_relative">…</span> lower with personal references. A descriptive ratio of the two means, with no confidence interval; the primary result is the paired difference above.</li>
+      </ul>
+    </div>
+    <details class="ldetail" open>
+      <summary>What the study covered, and what it did not show</summary>
+      <dl>
+        <dt>Data compared</dt><dd><span data-fig="lg.households">…</span> households; <span data-fig="lg.activities">…</span> annotated activities where both references were available and scored.</dd>
+        <dt>Population reference</dt><dd>Fixed offline from other donor households (at least five, each with at least 20 valid activities of that kind), never from the household being scored, as the frozen protocol specifies. It is retrospective: it does not show that such a table would be available when a new home starts. The intervals do not include the uncertainty of choosing a different set of donor households.</dd>
+        <dt>Cold start</dt><dd>The personal reference needs <span data-fig="lg.min_history">…</span> earlier activities of the same kind. Before that it abstains: <span data-fig="lg.abstain_n">…</span> of <span data-fig="lg.valid">…</span> valid activities, <span data-fig="lg.abstain_rate">…</span> pooled over all activities (the average of the households' own rates is <span data-fig="lg.abstain_home_mean">…</span>; the two are different measures). Those activities are not in the comparison. The population reference never abstained.</dd>
+        <dt>Not uniformly better</dt><dd>In <span data-fig="lg.hc_unfav">…</span> of <span data-fig="lg.hc_total">…</span> household-by-category comparisons the personal reference had the higher (worse) interval score.</dd>
+        <dt>Weekly flags</dt><dd>No conclusive evidence of fewer weekly out-of-range durations with personal references: difference <span data-fig="lg.flags_diff">…</span> per week, 95% CI <span data-fig="lg.flags_diff_ci">…</span>. The week-to-week variability of those counts was higher with personal references (coefficient of variation <span data-fig="lg.cv_diff">…</span>, 95% CI <span data-fig="lg.cv_diff_ci">…</span>). Secondary intervals are descriptive, not further hypothesis tests.</dd>
+        <dt>Activity boundaries</dt><dd>Start and end of each activity come from annotators, not from the sensors alone. Sleep can be annotated as several episodes in one night.</dd>
+        <dt>Switching rule</dt><dd>Notice shows the personal reference where available and the population reference otherwise. The study compared the two only where both were available; the combined rule was not evaluated end to end.</dd>
+        <dt>Not shown</dt><dd>No demonstrated detection of clinical errors, no prediction of a need for assistance, no reduction of caregiver workload.</dd>
+      </dl>
+      <p class="source">Source: frozen protocol tag <code data-fig="lg.tag">…</code>; approved aggregate exported by <code>web/scripts/export_longitudinal.py</code>. Retrospective comparison on annotated activities; it does not show that a system can recognise or segment activities on its own, or work prospectively in a home. Kept apart from the research-apartment recordings used on Prioritize and Explain, and from the synthetic scenario on Notice.</p>
+      <p class="source">Data: Diane Cook and the CASAS team, Washington State University. CASAS Smart Home dataset, free living (v1), <a href="https://doi.org/10.5281/zenodo.15708568">doi:10.5281/zenodo.15708568</a>; CASAS Smart Home dataset (aruba, cairo, milan, tulum) (v1), <a href="https://doi.org/10.5281/zenodo.17180309">doi:10.5281/zenodo.17180309</a>. Cook, Crandall, Thomas &amp; Krishnan (2013), CASAS: A Smart Home in a Box, IEEE Computer 46(7), <a href="https://doi.org/10.1109/MC.2012.328">doi:10.1109/MC.2012.328</a>. Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes by Unspoken: subset selection, event de-duplication, activity-label harmonisation, quality exclusions, duration reference intervals, rounded aggregate metrics. No endorsement implied.</p>
+    </details>
+  </section>
+
   <section class="section wrap" aria-labelledby="sa-title">
     <h2 id="sa-title">Study A: detecting errors while a task is under way</h2>
     <p>Tasks 1–8 in a research apartment. A method raises an alert during the task; the budget fixes how many alerts may fall on activities with no annotated error (unmatched alerts per 100). <span id="sa-pop"></span></p>
@@ -269,7 +320,9 @@
     <div class="trace">
       <p><span class="status-tag" id="trace-status"></span></p>
       <p>TRACE (Traceable Reasoning and Auditable Claims Engine) is a proposed method, separate from the frozen study, for explaining why an activity might deserve review. It would build an evidence ledger from the record, accept only claims that an independent verifier can trace to that evidence, and say plainly what cannot be confirmed.</p>
-      <p>It has not been evaluated. Nothing on this site is a TRACE output, no TRACE performance is reported, and it will appear in Care Review only if its evaluation supports it. If it does not, Care Review keeps showing the existing evidence.</p>
+      <p>Its verifier and deterministic renderer are frozen. Its explanations have not been evaluated against people or against the plain record view. Nothing on this site is a TRACE output, no TRACE performance is reported, and it will appear in Explain only if its evaluation supports it and the owner approves it. Until then, E0, a deterministic explanation engine, is the provisional explanation mechanism (<span id="e0-status"></span>), and Explain shows facts read from the record.</p>
+      <p><strong>How its output will be shown.</strong> Notice, Prioritize and Explain already share one presentation with four kinds of information: what was recorded or annotated, what was computed against a reference, what the ranking actually used, and what is not known. TRACE statements would be placed into it word for word, each with its citations and the limitations of the evidence it cites in the same block, and with the mandatory qualification in full. A sensor that recorded nothing keeps the frozen wording ("This does not show that the step was skipped"), and no "cannot confirm" statement is written by the site from a silent sensor on its own. Presentation tests with synthetic inputs check these rules; they are not clinical or human-subject validation.</p>
+      <p class="final-message">Unspoken defines not only what it can infer, but what it is not allowed to infer.</p>
     </div>
   </section>
   </div>

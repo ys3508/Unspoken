@@ -3,109 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unspoken — Care Review</title>
-<meta name="description" content="Care Review puts finished activities in order, so limited review time goes first where errors were most often found. A research prototype, not an alarm.">
+<title>Unspoken — Care Review has moved to Prioritize</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=prioritize.html">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/legacy-redirect.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="masthead">
-  <div class="wrap masthead__inner">
-    <p class="wordmark"><a href="index.html"><img src="assets/logo.svg" alt="unspoken. Home" width="165" height="34"></a></p>
-    <p class="masthead__line">Help, even when you cannot ask.</p>
-    <nav class="nav" aria-label="Site">
-      <a href="index.html">Home Replay</a>
-      <a href="care-review.html" aria-current="page">Care Review</a>
-      <a href="evidence.html">Evidence Lab</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-  <section class="intro wrap" aria-labelledby="intro-title">
-    <p class="eyebrow">Care Review · the product</p>
-    <h1 id="intro-title">Care is bottlenecked on attention.</h1>
-    <p class="lede">No one can look closely at every activity a home records. Care Review puts finished activities in order, so the time there is goes first to the activities most likely to contain an error. It ranks by two things only: the documented task, and how long it took.</p>
-    <p class="lede lede--quiet">It is a review journal, not an alarm. It reads activities after they end. It does not watch in real time, detect falls or emergencies, or judge anyone's health.</p>
-  </section>
-
-  <section class="section wrap" id="challenge" aria-labelledby="challenge-title">
-    <h2 id="challenge-title">You cannot review everything</h2>
-    <p class="section__lede">Say you have time to look closely at ten finished activities. How would you choose them?</p>
-    <div class="panel challenge">
-      <fieldset class="choice choice--stack" id="challenge-choice">
-        <legend>How would you choose ten activities?</legend>
-        <label><input type="radio" name="challenge" value="uniform"><span>Review without prioritising</span></label>
-        <label><input type="radio" name="challenge" value="ranked"><span>Prioritise by task and duration</span></label>
-      </fieldset>
-      <div class="yield" id="yield" aria-live="polite">
-        <p class="yield__empty">Pick one to see what the held-out study found.</p>
-      </div>
-    </div>
-    <p class="caption">Based on the held-out study results, not a test of caregiver behaviour.</p>
-  </section>
-
-  <section class="section wrap" id="journal" aria-labelledby="journal-title">
-    <h2 id="journal-title">Today's review journal</h2>
-    <p class="section__lede">Sixteen finished activities from the development data, in the order of the existing ranking. Choose how much you can review; open an entry to see its evidence, or replay what the sensors recorded.</p>
-    <div class="journal__bar">
-      <fieldset class="choice" id="budget-choice">
-        <legend>Review budget: share of the list to review</legend>
-        <label><input type="radio" name="budget" value="0.1" checked><span>Review 10%</span></label>
-        <label><input type="radio" name="budget" value="0.3"><span>30%</span></label>
-        <label><input type="radio" name="budget" value="1"><span>All</span></label>
-      </fieldset>
-      <p class="journal__count" id="journal-count" aria-live="polite"></p>
-    </div>
-    <ol class="journal" id="journal-list" aria-describedby="journal-title"></ol>
-    <div class="journal__rest" id="journal-rest" hidden></div>
-    <p class="notice"><strong>Lower review priority does not mean the activity was error-free or that the person was safe.</strong> <span id="routine-figure"></span></p>
-    <details class="textalt">
-      <summary>About this sample</summary>
-      <p id="sample-rule"></p>
-      <p id="sample-privacy"></p>
-    </details>
-  </section>
-
-  <section class="section wrap" id="bands" aria-labelledby="bands-title">
-    <h2 id="bands-title">What the held-out study found for each part of the order</h2>
-    <p class="section__lede">On <span data-fig="a.activities">…</span> finished activities from <span data-fig="a.persons">…</span> people the ranking model never saw, <span data-fig="a.with_error">…</span> had an error annotated by an observer. These are the frozen results for each part of the order.</p>
-    <div class="bands" id="band-figures"></div>
-    <p class="source" id="band-source"></p>
-  </section>
-
-  <section class="section about wrap" aria-labelledby="read-title">
-    <h2 id="read-title">How to read the journal</h2>
-    <div class="about__grid">
-      <div>
-        <h3>A prediction, and an observer's record</h3>
-        <p>The order is a model's prediction from task and duration. An "annotated error" is what a researcher recorded about an activity. They are different records. The journal shows the prediction; it does not show the observer's annotation for these activities.</p>
-      </div>
-      <div>
-        <h3>Facts, comparisons and interpretations</h3>
-        <p>Each entry separates what the record shows (task, duration, sensor events), how it compares with reference statistics, and what cannot be confirmed. The review priority is an interpretation made by a model.</p>
-      </div>
-      <div>
-        <h3>Not an emergency system</h3>
-        <p>Care Review ranks activities after they have ended. It does not detect falls or emergencies and was not tested for that. In the same study, alerts raised during a task caught about one error in four.</p>
-      </div>
-      <div>
-        <h3>Why task and duration</h3>
-        <p>We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines. The <a href="evidence.html">Evidence Lab</a> shows the comparison.</p>
-      </div>
-    </div>
-  </section>
+<main id="main" class="wrap intro">
+  <h1>Care Review is now Prioritize</h1>
+  <p class="lede"><a href="prioritize.html">Go to Prioritize</a>. Data: CASAS smart-home datasets, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p>A privacy-conscious research prototype. Not a medical device, not clinically validated, not an emergency service. Held-out figures: one-time evaluation, aggregates only (<code>docs/final-results.md</code>). Journal entries: development data. Data: CASAS smart-home datasets by Diane Cook, Washington State University, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-  </div>
-</footer>
-
-<script type="module" src="assets/figures.js"></script>
-<script type="module" src="assets/care-review.js"></script>
 </body>
 </html>

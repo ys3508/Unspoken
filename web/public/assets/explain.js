@@ -1,4 +1,4 @@
-/* Explanation slot for Care Review. Three product states, chosen by data/research-status.json:
+/* Explanation slot for the Explain capability (used on Prioritize and Explain). Three product states, chosen by data/research-status.json:
      1  Existing evidence: deterministic facts from the activity record and the actual ranking information.
      2  Approved E0 outputs (deterministic explanation engine).
      3  Approved TRACE E3 outputs.
@@ -7,6 +7,7 @@
    The contract is provisional (web/docs/explanation-contract.md); the adapter below is the only code to change
    when the TRACE integration contract arrives. */
 
+import { renderEvidence } from "./evidence-format.js";
 import { BAND_LABEL, compareToRange, duration, pct } from "./core.js";
 
 export const CONTRACT_VERSION = "0.1-provisional";
@@ -91,6 +92,20 @@ export function resolveState(status, file) {
   return { state: wanted, reason: `${METHODS[wanted]} ${file.algorithm_version}, approved for integration.` };
 }
 
+// ------------------------------------------------------------------ shared page helpers
+/** Load the explanations file only if research status asks for state 2 or 3; any failure falls back to state 1. */
+export async function loadExplanationFile(status, cfg, load) {
+  const wanted = status.explanationState();
+  if (wanted <= 1) return null;
+  try { return await load(wanted === 2 ? cfg.explanation.e0_file : cfg.explanation.e3_file); } catch (e) { return null; }
+}
+
+/** Context strings shared by every explanation panel. */
+export function explanationContext(acts, ev) {
+  const m = /(\d+) of (\d+)/.exec((ev && ev.limitations && ev.limitations.documented_steps_with_documented_sensor) || "");
+  return { n: acts.length, documented_steps: m ? `${m[1]} of the ${m[2]} documented task steps (tasks 1–8)` : "a few documented task steps" };
+}
+
 // ------------------------------------------------------------------ State 1: facts taken directly from the record
 /** Deterministic facts from an activity record. Every line is either read from the record or a plain comparison. */
 export function existingEvidence(a, ctx) {
@@ -121,7 +136,7 @@ export function existingEvidence(a, ctx) {
   };
 }
 
-// ------------------------------------------------------------------ rendering
+// ------------------------------------------------------------------ rendering (shared evidence format, evidence-format.js)
 const h = (tag, cls, text) => {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -129,57 +144,48 @@ const h = (tag, cls, text) => {
   return n;
 };
 
-function group(title, kindClass, lines, note) {
-  const g = h("div", `xp__group ${kindClass}`);
-  g.appendChild(h("h4", "xp__h", title));
-  if (note) g.appendChild(h("p", "xp__note", note));
-  const ul = h("ul", "xp__list");
-  for (const l of lines) {
-    const li = h("li");
-    if (typeof l === "string") li.textContent = l; else li.appendChild(l);
-    ul.appendChild(li);
-  }
-  g.appendChild(ul);
-  return g;
+/** State 1 facts as shared-format items. Ranking inputs stay apart from recorded context, which the ranking never used. */
+export function existingItems(activity, ctx) {
+  const f = existingEvidence(activity, ctx);
+  return [
+    ...f.ranking.map((text) => ({ kind: "ranking", text })),
+    ...f.observed.map((text) => ({ kind: "observed", text })),
+    ...f.reference.map((text) => ({ kind: "computed", text })),
+    ...f.unconfirmed.map((text) => ({ kind: "unknown", text })),
+  ];
 }
 
-/** Render into container. For states 2/3, evidence chips link to the replay at the cited event. */
+/** Items for an approved 0.1-provisional explanation (states 2/3). Text is shown as supplied; never rewritten. */
+export function approvedItems(activity, e) {
+  const ev = Object.fromEntries(e.evidence.map((v) => [v.id, v]));
+  const cites = (s) => s.evidence_ids.map((id) => {
+    const v = ev[id];
+    return { id, label: `${v.type} · ${v.provenance}`,
+      href: v.type === "event" ? `explain.html?activity=${encodeURIComponent(activity.key)}&ev=${v.event_index}` : null };
+  });
+  const it = (kind, s, qualifiers) => ({ kind, text: s.text, cites: cites(s), qualifiers });
+  return [
+    ...e.ranking_rationale.map((s) => it("ranking", s)),
+    ...e.verified_statements.filter((s) => s.kind === "observed_fact").map((s) => it("observed", s)),
+    ...e.sensor_context.map((s) => it("observed", s, ["Context for human review. It did not influence the priority."])),
+    ...e.verified_statements.filter((s) => s.kind === "reference_statistic").map((s) => it("computed", s)),
+    ...e.uncertainty_statements.map((s) => it("unknown", s)),
+  ];
+}
+
+/** Render into container. Same four kinds on Prioritize, Explain and Notice. */
 export function renderExplanation(container, activity, ctx, resolved, file) {
   container.textContent = "";
-  const facts = existingEvidence(activity, ctx);
-  container.appendChild(group("Why this priority", "xp--ranking", facts.ranking, "Actual ranking information"));
-  if (resolved.state === 1) {
-    container.appendChild(group("Observed in the record", "xp--observed", facts.observed));
-    container.appendChild(group("Compared with reference statistics", "xp--reference", facts.reference));
-  } else {
+  const base = existingItems(activity, ctx);
+  let items = base;
+  if (resolved.state !== 1) {
     const e = file.explanations.find((x) => x.activity_ref === activity.key);
-    if (!e) {
-      container.appendChild(h("p", "state state--unavailable", "No approved explanation exists for this activity."));
-    } else {
-      const ev = Object.fromEntries(e.evidence.map((v) => [v.id, v]));
-      const line = (s) => {
-        const wrap = h("span");
-        wrap.appendChild(document.createTextNode(s.text + " "));
-        for (const id of s.evidence_ids) {
-          const v = ev[id];
-          const a = h("a", "xp__chip", id);
-          a.href = v.type === "event" ? `index.html?activity=${encodeURIComponent(activity.key)}&ev=${v.event_index}` : "#";
-          a.title = `${v.type} · ${v.provenance}`;
-          if (v.type !== "event") a.removeAttribute("href");
-          wrap.appendChild(a);
-        }
-        return wrap;
-      };
-      const obs = e.verified_statements.filter((s) => s.kind === "observed_fact");
-      const ref = e.verified_statements.filter((s) => s.kind === "reference_statistic");
-      if (obs.length) container.appendChild(group("Verified observed facts", "xp--observed", obs.map(line)));
-      if (ref.length) container.appendChild(group("Verified reference statistics", "xp--reference", ref.map(line)));
-      if (e.sensor_context.length) container.appendChild(group("Additional sensor context", "xp--context", e.sensor_context.map(line),
-        "Context for human review. It did not influence the priority."));
-      if (e.uncertainty_statements.length) container.appendChild(group("Stated uncertainty", "xp--unconfirmed", e.uncertainty_statements.map(line)));
-    }
+    if (!e) container.appendChild(h("p", "state state--unavailable", "No approved explanation exists for this activity."));
+    // ranking facts and the fixed limits always stay; approved statements are added, never substituted
+    items = e ? [...base.filter((i) => i.kind === "ranking"), ...approvedItems(activity, e), ...base.filter((i) => i.kind === "unknown")]
+      : base.filter((i) => i.kind === "ranking" || i.kind === "unknown");
   }
-  container.appendChild(group("What this cannot confirm", "xp--unconfirmed", facts.unconfirmed));
+  renderEvidence(container, items);
   const m = h("p", "xp__method");
   m.textContent = resolved.state === 1
     ? `Method: existing evidence only. These are facts read from the record and plain comparisons, not a generated explanation.${resolved.fallback ? ` ${resolved.reason}` : ""}`

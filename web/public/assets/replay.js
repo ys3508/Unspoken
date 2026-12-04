@@ -1,6 +1,6 @@
-/* Home Replay: plays a genuine development recording over the documented floor plan.
+/* Record replay (Explain page): plays a genuine development recording over the documented floor plan.
    Default: the Study B example (data/replay-example.json), with the observer reveal.
-   ?activity=rNN: a curated Care Review activity (data/review-sample.json). Its export has no observer
+   ?activity=rNN: a curated activity from the Prioritize review list (data/review-sample.json). Its export has no observer
    annotation and no live model score, so the page says so instead of showing a reveal.
    ?ev=N (with ?activity): opens the event list at event N and moves the replay there. */
 (function () {
@@ -46,10 +46,10 @@
   Promise.all([exP, getJSON("data/sensor-layout.json")])
     .then(([ex, layout]) => {
       setStage(""); init(ex, layout);
-      if (actKey) { const h = $("intro-title"); h.tabIndex = -1; h.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); }
+      if (actKey) { const h = $("why-title") || $("intro-title"); h.tabIndex = -1; h.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); }
     })
     .catch((e) => {
-      setStage(`The recording could not be loaded. ${e.message}. Try the default replay from the Home Replay link above.`, "error");
+      setStage(`The recording could not be loaded. ${e.message}. Try the default recording at explain.html.`, "error");
       document.querySelectorAll(".transport button, .transport input, #reveal").forEach((b) => (b.disabled = true));
     });
 
@@ -303,20 +303,20 @@
     render(null);
   }
 
-  // Curated Care Review activity: no observer annotation and no live score in its export. Say so plainly.
+  // Curated review-list activity: no observer annotation and no live score in its export. Say so plainly.
   function initReview(ex, events, END) {
     const band = { review_first: "higher", review_next: "middle", routine: "lower" }[ex.priority_band];
-    $("replay-kicker").textContent = "Home Replay · a Care Review activity";
+    $("replay-kicker").textContent = "The record behind it · an activity from the review list";
     $("replay-source").innerHTML = "";
-    const back = document.createElement("a"); back.href = "care-review.html#journal"; back.textContent = "← Back to the review journal";
-    const def = document.createElement("a"); def.href = "index.html"; def.textContent = "Default replay with the observer reveal";
+    const back = document.createElement("a"); back.href = "prioritize.html#journal"; back.textContent = "← Back to the review list";
+    const def = document.createElement("a"); def.href = "explain.html#intro-title"; def.textContent = "Default recording with the observer reveal";
     $("replay-source").append(back, def);
     $("model-name").textContent = "review priority (task and duration)";
     $("model-note").textContent = `This activity has ${band} review priority: number ${ex.sample_rank} of ${ex.n_sample} in the journal. The priority comes from the task and the full duration after the activity ended; there is no live score to show.`;
     $("observer-veil").textContent = "No observer record is shown for this activity";
     document.querySelector(".reveal-row").hidden = true;
     $("no-observer").hidden = false;
-    $("about-rule").textContent = `This activity is in the Care Review sample. ${ex.rule}`;
+    $("about-rule").textContent = `This activity is in the Prioritize review sample. ${ex.rule}`;
     $("about-model").textContent = `${ex.ranking} The order says where to look first, not what happened.`;
     $("about-model-held").hidden = true;
     $("about-provenance").textContent = "Source: CASAS development recording (tasks 1–8), trimmed to the task window, times relative to task start. The site removes the hashed ID and rounds the duration to whole seconds.";

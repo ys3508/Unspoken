@@ -1,8 +1,8 @@
-/* Care Review: attention challenge, review journal with budget, evidence panels, frozen band figures.
+/* Prioritize (formerly Care Review): attention challenge, review journal with budget, evidence panels, frozen band figures.
    Reads data/research-status.json, data/evidence.json (frozen aggregates) and data/review-sample.json (curated
    development sample). Never changes a score, never invents an outcome. */
 import { loadJSON, makeStatus, showState, pct, ci, duration, BAND_LABEL, budgetCount, bandGlyph } from "./core.js";
-import { resolveState, renderExplanation } from "./explain.js";
+import { resolveState, renderExplanation, loadExplanationFile, explanationContext } from "./explain.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -89,14 +89,9 @@ async function journal(status, cfg, sample, ev) {
   $("sample-privacy").textContent = `Privacy: ${sample.privacy}`;
 
   // Explanation state: load an explanations file only if research status asks for one; otherwise state 1.
-  let file = null;
-  const wanted = status.explanationState();
-  if (wanted > 1) {
-    try { file = await loadJSON(wanted === 2 ? cfg.explanation.e0_file : cfg.explanation.e3_file); } catch (e) { file = null; }
-  }
+  const file = await loadExplanationFile(status, cfg, loadJSON);
   const resolved = resolveState(status, file);
-  const m = /(\d+) of (\d+)/.exec(ev.limitations.documented_steps_with_documented_sensor || "");
-  const ctx = { n: acts.length, documented_steps: m ? `${m[1]} of the ${m[2]} documented task steps (tasks 1–8)` : "a few documented task steps" };
+  const ctx = explanationContext(acts, ev);
 
   list.textContent = "";
   const maxDur = Math.max(...acts.map((a) => Math.max(a.duration_s, (a.typical_duration_range_s || [0, 0])[1])));
@@ -130,11 +125,13 @@ function entry(a, ctx, resolved, file, maxDur) {
           <span class="durbar__range" style="left:${x(lo)};width:${(parseFloat(x(hi)) - parseFloat(x(lo))).toFixed(2)}%"></span>
           <span class="durbar__mark" style="left:${x(a.duration_s)}"></span>
         </div>
-        <p class="entry__facts"><span>Recorded ${duration(a.duration_s)}</span><span>Typical ${duration(lo)}–${duration(hi)}</span><span>${a.n_events} sensor events</span></p>
+        <p class="entry__facts"><span class="facts__k">Ranked on</span><span>Task ${a.task}</span><span>Duration ${duration(a.duration_s)}</span></p>
+        <p class="entry__facts entry__facts--ctx"><span class="facts__k">Compared</span><span>Typical for this task ${duration(lo)}–${duration(hi)}</span></p>
+        <p class="entry__facts entry__facts--ctx"><span class="facts__k">Context · not used to rank</span><span>${a.n_events} sensor events recorded</span></p>
       </div>
       <div class="entry__actions">
-        <button type="button" class="btn btn--quiet" aria-expanded="false" aria-controls="${panelId}">Evidence</button>
-        <a class="btn btn--quiet" href="index.html?activity=${a.key}">Replay<span class="visually-hidden"> activity ${a.sample_rank}</span></a>
+        <button type="button" class="btn btn--quiet" aria-expanded="false" aria-controls="${panelId}">Why am I seeing this?</button>
+        <a class="btn btn--quiet" href="explain.html?activity=${a.key}">See the record<span class="visually-hidden"> for activity ${a.sample_rank}</span></a>
       </div>
     </div>
     <div class="entry__panel xp" id="${panelId}" hidden></div>`;
@@ -144,7 +141,7 @@ function entry(a, ctx, resolved, file, maxDur) {
   btn.addEventListener("click", () => {
     const open = btn.getAttribute("aria-expanded") !== "true";
     btn.setAttribute("aria-expanded", String(open));
-    btn.textContent = open ? "Hide evidence" : "Evidence";
+    btn.textContent = open ? "Hide the reasons" : "Why am I seeing this?";
     if (open && !panel.childElementCount) renderExplanation(panel, a, ctx, resolved, file);
     panel.hidden = !open;
   });
