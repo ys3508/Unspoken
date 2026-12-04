@@ -209,7 +209,7 @@
       </div>
       <div class="qsub">
         <h3>Two synthetic engineering pilots</h3>
-        <p>Both used the same <span data-fig="s.scenarios">…</span> invented scenarios, not real records. Neither is a formal evaluation, and they are not pooled.</p>
+        <p>Both used the same <span data-fig="s.scenarios">…</span> invented scenarios, not real records. Neither is a formal evaluation, and they are not pooled. These are internal design tests, not real-world clinical safety.</p>
         <ul>
           <li><strong>First pilot.</strong> <span data-fig="s.first_ok">…</span> of <span data-fig="s.first_n">…</span> requests succeeded; every E3 request failed because the provider grammar was too large.</li>
           <li><strong>Corrective pilot.</strong> <span data-fig="s.corr_ok">…</span> of <span data-fig="s.corr_n">…</span> requests succeeded with an amended E3 transport. E3 proposed <span data-fig="s.e3_proposed">…</span> candidate claims; the deterministic verifier accepted <span data-fig="s.e3_accepted">…</span>, rejected <span data-fig="s.e3_rejected">…</span> and attached a caveat to <span data-fig="s.e3_caveat">…</span>. The model produced no invalid claim, so rejection of naturally generated invalid claims was not exercised.</li>
@@ -300,7 +300,7 @@
           <tr><td>Real-time error detection sensitivity was low: the per-task timer detected <span data-fig="a.m0">…</span> <span data-fig="a.m0_ci">…</span> of <span data-fig="a.m0_n">…</span> annotated errors while the task was under way.</td><td>Unspoken is not positioned as a real-time alert tool.</td></tr>
           <tr><td>Complex models did not show a conclusive gain: against task and duration, the sensor model's ranking differed by <span data-fig="a.s2_duration">…</span> AUROC.</td><td>The simple, transparent baseline was kept.</td></tr>
           <tr><td>Adding duration did not establish an additional ranking gain: task and duration minus task only, <span data-fig="p.td_minus_t">…</span> <span data-fig="p.td_minus_t_ci">…</span> (top-one hit rate, post hoc).</td><td>Reported as is; no model was re-selected on the held-out set.</td></tr>
-          <tr><td>The LLM showed no gain over the deterministic template: in the synthetic pilot, E0 covered <span data-fig="s.key_e0">…</span> key facts and the LLM conditions E2.5 and E3 covered <span data-fig="s.key_e25">…</span> and <span data-fig="s.key_e3">…</span> (automatic check, not an independent evaluation).</td><td>Explanations show recorded facts only. E0 is <span data-status="explanation_e0">…</span> and is not enabled.</td></tr>
+          <tr><td>The LLM showed no gain over the deterministic template: in the synthetic pilot, E0 covered <span data-fig="s.key_e0">…</span> key facts and the LLM conditions E2.5 and E3 covered <span data-fig="s.key_e25">…</span> and <span data-fig="s.key_e3">…</span> (automatic check on invented scenarios, not an independent evaluation; an internal design test, not real-world clinical safety).</td><td>Explanations show recorded facts only. E0 is <span data-status="explanation_e0">…</span> and is not enabled.</td></tr>
           <tr><td>The TRACE pilot produced no claim that needed rejecting: the verifier rejected <span data-fig="s.e3_rejected">…</span> of <span data-fig="s.e3_proposed">…</span> E3 claims, because the model produced no invalid claim.</td><td>The verifier's real correction effect is not overstated.</td></tr>
         </tbody>
       </table>
