@@ -84,7 +84,7 @@
   "notice_demo_day": {
    "status": "approved_for_integration",
    "owner": "owner",
-   "note": "Owner's final technical integration decision 2026-12-03: use public/demo.json of longitudinal-website-public-v3.zip (served verbatim as data/longitudinal-demo-v3.json by web/scripts/export_longitudinal.py). The owner accepted the residual linkage risk for project-website display only; not an ethics approval; no third-party API or TRACE processing. All 22 activities in file order, strings as supplied, frozen positions, boundary notes beside their marks, rounding disclosure and attribution shown. Older packages, the ZIP and review_only/ are never served or committed."
+   "note": "Owner's final technical integration decision 2026-12-03: use public/demo.json of longitudinal-website-public-v3.zip (served verbatim as data/longitudinal-demo-v3.json by web/scripts/export_longitudinal.py). The owner accepted the residual linkage risk for project-website display only; not an ethics approval; no third-party API or TRACE processing. All 22 activities in file order, strings as supplied except that the two Chinese display strings are served in English (owner decision 2026-12-05), frozen positions, boundary notes beside their marks, rounding disclosure and attribution shown. Older packages, the ZIP and review_only/ are never served or committed."
   },
   "notice_synthetic_scenario": {
    "status": "approved_for_integration",

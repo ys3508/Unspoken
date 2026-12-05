@@ -124,10 +124,30 @@ def main():
         print("wrote", os.path.relpath(path, ROOT), "(verbatim", member + ")")
 
 
+# Owner decision 2026-12-05: the two Chinese display strings in public/demo.json are served in English.
+# Nothing else in the member changes.
+TRANSLATE = {"public/demo.json": [
+    ("这是时长落在参考范围之外，不代表出错或需要帮助。",
+     "This duration falls outside the reference range; it does not mean an error or a need for help."),
+    ("数值已取整：实际时长和区间端点均以分钟显示，保留一位小数；开始时刻取最近的 15 分钟。标记沿用冻结判断，区间包含两端。",
+     "Values are rounded: actual durations and range endpoints are shown in minutes to one decimal place; "
+     "start times are rounded to the nearest 15 minutes. Marks follow the frozen judgements, and ranges include both endpoints."),
+]}
+
+
 def verbatim():
-    """The approved public/ members that are served unchanged."""
+    """The approved public/ members, served unchanged except for the owner-approved translations above."""
+    out = {}
     with zipfile.ZipFile(HANDOFF) as z:
-        return {m: z.read(m) for m in VERBATIM}
+        for m in VERBATIM:
+            raw = z.read(m)
+            for zh, en in TRANSLATE.get(m, []):
+                a, b = zh.encode("utf-8"), en.encode("utf-8")
+                if raw.count(a) != 1:
+                    raise SystemExit(f"{m}: expected one occurrence of a string to translate")
+                raw = raw.replace(a, b)
+            out[m] = raw
+    return out
 
 
 if __name__ == "__main__":

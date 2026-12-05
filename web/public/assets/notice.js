@@ -252,12 +252,12 @@ function realDisclosure(file) {
   d.setAttribute("role", "note");
   const p1 = el("p");
   p1.innerHTML = "<strong>Values rounded.</strong> Start times are rounded to the nearest 15 minutes; durations and range ends are in minutes with one decimal. Within, shorter and longer are the study's own judgements on the unrounded values, and a range includes both ends. ";
-  const zh1 = el("span", null, file.display_note); zh1.lang = "zh-Hans"; p1.append(zh1);
+  const zh1 = el("span", null, file.display_note); p1.append(zh1);
   const p2 = el("p");
   p2.innerHTML = "<strong>Disclosure.</strong> This day keeps the order, approximate times, durations and personal ranges of one real day. Together these could still be matched to the public CASAS records; public availability, the CC BY 4.0 licence and reduced precision do not remove that risk, and a web page can make it easier to find. No re-identification test was done and anonymity is not established. The project owner accepted this residual risk and approved showing this derived file on the project website. That is not an institutional ethics review or approval, and it does not permit sending these records to any third-party API or model service, including TRACE.";
   const p3 = el("p");
   p3.innerHTML = "<strong>A duration outside a reference range does not mean an error or a need for help.</strong> ";
-  const zh3 = el("span", null, file.notice); zh3.lang = "zh-Hans"; p3.append(zh3);
+  const zh3 = el("span", null, file.notice); p3.append(zh3);
   const p4 = el("p");
   p4.innerHTML = 'Data: Diane Cook and the CASAS team, Washington State University; CASAS Smart Home datasets, <a href="https://doi.org/10.5281/zenodo.15708568">doi:10.5281/zenodo.15708568</a> and <a href="https://doi.org/10.5281/zenodo.17180309">doi:10.5281/zenodo.17180309</a>; licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes by Unspoken, including the rounding of this example, are listed in the <a href="data/longitudinal-attribution.txt">full attribution</a>. No endorsement implied.';
   d.append(p1, p3);

@@ -1,7 +1,7 @@
 {
   "focus_category": "SLEEP",
-  "notice": "这是时长落在参考范围之外，不代表出错或需要帮助。",
-  "display_note": "数值已取整：实际时长和区间端点均以分钟显示，保留一位小数；开始时刻取最近的 15 分钟。标记沿用冻结判断，区间包含两端。",
+  "notice": "This duration falls outside the reference range; it does not mean an error or a need for help.",
+  "display_note": "Values are rounded: actual durations and range endpoints are shown in minutes to one decimal place; start times are rounded to the nearest 15 minutes. Marks follow the frozen judgements, and ranges include both endpoints.",
   "episodes": [
     {
       "order": 1,
