@@ -7,3 +7,13 @@ __pycache__/
 data/final/.id_salt
 .env.*
 *.part
+
+# Never push: day-level files naming the source household and date, local tooling, review screenshots
+external/casas_longitudinal/formal/demo.json
+external/casas_longitudinal/formal/demo.html
+external/casas_longitudinal/formal/REPORT.md
+external/casas_longitudinal/formal/REPORT_ZH.md
+external/casas_longitudinal/formal/results.json
+web/tests/notice.test.mjs
+.claude/launch.json
+web/review/
