@@ -45,7 +45,9 @@ function challenge(status, A) {
       const per10 = { uniform: 10 * pop.with_error / pop.activities, ranked: 10 * top.rate }[kind];
       q.textContent = `About ${per10.toFixed(1)} of every 10 activities reviewed. Illustrative calculation from aggregate study results, not an observed caregiver outcome.`;
     } else {
-      q.textContent = "A per-ten comparison of the two choices is waiting for the research team to confirm its denominators and uncertainty, so it is not shown yet.";
+      q.textContent = kind === "uniform"
+        ? `For comparison, the top tenth of the prioritised order: ${top.n_error} of ${top.n} (${pct(top.rate)} ${ci(top.ci95)}). Two frozen figures side by side; no ratio between them is claimed.`
+        : `For comparison, without prioritising: ${pop.with_error} of ${pop.activities} (${pct(pop.with_error / pop.activities, 1)}). Two frozen figures side by side; no ratio between them is claimed.`;
     }
     out.appendChild(q);
     const s = document.createElement("p");

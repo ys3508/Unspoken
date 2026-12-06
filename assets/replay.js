@@ -132,7 +132,9 @@
       : "Bars: the model's score every 10 seconds. It raised no alert during this recording.";
 
     // ---------- state and rendering
-    let t = 0, playing = false, speed = 1, last = null, revealed = false;
+    let t = 0, playing = false, last = null, revealed = false;
+    const initial = document.querySelector('.speed__opt[aria-checked="true"]');   // explain.html marks 4× as the default
+    let speed = initial ? +initial.dataset.speed : 4;
     const scrub = $("scrub");
     scrub.max = END;
     const heads = [...document.querySelectorAll(".lane__head")];

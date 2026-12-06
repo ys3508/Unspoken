@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 40" role="img" aria-label="unspoken.">
-  <title>unspoken.</title>
-  <g transform="translate(0 2) scale(1.125)">
-  <path d="M5.5 14.2L16 5.6l10.5 8.6v11.2H13.2L8.4 29.2v-3.8H5.5Z" fill="none" stroke="#303832" stroke-width="2.6" stroke-linejoin="round"/>
-  <circle cx="16" cy="17.6" r="2.5" fill="#BB916C"/>
-  </g>
-  <text x="44" y="29" font-family="Iowan Old Style, Palatino Linotype, Palatino, Book Antiqua, Georgia, serif" font-size="27" font-weight="500" letter-spacing="0.2" fill="#303832">unspoken<tspan fill="#BB916C">.</tspan></text>
-</svg>

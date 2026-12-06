@@ -17,7 +17,8 @@
 <meta property="og:title" content="Unspoken — Help, even when you cannot ask">
 <meta property="og:description" content="Unspoken is a daily monitoring assistant for an older adult and their caregivers: notice what changed, decide what to review first, and see why. A research prototype.">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo-icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/logo-icon-180.png" sizes="180x180" type="image/png">
 <script src="assets/legacy-redirect.js"></script>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -150,7 +151,7 @@
   #nav .nav__mark { width: 36px; height: 1.5rem; fill: none; stroke-width: 3; stroke-linecap: round; }
   #nav .nav__mark-a { stroke: var(--color-4); }
   #nav .nav__mark-b { stroke: var(--color-2); }
-  #nav .nav__word { font-size: 1.375rem; }
+  #nav .nav__logo { display: block; height: 1.875rem; width: auto; filter: brightness(0) invert(95%); }
   #nav .nav__links { display: flex; gap: 1.75rem; margin-left: auto; }
   #nav .nav__toggle { display: none; margin-left: auto; }
   #nav .menu { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 2.5rem; padding: 6.5rem var(--space-1) 2.5rem; overflow-y: auto; background: var(--color-1); color: var(--color-2); pointer-events: auto; }
@@ -445,10 +446,7 @@
   #footer .footer__col h2 { color: var(--color-9); }
   #footer .footer__col ul { display: grid; gap: 0.625rem; }
   #footer .footer__brand { display: flex; align-items: flex-end; gap: clamp(1rem, 3vw, 3rem); margin-top: clamp(4rem, 9vw, 8rem); overflow: clip; }
-  #footer .footer__logo { flex: none; width: clamp(5rem, 17vw, 15rem); height: auto; aspect-ratio: 40 / 28; fill: none; stroke-width: 3.2; stroke-linecap: round; margin-bottom: 0.08em; }
-  #footer .footer__logo-a { stroke: var(--color-4); }
-  #footer .footer__logo-b { stroke: var(--color-2); }
-  #footer .footer__word { font-size: min(28rem, (100vw - 2 * var(--space-1) - clamp(5rem, 17vw, 15rem) - clamp(1rem, 3vw, 3rem)) / (var(--len) * 0.46)); line-height: 0.8; padding-bottom: 0.06em; }
+  #footer .footer__wordmark { display: block; width: min(100%, 60rem); height: auto; filter: brightness(0) invert(95%); }
   #footer .footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(2rem, 4vw, 3rem); padding-block: 1.5rem 2rem; border-top: 0.0625rem solid color-mix(in srgb, var(--color-2) 14%, transparent); }
   #footer .footer__legal ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
   #footer .footer__note { max-width: 46rem; margin-top: 0; padding-bottom: 2.5rem; }
@@ -466,11 +464,13 @@
   #rooms .rooms__aside { display: grid; gap: 1.5rem; justify-items: start; }
   #voices .voices__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
   #voices .voices__foot .m-text-7 { max-width: 40rem; color: var(--color-5); }
+  #listen .listen__cta { margin-top: 1.25rem; }
+  [data-video][hidden] { display: none !important; }
+  #voices .voices__links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
   #voices .voices__quote { font-family: var(--font-2); font-size: clamp(1.75rem, 2.6vw, 2.375rem); line-height: 1.12; }
   #setup .setup__head .m-text-4 { color: var(--color-1); }
   #setup .setup__copy .m-text-6 { margin-top: 0.25rem; }
   .m-card { border-radius: var(--radius-4); }
-  #footer .footer__logo { aspect-ratio: 1; stroke-linejoin: round; }
   #hero .hero__note { text-shadow: 0 1px 10px color-mix(in srgb, var(--color-6) 90%, transparent); }
   #listen .listen__panel-title { margin-bottom: 1.25rem; max-width: 30rem; }
   #listen .listen__facts { position: absolute; z-index: 3; top: 4.25rem; left: 1.75rem; display: grid; gap: 0.625rem; justify-items: start; max-width: 48%; margin: 0; padding: 0; list-style: none; }
@@ -700,14 +700,9 @@
 <style data-8b-part="scene:footer">
 @layer scenes {
 [data-8b-live] #footer .footer__brand { view-timeline: --footer-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #footer .footer__word, [data-8b-live] #footer .footer__logo-a, [data-8b-live] #footer .footer__logo-b { animation-timeline: --footer-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #footer .footer__word { animation-name: footer-p-footer-word-translate; animation-range: cover 0% cover calc(76.9231% - 76.9231vh); transform: none; }
-[data-8b-live] #footer .footer__logo-a, [data-8b-live] #footer .footer__logo-b { animation-name: footer-path-footer-logo-a-strokedashoffset, footer-path-footer-logo-a-strokedasharray; }
-[data-8b-live] #footer .footer__logo-a { animation-range: cover 0% cover calc(76.9231% - 76.9231vh); }
-[data-8b-live] #footer .footer__logo-b { animation-range: cover calc(23.0769% - 23.0769vh) cover calc(100% - 100vh); }
+[data-8b-live] #footer .footer__wordmark { animation-timeline: --footer-t1; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #footer .footer__wordmark { animation-name: footer-p-footer-word-translate; animation-range: cover 0% cover calc(76.9231% - 76.9231vh); transform: none; }
 @keyframes footer-p-footer-word-translate { 0% { translate: 0px 70%; } 100% { translate: 0px 0px; } }
-@keyframes footer-path-footer-logo-a-strokedashoffset { 0% { stroke-dashoffset: 1px; } 99.998% { stroke-dashoffset: 0.0002px; } 100% { stroke-dashoffset: 0px; } }
-@keyframes footer-path-footer-logo-a-strokedasharray { 0% { stroke-dasharray: 1px; } 100% { stroke-dasharray: 1px; } }
 }
 </style>
 <script data-8b-part="motion-gate">
@@ -720,8 +715,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- navigation: top bar: wordmark, route links, Try-the-demo button; phone menu overlay -->
 <header class="nav on-dark" id="nav" data-8b-section="navigation">
   <nav class="nav__bar" aria-label="Main">
-    <a class="nav__brand" href="#hero" aria-label="unspoken., back to top">
-      <span class="nav__word m-text-5">unspoken.</span>
+    <a class="nav__brand" href="#hero">
+      <img class="nav__logo" src="assets/logo-unspoken.png" alt="Unspoken, back to top" width="360" height="96">
     </a>
     <ul class="nav__links m-text-6" data-8b-items=":scope > li">
       <li><a class="m-link-2" href="notice.html">Notice</a></li>
@@ -729,6 +724,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <li><a class="m-link-2" href="explain.html">Explain</a></li>
       <li><a class="m-link-2" href="limits.html">Know the limits</a></li>
       <li><a class="m-link-2" href="evidence.html">Evidence Lab</a></li>
+      <li><a class="m-link-2" data-repo="" href="https://github.com/ys3508/Unspoken">Code</a></li>
     </ul>
     <a class="m-btn-3 nav__cta" href="notice.html"><span class="m-btn__label">Try the demo</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
     <button class="m-icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -741,6 +737,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <li><a class="m-link-2" href="explain.html">Explain</a></li>
       <li><a class="m-link-2" href="limits.html">Know the limits</a></li>
       <li><a class="m-link-2" href="evidence.html">Evidence Lab</a></li>
+      <li><a class="m-link-2" data-repo="" href="https://github.com/ys3508/Unspoken">Code</a></li>
     </ul>
     <a class="m-btn" href="notice.html"><span class="m-btn__label">Try the demo</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
   </div>
@@ -761,7 +758,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <ellipse class="hero__flow hero__flow--a" pathLength="1"/>
         <ellipse class="hero__flow hero__flow--b" pathLength="1"/>
       </svg>
-      <div class="hero__chip hero__chip--1"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="chip-duration">Task 7 · 6 min 1 s · usual 4 min 16 s–9 min 50 s</span></p></div>
+      <div class="hero__chip hero__chip--1"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="chip-duration">Prepare a cup of soup · 6 min 1 s · usual 4 min 16 s–9 min 50 s</span></p></div>
       <div class="hero__chip hero__chip--3"><p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="chip-unknown">Cannot confirm whether an error happened</span></p></div>
     </div>
   </div>
@@ -776,8 +773,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><path class="hero__tick" d="M3 8.5l3 3 7-7"/></svg>Demonstration data</li>
         </ul>
         <div class="hero__actions">
-          <a class="m-btn" href="notice.html"><span class="m-btn__label">Experience Unspoken</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
-          <a class="m-link m-text-6" href="evidence.html">Our research</a>
+          <a class="m-btn" href="explain.html#intro-title"><span class="m-btn__label">Experience Unspoken</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
+          <a class="m-link m-text-6" href="evidence.html">Explore the evidence</a>
+          <!-- video: put the address in href and delete the word hidden -->
+          <a class="m-link m-text-6" data-video hidden>Watch the video</a>
         </div>
         <p class="m-text-7 hero__note">The notes on the photo show the top item of a laboratory demonstration · not a real person's day. Nothing is live.</p>
       </div>
@@ -815,7 +814,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           </div>
         </div>
       </div>
-      <p class="m-text-7 listen__source">Development example. Sensors record motion, door, water and burner events; a human observer annotated the session separately. <a class="m-link" href="explain.html#intro-title">Explore the replay</a></p>
+      <p class="m-text-7 listen__source">Development example. Sensors record motion, door, water and burner events; a human observer annotated the session separately.</p>
+      <p class="listen__cta"><a class="m-btn-2" href="explain.html#intro-title"><span class="m-btn__label">Replay it yourself, then reveal the observer's record</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a></p>
     </div>
   </div>
 </section>
@@ -827,7 +827,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div class="calls__head">
       <h2 class="m-text-3" id="calls-title" data-8b-motion="captionIn" data-8b-split="lines">A quieter way to care.</h2>
       <div class="calls__head-copy">
-        <p class="m-text-4 calls__lead">Three short steps: Notice, Prioritize, Explain. Demonstration data only; nothing is live.</p>
+        <p class="m-text-4 calls__lead">Three short steps: Notice, Prioritize, Explain. Then a person decides whether and how to check in. Demonstration data only; nothing is live.</p>
         <a class="m-btn" href="notice.html"><span class="m-btn__label">Try the demo</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
       </div>
     </div>
@@ -852,7 +852,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                 <p class="phone__number" data-step="2" data-demo="phone-range">Usual range · 4 min 16 s–9 min 50 s</p>
                 <ol class="phone__log">
                   <li class="phone__msg" data-step="1"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="phone-count">16 finished activities in this sample</span></p></li>
-                  <li class="phone__msg phone__msg--you" data-step="3"><p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="phone-band">Higher review priority · Task 7</span></p><p class="phone__note">Ranked on the task and its duration only</p></li>
+                  <li class="phone__msg phone__msg--you" data-step="3"><p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="phone-band">Higher review priority · Prepare a cup of soup</span></p><p class="phone__note">Ranked on the task and its duration only</p></li>
                   <li class="phone__cue" data-step="4">Why am I seeing this?</li>
                   <li class="phone__msg" data-step="4"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="phone-reason">Recorded 6 min 1 s, within the usual range</span></p></li>
                   <li class="phone__msg phone__msg--you" data-step="5"><p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="phone-unknown">Not known: whether an error happened</span></p></li>
@@ -885,24 +885,24 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </figure>
       <div class="voices__cols">
         <ul class="voices__col" data-8b-items=":scope > li">
-          <li class="m-card voices__stat"><p class="voices__num m-text-3" data-fig="lg.activities">…</p><p class="m-text">annotated activities where both references were available and scored, in <span data-fig="lg.households">…</span> households</p><p class="m-text-8">Personal references scored better than population references on the primary interval score: difference <span data-fig="lg.is_diff">…</span>, 95% CI <span data-fig="lg.is_diff_ci">…</span>. Lower is better.</p><p class="m-text-6"><a class="m-link" href="evidence.html#q1">Household study · Evidence Lab</a></p></li>
-          <li class="m-card voices__stat"><p class="voices__num m-text-3" data-fig="p.td_1">…</p><p class="m-text">retrospective top-one hit rate: for each person, whether the finished activity ranked first by task and duration had an annotated error</p><p class="m-text-8"><span data-fig="p.td_hits">…</span> of <span data-fig="p.n">…</span> people with both labels (of <span data-fig="p.persons">…</span>), 95% CI <span data-fig="p.td_ci_1">…</span>, against <span data-fig="p.random_1">…</span> <span data-fig="p.random_ci_1">…</span> expected from random selection. Retrospective, not real-time; point estimate prespecified, interval computed post hoc.</p><p class="m-text-6"><a class="m-link" href="evidence.html#q2">Laboratory study · Evidence Lab</a></p></li>
+          <li class="m-card voices__stat"><p class="voices__num m-text-3" data-fig="lg.activities" data-baked>85,801</p><p class="m-text">annotated activities where both references were available and scored, in <span data-fig="lg.households" data-baked>28</span> households</p><p class="m-text-8">Personal references scored better than population references on the primary interval score: difference <span data-fig="lg.is_diff" data-baked>−0.513</span>, 95% CI <span data-fig="lg.is_diff_ci" data-baked>[−0.672, −0.373]</span>. Lower is better.</p><p class="m-text-6"><a class="m-link" href="evidence.html#q1">Household study · Evidence Lab</a></p></li>
+          <li class="m-card voices__stat"><p class="voices__num m-text-3" data-fig="p.td_1" data-baked>73.9%</p><p class="m-text">retrospective top-one hit rate: for each person, whether the finished activity ranked first by task and duration had an annotated error</p><p class="m-text-8"><span data-fig="p.td_hits" data-baked>34</span> of <span data-fig="p.n" data-baked>46</span> people with both labels (of <span data-fig="p.persons" data-baked>74</span>), 95% CI <span data-fig="p.td_ci_1" data-baked>[60.9%, 87.0%]</span>, against <span data-fig="p.random_1" data-baked>39.9%</span> <span data-fig="p.random_ci_1" data-baked>[34.6%, 45.5%]</span> expected from random selection. Retrospective, not real-time; point estimate prespecified, interval computed post hoc.</p><p class="m-text-6"><a class="m-link" href="evidence.html#q2">Laboratory study · Evidence Lab</a></p></li>
         </ul>
         <ul class="voices__col" data-8b-items=":scope > li">
-          <li class="m-card voices__stat"><p class="voices__num m-text-3" data-fig="llm.baseline_v">…</p><p class="m-text">AUROC of the trained task-and-duration baseline, 95% CI <span data-fig="llm.baseline_ci">…</span>, on <span data-fig="llm.n_primary">…</span> held-out activities</p><p class="m-text-8">A general-purpose LLM ranked worse than the trained baseline: condition A reached <span data-fig="llm.a_v">…</span>, 95% CI <span data-fig="llm.a_ci">…</span>; paired difference <span data-fig="llm.a_diff">…</span>.</p><p class="m-text-6"><a class="m-link" href="evidence.html#q3">Laboratory study · Evidence Lab</a></p></li>
+          <li class="m-card voices__stat"><p class="voices__num m-text-3" data-fig="llm.baseline_v" data-baked>0.78</p><p class="m-text">AUROC of the trained task-and-duration baseline, 95% CI <span data-fig="llm.baseline_ci" data-baked>[0.72, 0.82]</span>, on <span data-fig="llm.n_primary" data-baked>302</span> held-out activities</p><p class="m-text-8">A general-purpose LLM ranked worse than the trained baseline: condition A reached <span data-fig="llm.a_v" data-baked>0.64</span>, 95% CI <span data-fig="llm.a_ci" data-baked>[0.58, 0.70]</span>; paired difference <span data-fig="llm.a_diff" data-baked>−0.131 [−0.195, −0.072]</span>.</p><p class="m-text-6"><a class="m-link" href="evidence.html#q3">Laboratory study · Evidence Lab</a></p></li>
         </ul>
       </div>
     </div>
     <p class="m-text voices__ml">We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines.</p>
     <ul class="voices__more m-text-7">
-      <li>Against task and duration, the sensor model's ranking differed by <span data-fig="a.s2_duration">…</span> AUROC. The interval includes zero: inconclusive, not evidence that they are equivalent.</li>
-      <li>Ranked by task and duration, <span data-fig="a.top_err">…</span> of <span data-fig="a.top_n">…</span> activities in the top tenth had an annotated error, <span data-fig="a.top_rate">…</span> <span data-fig="a.top_ci">…</span>, against <span data-fig="a.routine_err">…</span> of <span data-fig="a.routine_n">…</span> in the bottom 70%, <span data-fig="a.routine_rate">…</span> <span data-fig="a.routine_ci">…</span> (<span data-fig="a.base_rate">…</span> overall).</li>
-      <li>While the task was under way, a per-task timer detected <span data-fig="a.m0_hits">…</span> of <span data-fig="a.m0_n">…</span> annotated errors, <span data-fig="a.m0">…</span> <span data-fig="a.m0_ci">…</span>.</li>
-      <li>All <span data-fig="lg.favouring">…</span> of <span data-fig="lg.households">…</span> household point estimates favoured the personal reference (not each household separately significant). Calibration deviation, population vs personal: <span data-fig="lg.gap_m0">…</span> vs <span data-fig="lg.gap_m1">…</span> percentage points (difference <span data-fig="lg.gap_diff">…</span>, 95% CI <span data-fig="lg.gap_diff_ci">…</span>).</li>
+      <li>Against task and duration, the sensor model's ranking differed by <span data-fig="a.s2_duration" data-baked>−0.018 [−0.068, +0.034]</span> AUROC. The interval includes zero: inconclusive, not evidence that they are equivalent.</li>
+      <li>Ranked by task and duration, <span data-fig="a.top_err" data-baked>30</span> of <span data-fig="a.top_n" data-baked>46</span> activities in the top tenth had an annotated error, <span data-fig="a.top_rate" data-baked>65%</span> <span data-fig="a.top_ci" data-baked>[50%, 78%]</span>, against <span data-fig="a.routine_err" data-baked>63</span> of <span data-fig="a.routine_n" data-baked>322</span> in the bottom 70%, <span data-fig="a.routine_rate" data-baked>20%</span> <span data-fig="a.routine_ci" data-baked>[15%, 24%]</span> (<span data-fig="a.base_rate" data-baked>28.9%</span> overall).</li>
+      <li>While the task was under way, a per-task timer detected <span data-fig="a.m0_hits" data-baked>33</span> of <span data-fig="a.m0_n" data-baked>133</span> annotated errors, <span data-fig="a.m0" data-baked>24.8%</span> <span data-fig="a.m0_ci" data-baked>[17.5%, 32.2%]</span>.</li>
+      <li>All <span data-fig="lg.favouring" data-baked>28</span> of <span data-fig="lg.households" data-baked>28</span> household point estimates favoured the personal reference (not each household separately significant). Calibration deviation, population vs personal: <span data-fig="lg.gap_m0" data-baked>5.29</span> vs <span data-fig="lg.gap_m1" data-baked>1.63</span> percentage points (difference <span data-fig="lg.gap_diff" data-baked>−3.65</span>, 95% CI <span data-fig="lg.gap_diff_ci" data-baked>[−4.95, −2.35]</span>).</li>
     </ul>
     <div class="voices__foot">
       <p class="m-text-7">Brackets are 95% intervals from a bootstrap that resamples participants (laboratory) or households (household study). Laboratory figures are frozen held-out results; the top-one hit rate's intervals are post hoc.</p>
-      <a class="m-btn-2" href="evidence.html"><span class="m-btn__label">Open the Evidence Lab</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
+      <div class="voices__links"><a class="m-btn-2" href="evidence.html"><span class="m-btn__label">Open the Evidence Lab</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a><a class="m-link m-text-6" href="evidence.html#reproduce">Check the numbers yourself</a></div>
     </div>
   </div>
 </section>
@@ -936,10 +936,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </li>
       <li class="setup__card on-dark" style="--setup-i:2">
         <p class="setup__num m-text-2" aria-hidden="true">03</p>
-        <div class="setup__copy"><h3 class="m-text-5">Explain</h3><p class="m-text-8 setup__found"><strong>What we found.</strong> Some things the record cannot show. Only <span data-fig="steps.with_sensor">…</span> of <span data-fig="steps.total">…</span> documented task steps have a documented sensor: a gap in the documentation, not a measure of what the sensors physically cover.</p><p class="m-text-8 setup__built"><strong>What we built.</strong> Evidence-bounded Explain: what was recorded, what was computed and what is unknown are kept apart.</p><p class="m-text-6"><a class="m-link" href="explain.html">Open Explain</a></p></div>
+        <div class="setup__copy"><h3 class="m-text-5">Explain</h3><p class="m-text-8 setup__found"><strong>What we found.</strong> Some things the record cannot show. Only <span data-fig="steps.with_sensor" data-baked>7</span> of <span data-fig="steps.total" data-baked>53</span> documented task steps have a documented sensor: a gap in the documentation, not a measure of what the sensors physically cover.</p><p class="m-text-8 setup__built"><strong>What we built.</strong> Evidence-bounded Explain: what was recorded, what was computed and what is unknown are kept apart.</p><p class="m-text-6"><a class="m-link" href="explain.html">Open Explain</a></p></div>
         <div class="setup__ui" aria-hidden="true">
           <p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Recorded · Compared · Ranked on · Not known</span></p>
-          <p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Facts read from the record. Generated explanations await evaluation.</span></p>
+          <p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Facts read from the record. No generated explanation is shown.</span></p>
         </div>
       </li>
     </ol>
@@ -1022,6 +1022,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="start__actions">
         <a class="m-btn" href="limits.html"><span class="m-btn__label">Know the limits</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
         <a class="m-link m-text-6" href="evidence.html">Explore the research</a>
+        <a class="m-link m-text-6" data-repo="" href="https://github.com/ys3508/Unspoken">View the code</a>
       </div>
     </div>
   </div>
@@ -1041,16 +1042,15 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </div>
       <div class="footer__cols m-text-6" data-8b-items=":scope > .footer__col">
         <div class="footer__col"><h2 class="m-text-6">Product</h2><ul><li><a class="m-link-2" href="notice.html">Notice</a></li><li><a class="m-link-2" href="prioritize.html">Prioritize</a></li><li><a class="m-link-2" href="explain.html">Explain</a></li></ul></div>
-        <div class="footer__col"><h2 class="m-text-6">Research</h2><ul><li><a class="m-link-2" href="limits.html">Know the limits</a></li><li><a class="m-link-2" href="evidence.html">Evidence Lab</a></li><li><a class="m-link-2" href="explain.html#intro-title">Home Replay</a></li></ul></div>
+        <div class="footer__col"><h2 class="m-text-6">Research</h2><ul><li><a class="m-link-2" href="limits.html">Know the limits</a></li><li><a class="m-link-2" href="evidence.html">Evidence Lab</a></li><li><a class="m-link-2" href="explain.html#intro-title">Home Replay</a></li><li><a class="m-link-2" href="evidence.html#reproduce">Reproduce the results</a></li><li><a class="m-link-2" data-repo="" href="https://github.com/ys3508/Unspoken">Code on GitHub</a></li></ul></div>
         <div class="footer__col"><h2 class="m-text-6">Start</h2><ul><li><a class="m-link-2" href="notice.html">Try the demo</a></li><li><a class="m-link-2" href="#hero">Home</a></li></ul></div>
       </div>
     </div>
-    <div class="footer__brand" aria-hidden="true">
-      <svg class="footer__logo" viewBox="2 3 28 28"><path class="footer__logo-a" pathLength="1" d="M5.5 14.2L16 5.6l10.5 8.6v11.2H13.2L8.4 29.2v-3.8H5.5Z"/><path class="footer__logo-b" pathLength="1" d="M16 18.6v.01"/></svg>
-      <p class="footer__word m-text-2" style="--len:9">unspoken.</p>
+    <div class="footer__brand">
+      <img class="footer__wordmark" src="assets/logo-unspoken-large.png" alt="Unspoken" width="1125" height="300" loading="lazy">
     </div>
     <div class="footer__legal m-text-7">
-      <p>unspoken. · a research prototype · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
+      <p>unspoken. · a research prototype · Homepage template: Linea by <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
       <ul data-8b-items=":scope > li"><li><a class="m-link" href="https://creativecommons.org/licenses/by/4.0/">Data licence: CC BY 4.0</a></li><li><a class="m-link" href="https://unsplash.com/license">Photos: Unsplash License</a></li></ul>
     </div>
     <p class="footer__note m-text-7">Data: CASAS smart-home datasets by Diane Cook and the CASAS team, Washington State University (Zenodo 10.5281/zenodo.15717153; longitudinal households 10.5281/zenodo.15708568 and 10.5281/zenodo.17180309), licensed CC BY 4.0. Laboratory demonstrations are trimmed to the task window, with derived model scores added. The Notice day is rounded by the research team (start times to 15 minutes, durations to 0.1 minute). Photographs are illustrative and do not show study participants.</p>

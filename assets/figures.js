@@ -31,6 +31,7 @@ export const FIGURES = {
   "a.m1_alerts": (e) => rowA(e, "M1")[5].toFixed(1),
   "a.delay_s": (e) => String(e.studyA.counts.median_detection_delay_s),
   "a.delay_min": (e) => halfMinutes(e.studyA.counts.median_detection_delay_s),
+  "a.s2_baseline": (e) => num(e.studyA.review_auroc_task_duration.value, 3),
   "a.s2_duration": (e) => `${signed(e.studyA.S2_M2_minus_task_duration.value)} ${ciSigned(e.studyA.S2_M2_minus_task_duration.ci95)}`,
   // Study A, review order (§1.7)
   "a.activities": (e) => String(e.studyA.review_population.activities),
@@ -62,8 +63,11 @@ export const FIGURES = {
   "llm.a_v": (e) => num(llmP(e, "LLM_A").value, 2),
   "llm.a_ci": (e) => ciNum(llmP(e, "LLM_A").ci95, 2),
   "llm.baseline_v": (e) => num(llmP(e, "task_plus_duration").value, 2),
+  "llm.baseline_3": (e) => num(llmP(e, "task_plus_duration").value, 3),
   "llm.baseline_ci": (e) => ciNum(llmP(e, "task_plus_duration").ci95, 2),
   "llm.a_diff": (e) => `${signed(e.llm.primary_302.paired_auroc["LLM_A - task_plus_duration"].diff)} ${ciSigned(e.llm.primary_302.paired_auroc["LLM_A - task_plus_duration"].ci95)}`,
+  "llm.b_diff": (e) => `${signed(e.llm.primary_302.paired_auroc["LLM_B - task_plus_duration"].diff)} ${ciSigned(e.llm.primary_302.paired_auroc["LLM_B - task_plus_duration"].ci95)}`,
+  "llm.c_diff": (e) => `${signed(e.llm.primary_302.paired_auroc["LLM_C - task_plus_duration"].diff)} ${ciSigned(e.llm.primary_302.paired_auroc["LLM_C - task_plus_duration"].ci95)}`,
   "llm.gap_range": (e) => {
     const g = ["LLM_A", "LLM_B", "LLM_C"].map((k) => -e.llm.primary_302.paired_auroc[`${k} - task_plus_duration`].diff);
     return `${Math.min(...g).toFixed(2)} to ${Math.max(...g).toFixed(2)}`;
@@ -110,6 +114,7 @@ export const FIGURES = {
   "p.td_1": (e) => pct1(claim(e, "P-H_TD").estimate.value),
   "p.td_ci_1": (e) => ciPct1(claim(e, "P-H_TD").ci.value),
   "p.t": (e) => disp(e, "P-H_T"),
+  "p.t_1": (e) => pct1(claim(e, "P-H_T").estimate.value),
   "p.t_ci": (e) => cid(e, "P-H_T"),
   "p.random": (e) => disp(e, "P-C"),
   "p.random_ci": (e) => cid(e, "P-C"),
@@ -165,31 +170,61 @@ export const BARS = {
   "steps": (e) => ({ v: 100 * Number(steps(e)[1]) / Number(steps(e)[2]) }),
 };
 
-/** Fill [data-fig] elements under root. Returns the keys that failed. */
+/** Paired differences from the task-and-duration baseline: [data-forest] reads {v, lo, hi} on the axis data-min..data-max. */
+const paired = (e, k) => { const p = e.llm.primary_302.paired_auroc[`${k} - task_plus_duration`]; return { v: p.diff, lo: p.ci95[0], hi: p.ci95[1] }; };
+export const FOREST = {
+  sensor: (e) => ({ v: e.studyA.S2_M2_minus_task_duration.value, lo: e.studyA.S2_M2_minus_task_duration.ci95[0], hi: e.studyA.S2_M2_minus_task_duration.ci95[1] }),
+  "llm.a": (e) => paired(e, "LLM_A"),
+  "llm.b": (e) => paired(e, "LLM_B"),
+  "llm.c": (e) => paired(e, "LLM_C"),
+};
+
+/** Chart positions as CSS custom properties, from the same data. Used at run time and by web/scripts/bake_figures.mjs.
+    Each returns { vars, ci } or throws. */
+const at = (x, lo, hi) => { if (![x, lo, hi].every(Number.isFinite) || hi <= lo) throw new Error("bad axis"); return `${Math.max(0, Math.min(100, 100 * (x - lo) / (hi - lo))).toFixed(2)}%`; };
+export function barVars(key, max, ev) {
+  const b = BARS[key](ev), m = Number(max) || 1;
+  const vars = { "--v": at(b.v, 0, m) };
+  const ci = Number.isFinite(b.lo);
+  if (ci) Object.assign(vars, { "--lo": at(b.lo, 0, m), "--hi": at(b.hi, 0, m) });
+  return { vars, ci };
+}
+export function forestVars(key, min, max, ev) {
+  const f = FOREST[key](ev), lo = Number(min), hi = Number(max);
+  return { vars: { "--v": at(f.v, lo, hi), "--lo": at(f.lo, lo, hi), "--hi": at(f.hi, lo, hi), "--zero": at(0, lo, hi) }, ci: false };
+}
+export const axisVars = (min, max) => ({ vars: { "--zero": at(0, Number(min), Number(max)) }, ci: false });
+
+/** Fill [data-fig] elements and chart positions under root. Returns the keys that failed. A slot or chart pre-filled at
+    build time (data-baked; web/scripts/bake_figures.mjs, same data and formatters) keeps its content if loading fails. */
 export function fillFigures(root, ev) {
   const failed = [];
+  const baked = (el) => el.dataset && el.dataset.baked !== undefined;
   root.querySelectorAll("[data-fig]").forEach((el) => {
     const key = el.dataset.fig;
     let text;
     try { text = ev && FIGURES[key] ? FIGURES[key](ev) : undefined; } catch (err) { text = undefined; }
     if (typeof text !== "string" || !text || /NaN|undefined/.test(text)) {
       failed.push(key);
+      if (baked(el) && FIGURES[key]) return;
       el.textContent = "—";
       el.title = "This figure could not be loaded.";
     } else {
       el.textContent = text;
     }
   });
-  root.querySelectorAll("[data-bar]").forEach((el) => {
-    const key = el.dataset && el.dataset.bar, max = Number(el.dataset && el.dataset.max) || 1;
-    if (!key) return;
-    let b;
-    try { b = ev && BARS[key] ? BARS[key](ev) : undefined; } catch (err) { b = undefined; }
-    if (!b || !Number.isFinite(b.v)) { failed.push(`bar:${key}`); el.hidden = true; return; }
-    const at = (x) => `${Math.max(0, Math.min(100, 100 * x / max)).toFixed(2)}%`;
-    el.style.setProperty("--v", at(b.v));
-    if (Number.isFinite(b.lo)) { el.style.setProperty("--lo", at(b.lo)); el.style.setProperty("--hi", at(b.hi)); el.classList.add("has-ci"); }
+  const chart = (sel, attr, fn) => root.querySelectorAll(sel).forEach((el) => {
+    const d = el.dataset || {};
+    if (d[attr] === undefined) return;
+    let r;
+    try { r = fn(d); } catch (err) { r = undefined; }
+    if (!r) { failed.push(`${attr}:${d[attr]}`); if (!baked(el)) el.hidden = true; return; }
+    Object.entries(r.vars).forEach(([k, v]) => el.style.setProperty(k, v));
+    if (r.ci) el.classList.add("has-ci");
   });
+  chart("[data-bar]", "bar", (d) => (ev ? barVars(d.bar, d.max, ev) : undefined));
+  chart("[data-forest]", "forest", (d) => (ev ? forestVars(d.forest, d.min, d.max, ev) : undefined));
+  chart("[data-forest-axis]", "forestAxis", (d) => axisVars(d.min, d.max));
   if (failed.length) console.error("figures not loaded:", failed.join(", "));
   return failed;
 }

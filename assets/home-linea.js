@@ -16,14 +16,16 @@ async function main() {
   const where = (/is (above|below|within) this range/.exec(facts.reference[0]) || [])[1];
   const unknown = facts.unconfirmed[0].split(".")[0].replace(/ in this activity$/, "");
   const lower = unknown.charAt(0).toLowerCase() + unknown.slice(1);
-  set("chip-duration", `Task ${a.task} · ${duration(a.duration_s)} · usual ${duration(lo)}–${duration(hi)}`);
+  // The task's documented name, shortened at its first clause, instead of its number.
+  const name = a.task_title ? a.task_title.split(/ using | and | from |,/)[0].replace(/\.$/, "") : `Task ${a.task}`;
+  set("chip-duration", `${name} · ${duration(a.duration_s)} · usual ${duration(lo)}–${duration(hi)}`);
   set("chip-unknown", `Cannot confirm ${lower}`);
   set("row-recorded", `Recorded: ${duration(a.duration_s)}, ${a.n_events} sensor events.`);
   set("row-compared", `Compared: usual ${duration(lo)}–${duration(hi)}${where ? `, ${where} range` : ""}.`);
   set("row-unknown", `Cannot confirm ${lower}.`);
   set("phone-range", `Usual range · ${duration(lo)}–${duration(hi)}`);
   set("phone-count", `${acts.length} finished activities in this sample`);
-  set("phone-band", `${BAND_LABEL[a.priority_band]} · Task ${a.task}`);
+  set("phone-band", `${BAND_LABEL[a.priority_band]} · ${name}`);
   set("phone-reason", `Recorded ${duration(a.duration_s)}${where ? `, ${where} the usual range` : ""}`);
   set("phone-unknown", `Not known: ${lower}`);
 }

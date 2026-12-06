@@ -38,17 +38,17 @@
   "review_sample_public": {
    "status": "approved_for_integration",
    "owner": "owner",
-   "note": "Curated development sample with timelines and the single replay example. Owner approved redistribution review option B on 2026-12-03. Deployment itself is still not authorised."
+   "note": "Curated development sample with timelines and the single replay example. Owner approved redistribution review option B on 2026-12-03. The owner authorised deployment of the website on 2026-12-05."
   },
   "explanation_e0": {
    "status": "implemented_not_evaluated",
    "owner": "TRACE (Devin)",
-   "note": "Deterministic E0 exists in the TRACE checkpoint; not evaluated, not selected."
+   "note": "Deterministic E0 is the selected product default (canonical reporting table). Not evaluated with people; its outputs are not shown on this site."
   },
   "explanation_trace_e3": {
    "status": "implemented_not_evaluated",
    "owner": "TRACE (Devin)",
-   "note": "Partial implementation; verifier not frozen or scored; no evaluation."
+   "note": "Verifier frozen and tested in one locked internal engineering evaluation (TRACE S2) and two synthetic engineering pilots. Experimental execution is closed; the formal 60-scenario synthetic evaluation was not conducted. Outputs are not shown on this site."
   },
   "external_validation": {
    "status": "unavailable",

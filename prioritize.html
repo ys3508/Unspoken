@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unspoken — Prioritize: what should I review first?</title>
 <meta name="description" content="Prioritize puts finished activities in order, so limited review time goes first where errors were most often found. A research prototype, not an alarm.">
-<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo-icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/logo-icon-180.png" sizes="180x180" type="image/png">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/theme-linea.css">
 </head>
@@ -14,7 +15,7 @@
 
 <header class="masthead">
   <div class="wrap masthead__inner">
-    <p class="wordmark"><a href="index.html"><img src="assets/logo.svg" alt="unspoken. Home" width="165" height="34"></a></p>
+    <p class="wordmark"><a href="index.html"><img src="assets/logo-unspoken.png" alt="Unspoken, home" width="360" height="96"></a></p>
     <p class="masthead__line">Help, even when you cannot ask.</p>
     <nav class="nav" aria-label="Site">
       <a href="index.html">Home</a>
@@ -25,7 +26,9 @@
       </span>
       <a href="limits.html" class="nav__limits">Know the limits</a>
       <a href="evidence.html">Evidence Lab</a>
+      <a data-repo="" href="https://github.com/ys3508/Unspoken" class="nav__code">Code</a>
     </nav>
+    <a class="masthead__cta" href="notice.html">Try the demo</a>
   </div>
 </header>
 
@@ -78,7 +81,7 @@
 
   <section class="section wrap" id="bands" aria-labelledby="bands-title">
     <h2 id="bands-title">What the held-out study found for each part of the order</h2>
-    <p class="section__lede">On <span data-fig="a.activities">…</span> finished activities from <span data-fig="a.persons">…</span> people the ranking model never saw, <span data-fig="a.with_error">…</span> had an error annotated by an observer. These are the frozen results for each part of the order.</p>
+    <p class="section__lede">On <span data-fig="a.activities" data-baked>460</span> finished activities from <span data-fig="a.persons" data-baked>74</span> people the ranking model never saw, <span data-fig="a.with_error" data-baked>133</span> had an error annotated by an observer. These are the frozen results for each part of the order.</p>
     <div class="bands" id="band-figures"></div>
     <p class="source" id="band-source"></p>
   </section>
@@ -111,6 +114,12 @@
 </main>
 
 <footer class="foot">
+  <div class="wrap foot__top">
+    <p class="foot__tag">Help, even when you cannot ask.</p>
+    <nav class="foot__links" aria-label="Footer">
+      <a href="index.html">Home</a><a href="notice.html">Notice</a><a href="prioritize.html">Prioritize</a><a href="explain.html">Explain</a><a href="explain.html#intro-title">Home Replay</a><a href="limits.html">Know the limits</a><a href="evidence.html">Evidence Lab</a><a href="evidence.html#reproduce">Reproduce the results</a><a data-repo="" href="https://github.com/ys3508/Unspoken">Code on GitHub</a>
+    </nav>
+  </div>
   <div class="wrap">
     <p>A privacy-conscious research prototype. Not a medical device, not clinically validated, not an emergency service. Held-out figures: one-time evaluation, aggregates only (<code>docs/final-results.md</code>). Review-list items: development data, laboratory demonstration. Data: CASAS smart-home datasets by Diane Cook, Washington State University, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </div>

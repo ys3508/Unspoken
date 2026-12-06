@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unspoken — Explain: why am I seeing this?</title>
 <meta name="description" content="Explain shows what was recorded, how it compares with the usual, and what cannot be confirmed, with the sensor record behind it.">
-<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo-icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/logo-icon-180.png" sizes="180x180" type="image/png">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/theme-linea.css">
 </head>
@@ -14,7 +15,7 @@
 
 <header class="masthead">
   <div class="wrap masthead__inner">
-    <p class="wordmark"><a href="index.html"><img src="assets/logo.svg" alt="unspoken. Home" width="165" height="34"></a></p>
+    <p class="wordmark"><a href="index.html"><img src="assets/logo-unspoken.png" alt="Unspoken, home" width="360" height="96"></a></p>
     <p class="masthead__line">Help, even when you cannot ask.</p>
     <nav class="nav" aria-label="Site">
       <a href="index.html">Home</a>
@@ -25,7 +26,9 @@
       </span>
       <a href="limits.html" class="nav__limits">Know the limits</a>
       <a href="evidence.html">Evidence Lab</a>
+      <a data-repo="" href="https://github.com/ys3508/Unspoken" class="nav__code">Code</a>
     </nav>
+    <a class="masthead__cta" href="notice.html">Try the demo</a>
   </div>
 </header>
 
@@ -44,8 +47,9 @@
   </section>
 
   <section class="section wrap" id="method" aria-labelledby="method-title">
-    <h2 id="method-title">How the reasons are produced</h2>
-    <p class="section__lede">Only what has been approved for the product is shown. Each step up adds more, and each needs an evaluation and the owner's approval first.</p>
+    <h2 id="method-title">How explanations are grounded</h2>
+    <p class="section__lede">This demonstration displays facts drawn from the available records, separating what was recorded, what was computed, and what remains unknown.</p>
+    <p class="section__lede">E0, a deterministic template-based explanation mechanism, is the selected product default. This page demonstrates evidence presentation rather than live execution of the explanation engine.</p>
     <ol class="tiers" id="method-tiers">
       <li class="tier" data-tier="1">
         <p class="tier__name">Facts from the record</p>
@@ -53,13 +57,13 @@
         <p class="tier__status"><span class="status-tag" id="tier-1-status">In use</span></p>
       </li>
       <li class="tier" data-tier="2">
-        <p class="tier__name">E0 · provisional explanation mechanism</p>
-        <p class="tier__text">A deterministic explanation engine that writes each reason from the record and cites the events behind it. It is the planned explanation mechanism; its outputs are not shown on this site yet and have not been evaluated with people.</p>
+        <p class="tier__name">E0 · selected explanation mechanism</p>
+        <p class="tier__text">A deterministic explanation engine that writes each reason from the record and cites the events behind it. It is the selected product default; its outputs are not shown on this site and have not been evaluated with people.</p>
         <p class="tier__status"><span class="status-tag" id="tier-2-status">…</span></p>
       </li>
       <li class="tier" data-tier="3">
-        <p class="tier__name">TRACE · in evaluation</p>
-        <p class="tier__text">Traceable Reasoning and Auditable Claims Engine: claims are accepted only if an independent verifier can trace them to the evidence. Its technical design is in the <a href="evidence.html#full">Evidence Lab</a>.</p>
+        <p class="tier__name">TRACE · experimental work closed</p>
+        <p class="tier__text">Traceable Reasoning and Auditable Claims Engine: claims are accepted only if an independent verifier can trace them to the evidence. Its verifier was tested in one locked internal engineering evaluation; the formal evaluation of generated explanations was not conducted. Its design is in the <a href="evidence.html#trace-block-title">Evidence Lab</a>.</p>
         <p class="tier__status"><span class="status-tag" id="tier-3-status">…</span></p>
       </li>
     </ol>
@@ -120,9 +124,9 @@
         <input type="range" id="scrub" min="0" max="100" step="0.1" value="0">
       </label>
       <div class="speed" role="radiogroup" aria-label="Playback speed">
-        <button type="button" class="speed__opt" role="radio" aria-checked="true" data-speed="1">1×</button>
+        <button type="button" class="speed__opt" role="radio" aria-checked="false" data-speed="1">1×</button>
         <button type="button" class="speed__opt" role="radio" aria-checked="false" data-speed="2">2×</button>
-        <button type="button" class="speed__opt" role="radio" aria-checked="false" data-speed="4">4×</button>
+        <button type="button" class="speed__opt" role="radio" aria-checked="true" data-speed="4">4×</button>
       </div>
     </div>
     <p class="hint">Keyboard: <kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> one second · <kbd>Shift</kbd> + arrow ten seconds · <kbd>Home</kbd> <kbd>End</kbd></p>
@@ -212,7 +216,7 @@
       <div>
         <h3>What the model is</h3>
         <p id="about-model"></p>
-        <p id="about-model-held">On <span data-fig="b.persons">…</span> held-out participants, this model anticipated <span data-fig="b.p1">…</span> <span data-fig="b.p1_ci">…</span> of first prompts within 30 seconds, at about <span data-fig="b.p1_alerts">…</span> unmatched alerts per 100 unprompted activities. All of its hits were in one task. Adding sensor features did not show a reliable improvement.</p>
+        <p id="about-model-held">On <span data-fig="b.persons" data-baked>49</span> held-out participants, this model anticipated <span data-fig="b.p1" data-baked>16.7%</span> <span data-fig="b.p1_ci" data-baked>[7.5%, 27.3%]</span> of first prompts within 30 seconds, at about <span data-fig="b.p1_alerts" data-baked>9</span> unmatched alerts per 100 unprompted activities. All of its hits were in one task. Adding sensor features did not show a reliable improvement.</p>
       </div>
       <div>
         <h3>Data, licence and privacy</h3>
@@ -228,6 +232,12 @@
 </main>
 
 <footer class="foot">
+  <div class="wrap foot__top">
+    <p class="foot__tag">Help, even when you cannot ask.</p>
+    <nav class="foot__links" aria-label="Footer">
+      <a href="index.html">Home</a><a href="notice.html">Notice</a><a href="prioritize.html">Prioritize</a><a href="explain.html">Explain</a><a href="explain.html#intro-title">Home Replay</a><a href="limits.html">Know the limits</a><a href="evidence.html">Evidence Lab</a><a href="evidence.html#reproduce">Reproduce the results</a><a data-repo="" href="https://github.com/ys3508/Unspoken">Code on GitHub</a>
+    </nav>
+  </div>
   <div class="wrap">
     <p>A privacy-conscious research prototype. Not a medical device, not clinically validated, not an emergency service.</p>
     <p>Data: CASAS smart-home datasets by Diane Cook, Washington State University (Zenodo 10.5281/zenodo.15717153; floor plan from the same record), licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Recording trimmed to the task window and shown up to the first prompt; model scores added.</p>
