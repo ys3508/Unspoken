@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unspoken — Prioritize: what should I review first?</title>
+<title>Unspoken — What should I look at first? (Prioritize)</title>
 <meta name="description" content="Prioritize puts finished activities in order, so limited review time goes first where errors were most often found. A research prototype, not an alarm.">
 <link rel="icon" href="assets/logo-icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/logo-icon-180.png" sizes="180x180" type="image/png">
@@ -18,34 +18,60 @@
     <p class="wordmark"><a href="index.html"><img src="assets/logo-unspoken.png" alt="Unspoken, home" width="360" height="96"></a></p>
     <p class="masthead__line">Help, even when you cannot ask.</p>
     <nav class="nav" aria-label="Site">
-      <a href="index.html">Home</a>
-      <span class="nav__group" role="group" aria-label="Product">
-        <a href="notice.html">Notice</a>
-        <a href="prioritize.html" aria-current="page">Prioritize</a>
-        <a href="explain.html">Explain</a>
-      </span>
-      <a href="limits.html" class="nav__limits">Know the limits</a>
+      <a href="replay.html">Replay</a>
+      <a href="notice.html" aria-current="page">Demo</a>
+      <a href="limits.html">Limits</a>
       <a href="evidence.html">Evidence Lab</a>
       <a data-repo="" href="https://github.com/ys3508/Unspoken" class="nav__code">Code</a>
     </nav>
-    <a class="masthead__cta" href="notice.html">Try the demo</a>
   </div>
 </header>
+<div class="ws" role="region" aria-label="Demo">
+  <div class="wrap ws__inner">
+    <p class="ws__tag">Research demo · not available as a product</p>
+    <nav class="ws__steps" aria-label="Demo steps"><ol><li><a href="notice.html"><span class="ws__n">1</span> How was the day?</a></li><li><a href="prioritize.html" aria-current="step"><span class="ws__n">2</span> What should I look at first?</a></li><li><a href="explain.html"><span class="ws__n">3</span> Why this one?</a></li></ol></nav>
+    <a class="ws__next" href="explain.html">Next<span class="visually-hidden">: Why this one?</span>&nbsp;→</a>
+    <p class="ws__source"><span data-fig="sample.n" data-baked>16</span> completed laboratory activities, from different people than the Notice example.</p>
+  </div>
+</div>
+<div class="wrap ws__seam" id="ws-seam" role="note">
+  <p>From here the demo uses laboratory recordings, because only they include errors recorded by a study observer. These are different people from step 1.</p>
+  <button type="button" class="ws__seam-close" id="ws-seam-close">Got it</button>
+</div>
 
 <main id="main">
-  <section class="intro wrap" aria-labelledby="intro-title">
-    <p class="eyebrow">Prioritize · part of the product</p>
-    <h1 id="intro-title">What should I review first?</h1>
-    <p class="lede">No one can look closely at every activity a home records. Prioritize is a retrospective review: it puts activities that have already finished in an order, so the time you have goes first where, in the study, observers most often recorded an error. It ranks by two things only: the documented task, and how long it took.</p>
-    <p class="lede lede--quiet">Every activity here is over, so its duration is already known; nothing is being predicted about the future. It is a review list, not an alarm: it does not watch in real time, detect falls or emergencies, or judge anyone's health. It does not use Notice's comparisons. Every item says <a href="explain.html">why it is there</a>.</p>
+  <section class="pg wrap" id="journal" aria-labelledby="intro-title">
+    <div class="pg__head">
+      <h1 id="intro-title">What should I look at first?</h1>
+    </div>
+    <div class="journal__bar">
+      <fieldset class="choice" id="budget-choice">
+        <legend>How much can you review?</legend>
+        <label><input type="radio" name="budget" value="0.1" checked><span>10%</span></label>
+        <label><input type="radio" name="budget" value="0.3"><span>30%</span></label>
+        <label><input type="radio" name="budget" value="1"><span>All</span></label>
+      </fieldset>
+      <p class="journal__count" id="journal-count" aria-live="polite">Reviewing <span data-fig="sample.review10" data-baked>2</span> of <span data-fig="sample.n" data-baked>16</span> activities</p>
+    </div>
+    <div class="pq">
+      <ol class="pq__list" id="journal-list" aria-label="Review order"></ol>
+      <aside class="pq__side">
+        <p class="pq__safe">Lower review priority does not mean safe.</p>
+        <p class="pq__hint">Ordered by task type and recorded duration only. Open "Why this one?" to see the reasons.</p>
+      </aside>
+    </div>
+    <div class="journal__rest" id="journal-rest" hidden></div>
   </section>
 
-  <section class="section wrap" id="challenge" aria-labelledby="challenge-title">
-    <h2 id="challenge-title">You cannot review everything</h2>
-    <p class="section__lede">Say you have time to look closely at ten finished activities. How would you choose them?</p>
-    <div class="panel challenge">
+  <section class="section wrap pq__reasons" id="bands" aria-labelledby="bands-title">
+    <h2 id="bands-title">Why this review order?</h2>
+    <div class="bands" id="band-figures"></div>
+    <p class="pq__line">Even the lowest-priority group contained errors.</p>
+    <p class="caption">Descriptive results, not evidence of improved caregiver decisions or clinical outcomes.</p>
+    <p class="source" id="band-source"></p>
+    <div class="panel challenge" id="challenge">
       <fieldset class="choice choice--stack" id="challenge-choice">
-        <legend>How would you choose ten activities?</legend>
+        <legend>Say you have time to look closely at ten finished activities. How would you choose them?</legend>
         <label><input type="radio" name="challenge" value="uniform"><span>Review without prioritising</span></label>
         <label><input type="radio" name="challenge" value="ranked"><span>Prioritise by task and duration</span></label>
       </fieldset>
@@ -56,60 +82,41 @@
     <p class="caption">Based on the held-out study results, not a test of caregiver behaviour.</p>
   </section>
 
-  <section class="section wrap" id="journal" aria-labelledby="journal-title">
-    <h2 id="journal-title">Today's review list</h2>
-    <p class="demo-label">Laboratory demonstration · sixteen scripted tasks in a research apartment, development data. Not a real person's day.</p>
-    <p class="section__lede">The activities are in the order of the existing ranking. Choose how much time you have; open an item to see why it is there, or see the sensor record behind it.</p>
-    <div class="journal__bar">
-      <fieldset class="choice" id="budget-choice">
-        <legend>Review budget: share of the list to review</legend>
-        <label><input type="radio" name="budget" value="0.1" checked><span>Review 10%</span></label>
-        <label><input type="radio" name="budget" value="0.3"><span>30%</span></label>
-        <label><input type="radio" name="budget" value="1"><span>All</span></label>
-      </fieldset>
-      <p class="journal__count" id="journal-count" aria-live="polite"></p>
-    </div>
-    <ol class="journal" id="journal-list" aria-describedby="journal-title"></ol>
-    <div class="journal__rest" id="journal-rest" hidden></div>
-    <p class="notice"><strong>Lower review priority does not mean the activity was error-free or that the person was safe.</strong> <span id="routine-figure"></span></p>
+  <section class="section about wrap pg__about" aria-labelledby="read-title">
+    <h2 id="read-title">How to read the list</h2>
+    <details class="textalt">
+      <summary>Four things to know about this list</summary>
+      <div class="about__grid">
+        <div>
+          <h3>A prediction, and an observer's record</h3>
+          <p>The order is a model's prediction from task and duration. An error recorded by the study observer is what a researcher noted about an activity. They are different records. The list shows the prediction; it does not show the observer's record for these activities.</p>
+        </div>
+        <div>
+          <h3>Facts, comparisons and interpretations</h3>
+          <p>Each entry separates what was recorded (task, duration, sensor events), how it compares with the usual duration range, and what we cannot tell. The review order is an interpretation made by a model.</p>
+        </div>
+        <div>
+          <h3>Not an emergency system</h3>
+          <p>This list ranks activities after they have ended. It does not detect falls or emergencies and was not tested for that. In the same study, alerts raised during a task caught about one error in four.</p>
+        </div>
+        <div>
+          <h3>Why task and duration</h3>
+          <p>We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines. The <a href="evidence.html#q2">Evidence Lab</a> shows the comparison.</p>
+        </div>
+      </div>
+      <p class="notice"><strong>Lower review priority does not mean the activity was error-free or that the person was safe.</strong> <span id="routine-figure"></span></p>
+      <p>On <span data-fig="a.activities" data-baked>460</span> finished activities from <span data-fig="a.persons" data-baked>74</span> people the model had not been trained on, <span data-fig="a.with_error" data-baked>133</span> had an error recorded by the study observer. The bars above are the frozen results for each part of the order.</p>
+      <p>Every activity here is over, so its duration is already known; nothing is being predicted about the future. It is a review list, not an alarm: it does not watch in real time, detect falls or emergencies, or judge anyone's health. It does not use the comparisons from step 1.</p>
+    </details>
     <details class="textalt">
       <summary>About this sample</summary>
+      <p>Laboratory demonstration · scripted tasks in a research apartment, development data. Not a real person's day.</p>
       <p id="sample-rule"></p>
       <p id="sample-privacy"></p>
     </details>
   </section>
-
-  <section class="section wrap" id="bands" aria-labelledby="bands-title">
-    <h2 id="bands-title">What the held-out study found for each part of the order</h2>
-    <p class="section__lede">On <span data-fig="a.activities" data-baked>460</span> finished activities from <span data-fig="a.persons" data-baked>74</span> people the ranking model never saw, <span data-fig="a.with_error" data-baked>133</span> had an error annotated by an observer. These are the frozen results for each part of the order.</p>
-    <div class="bands" id="band-figures"></div>
-    <p class="source" id="band-source"></p>
-  </section>
-
-  <section class="section about wrap" aria-labelledby="read-title">
-    <h2 id="read-title">How to read the list</h2>
-    <div class="about__grid">
-      <div>
-        <h3>A prediction, and an observer's record</h3>
-        <p>The order is a model's prediction from task and duration. An "annotated error" is what a researcher recorded about an activity. They are different records. The list shows the prediction; it does not show the observer's annotation for these activities.</p>
-      </div>
-      <div>
-        <h3>Facts, comparisons and interpretations</h3>
-        <p>Each entry separates what the record shows (task, duration, sensor events), how it compares with reference statistics, and what cannot be confirmed. The review priority is an interpretation made by a model.</p>
-      </div>
-      <div>
-        <h3>Not an emergency system</h3>
-        <p>Prioritize ranks activities after they have ended. It does not detect falls or emergencies and was not tested for that. In the same study, alerts raised during a task caught about one error in four.</p>
-      </div>
-      <div>
-        <h3>Why task and duration</h3>
-        <p>We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines. The <a href="evidence.html">Evidence Lab</a> shows the comparison.</p>
-      </div>
-    </div>
-  </section>
-  <nav class="tour wrap" aria-label="Demo route">
-    <p class="tour__where">Demo route: <a href="notice.html">Notice</a> → <strong aria-current="step">Prioritize</strong> → <a href="explain.html">Explain</a></p>
-    <p class="tour__links"><a class="btn btn--ghost" href="notice.html">← Notice</a> <a class="btn btn--primary" href="explain.html">Next: Explain →</a></p>
+  <nav class="tour wrap" aria-label="Next step">
+    <p class="tour__links"><a class="btn btn--primary" href="explain.html">Next: Why this one? →</a> <a class="btn btn--ghost" href="evidence.html#q2">Evidence Lab</a></p>
   </nav>
 </main>
 
@@ -117,7 +124,7 @@
   <div class="wrap foot__top">
     <p class="foot__tag">Help, even when you cannot ask.</p>
     <nav class="foot__links" aria-label="Footer">
-      <a href="index.html">Home</a><a href="notice.html">Notice</a><a href="prioritize.html">Prioritize</a><a href="explain.html">Explain</a><a href="explain.html#intro-title">Home Replay</a><a href="limits.html">Know the limits</a><a href="evidence.html">Evidence Lab</a><a href="evidence.html#reproduce">Reproduce the results</a><a data-repo="" href="https://github.com/ys3508/Unspoken">Code on GitHub</a>
+      <a href="index.html">Home</a><a href="replay.html">Replay</a><a href="notice.html">How was the day?</a><a href="prioritize.html">What should I look at first?</a><a href="explain.html">Why this one?</a><a href="limits.html">Limits</a><a href="evidence.html">Evidence Lab</a><a href="evidence.html#reproduce">Reproduce the results</a><a data-repo="" href="https://github.com/ys3508/Unspoken">Code on GitHub</a>
     </nav>
   </div>
   <div class="wrap">
@@ -127,5 +134,6 @@
 
 <script type="module" src="assets/figures.js"></script>
 <script type="module" src="assets/care-review.js"></script>
+<script src="assets/demo-shell.js" defer></script>
 </body>
 </html>

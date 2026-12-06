@@ -31,3 +31,52 @@ async function main() {
 }
 
 main().catch((e) => console.error("homepage demo notes not loaded:", e.message));
+
+/* 02 Signature interaction: the observer's record is written into the page only when the visitor presses Reveal
+   (never on scroll), from the same file the Replay page plays (data/replay-example.json). Hide removes it again. */
+const clockText = (s) => { const m = Math.floor(s / 60), r = s - m * 60; return `${m}:${r.toFixed(1).padStart(4, "0")}`; };
+function signature() {
+  const btn = document.getElementById("sig-reveal"), veil = document.getElementById("sig-veil"), out = document.getElementById("sig-result");
+  if (!btn || !out) return;
+  const data = loadJSON("data/replay-example.json");
+  btn.addEventListener("click", async () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    btn.querySelector(".m-btn__label").textContent = open ? "Hide the observer's record" : "Reveal what the observer recorded";
+    out.textContent = "";
+    if (open) {
+      let ex;
+      try { ex = await data; } catch (e) { out.textContent = "The observer's record could not be loaded."; out.hidden = false; return; }
+      const P = ex.observer_first_prompt_s, mmss = `${Math.floor(P / 60)}:${String(Math.floor(P % 60)).padStart(2, "0")}`;
+      const big = document.createElement("p"); big.className = "sig__result-big"; big.id = "sig-result-big"; big.textContent = `One prompt, at ${clockText(P)}`;
+      const line = document.createElement("p"); line.className = "sig__result-line"; line.textContent = `At ${mmss}, the experimenter gave the first prompt. The sensor record alone cannot establish why.`;
+      const go = document.createElement("a"); go.className = "m-btn-2"; go.href = "replay.html"; go.innerHTML = '<span class="m-btn__label">Watch the full recording</span>';
+      const p = document.createElement("p"); p.append(go);
+      out.append(big, line, p);
+    }
+    veil.hidden = open;
+    out.hidden = !open;
+    if (open) out.focus({ preventScroll: true });
+  });
+}
+signature();
+
+/* 03 Product preview: the household day from step 1 as a small 24-hour strip (data/longitudinal-demo-v3.json).
+   Decorative copy of the Notice timeline; the card's link and text carry the meaning. */
+async function previewDay() {
+  const box = document.getElementById("prod-tl");
+  if (!box) return;
+  let day;
+  try { day = await loadJSON("data/longitudinal-demo-v3.json"); } catch (e) { return; }
+  const hm = (t) => { const m = /^(\d{2}):(\d{2})$/.exec(t || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+  for (const ep of day.episodes || []) {
+    const start = hm(ep.local_start_approx), dur = parseFloat(ep.observed_approx);
+    if (start == null || !Number.isFinite(dur)) continue;
+    const i = document.createElement("i");
+    i.className = `nsw--${ep.category.toLowerCase().replace(/_/g, "-")}`;
+    i.style.left = `${(100 * start / 1440).toFixed(2)}%`;
+    i.style.width = `max(3px, ${(100 * Math.min(dur, 1440 - start) / 1440).toFixed(2)}%)`;
+    box.append(i);
+  }
+}
+previewDay();

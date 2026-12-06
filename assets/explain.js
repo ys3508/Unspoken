@@ -161,7 +161,7 @@ export function approvedItems(activity, e) {
   const cites = (s) => s.evidence_ids.map((id) => {
     const v = ev[id];
     return { id, label: `${v.type} · ${v.provenance}`,
-      href: v.type === "event" ? `explain.html?activity=${encodeURIComponent(activity.key)}&ev=${v.event_index}` : null };
+      href: v.type === "event" ? `replay.html?activity=${encodeURIComponent(activity.key)}&ev=${v.event_index}` : null };
   });
   const it = (kind, s, qualifiers) => ({ kind, text: s.text, cites: cites(s), qualifiers });
   return [

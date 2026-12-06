@@ -70,7 +70,7 @@ const v3Ref = (r) => r && { lo: minutes(r.reference_approx[0]), hi: minutes(r.re
 /** v3 file → display model. Strings unchanged; numbers parsed only to place marks on the bar. */
 export function fromV3(f) {
   return {
-    real: true, focus: f.focus_category, coverage: 0.8,
+    real: true, focus: f.focus_category,
     episodes: f.episodes.map((e) => ({
       order: e.order, when: e.local_start_approx, category: e.category,
       recorded: { min: minutes(e.observed_approx), text: e.observed_approx },
@@ -171,7 +171,7 @@ export function formatMinutes(m) {
 }
 export const categoryLabel = (c) => c.charAt(0) + c.slice(1).toLowerCase().replace(/_/g, " ");
 
-const NAME = { personal: "personal reference", population: "population reference" };
+const NAME = { personal: "personal usual range", population: "usual range from other households (population reference)" };
 const comparison = (r) => `${POSITION_WORD[r.ref.position]} the ${NAME[r.basis]} (${r.ref.loText} to ${r.ref.hiText}).`;
 
 /** Evidence lines for one activity, in the shared kinds. Neutral words only; the reason for a difference is never
@@ -198,6 +198,15 @@ export function evidenceLines(ep, mode, real) {
 // ------------------------------------------------------------------ rendering (browser only)
 const SVGNS = "http://www.w3.org/2000/svg";
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const MODES = [["switch", "Personal history"], ["population", "Other households"], ["both", "Compare both"]];
+const SHORT = { inside: "Within usual range", low: "Shorter than usual", high: "Longer than usual" };
+const shortOf = (r) => (r.basis === "none" ? "No personal range yet" : SHORT[r.ref.position]);
+/** The one-line label of a row. Neutral words only; computed from the study's frozen positions, never from rounded values. */
+export function shortLabel(ep, mode) {
+  if (mode === "both") return `Personal: ${shortOf(referenceFor(ep, "personal"))} · Other households: ${shortOf(referenceFor(ep, "population"))}`;
+  return shortOf(referenceFor(ep, mode));
+}
+const slug = (c) => c.toLowerCase().replace(/_/g, "-");
 
 function axis(model) {
   const xs = [];
@@ -208,7 +217,7 @@ function axis(model) {
 }
 
 function bar(ep, mode, X) {
-  const W = 1000, H = 30, svg = document.createElementNS(SVGNS, "svg");
+  const W = 1000, H = 22, svg = document.createElementNS(SVGNS, "svg");
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "none");
   svg.setAttribute("class", "nbar"); svg.setAttribute("aria-hidden", "true");
   const band = (r, cls, y, h) => {
@@ -220,21 +229,22 @@ function bar(ep, mode, X) {
   const base = document.createElementNS(SVGNS, "line");
   base.setAttribute("x1", 0); base.setAttribute("x2", W); base.setAttribute("y1", H / 2); base.setAttribute("y2", H / 2);
   base.setAttribute("class", "nbar__base"); svg.appendChild(base);
-  if (mode === "both") { band(ep.population, "nbar__pop", 4, 9); band(ep.personal, "nbar__pers", 17, 9); }
-  else { const r = referenceFor(ep, mode); band(r.ref, r.basis === "personal" ? "nbar__pers" : "nbar__pop", 6, 18); }
+  if (mode === "both") { band(ep.population, "nbar__pop", 2, 8); band(ep.personal, "nbar__pers", 12, 8); }
+  else { const r = referenceFor(ep, mode); band(r.ref, r.basis === "personal" ? "nbar__pers" : "nbar__pop", 4, 14); }
   const t = document.createElementNS(SVGNS, "rect");
   t.setAttribute("x", X(ep.recorded.min) * W - 3); t.setAttribute("width", 6); t.setAttribute("y", 0); t.setAttribute("height", H);
   t.setAttribute("class", "nbar__rec"); svg.appendChild(t);
   return svg;
 }
 
+/** One line per activity: time · activity · range bar · short label. The full sentences open with the row. */
 function row(ep, model, mode, X) {
-  const li = el("li", `nep${ep.category === model.focus ? " nep--focus" : ""}`);
-  const head = el("p", "nep__head");
-  const cat = el("span", "nep__cat", categoryLabel(ep.category));
-  if (ep.category === model.focus) cat.append(el("span", "nep__focus", "Focus"));
-  head.append(el("span", "nep__order", String(ep.order).padStart(2, "0")), el("span", "nep__tod", ep.when), cat);
-  li.append(head, bar(ep, mode, X));
+  const li = el("li", `nrow${ep.category === model.focus ? " nrow--focus" : ""}`);
+  const d = el("details", "nrow__d"), sum = el("summary", "nrow__s");
+  const cat = el("span", "nrow__cat");
+  cat.append(el("i", `nsw nsw--${slug(ep.category)}`), document.createTextNode(categoryLabel(ep.category)));
+  sum.append(el("span", "nrow__t", ep.when), cat, bar(ep, mode, X), el("span", "nrow__lab", shortLabel(ep, mode)),
+    el("span", "visually-hidden", `, recorded ${ep.recorded.text}`));
   const ul = el("ul", "nep__ev");
   for (const l of evidenceLines(ep, mode, model.real)) {
     const item = el("li", `nep__line--${l.kind}`);
@@ -243,8 +253,58 @@ function row(ep, model, mode, X) {
     if (l.note) item.append(el("span", "nep__bnote", `Boundary note: ${l.note}`));
     ul.append(item);
   }
-  li.append(ul);
+  d.append(sum, ul);
+  li.append(d);
   return li;
+}
+
+/** The whole day on one 24-hour line, from the rounded start times and durations of the real day. */
+function timeline(model) {
+  const hm = (t) => { const m = /^(\d{2}):(\d{2})$/.exec(t || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+  if (!model.episodes.every((e) => hm(e.when) != null)) return null;   // the synthetic scenario has no clock times
+  const DAY = 1440, MINW = 9;
+  const fig = el("figure", "ntl");
+  fig.setAttribute("aria-labelledby", "ntl-title");
+  fig.append(el("p", "ntl__lead", "Different does not mean wrong."));
+  const title = el("figcaption", "visually-hidden", "The day on a 24-hour line. Each bar is one recorded activity; use Tab to move between them.");
+  title.id = "ntl-title";
+  const band = el("div", "ntl__band");
+  band.setAttribute("role", "group"); band.setAttribute("aria-label", "Recorded activities on a 24-hour line");
+  const info = el("p", "ntl__info", "Hover or focus a bar to see the activity, its start time and its duration.");
+  info.setAttribute("aria-live", "polite");
+  const rows = [];   // greedy rows, so activities that start together stay visible
+  const segs = model.episodes.map((ep) => {
+    const start = hm(ep.when), end = Math.min(DAY, start + Math.max(ep.recorded.min, MINW));
+    let r = rows.findIndex((last) => last <= start);
+    if (r < 0) { rows.push(0); r = rows.length - 1; }
+    rows[r] = end;
+    return { ep, start, end, r };
+  });
+  band.style.setProperty("--rows", rows.length);
+  for (const { ep, start, r } of segs) {
+    const b = el("button", `ntl__seg nsw--${slug(ep.category)}`);
+    b.type = "button";
+    const w = Math.min(DAY - start, ep.recorded.min);
+    b.style.left = `${(100 * start / DAY).toFixed(3)}%`;
+    b.style.width = `max(6px, ${(100 * w / DAY).toFixed(3)}%)`;
+    b.style.top = `calc(${r} * var(--row))`;
+    const text = `${categoryLabel(ep.category)} · starts ${ep.when} · ${ep.recorded.text}${start + ep.recorded.min > DAY ? " (continues past midnight)" : ""}`;
+    b.setAttribute("aria-label", text);
+    b.title = text;
+    const show = () => { info.textContent = text; };
+    b.addEventListener("focus", show); b.addEventListener("mouseenter", show);
+    band.append(b);
+  }
+  const ticks = el("div", "ntl__ticks");
+  ticks.setAttribute("aria-hidden", "true");
+  for (const h of [0, 6, 12, 18, 24]) { const t = el("span", null, `${String(h).padStart(2, "0")}:00`); t.style.left = `${100 * h / 24}%`; ticks.append(t); }
+  const legend = el("ul", "ntl__legend");
+  for (const c of [...new Set(model.episodes.map((e) => e.category))]) {
+    const li = el("li"); li.append(el("i", `nsw nsw--${slug(c)}`), document.createTextNode(categoryLabel(c))); legend.append(li);
+  }
+  const notes = el("p", "ntl__note", "Activity names and times were marked by people, not detected by the sensors. Sleep is recorded in episodes, so one night can appear as more than one bar.");
+  fig.append(title, band, ticks, info, legend, notes);
+  return fig;
 }
 
 function realDisclosure(file) {
@@ -258,79 +318,71 @@ function realDisclosure(file) {
   p3.innerHTML = "<strong>A duration outside a reference range does not mean an error or a need for help.</strong>";   // file.notice repeats this, so it is not appended
   const p4 = el("p");
   p4.innerHTML = 'Data: Diane Cook and the CASAS team, Washington State University; CASAS Smart Home datasets, <a href="https://doi.org/10.5281/zenodo.15708568">doi:10.5281/zenodo.15708568</a> and <a href="https://doi.org/10.5281/zenodo.17180309">doi:10.5281/zenodo.17180309</a>; licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes by Unspoken, including the rounding of this example, are listed in the <a href="data/longitudinal-attribution.txt">full attribution</a>. No endorsement implied.';
-  d.append(p1, p3);
-  // Privacy disclosure and attribution follow the day (same text, shown in full), so the day is not buried.
-  const after = el("div", "ndisc ndisc--after");
-  after.setAttribute("role", "note");
-  after.append(p2, p4);
-  return { before: d, after };
+  d.append(p1, p3, p2, p4);
+  return d;
 }
 
-export function renderNotice(container, file, synthetic, model = synthetic ? fromSynthetic(file) : fromV3(file)) {
+/** Notice view. container: the day; about: the "About this data" fold; counts: the live in/out summary. */
+export function renderNotice(container, file, synthetic, model = synthetic ? fromSynthetic(file) : fromV3(file),
+  about = document.getElementById("notice-about"), counts = document.getElementById("notice-counts")) {
   container.textContent = "";
-  let disclosure = null;
   const X = axis(model);
-  const share = Math.round(model.coverage * 10);
   if (synthetic) {
     const banner = el("div", "nsynth");
     banner.setAttribute("role", "note");
     banner.append(el("p", "nsynth__label", SYNTHETIC_LABEL),
       el("p", "nsynth__sub", "Every value in this day was written by hand to show how Notice works. It is not observed data from any person, not a research result and not clinical validation."));
     container.append(banner);
-  } else {
-    container.append(el("p", "demo-label demo-label--household", `Household data · all ${model.episodes.length} annotated activities of one real day from the CASAS longitudinal study, rounded. Not combined with the laboratory demonstrations.`));
-    disclosure = realDisclosure(file);
-    container.append(disclosure.before);
   }
+  const tl = timeline(model);
+  if (tl) container.append(tl);
 
   const controls = el("fieldset", "nmode");
-  controls.append(el("legend", null, "Reference shown"));
-  for (const [val, lab] of [["switch", "Personal where available"], ["population", "Population"], ["both", "Compare both"]]) {
+  controls.append(el("legend", null, "Usual range from"));
+  for (const [val, lab] of MODES) {
     const l = el("label", "nmode__opt"), r = document.createElement("input");
     r.type = "radio"; r.name = "nmode"; r.value = val; r.checked = val === "switch";
     l.append(r, document.createTextNode(` ${lab}`)); controls.append(l);
   }
   const key = el("p", "nkey");
-  key.innerHTML = `<span class="nkey__item"><i class="nkey__sw nkey__sw--pers"></i>Personal reference</span>
-    <span class="nkey__item"><i class="nkey__sw nkey__sw--pop"></i>Population reference</span>
-    <span class="nkey__item"><i class="nkey__sw nkey__sw--rec"></i>${model.real ? "Annotated" : "Recorded"} duration</span>
-    <span class="nkey__scale">Durations on a log scale</span>`;
-  const kinds = el("ul", "nkinds");
-  kinds.innerHTML = `<li><strong>${KINDS.observed.label}</strong>${model.real ? "how long the activity lasted, between the start and end that annotators marked. The activity name (such as Sleep) is also annotated by people; the sensors record movement and doors, not activities" : "the duration in this scenario"}</li>
-    <li><strong>${KINDS.computed.label}</strong>where it falls against a reference range</li>
-    <li><strong>${KINDS.unknown.label}</strong>why it differs, or a reference that is not available yet</li>`;
-  const summary = el("p", "nsummary");
-  const list = el("ol", "neps");
+  key.innerHTML = `<span class="nkey__item"><i class="nkey__sw nkey__sw--pers"></i>Personal usual range</span>
+    <span class="nkey__item"><i class="nkey__sw nkey__sw--pop"></i>Usual range from other households</span>
+    <span class="nkey__item"><i class="nkey__sw nkey__sw--rec"></i>Recorded duration</span>
+    <span class="nkey__scale">Log scale · open a row for the full record</span>`;
+  const list = el("ol", "nrows");
   list.setAttribute("aria-label", "Activities of the day, in the order they happened");
-  container.append(controls, key, kinds, summary, list);
+  const head = el("div", "nrows__bar");
+  head.append(controls, key);
+  container.append(head, list);
 
   const draw = (mode) => {
+    const open = new Set([...list.querySelectorAll("details[open]")].map((d) => d.parentElement.dataset.order));
     list.textContent = "";
-    model.episodes.forEach((ep) => list.append(row(ep, model, mode, X)));
+    model.episodes.forEach((ep) => { const li = row(ep, model, mode, X); li.dataset.order = ep.order; if (open.has(String(ep.order))) li.firstChild.open = true; list.append(li); });
     const shown = mode === "both" ? "switch" : mode;
     const refs = model.episodes.map((ep) => referenceFor(ep, shown));
-    const pers = refs.filter((r) => r.basis === "personal").length, fb = refs.filter((r) => r.fallback).length;
     const inside = refs.filter((r) => r.ref && r.ref.position === "inside").length;
-    summary.textContent = `${model.episodes.length} activities this day, in the order they happened. `
-      + (shown === "switch" ? `Personal reference for ${pers}${fb ? `; population reference for ${fb} where the personal one is not yet available` : ""}. ` : "Population reference for every activity. ")
-      + `${inside} durations fall within the reference shown. A reference is expected to hold about ${share} in 10 durations, so some fall outside on ordinary days.`;
+    const outside = refs.filter((r) => r.ref && r.ref.position !== "inside").length;
+    const none = refs.length - inside - outside;
+    if (counts) {
+      counts.innerHTML = "";
+      const pill = (n, t) => { const sp = el("span", "nsum__pill"); sp.append(el("strong", null, String(n)), document.createTextNode(` ${t}`)); return sp; };
+      counts.append(pill(inside, "within usual range"), pill(outside, "outside usual range"));
+      if (none) counts.append(pill(none, "without a usual range yet"));
+      counts.append(el("span", "nsum__which", shown === "switch" ? "Personal history where available" : "Usual range from other households"));
+    }
   };
   controls.addEventListener("change", (e) => draw(e.target.value));
   draw("switch");
-  if (disclosure) container.append(disclosure.after);
 
-  const notes = el("div", "nnotes");
-  notes.innerHTML = `
-    <p><strong>Sleep is the focus here.</strong> In the household data, sleep was annotated as episodes, and one night can be split into several. A short sleep entry is not necessarily a short night.</p>
-    <p><strong>What a reference is.</strong> A range expected to contain about ${share} in 10 durations of that kind of activity. The personal reference comes from this person's own earlier activities and needs at least ${MIN_PERSONAL_HISTORY} of them. The population reference comes from other households, fixed in advance.</p>
-    <p><strong>Not evaluated end to end.</strong> Showing the personal reference where available and the population reference otherwise is a product rule. The study compared the two only where both were available; this combined rule has not been evaluated as a whole.</p>
-    <p><strong>Context, not an alert queue.</strong> Notice is a daily view. It ranks nothing, and its comparisons do not feed the Prioritize review list.</p>`;
-  container.append(notes);
-  const note = el("p", "notice");
-  note.innerHTML = "<strong>A difference from usual is a reason to check in.</strong> It does not establish an error, an emergency, a diagnosis or a need for help.";
-  container.append(note, el("p", "source", synthetic
+  if (about) {
+    about.textContent = "";
+    if (!synthetic) about.append(realDisclosure(file));
+  }
+  const src = document.getElementById("notice-source");
+  if (src) src.textContent = synthetic
     ? `Source: ${file.provenance} The study results on the Evidence Lab come from real CASAS household data and are kept separate from this scenario.`
-    : "Source: longitudinal study, frozen protocol tag longitudinal-protocol-v1; the day is the study's preset example, all activities in file order, with the rounding stated above. Activity boundaries and durations come from annotators, not from the sensors alone."));
+    : "Source: longitudinal study, frozen protocol tag longitudinal-protocol-v1; the day is the study's preset example, all activities in file order, with the rounding stated above. Activity boundaries and durations come from annotators, not from the sensors alone.";
 }
 
 async function main() {
@@ -347,9 +399,7 @@ async function main() {
   const realOk = real && validateV3Demo(real).ok;
   const synth = realOk ? null : await get("notice_synthetic_scenario", n.synthetic_file || "data/notice-synthetic.json");
   const resolved = resolveNotice(status, real, synth);
-  const title = document.getElementById("today-title");
   if (resolved.show) {
-    if (title) title.textContent = resolved.synthetic ? "An illustrative day" : "One household day";
     renderNotice(out, resolved.file, resolved.synthetic, resolved.model);
   } else showState(out, "unavailable", `No day is shown. ${resolved.reason} Notice shows no simulated or borrowed data unless it is labelled as such.`);
 }

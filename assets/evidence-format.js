@@ -10,10 +10,10 @@
    This is presentation only. It is not a research method, and its tests are not clinical or human-subject validation. */
 
 export const KINDS = {
-  ranking: { label: "Ranking inputs", sub: "What the ranking actually used" },
-  observed: { label: "Recorded", sub: "Observed or annotated in the record" },
-  computed: { label: "Compared", sub: "Computed comparison with a reference" },
-  unknown: { label: "Not known", sub: "Unknown or cannot be confirmed" },
+  ranking: { label: "Why this appears first", sub: "What the ranking actually used" },
+  observed: { label: "What was recorded", sub: "Observed or marked in the record" },
+  computed: { label: "Compared with usual", sub: "Computed comparison with a reference" },
+  unknown: { label: "What we cannot tell", sub: "Unknown or cannot be confirmed" },
 };
 export const KIND_ORDER = ["ranking", "observed", "computed", "unknown"];
 export const CONTEXT_NOTE = "Recorded context below was not an input to the ranking.";

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unspoken — Notice: is today different from usual?</title>
+<title>Unspoken — How was the day? (Notice)</title>
 <meta name="description" content="Notice compares one person's day with their own activity history. Each activity of the day next to a personal or population reference range.">
 <link rel="icon" href="assets/logo-icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/logo-icon-180.png" sizes="180x180" type="image/png">
@@ -18,67 +18,80 @@
     <p class="wordmark"><a href="index.html"><img src="assets/logo-unspoken.png" alt="Unspoken, home" width="360" height="96"></a></p>
     <p class="masthead__line">Help, even when you cannot ask.</p>
     <nav class="nav" aria-label="Site">
-      <a href="index.html">Home</a>
-      <span class="nav__group" role="group" aria-label="Product">
-        <a href="notice.html" aria-current="page">Notice</a>
-        <a href="prioritize.html">Prioritize</a>
-        <a href="explain.html">Explain</a>
-      </span>
-      <a href="limits.html" class="nav__limits">Know the limits</a>
+      <a href="replay.html">Replay</a>
+      <a href="notice.html" aria-current="page">Demo</a>
+      <a href="limits.html">Limits</a>
       <a href="evidence.html">Evidence Lab</a>
       <a data-repo="" href="https://github.com/ys3508/Unspoken" class="nav__code">Code</a>
     </nav>
-    <a class="masthead__cta" href="notice.html">Try the demo</a>
   </div>
 </header>
+<div class="ws" role="region" aria-label="Demo">
+  <div class="wrap ws__inner">
+    <p class="ws__tag">Research demo · not available as a product</p>
+    <nav class="ws__steps" aria-label="Demo steps"><ol><li><a href="notice.html" aria-current="step"><span class="ws__n">1</span> How was the day?</a></li><li><a href="prioritize.html"><span class="ws__n">2</span> What should I look at first?</a></li><li><a href="explain.html"><span class="ws__n">3</span> Why this one?</a></li></ol></nav>
+    <a class="ws__next" href="prioritize.html">Next<span class="visually-hidden">: What should I look at first?</span>&nbsp;→</a>
+    <p class="ws__source">One rounded day from a real household study.</p>
+  </div>
+</div>
 
 <main id="main">
-  <section class="intro wrap" aria-labelledby="intro-title">
-    <p class="eyebrow">Notice · part of the product</p>
-    <h1 id="intro-title">Is today different from usual?</h1>
-    <p class="lede">Notice is a quiet daily view of one person's day. Each activity is shown with how long it lasted, next to a reference range: the person's own usual range when there is enough history, otherwise a range from other households, clearly labelled.</p>
-    <p class="lede lede--quiet">Different is not wrong. A duration outside the reference is a reason to check in. It does not establish an error, an emergency, a diagnosis or a need for help.</p>
-  </section>
-
-  <section class="section wrap" id="today" aria-labelledby="today-title">
-    <h2 id="today-title">A day in Notice</h2>
-    <div id="notice-data" aria-live="polite"><p class="state state--loading" role="status">Loading…</p></div>
-  </section>
-
-  <section class="section about wrap" aria-labelledby="how-title">
-    <h2 id="how-title">How Notice works</h2>
-    <div class="about__grid">
-      <div>
-        <h3>Personal reference first</h3>
-        <p>When a person has at least 20 earlier activities of the same kind, Notice uses their own history to set the reference range. Until then it shows the population reference and says that the personal one is not yet available.</p>
-      </div>
-      <div>
-        <h3>Why personal</h3>
-        <p>In the longitudinal study, personal reference ranges fit households' daily activity durations better on average than a population range (<a href="evidence.html#longitudinal">evidence</a>). You can compare the two for every activity.</p>
-      </div>
-      <div>
-        <h3>Not an alert queue</h3>
-        <p>Notice gives context for the day. It does not rank or flag anything for action, and its comparisons are not fed into the Prioritize review list.</p>
-      </div>
-      <div>
-        <h3>Real households, kept apart</h3>
-        <p>The day above is one real day from the longitudinal household study, rounded, shown with the owner's approval. Prioritize and Explain use scripted tasks in a research apartment. They come from different people and are never combined into one person's day.</p>
-      </div>
+  <section class="pg wrap" id="today" aria-labelledby="intro-title">
+    <div class="pg__head">
+      <h1 id="intro-title">How was the day?</h1>
+      <p class="pg__big"><span data-fig="notice.n" data-baked>22</span> recorded activities</p>
+      <p class="pg__lede">Compare recorded durations with personal history.</p>
     </div>
-    <p class="source">The combined rule (personal where available, population otherwise) has not been evaluated end to end. The study compared the two references only where both were available. See <a href="limits.html">Know the limits</a>.</p>
-    <details class="textalt nstatus-wrap">
-      <summary>Research status of what this page shows</summary>
+    <div class="nsum">
+      <p class="nsum__counts" id="notice-counts" aria-live="polite"></p>
+      <p class="nsum__note">Reference ranges are designed to cover about <span data-fig="lg.target" data-baked>80%</span> of recorded durations. An activity outside the range does not establish an error.</p>
+    </div>
+    <div id="notice-data"><p class="state state--loading" role="status">Loading…</p></div>
+  </section>
+
+  <section class="section wrap pg__about" id="about-data" aria-labelledby="about-data-title">
+    <h2 id="about-data-title">About this data</h2>
+    <details class="textalt" id="notice-about-wrap">
+      <summary>Rounding, disclosure, credits and how Notice works</summary>
+      <div id="notice-about"></div>
+      <div class="nnotes">
+        <p><strong>What a reference is.</strong> A range designed to cover about <span data-fig="lg.target" data-baked>80%</span> of durations of that kind of activity. The personal reference comes from this person's own earlier activities and needs at least <span data-fig="lg.min_history" data-baked>20</span> of them. The reference from other households is fixed in advance.</p>
+        <p><strong>Not evaluated end to end.</strong> Showing the personal reference where available and the reference from other households otherwise is a product rule. The study compared the two only where both were available; this combined rule has not been evaluated as a whole.</p>
+        <p><strong>Context, not an alert queue.</strong> Notice is a daily view. It ranks nothing, and its comparisons do not feed the review list in step 2.</p>
+        <p><strong>Sleep is the focus here.</strong> In the household data, sleep was annotated as episodes, and one night can be split into several. A short sleep entry is not necessarily a short night.</p>
+        <p class="notice"><strong>A difference from usual is a reason to check in.</strong> It does not establish an error, an emergency, a diagnosis or a need for help.</p>
+      </div>
+      <h3>How Notice works</h3>
+      <div class="about__grid">
+        <div>
+          <h4>Personal reference first</h4>
+          <p>When a person has at least <span data-fig="lg.min_history" data-baked>20</span> earlier activities of the same kind, Notice uses their own history to set the usual duration range. Until then it shows the reference from other households and says that the personal one is not yet available.</p>
+        </div>
+        <div>
+          <h4>Why personal</h4>
+          <p>In the longitudinal study, personal reference ranges fit households' daily activity durations better on average than a range from other households (<a href="evidence.html#q1">evidence</a>). You can compare the two for every activity.</p>
+        </div>
+        <div>
+          <h4>Not an alert queue</h4>
+          <p>Notice gives context for the day. It does not rank or flag anything for action, and its comparisons are not fed into the review list.</p>
+        </div>
+        <div>
+          <h4>Real households, kept apart</h4>
+          <p>The day above is one real day from the longitudinal household study, rounded, shown with the owner's approval. Steps 2 and 3 use scripted tasks in a research apartment. They come from different people and are never combined into one person's day.</p>
+        </div>
+      </div>
+      <p class="source" id="notice-source"></p>
+      <p class="source">The combined rule (personal where available, other households otherwise) has not been evaluated end to end. The study compared the two references only where both were available. See <a href="limits.html">Limits</a>.</p>
       <dl class="nstatus">
         <div><dt>Household day</dt><dd><span class="status-tag" id="st-day">…</span></dd></div>
         <div><dt>Illustrative synthetic day (fallback)</dt><dd><span class="status-tag" id="st-synth">…</span></dd></div>
-        <div><dt>Personal-or-population rule</dt><dd><span class="status-tag" id="st-switch">…</span></dd></div>
+        <div><dt>Personal-or-other-households rule</dt><dd><span class="status-tag" id="st-switch">…</span></dd></div>
         <div><dt>Study results</dt><dd><span class="status-tag" id="st-results">…</span></dd></div>
       </dl>
     </details>
   </section>
-  <nav class="tour wrap" aria-label="Demo route">
-    <p class="tour__where">Demo route: <strong aria-current="step">Notice</strong> → <a href="prioritize.html">Prioritize</a> → <a href="explain.html">Explain</a></p>
-    <p class="tour__links"><a class="btn btn--primary" href="prioritize.html">Next: Prioritize →</a></p>
+  <nav class="tour wrap" aria-label="Next step">
+    <p class="tour__links"><a class="btn btn--primary" href="prioritize.html">Next: What should I look at first? →</a> <a class="btn btn--ghost" href="evidence.html#q1">Evidence Lab</a></p>
   </nav>
 </main>
 
@@ -86,7 +99,7 @@
   <div class="wrap foot__top">
     <p class="foot__tag">Help, even when you cannot ask.</p>
     <nav class="foot__links" aria-label="Footer">
-      <a href="index.html">Home</a><a href="notice.html">Notice</a><a href="prioritize.html">Prioritize</a><a href="explain.html">Explain</a><a href="explain.html#intro-title">Home Replay</a><a href="limits.html">Know the limits</a><a href="evidence.html">Evidence Lab</a><a href="evidence.html#reproduce">Reproduce the results</a><a data-repo="" href="https://github.com/ys3508/Unspoken">Code on GitHub</a>
+      <a href="index.html">Home</a><a href="replay.html">Replay</a><a href="notice.html">How was the day?</a><a href="prioritize.html">What should I look at first?</a><a href="explain.html">Why this one?</a><a href="limits.html">Limits</a><a href="evidence.html">Evidence Lab</a><a href="evidence.html#reproduce">Reproduce the results</a><a data-repo="" href="https://github.com/ys3508/Unspoken">Code on GitHub</a>
     </nav>
   </div>
   <div class="wrap">
@@ -94,6 +107,7 @@
   </div>
 </footer>
 
+<script type="module" src="assets/figures.js"></script>
 <script type="module" src="assets/notice.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Fills every [data-fig] element from data/evidence.json, so no scientific figure is typed into a page.
    Page prose keeps the words; the numbers come from the frozen export. A missing or failing figure
    shows "—" and is logged, never a guessed value. */
-import { loadJSON, pct, ci, num, ciNum, signed, ciSigned } from "./core.js";
+import { loadJSON, pct, ci, num, ciNum, signed, ciSigned, budgetCount, duration, compareToRange } from "./core.js";
 
 const rowA = (e, id) => e.studyA.methods_at_10.rows.find((r) => r[0] === id);
 const rowB = (e, id) => e.studyB.methods_at_10.rows.find((r) => r[0] === id);
@@ -18,6 +18,18 @@ const upper = (e, id) => `${(100 * claim(e, id).ci.value[1]).toFixed(1)}%`;
 const lead = (e, id, rx) => rx.exec(String(claim(e, id).denominator))[1];
 const halfMinutes = (s) => { const h = Math.round(s / 30) / 2; return `${Math.floor(h)}${h % 1 ? "½" : ""}`; };
 const steps = (e) => /(\d+) of (\d+)/.exec(e.limitations.documented_steps_with_documented_sensor);
+// Laboratory replay (data/replay-example.json + data/sensor-layout.json): the same file the Replay page plays.
+const rpEnd = (e) => (e.replay.timeline_ends_at === "first prompt" ? e.replay.observer_first_prompt_s : e.replay.duration_s);
+const clock = (s) => { const m = Math.floor(s / 60), r = s - m * 60; return `${m}:${r.toFixed(1).padStart(4, "0")}`; };
+const minSec = (s) => { const m = Math.floor(s / 60), r = Math.round(s - m * 60); return m ? `${m} min ${r} s` : `${r} s`; };
+const rpSensor = (e, label) => {
+  const ids = Object.entries(e.layout.sensors).filter(([, v]) => v.label === label).map(([k]) => k);
+  const ev = e.replay.timeline.filter(([t, s]) => ids.includes(s) && t <= rpEnd(e));
+  if (!ev.length) throw new Error(`no ${label} event`);
+  return `${label}: ${ev.length} event${ev.length > 1 ? "s" : ""}, first at ${clock(ev[0][0])}`;
+};
+const topAct = (e) => e.sample.activities.slice().sort((x, y) => x.sample_rank - y.sample_rank)[0];
+const a1b = (e, k) => Math.round(claim(e, "A1b").extra[k].value * Number(claim(e, "A1b").denominator));
 
 export const FIGURES = {
   // Study A, online detection (§1.1–1.2)
@@ -48,6 +60,33 @@ export const FIGURES = {
   "a.base_rate": (e) => pct(e.studyA.review_population.with_error / e.studyA.review_population.activities, 1),
   "a.m0_n": (e) => String(e.studyA.counts.positives),
   "a.m0_hits": (e) => String(Math.round(e.studyA.headline_M0.value * e.studyA.counts.positives)),
+  // Study A M0 outcome split (canonical A1b: early-alert-only and no-alert shares of the error-positive activities)
+  "a.m0_early_n": (e) => String(a1b(e, "early_share")),
+  "a.m0_noalert_n": (e) => String(a1b(e, "missed_share")),
+  // Review bands at one decimal, as in the canonical table (A5-*)
+  "a.top_rate_1": (e) => pct(e.studyA.review_bands.review_first.rate, 1),
+  "a.top_ci_1": (e) => ci(e.studyA.review_bands.review_first.ci95, 1),
+  "a.routine_rate_1": (e) => pct(e.studyA.review_bands.routine.rate, 1),
+  "a.routine_ci_1": (e) => ci(e.studyA.review_bands.routine.ci95, 1),
+  // Demo data sizes: laboratory review sample (data/review-sample.json) and the household day (data/longitudinal-demo-v3.json)
+  "sample.n": (e) => String(e.sample.activities.length),
+  "sample.review10": (e) => String(budgetCount(0.1, e.sample.activities.length)),
+  // The first activity of the review order, as shown on Prioritize and Explain (homepage preview cards)
+  "sample.top_title": (e) => topAct(e).task_title.split(/ using | and | from |,/)[0].replace(/\.$/, ""),
+  "sample.top_duration": (e) => duration(topAct(e).duration_s),
+  "sample.top_cmp": (e) => ({ within: "Within reference range", below: "Shorter than usual", above: "Longer than usual" })[compareToRange(topAct(e).duration_s, topAct(e).typical_duration_range_s)],
+  // Development-set share of activities with an observer-recorded error, for that activity's task (data/task-proportions.json)
+  "task.top_share": (e) => { const t = e.taskProps.tasks[String(topAct(e).task)]; return `${t.with_error} / ${t.n}`; },
+  "notice.n": (e) => String(e.noticeDay.episodes.length),
+  // Laboratory replay summary (sensor timestamps and counts only; nothing from the observer)
+  // One timed clean-clone run of the public Level 1 check (data/verification-run.json; record in web/docs/verification-run.md)
+  "vr.seconds": (e) => (Number.isInteger(e.verification.seconds) ? String(e.verification.seconds) : e.verification.seconds.toFixed(1)),
+  "vr.date": (e) => e.verification.date,
+  "vr.commit": (e) => e.verification.commit.slice(0, 7),
+  "rp.events": (e) => String(e.replay.timeline.filter(([t]) => t <= rpEnd(e)).length),
+  "rp.duration": (e) => minSec(rpEnd(e)),
+  "rp.cupboard": (e) => rpSensor(e, "Cupboard door"),
+  "rp.burner": (e) => rpSensor(e, "Burner"),
   // Study B (§2.1)
   "b.p1": (e) => pct(e.studyB.headline_P1.value, 1),
   "b.p1_ci": (e) => ci(e.studyB.headline_P1.ci95, 1),
@@ -59,12 +98,13 @@ export const FIGURES = {
   "llm.a": (e) => `${num(llmP(e, "LLM_A").value, 2)} ${ciNum(llmP(e, "LLM_A").ci95, 2)}`,
   "llm.b": (e) => `${num(llmP(e, "LLM_B").value, 2)} ${ciNum(llmP(e, "LLM_B").ci95, 2)}`,
   "llm.c": (e) => `${num(llmP(e, "LLM_C").value, 2)} ${ciNum(llmP(e, "LLM_C").ci95, 2)}`,
-  "llm.baseline": (e) => `${num(llmP(e, "task_plus_duration").value, 2)} ${ciNum(llmP(e, "task_plus_duration").ci95, 2)}`,
+  // Baseline AUROC at the canonical table's precision (L0: three decimals)
+  "llm.baseline": (e) => `${num(llmP(e, "task_plus_duration").value, 3)} ${ciNum(llmP(e, "task_plus_duration").ci95, 3)}`,
   "llm.a_v": (e) => num(llmP(e, "LLM_A").value, 2),
   "llm.a_ci": (e) => ciNum(llmP(e, "LLM_A").ci95, 2),
-  "llm.baseline_v": (e) => num(llmP(e, "task_plus_duration").value, 2),
+  "llm.baseline_v": (e) => num(llmP(e, "task_plus_duration").value, 3),
   "llm.baseline_3": (e) => num(llmP(e, "task_plus_duration").value, 3),
-  "llm.baseline_ci": (e) => ciNum(llmP(e, "task_plus_duration").ci95, 2),
+  "llm.baseline_ci": (e) => ciNum(llmP(e, "task_plus_duration").ci95, 3),
   "llm.a_diff": (e) => `${signed(e.llm.primary_302.paired_auroc["LLM_A - task_plus_duration"].diff)} ${ciSigned(e.llm.primary_302.paired_auroc["LLM_A - task_plus_duration"].ci95)}`,
   "llm.b_diff": (e) => `${signed(e.llm.primary_302.paired_auroc["LLM_B - task_plus_duration"].diff)} ${ciSigned(e.llm.primary_302.paired_auroc["LLM_B - task_plus_duration"].ci95)}`,
   "llm.c_diff": (e) => `${signed(e.llm.primary_302.paired_auroc["LLM_C - task_plus_duration"].diff)} ${ciSigned(e.llm.primary_302.paired_auroc["LLM_C - task_plus_duration"].ci95)}`,
@@ -193,6 +233,18 @@ export function forestVars(key, min, max, ev) {
   const f = FOREST[key](ev), lo = Number(min), hi = Number(max);
   return { vars: { "--v": at(f.v, lo, hi), "--lo": at(f.lo, lo, hi), "--hi": at(f.hi, lo, hi), "--zero": at(0, lo, hi) }, ci: false };
 }
+/** Square charts: [data-squares] gets n small squares, the first k filled (e.g. documented steps with a documented sensor). */
+export const SQUARES = {
+  steps: (e) => ({ n: Number(steps(e)[2]), k: Number(steps(e)[1]), label: `${steps(e)[1]} of ${steps(e)[2]} documented task steps have a documented sensor` }),
+};
+export const squaresHTML = (q) => Array.from({ length: q.n }, (_, i) => `<i${i < q.k ? ' class="on"' : ""}></i>`).join("");
+/** Share segments: [data-share] width as a share of its total (Study A M0 outcome split, canonical A1/A1b). */
+export const SHARES = {
+  "a.m0.detected": (e) => Math.round(e.studyA.headline_M0.value * e.studyA.counts.positives) / e.studyA.counts.positives,
+  "a.m0.early": (e) => a1b(e, "early_share") / Number(claim(e, "A1b").denominator),
+  "a.m0.noalert": (e) => a1b(e, "missed_share") / Number(claim(e, "A1b").denominator),
+};
+export const shareVars = (key, ev) => { const v = SHARES[key](ev); if (!Number.isFinite(v)) throw new Error("bad share"); return { vars: { "--w": `${(100 * v).toFixed(2)}%` }, ci: false }; };
 export const axisVars = (min, max) => ({ vars: { "--zero": at(0, Number(min), Number(max)) }, ci: false });
 
 /** Fill [data-fig] elements and chart positions under root. Returns the keys that failed. A slot or chart pre-filled at
@@ -225,17 +277,25 @@ export function fillFigures(root, ev) {
   chart("[data-bar]", "bar", (d) => (ev ? barVars(d.bar, d.max, ev) : undefined));
   chart("[data-forest]", "forest", (d) => (ev ? forestVars(d.forest, d.min, d.max, ev) : undefined));
   chart("[data-forest-axis]", "forestAxis", (d) => axisVars(d.min, d.max));
+  chart("[data-share]", "share", (d) => (ev ? shareVars(d.share, ev) : undefined));
+  root.querySelectorAll("[data-squares]").forEach((el) => {
+    if (!el.dataset || el.dataset.squares === undefined) return;
+    let q; try { q = ev && SQUARES[el.dataset.squares] ? SQUARES[el.dataset.squares](ev) : undefined; } catch (err) { q = undefined; }
+    if (!q) { failed.push(`squares:${el.dataset.squares}`); return; }
+    el.innerHTML = squaresHTML(q); el.setAttribute("aria-label", q.label);
+  });
   if (failed.length) console.error("figures not loaded:", failed.join(", "));
   return failed;
 }
 
 if (typeof document !== "undefined") {
   // Lab aggregates and longitudinal aggregates are separate files; a missing one leaves only its own figures as "—".
-  Promise.allSettled([loadJSON("data/evidence.json"), loadJSON("data/longitudinal-results.json"),
-    loadJSON("data/canonical-reporting.json")]).then(([a, b, c]) => {
+  const extra = { longitudinal: "longitudinal-results.json", canonical: "canonical-reporting.json", sample: "review-sample.json",
+    noticeDay: "longitudinal-demo-v3.json", replay: "replay-example.json", layout: "sensor-layout.json", taskProps: "task-proportions.json",
+    verification: "verification-run.json" };
+  Promise.allSettled([loadJSON("data/evidence.json"), ...Object.values(extra).map((f) => loadJSON(`data/${f}`))]).then(([a, ...rest]) => {
     const ev = a.status === "fulfilled" ? a.value : {};
-    if (b.status === "fulfilled") ev.longitudinal = b.value;
-    if (c.status === "fulfilled") ev.canonical = c.value;
+    Object.keys(extra).forEach((k, i) => { if (rest[i].status === "fulfilled") ev[k] = rest[i].value; });
     fillFigures(document, ev);
   });
 }

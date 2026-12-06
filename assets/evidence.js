@@ -2,6 +2,7 @@
    Every number comes from data/evidence.json (frozen aggregates) and is shown with its interval.
    Wording rules: inconclusive differences are never called equivalence, and no cause is claimed for a difference. */
 import { loadJSON, makeStatus, showState, pct, ci, num, ciNum, signed, ciSigned } from "./core.js";
+import { DISPLAY_STATUS, fillDisplayStatus } from "./status-labels.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -222,7 +223,53 @@ function details(ev) {
    "No result is clinically validated, and no result concerns a diagnosis."].forEach((t) => { const li = document.createElement("li"); li.textContent = t; safety.appendChild(li); });
 }
 
+// ---------------------------------------------------------------- folds, expand-all, copy
+/** Open every closed <details> around the element a link points to, so anchors into folded evidence work. */
+function openTarget() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const t = id && document.getElementById(id);
+  if (!t) return;
+  for (let d = t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  if (t.tagName === "DETAILS") t.open = true;
+  t.scrollIntoView({ block: "start" });
+}
+function expandAll() {
+  const btn = $("expand-all");
+  if (!btn) return;
+  const all = () => [...document.querySelectorAll("main details")];
+  const sync = () => {
+    const open = all().every((d) => d.open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Collapse all" : "Expand all";
+  };
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    all().forEach((d) => { d.open = open; });
+    sync();
+  });
+  all().forEach((d) => d.addEventListener("toggle", sync));
+}
+function copyButtons() {
+  document.querySelectorAll("pre.repro__cmd").forEach((pre) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "copy-btn"; b.textContent = "Copy";
+    b.setAttribute("aria-label", "Copy the commands");
+    const note = document.createElement("span"); note.className = "visually-hidden"; note.setAttribute("aria-live", "polite");
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(pre.innerText.trim()); b.textContent = "Copied"; note.textContent = "Commands copied."; }
+      catch (e) { b.textContent = "Select and copy"; note.textContent = "Copying is not available; select the text instead."; }
+      setTimeout(() => { b.textContent = "Copy"; }, 2000);
+    });
+    pre.before(b, note);
+  });
+}
+
 async function main() {
+  fillDisplayStatus();
+  expandAll();
+  copyButtons();
+  openTarget();
+  window.addEventListener("hashchange", openTarget);
   tabs();
   let ev, cfg;
   try { [ev, cfg] = await Promise.all([loadJSON("data/evidence.json"), loadJSON("data/research-status.json")]); }
@@ -240,8 +287,8 @@ async function main() {
   overview(ev, lg);
   llmPanel(ev, status);
   details(ev);
-  $("trace-status").textContent = `Status: ${status.label("explanation_trace_e3")}`;
-  const e0 = $("e0-status"); if (e0) e0.textContent = status.label("explanation_e0").toLowerCase();
+  $("trace-status").textContent = `Status: ${DISPLAY_STATUS.trace}`;
+  const e0 = $("e0-status"); if (e0) e0.textContent = DISPLAY_STATUS.e0.toLowerCase();
   document.querySelectorAll("[data-status]").forEach((el) => { el.textContent = `${el.dataset.prefix || ""}${status.label(el.dataset.status)}`; });
 }
 

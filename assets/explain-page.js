@@ -1,79 +1,102 @@
-/* Explain page: "Why am I seeing this?" for one item, and the status of each explanation mechanism.
-   ?activity=rNN shows that review-list activity's reasons (the same panel as on Prioritize). Without it, the
-   page offers the review-list activities to choose from. The replay further down is handled by replay.js.
-   Reads data/research-status.json, data/evidence.json and data/review-sample.json. Never writes an explanation. */
-import { loadJSON, makeStatus, showState, BAND_LABEL, bandGlyph } from "./core.js";
+/* Explain page: "Why this one?" Four evidence cards for one activity of the review list.
+   ?activity=rNN opens that activity (the link from Prioritize carries it); without it, the first in the order.
+   Reads data/research-status.json, data/evidence.json, data/review-sample.json and data/task-proportions.json
+   (development-set proportions per task, exported by web/scripts/export_task_proportions.py). Never writes an
+   explanation: every line is read from the record, a plain comparison, or a fixed statement. */
+import { loadJSON, makeStatus, showState, duration, compareToRange } from "./core.js";
 import { resolveState, renderExplanation, loadExplanationFile, explanationContext } from "./explain.js";
+import { fillDisplayStatus } from "./status-labels.js";
 
 const $ = (id) => document.getElementById(id);
+const h = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const CMP = { within: "Within reference range", below: "Shorter than usual", above: "Longer than usual", unavailable: "No usual range for this task" };
+export const HIGHEST = "This task had the highest observed error proportion among the eight studied task types in the development data.";
 
-async function main() {
-  const body = $("why-body");
-  let cfg, ev, sample;
-  try {
-    [cfg, ev, sample] = await Promise.all([loadJSON("data/research-status.json"), loadJSON("data/evidence.json"),
-      loadJSON("data/review-sample.json")]);
-  } catch (e) {
-    showState(body, "error", `The review data could not be loaded. ${e.message}.`);
-    return;
-  }
-  const status = makeStatus(cfg);
-  const file = await loadExplanationFile(status, cfg, loadJSON);
-  const resolved = resolveState(status, file);
-  tiers(status, resolved);
-
-  const acts = sample.activities || [];
-  const key = new URLSearchParams(location.search).get("activity");
-  const a = key && acts.find((x) => x.key === key);
-  body.textContent = "";
-  if (key && !a) showState(body, "error", `There is no activity "${key}" in the review list.`);
-  if (a) body.appendChild(item(a, explanationContext(acts, ev), resolved, file));
-  else body.appendChild(picker(acts));
+/** The card data for one activity. Pure, so the tests can check it. */
+export function cardFacts(a, props) {
+  const t = props.tasks[String(a.task)];
+  const cmp = compareToRange(a.duration_s, a.typical_duration_range_s);
+  return {
+    first: a.sample_rank === 1,
+    rankTitle: a.sample_rank === 1 ? "Why this appears first" : `Why this is number ${a.sample_rank} in the order`,
+    duration: duration(a.duration_s), events: a.n_events, cmp, cmpLabel: CMP[cmp],
+    share: t ? `${t.with_error} / ${t.n}` : null, shareFoot: t ? `${t.with_error}/${t.n}` : null,
+    highest: !!t && Object.keys(props.tasks).length === 8 && props.highest_task.includes(String(a.task)),
+  };
 }
 
-function tiers(status, resolved) {
-  $("tier-2-status").textContent = status.label("explanation_e0");
-  $("tier-3-status").textContent = status.label("explanation_trace_e3");
-  document.querySelectorAll("#method-tiers .tier").forEach((li) => {
-    const current = Number(li.dataset.tier) === resolved.state;
-    li.classList.toggle("is-current", current);
-    if (current) li.querySelector(".tier__name").insertAdjacentHTML("beforeend", ' <span class="tier__now">shown now</span>');
-  });
+function card(cls, title, big, small) {
+  const c = h("article", `xcard xcard--${cls}`);
+  c.append(h("h2", "xcard__t", title));
+  if (big instanceof Node) c.append(big); else c.append(h("p", "xcard__big", big));
+  for (const s of small) c.append(s instanceof Node ? s : h("p", "xcard__s", s));
+  return c;
 }
 
-function item(a, ctx, resolved, file) {
-  const card = document.createElement("article");
-  card.className = "why-card";
-  card.innerHTML = `
-    <p class="entry__band">${bandGlyph(a.priority_band)}${BAND_LABEL[a.priority_band]}</p>
-    <h3 class="why-card__title">Task ${a.task} · <span></span></h3>
-    <p class="why-card__links"><a href="prioritize.html#journal">← Back to the review list</a> <a href="#intro-title">See the record below</a></p>
-    <div class="xp" id="why-panel"></div>`;
-  card.querySelector(".why-card__title span").textContent = a.task_title;
-  renderExplanation(card.querySelector("#why-panel"), a, ctx, resolved, file);
-  return card;
-}
-
-function picker(acts) {
-  const wrap = document.createElement("div");
-  const p = document.createElement("p");
-  p.className = "section__lede";
-  p.textContent = "Choose an item from today's review list to see its reasons and the sensor record behind it. Notice shows its own comparisons on the Notice page; they are not part of this list.";
-  wrap.appendChild(p);
-  const ol = document.createElement("ol");
-  ol.className = "pick";
-  for (const a of acts) {
-    const li = document.createElement("li");
-    const link = document.createElement("a");
-    link.href = `explain.html?activity=${encodeURIComponent(a.key)}`;
-    link.innerHTML = `<span class="pick__rank">${String(a.sample_rank).padStart(2, "0")}</span>${bandGlyph(a.priority_band)}<span class="pick__task"></span>`;
-    link.querySelector(".pick__task").textContent = `Task ${a.task} · ${a.task_title}`;
-    link.setAttribute("aria-label", `Number ${a.sample_rank}: Task ${a.task}, ${a.task_title}. ${BAND_LABEL[a.priority_band]}.`);
-    li.appendChild(link);
-    ol.appendChild(li);
-  }
-  wrap.appendChild(ol);
+function rangeBar(a) {
+  const [lo, hi] = a.typical_duration_range_s || [];
+  const wrap = h("div", "xcard__range");
+  if (lo == null) return wrap;
+  const max = Math.max(hi, a.duration_s) * 1.15, x = (s) => `${(100 * s / max).toFixed(2)}%`;
+  const bar = h("div", "durbar");
+  bar.setAttribute("role", "img");
+  bar.setAttribute("aria-label", `Recorded ${duration(a.duration_s)}; usual duration range ${duration(lo)} to ${duration(hi)}`);
+  const r = h("span", "durbar__range"); r.style.left = x(lo); r.style.width = `calc(${x(hi)} - ${x(lo)})`;
+  const m = h("span", "durbar__mark"); m.style.left = x(a.duration_s);
+  bar.append(r, m);
+  wrap.append(bar, h("p", "xcard__s xcard__usual", `Usual range ${duration(lo)}–${duration(hi)}`));
   return wrap;
 }
 
-main();
+function render(a, acts, props, ctx, resolved, file) {
+  const f = cardFacts(a, props);
+  $("why-name").textContent = a.task_title.replace(/\.$/, "");
+  const body = $("why-body");
+  body.textContent = "";
+  const inputs = h("p", "xcard__s"); inputs.append(h("strong", null, "Ranking inputs:"), document.createTextNode(" Task type and duration."));
+  const rankSmall = ["Development data · Activities with observer-recorded errors", inputs, "Sensor events were not used to rank this item."];
+  if (f.highest) rankSmall.push(h("p", "xcard__s xcard__note", HIGHEST));
+  body.append(
+    card("rec", "What was recorded", f.duration, [`Recorded duration · ${f.events} sensor events`]),
+    card("cmp", "Compared with usual", rangeBar(a), [f.cmpLabel]),
+    card("rank", f.rankTitle, f.share || "—", rankSmall),
+    card("unk", "What we cannot tell", h("p", "xcard__big xcard__big--text", "Whether this particular activity contained an error."), ["Repeated daily use at home has not been evaluated."]),
+  );
+  $("why-foot").textContent = f.shareFoot
+    ? `The ${f.shareFoot} statistic describes development activities, not this individual's probability of error. It does not explain how much each input contributed to this ranking.` : "";
+  const lead = f.first ? "This activity ranks first based on its task type and recorded duration" : `This activity is number ${a.sample_rank} in the order based on its task type and recorded duration`;
+  $("why-more-1").textContent = f.cmp === "within"
+    ? `${lead}, even though its duration falls within the usual reference range. Being within that range does not establish that an activity was completed without error.`
+    : `${lead}.`;
+  $("why-record").href = `replay.html?activity=${encodeURIComponent(a.key)}`;
+  renderExplanation($("why-panel"), a, ctx, resolved, file);
+  const pick = $("why-pick"); if (pick) pick.value = a.key;
+}
+
+async function main() {
+  fillDisplayStatus();
+  const body = $("why-body");
+  let cfg, ev, sample, props;
+  try {
+    [cfg, ev, sample, props] = await Promise.all([loadJSON("data/research-status.json"), loadJSON("data/evidence.json"),
+      loadJSON("data/review-sample.json"), loadJSON("data/task-proportions.json")]);
+  } catch (e) { showState(body, "error", `The review data could not be loaded. ${e.message}.`); return; }
+  const status = makeStatus(cfg);
+  const file = await loadExplanationFile(status, cfg, loadJSON);
+  const resolved = resolveState(status, file);
+  const acts = (sample.activities || []).slice().sort((x, y) => x.sample_rank - y.sample_rank);
+  const ctx = explanationContext(acts, ev);
+  const key = new URLSearchParams(location.search).get("activity");
+  const a = (key && acts.find((x) => x.key === key)) || acts[0];
+  if (key && !acts.find((x) => x.key === key)) showState(body, "error", `There is no activity "${key}" in the review list.`);
+  const pick = $("why-pick");
+  for (const x of acts) { const o = h("option", null, `${String(x.sample_rank).padStart(2, "0")} · ${x.task_title.replace(/\.$/, "")}`); o.value = x.key; pick.append(o); }
+  pick.addEventListener("change", () => {
+    const next = acts.find((x) => x.key === pick.value);
+    history.replaceState(null, "", `explain.html?activity=${encodeURIComponent(next.key)}`);
+    render(next, acts, props, ctx, resolved, file);
+  });
+  if (!key || acts.find((x) => x.key === key)) render(a, acts, props, ctx, resolved, file);
+}
+
+if (typeof document !== "undefined") main();

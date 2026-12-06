@@ -228,192 +228,6 @@
   }
 }
 </style>
-<style data-8b-part="section:listen">
-@layer sections {
-  #listen { position: relative; isolation: isolate; overflow-x: clip; color: var(--color-1); padding-top: var(--space-2); }
-  #listen > :not(.listen__sheet) { position: relative; z-index: 1; }
-  #listen .listen__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem 4rem; align-items: end; }
-  #listen .listen__title { max-width: 11em; }
-  #listen .listen__lead { max-width: 30rem; color: var(--color-5); }
-  #listen .listen__hold { margin-top: clamp(2.5rem, 5vw, 4rem); }
-  #listen .listen__stage { padding-bottom: var(--space-2); }
-  #listen .listen__panels { display: grid; grid-template-columns: 1fr 1fr; height: clamp(22rem, 62vh, 38rem); }
-  #listen .listen__panel { position: relative; overflow: hidden; }
-  #listen .listen__panel--voice { border-radius: var(--radius-2) 0 0 var(--radius-2); background: var(--color-1); color: var(--color-2); }
-  #listen .listen__panel--read { border-radius: 0 var(--radius-2) var(--radius-2) 0; background: var(--color-4); color: var(--color-1); }
-  #listen .listen__label { position: absolute; z-index: 2; top: 1.5rem; left: 1.75rem; }
-  #listen .listen__panel--read .listen__label { left: auto; right: 1.75rem; }
-  #listen .listen__wave { position: absolute; left: 1.75rem; right: 1.75rem; bottom: 1.75rem; display: flex; align-items: flex-end; gap: 0.3125rem; height: 24%; }
-  #listen .listen__wave i { flex: 1; height: calc(var(--h) * 100%); border-radius: 0.1875rem; background: color-mix(in srgb, var(--color-2) 26%, transparent); transform-origin: 50% 100%; }
-  #listen .listen__track { position: absolute; top: 0; bottom: 0; width: 200%; }
-  #listen .listen__track--voice { left: 0; }
-  #listen .listen__track--read { left: -100%; }
-  #listen .listen__row { position: absolute; left: calc(50% + 2rem); max-width: calc(50% - 4rem); }
-  #listen .listen__row:nth-child(1) { top: 20%; }
-  #listen .listen__row:nth-child(2) { top: 37%; }
-  #listen .listen__row:nth-child(3) { top: 54%; }
-  #listen .listen__row .m-caption { font-size: clamp(0.9375rem, 1.25vw, 1.1875rem); }
-  #listen .listen__row--voice .m-caption { background: transparent; box-shadow: none; color: transparent; }
-  #listen .listen__word { border-radius: 0.1875rem; background: repeating-linear-gradient(90deg, var(--color-2) 0 0.1875rem, transparent 0.1875rem 0.375rem) 50% 50% / 100% calc(var(--h) * 100%) no-repeat; }
-  @media (max-width: 47.99rem) {
-    #listen .listen__head { grid-template-columns: 1fr; }
-    #listen .listen__panels { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: min(74vh, 36rem); }
-    #listen .listen__panel--read { grid-row: 1; border-radius: var(--radius-2) var(--radius-2) 0 0; }
-    #listen .listen__panel--voice { grid-row: 2; border-radius: 0 0 var(--radius-2) var(--radius-2); }
-    #listen .listen__label { top: auto; bottom: 1.125rem; left: 1.25rem; }
-    #listen .listen__panel--read .listen__label { top: auto; bottom: 1.125rem; left: auto; right: 1.25rem; }
-    #listen .listen__wave { left: 7rem; right: 1.25rem; bottom: 1.25rem; gap: 0.1875rem; height: 16%; }
-    #listen .listen__track { left: 0; right: 0; width: auto; top: 0; bottom: auto; height: 200%; }
-    #listen .listen__track--voice { top: -100%; }
-    #listen .listen__row { left: 1.25rem; max-width: calc(100% - 2.5rem); }
-    #listen .listen__row:nth-child(1) { top: 5%; }
-    #listen .listen__row:nth-child(2) { top: 16.5%; }
-    #listen .listen__row:nth-child(3) { top: 28%; }
-    #listen .listen__row .m-caption { font-size: 0.875rem; }
-  }
-}
-</style>
-<style data-8b-part="section:calls">
-@layer sections {
-  #calls { position: relative; isolation: isolate; color: var(--color-2); padding-block: var(--space-2) calc(var(--space-2) + 1rem); }
-  #calls .calls__inner { position: relative; z-index: 1; }
-  #calls .calls__head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.5rem 4rem; align-items: end; }
-  #calls .calls__head-copy { display: grid; gap: 1.75rem; justify-items: start; background: var(--color-6); }
-  #calls .calls__lead { color: var(--color-7); }
-  #calls .calls__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4rem; margin-top: clamp(3rem, 6vw, 5rem); }
-  #calls .calls__item { display: flex; flex-direction: column; justify-content: center; gap: 0.625rem; min-height: 44vh; padding-left: 1.5rem; border-left: 0.125rem solid color-mix(in srgb, var(--color-2) 18%, transparent); }
-  #calls .calls__item .m-text-8 { max-width: 28rem; }
-  #calls .calls__aside { position: relative; pointer-events: none; }
-  #calls .calls__sticky { position: sticky; top: calc(50vh - 17.5rem); display: flex; justify-content: center; }
-  #calls .calls__device { pointer-events: auto; }
-  #calls .calls__device { transform-origin: 50% 60%; }
-  #calls .phone { font-size: 1rem; width: 17.5em; height: 35em; padding: 0.625em; border-radius: 2.75em; background: var(--color-1); box-shadow: var(--shadow-1); }
-  #calls .phone__screen { display: flex; flex-direction: column; gap: 0.75em; height: 100%; padding: 1.25em 0.875em 0.75em; overflow: hidden; border-radius: 2.15em; background: var(--color-2); color: var(--color-1); }
-  #calls .phone__top { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.25em 0.75em; }
-  #calls .phone__who { font-size: 1em; font-weight: 600; letter-spacing: -0.01em; }
-  #calls .phone__state { grid-column: 1; display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.75em; color: var(--color-5); }
-  #calls .phone__dot { width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--color-4); }
-  #calls .phone__end { grid-row: 1 / span 2; grid-column: 2; display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 50%; background: var(--color-4); }
-  #calls .phone__end svg { width: 1.2em; height: 1.2em; fill: none; stroke: var(--color-1); stroke-width: 2; stroke-linecap: round; }
-  #calls .phone__number { align-self: center; padding: 0.35em 0.8em; border-radius: var(--radius-3); background: var(--color-3); font-size: 0.75em; font-weight: 600; }
-  #calls .phone__log { display: flex; flex-direction: column; gap: 0.55em; flex: 1; }
-  #calls .phone__msg { display: grid; justify-items: start; gap: 0.25em; }
-  #calls .phone__msg--you { justify-items: end; }
-  #calls .phone__msg .m-caption, #calls .phone__msg .m-caption-2 { max-width: 88%; font-size: 0.8125em; box-shadow: none; }
-  #calls .phone__note, #calls .phone__cue { font-size: 0.6875em; color: var(--color-5); }
-  #calls .phone__cue { padding-left: 0.35em; }
-  #calls .phone__saved { display: flex; align-items: center; justify-content: center; gap: 0.4em; padding: 0.5em; border-radius: 0.9em; background: var(--color-3); font-size: 0.75em; font-weight: 600; }
-  #calls .phone__saved svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  #calls .phone__bar { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 0.6em; border-top: 0.0625rem solid color-mix(in srgb, var(--color-1) 10%, transparent); }
-  #calls .phone__bar span { display: grid; justify-items: center; gap: 0.25em; font-size: 0.625em; color: var(--color-5); }
-  #calls .phone__bar span:first-child { color: var(--color-1); }
-  #calls .phone__bar svg { width: 1.6em; height: 1.6em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  @media (max-width: 47.99rem) {
-    #calls .calls__head { grid-template-columns: 1fr; }
-    #calls .calls__grid { grid-template-columns: 1fr; gap: 0; }
-    #calls .calls__aside { grid-row: 1; display: flex; flex-direction: column; justify-content: flex-start; margin-bottom: 1.5rem; }
-    #calls .calls__list { grid-row: 2; }
-    #calls .calls__sticky { position: static; }
-    #calls .phone { font-size: 0.66rem; height: calc(32em + 0.25em); }
-    #calls .phone__bar { display: none; }
-    #calls .phone__screen { gap: 0.45em; padding-top: 0.9em; }
-    #calls .phone__log { gap: 0.3em; }
-    #calls .phone__note { display: none; }
-    #calls .calls__item { min-height: 0; justify-content: flex-start; padding-block: 1.25rem; }
-  }
-}
-</style>
-<style data-8b-part="section:rooms">
-@layer sections {
-  #rooms { position: relative; isolation: isolate; overflow-x: clip; color: var(--color-2); padding-top: var(--space-2); }
-  #rooms > :not(.rooms__sheet) { position: relative; z-index: 1; }
-  #rooms .rooms__head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.5rem 4rem; align-items: end; }
-  #rooms .rooms__lead { max-width: 30rem; color: var(--color-9); }
-  #rooms .rooms__hold { margin-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: var(--space-2); }
-  #rooms .rooms__now { display: flex; align-items: center; gap: 0.5rem; width: fit-content; margin: 0 auto 1.5rem; padding: 0.4375rem 0.875rem; border-radius: var(--radius-3); background: var(--color-8); color: var(--color-9); }
-  #rooms .rooms__now i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-4); }
-  #rooms .rooms__track { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; max-width: 88rem; margin-inline: auto; padding-inline: var(--space-1); }
-  #rooms .rooms__place { position: relative; overflow: hidden; aspect-ratio: 3 / 4.3; border-radius: var(--radius-2); background: var(--color-8); }
-  #rooms .rooms__place img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-  #rooms .rooms__place::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--color-1) 35%, transparent), transparent 26%, transparent 46%, color-mix(in srgb, var(--color-1) 78%, transparent)); pointer-events: none; }
-  #rooms .rooms__label { position: absolute; z-index: 2; top: 0.875rem; left: 0.875rem; padding: 0.375rem 0.75rem; border-radius: var(--radius-3); background: color-mix(in srgb, var(--color-1) 78%, transparent); }
-  #rooms .rooms__talk { position: absolute; z-index: 3; left: 0.875rem; right: 0.875rem; bottom: 0.875rem; display: grid; gap: 0.5rem; justify-items: start; }
-  #rooms .rooms__talk .m-caption-2 { justify-self: end; }
-  #rooms .rooms__talk .m-caption, #rooms .rooms__talk .m-caption-2 { font-size: 0.8125rem; }
-  #rooms .rooms__lines { position: absolute; z-index: 2; left: 0; top: 50%; width: 100%; height: clamp(4rem, 22%, 7.5rem); overflow: visible; pointer-events: none; }
-  #rooms .rooms__line { fill: none; stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-  #rooms .rooms__line--a { stroke: var(--color-4); }
-  #rooms .rooms__line--b { stroke: var(--color-2); }
-  @media (max-width: 63.99rem) {
-    #rooms .rooms__track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #rooms .rooms__place:last-child { grid-column: 1 / -1; aspect-ratio: 3 / 2.2; }
-  }
-  @media (max-width: 47.99rem) {
-    #rooms .rooms__head { grid-template-columns: 1fr; }
-    #rooms .rooms__track { grid-template-columns: 1fr; }
-    #rooms .rooms__place, #rooms .rooms__place:last-child { aspect-ratio: 4 / 3.6; }
-  }
-}
-</style>
-<style data-8b-part="section:voices">
-@layer sections {
-  #voices { position: relative; isolation: isolate; overflow-x: clip; color: var(--color-1); padding-block: var(--space-2); }
-  #voices > :not(.voices__sheet) { position: relative; z-index: 1; }
-  #voices .voices__title { max-width: 16em; text-wrap: balance; }
-  #voices .voices__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 4rem; align-items: start; margin-top: clamp(3rem, 6vw, 5rem); }
-  #voices .voices__expert { display: grid; gap: 1.75rem; }
-  #voices .voices__photo { overflow: hidden; aspect-ratio: 4 / 4.6; border-radius: var(--radius-2); background: var(--color-3); }
-  #voices .voices__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
-  #voices .voices__quote { font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.3; }
-  #voices .voices__who { display: flex; align-items: center; gap: 0.75rem; }
-  #voices .voices__who span { color: var(--color-5); font-weight: 400; }
-  #voices .voices__badge { display: grid; flex: none; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-4); }
-  #voices .voices__badge svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: var(--color-1); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  #voices .voices__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  #voices .voices__col { display: grid; gap: 1rem; align-content: start; }
-  #voices .voices__col + .voices__col { margin-top: 4.5rem; }
-  #voices .voices__stars { display: flex; gap: 0.1875rem; }
-  #voices .voices__stars svg { width: 0.875rem; height: 0.875rem; fill: var(--color-4); }
-  @media (max-width: 63.99rem) {
-    #voices .voices__grid { grid-template-columns: 1fr; }
-    #voices .voices__photo { aspect-ratio: 4 / 3.4; }
-  }
-  @media (max-width: 47.99rem) {
-    #voices .voices__cols { grid-template-columns: 1fr; }
-    #voices .voices__col + .voices__col { margin-top: 0; }
-  }
-}
-</style>
-<style data-8b-part="section:setup">
-@layer sections {
-  #setup { position: relative; isolation: isolate; color: var(--color-1); padding-block: var(--space-2); }
-  #setup > :not(.setup__sheet) { position: relative; z-index: 1; }
-  #setup .setup__head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.5rem 4rem; align-items: end; }
-  #setup .setup__head .m-text-4 { max-width: 28rem; color: var(--color-5); }
-  #setup .setup__steps { display: grid; gap: 1.25rem; margin-top: clamp(3rem, 6vw, 5rem); }
-  #setup .setup__card { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr); gap: 1.5rem 3rem; align-items: center; min-height: clamp(19rem, 50vh, 28rem); padding: clamp(1.5rem, 4vw, 3.5rem); border-radius: var(--radius-2); transform-origin: 50% 0%; }
-  #setup .setup__card:nth-child(1) { background: var(--color-2); }
-  #setup .setup__card:nth-child(2) { background: var(--color-4); }
-  #setup .setup__card:nth-child(3) { background: var(--color-1); color: var(--color-2); }
-  #setup .setup__num { font-size: clamp(5rem, 11vw, 9.5rem); line-height: 0.8; }
-  #setup .setup__copy { display: grid; gap: 0.75rem; max-width: 26rem; }
-  #setup .setup__ui { display: grid; gap: 0.625rem; justify-items: start; padding: 1.25rem; border-radius: var(--radius-4); background: color-mix(in srgb, currentColor 7%, transparent); }
-  #setup .setup__check { display: flex; align-items: center; gap: 0.625rem; }
-  #setup .setup__check svg { width: 1.375rem; height: 1.375rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  #setup .setup__option { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; padding: 0.75rem 1rem; border-radius: 0.875rem; border: 0.0625rem solid color-mix(in srgb, currentColor 25%, transparent); }
-  #setup .setup__option--on { background: var(--color-1); color: var(--color-2); border-color: var(--color-1); }
-  #setup .setup__ui .m-caption-2 { justify-self: end; }
-  @media (max-width: 63.99rem) {
-    #setup .setup__card { grid-template-columns: auto minmax(0, 1fr); }
-    #setup .setup__ui { grid-column: 1 / -1; }
-  }
-  @media (max-width: 47.99rem) {
-    #setup .setup__head { grid-template-columns: 1fr; }
-    #setup .setup__card { grid-template-columns: 1fr; gap: 1.25rem; min-height: 0; }
-    #setup .setup__num { font-size: 4.5rem; }
-  }
-}
-</style>
 <style data-8b-part="section:start">
 @layer sections {
   #start { position: relative; isolation: isolate; color: var(--color-2); padding-block: clamp(3.5rem, 7vw, 6rem); }
@@ -460,37 +274,114 @@
 @layer sections {
   /* Unspoken additions: small labels and buttons the adaptation needs; contrast fix for muted text on the sand band */
   #hero .hero__note { max-width: 24rem; color: var(--color-7); }
-  #listen .listen__source { margin-top: 1rem; color: var(--color-5); }
-  #rooms .rooms__aside { display: grid; gap: 1.5rem; justify-items: start; }
-  #voices .voices__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
-  #voices .voices__foot .m-text-7 { max-width: 40rem; color: var(--color-5); }
-  #listen .listen__cta { margin-top: 1.25rem; }
   [data-video][hidden] { display: none !important; }
-  #voices .voices__links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
-  #voices .voices__quote { font-family: var(--font-2); font-size: clamp(1.75rem, 2.6vw, 2.375rem); line-height: 1.12; }
-  #setup .setup__head .m-text-4 { color: var(--color-1); }
-  #setup .setup__copy .m-text-6 { margin-top: 0.25rem; }
   .m-card { border-radius: var(--radius-4); }
   #hero .hero__note { text-shadow: 0 1px 10px color-mix(in srgb, var(--color-6) 90%, transparent); }
-  #listen .listen__panel-title { margin-bottom: 1.25rem; max-width: 30rem; }
-  #listen .listen__facts { position: absolute; z-index: 3; top: 4.25rem; left: 1.75rem; display: grid; gap: 0.625rem; justify-items: start; max-width: 48%; margin: 0; padding: 0; list-style: none; }
-  #listen .listen__facts .m-caption-2 { font-size: clamp(0.875rem, 1.1vw, 1.0625rem); }
-  #listen .listen__source .m-link { margin-left: 0.5rem; color: var(--color-1); }
-  #voices .voices__stat { display: grid; gap: 0.625rem; }
-  #voices .voices__num { font-family: var(--font-2); line-height: 1; }
-  #voices .voices__stat .m-text-8 { color: var(--color-5); }
-  #voices .voices__ml { max-width: 46rem; margin-top: clamp(2rem, 4vw, 3rem); font-weight: 600; }
-  #voices .voices__more { display: grid; gap: 0.5rem; max-width: 52rem; margin: 1rem 0 0; padding-left: 1.1rem; color: var(--color-5); }
-  #setup .setup__copy strong { font-weight: 600; }
   @media (max-width: 47.99rem) {
     #hero .hero__chip .m-caption, #hero .hero__chip .m-caption-2 { white-space: normal; max-width: min(19rem, 82vw); }
-    #listen .listen__facts { top: 1.25rem; left: 1.25rem; max-width: calc(100% - 2.5rem); gap: 0.4rem; }
-    #listen .listen__facts .m-caption-2 { font-size: 0.8125rem; }
   }
 }
 @layer scenes {
   /* phones: the phone sits above the list and is not sticky, so its steps are shown complete instead of building with the list */
-  @media (max-width: 47.99rem) { html[data-8b-live] #calls .phone [data-step] { animation: none; opacity: 1; transform: none; filter: none; } }
+}
+</style>
+<style data-8b-part="section:v3">
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@layer sections {
+  /* hero chips: fixed places at the right edge on wide screens; below the text on narrower screens, so nothing overlaps or is cut off */
+  #hero .hero__chip { offset-path: none !important; animation: none !important; }
+  #hero .hero__chip .m-caption, #hero .hero__chip .m-caption-2 { white-space: normal; }
+  @media (min-width: 64rem) {
+    #hero .hero__chip { top: auto; left: auto; right: var(--space-1); max-width: min(27rem, 38vw); }
+    #hero .hero__chip--1 { bottom: 34%; }
+    #hero .hero__chip--3 { bottom: 22%; }
+  }
+  @media (max-width: 63.99rem) {
+    #hero .hero__talk { position: relative; inset: auto; order: 1; z-index: 2; overflow: visible; padding: 0 var(--space-1) 2.5rem; }
+    #hero .hero__draw { position: static; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    #hero .hero__lines { display: none; }
+    #hero .hero__chip { position: static; max-width: 100%; }
+    #hero .hero__copy { padding-bottom: 1.5rem; }
+    #hero .hero__note { padding: 0.5rem 0.75rem; border-radius: 0.75rem; background: rgba(36, 55, 43, 0.92); text-shadow: none; }
+  }
+  #hero .hero__status { display: inline-block; margin-bottom: 0.875rem; padding: 0.375rem 0.875rem; border-radius: var(--radius-3); background: var(--color-2); color: var(--color-1); }
+  .sig { position: relative; padding-block: var(--space-2) clamp(3rem, 6vw, 5rem); background: var(--color-2); color: var(--color-1); }
+  .sig__title { max-width: 18ch; margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+  .sig__panels { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .sig__panel { display: grid; align-content: start; gap: 0.75rem; min-height: 15rem; padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: var(--radius-2); }
+  .sig__panel--home { background: var(--color-1); color: var(--color-2); }
+  .sig__panel--obs { background: var(--color-7); color: var(--color-1); }
+  .sig__big, .sig__result-big { font-family: var(--font-2); font-size: clamp(1.875rem, 3.2vw, 2.75rem); line-height: 1.05; }
+  .sig__facts { display: grid; gap: 0.375rem; color: color-mix(in srgb, var(--color-2) 82%, transparent); }
+  .sig__veil { display: grid; place-items: center; min-height: 9rem; border-radius: var(--radius-4); border: 0.0625rem dashed color-mix(in srgb, var(--color-1) 35%, transparent); background: repeating-linear-gradient(135deg, transparent 0 0.625rem, color-mix(in srgb, var(--color-1) 6%, transparent) 0.625rem 1.25rem); font-weight: 600; }
+  .sig__result { display: grid; gap: 0.875rem; align-content: start; }
+  .sig__result:focus { outline: none; }
+  .sig [hidden] { display: none !important; }
+  .sig__result-line { font-size: 1.0625rem; line-height: 1.45; }
+  .sig__actions { margin-top: 1.25rem; }
+  .sig__note { margin-top: 0.75rem; }
+  .sig__reveal[aria-expanded="true"] { background: var(--color-1); color: var(--color-2); }
+  @media (max-width: 47.99rem) { .sig__panels { grid-template-columns: 1fr; } .sig__panel { min-height: 0; } }
+  /* 03 product previews */
+  .prod { position: relative; padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--color-6); color: var(--color-2); }
+  .prod__title { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .prod__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.55fr); gap: 0.875rem; }
+  .prod__card { position: relative; display: grid; align-content: start; gap: 0.75rem; height: 100%; padding: 1.25rem 1.25rem 1.375rem; border-radius: var(--radius-2); background: var(--color-2); color: var(--color-1); text-decoration: none; transition: transform 0.3s; }
+  .prod__card:hover { transform: translateY(-0.25rem); }
+  .prod__card:focus-visible { outline: 3px solid var(--color-4); outline-offset: 3px; }
+  .prod__step { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--color-1); color: var(--color-2); font-weight: 600; font-size: 0.875rem; }
+  .prod__ui { display: block; padding: 0.875rem; border-radius: var(--radius-4); background: #FFFDF7; box-shadow: inset 0 0 0 1px var(--color-3); min-height: 5.5rem; }
+  .prod__tl { position: relative; background: repeating-linear-gradient(90deg, var(--color-3) 0 1px, transparent 1px calc(100% / 24)) , #FFFDF7; }
+  .prod__tl i { position: absolute; top: 40%; height: 1.125rem; border-radius: 3px; background: #8A8173; }
+  .prod__tl .nsw--sleep { background: #45505A; } .prod__tl .nsw--personal-hygiene { background: #A17C60; } .prod__tl .nsw--take-medicine { background: #7B5C7A; }
+  .prod__tl .nsw--work { background: #B08B3E; } .prod__tl .nsw--dress { background: #4E6E73; } .prod__tl .nsw--bathe { background: #6A7FA8; } .prod__tl .nsw--wash-dishes { background: #C2A57A; }
+  .prod__row { display: flex; gap: 0.75rem; align-items: center; }
+  .prod__rank { font-family: var(--font-2); font-size: 1.75rem; color: var(--color-5); }
+  .prod__task { display: block; font-family: var(--font-2); font-size: 1.25rem; line-height: 1.1; }
+  .prod__sub { display: block; font-size: 0.875rem; color: var(--color-5); }
+  .prod__ev { display: grid; gap: 0.25rem; font-size: 0.8125rem; }
+  .prod__ev > span { display: flex; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid var(--color-3); padding-bottom: 0.25rem; }
+  .prod__ev > span:last-child { border: 0; }
+  .prod__ev b { font-weight: 600; }
+  .prod__fact { font-size: 0.9375rem; }
+  .prod__fact strong { font-family: var(--font-2); font-size: 1.625rem; font-weight: 400; }
+  .prod__person { display: grid; place-items: center; padding: 1.25rem; border-radius: var(--radius-2); border: 1px dashed color-mix(in srgb, var(--color-2) 45%, transparent); text-align: center; }
+  .prod__note { margin-top: 1rem; color: var(--color-9); }
+  /* 04 research-driven design */
+  .rdd { padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--color-2); color: var(--color-1); }
+  .rdd__title { max-width: 20ch; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .rdd__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.875rem; }
+  .rdd__card { display: grid; align-content: start; gap: 0.75rem; padding: 1.5rem; border-radius: var(--radius-2); background: var(--color-3); }
+  .rdd__k { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; color: #4A5149; }
+  .rdd__chart { display: grid; gap: 0.5rem; min-height: 4.5rem; align-content: center; }
+  .hbar { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 3.5rem; align-items: center; gap: 0.625rem; font-size: 0.8125rem; }
+  .hbar__t { position: relative; height: 0.875rem; border-radius: 999px; background: color-mix(in srgb, var(--color-1) 10%, transparent); }
+  .hbar__t i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v, 0); border-radius: 999px; background: var(--color-1); }
+  .hbar__v { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+  .rdd__big { font-family: var(--font-2); font-size: 2.3rem; line-height: 1; }
+  .rdd__ci { font-family: var(--font-1); font-size: 0.875rem; color: #4A5149; }
+  .rdd__built { font-weight: 600; }
+  .rdd__small { color: #4A5149; }
+  .sqgrid { display: grid; grid-template-columns: repeat(18, 1fr); gap: 3px; max-width: 18rem; }
+  .sqgrid i { aspect-ratio: 1; border-radius: 2px; background: color-mix(in srgb, var(--color-1) 14%, transparent); }
+  .sqgrid i.on { background: var(--color-1); }
+  /* 05 scientific trust */
+  .trust { padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--color-1); color: var(--color-2); }
+  .trust__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem; align-items: start; }
+  .trust__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .trust__verify { background: var(--color-2); color: var(--color-1); }
+  /* 06 closing */
+  .start__limits { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 1.5rem; }
+  .start__limits li { padding: 0.375rem 0.875rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--color-2) 40%, transparent); background: #1E2420; }
+  #start .start__window::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(20, 24, 21, 0.86) 0%, rgba(20, 24, 21, 0.72) 42%, rgba(20, 24, 21, 0.25) 75%, rgba(20, 24, 21, 0.1) 100%); }
+  @media (max-width: 47.99rem) { #start .start__window::after { background: rgba(20, 24, 21, 0.72); } }
+  #start .start__copy h2 { text-shadow: 0 2px 18px rgba(20, 24, 21, 0.75), 0 0 2px rgba(20, 24, 21, 0.6); }
+  #footer .footer__credits { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
+  #footer .footer__credits [hidden] { display: none; }
+  #footer .footer__note summary { cursor: pointer; font-weight: 600; }
+  #footer .footer__note p { margin-top: 0.5rem; }
+  @media (max-width: 63.99rem) { .prod__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rdd__cards { grid-template-columns: 1fr; } .trust__inner { grid-template-columns: 1fr; } }
+  @media (max-width: 47.99rem) { .prod__cards { grid-template-columns: 1fr; } }
 }
 </style>
 <style data-8b-part="motion">
@@ -530,149 +421,6 @@
   [data-8b-live] #hero .hero__copy { animation-name: hero-div-hero-copy-translate-m; }
   [data-8b-live] #hero .hero__talk { animation-name: hero-div-hero-talk-translate-m; }
 }
-}
-</style>
-<style data-8b-part="scene:listen">
-@property --listen-p { syntax: '<number>'; inherits: true; initial-value: 0; }
-@layer scenes {
-[data-8b-live] #listen { view-timeline: --listen-t1 block; view-timeline-inset: 0; }
-/* The stage: a tall hold with a sticky screen; --listen-p runs 0 → 1 while the stage is stuck (hold top at the top to its bottom at the bottom). */
-[data-8b-live] #listen .listen__hold { height: 250vh; view-timeline: --listen-hold block; view-timeline-inset: 0; animation-name: listen-p; animation-timeline: --listen-hold; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #listen .listen__stage { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100vh; padding-block: 5.5rem 2rem; }
-@keyframes listen-p { 0% { --listen-p: 0; } 100% { --listen-p: 1; } }
-/* Entry: the sheet widens and the heading arrives, from the section's top at the bottom of the view to 20%. */
-[data-8b-live] #listen .listen__sheet, [data-8b-live] #listen-title { animation-timeline: --listen-t1; animation-range: cover 0% cover 80vh; animation-timing-function: linear; animation-fill-mode: both; }
-@keyframes listen-div-listen-sheet-clippath-d { 0% { clip-path: inset(0% 4% round 146px 146px 0px 0px); } 99.998% { clip-path: inset(0% 0.0008% round 56.018px 56.018px 0px 0px); } 100% { clip-path: inset(0% round 56px 56px 0px 0px); } }
-@keyframes listen-div-listen-sheet-clippath-m { 0% { clip-path: inset(0% 2.5% round 146px 146px 0px 0px); } 99.998% { clip-path: inset(0% 0.0005% round 56.018px 56.018px 0px 0px); } 100% { clip-path: inset(0% round 56px 56px 0px 0px); } }
-@keyframes listen-listen-title-translate-d { 0% { translate: 0px 22vh; } 100% { translate: 0px 0px; } }
-@keyframes listen-listen-title-translate-m { 0% { translate: 22vw 0px; } 100% { translate: 0px 0px; } }
-/* Join: the panels slide together while the hold rises into the view. */
-[data-8b-live] #listen .listen__panel--voice, [data-8b-live] #listen .listen__panel--read { animation-timeline: --listen-hold; animation-range: cover 0% cover 100vh; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #listen .listen__panel--voice { --listen-join: -8vw; }
-[data-8b-live] #listen .listen__panel--read { --listen-join: 8vw; }
-@keyframes listen-join { 0% { translate: var(--listen-join) 0px; } 100% { translate: 0px 0px; } }
-/* Crossing: row i and its bar copy move together from the measured shift (--listen-dx / --listen-dy, the scene script) to rest, at 0.8 i of a timeline of 0.8 (n − 1) + 1.35. */
-[data-8b-live] #listen .listen__track > .listen__row { animation-name: listen-cross; animation-timeline: --listen-hold; animation-timing-function: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); animation-fill-mode: both; animation-range: cover calc(100vh + (100% - 200vh) * 0.8 * var(--i) / (0.55 + 0.8 * var(--n))) cover calc(100vh + (100% - 200vh) * (0.8 * var(--i) + 1) / (0.55 + 0.8 * var(--n))); }
-@keyframes listen-cross { 0% { translate: var(--listen-dx, 0px) var(--listen-dy, 0px); } 100% { translate: 0px 0px; } }
-/* The voice waveform swells with the crossing: bar k scales to 1 − sin(πp) · 0.7 · (1 − |sin(0.45k + 18p)|). */
-[data-8b-live] #listen .listen__wave > i { scale: 1 calc(1 - sin(var(--listen-p) * pi) * 0.7 * (1 - max(sin(var(--listen-k, 0) * 0.45 + var(--listen-p) * 18), -1 * sin(var(--listen-k, 0) * 0.45 + var(--listen-p) * 18)))); }
-@media (min-width: 48rem) {
-  [data-8b-live] #listen .listen__sheet { animation-name: listen-div-listen-sheet-clippath-d; }
-  [data-8b-live] #listen-title { animation-name: listen-listen-title-translate-d; }
-  [data-8b-live] #listen .listen__panel--voice, [data-8b-live] #listen .listen__panel--read { animation-name: listen-join; }
-}
-@media (max-width: 47.99rem) {
-  [data-8b-live] #listen .listen__sheet { animation-name: listen-div-listen-sheet-clippath-m; }
-  [data-8b-live] #listen-title { animation-name: listen-listen-title-translate-m; }
-  [data-8b-live] #listen .listen__panel--voice, [data-8b-live] #listen .listen__panel--read { animation-name: listen-join; }
-  [data-8b-live] #listen .listen__panel--voice { --listen-join: -7vw; }
-  [data-8b-live] #listen .listen__panel--read { --listen-join: 7vw; }
-}
-}
-</style>
-<style data-8b-part="scene:calls">
-@layer scenes {
-/* One timeline of 5.2 across the list: from the first item's top at the reading line (58% of the view, phones 52%) to the last item's bottom there.
-   The scene script measures the first item's offset in the list (--calls-top) and that distance (--calls-span); time t sits at
-   cover calc(100vh - line + top + span · t / 5.2) of the list's view timeline. */
-[data-8b-live] #calls { timeline-scope: --calls-list; view-timeline: --calls-t1 block; view-timeline-inset: 0; --calls-line: 58vh; }
-[data-8b-live] #calls .calls__list { view-timeline: --calls-list block; view-timeline-inset: 0; }
-/* Item i lights from 0.32 at i − 0.1, dims at i + 0.9, and all light again at 4.9. */
-[data-8b-live] #calls .calls__list > li { animation-name: calls-item-in, calls-item-out, calls-item-lit; animation-timeline: --calls-list; animation-timing-function: linear; animation-fill-mode: both, forwards, forwards; animation-range:
-  cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * (var(--i) - 0.1) / 5.2) cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * (var(--i) + 0.15) / 5.2),
-  cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * (var(--i) + 0.9) / 5.2) cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * (var(--i) + 1.15) / 5.2),
-  cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * 4.9 / 5.2) cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px)); }
-[data-8b-live] #calls .calls__list > li:first-child { animation-name: none, calls-item-out, calls-item-lit; }
-[data-8b-live] #calls .calls__list > li:last-child { animation-name: calls-item-in, none, none; }
-@keyframes calls-item-in { 0% { opacity: 0.32; } 100% { opacity: 1; } }
-@keyframes calls-item-out { 0% { opacity: 1; } 100% { opacity: 0.32; } }
-@keyframes calls-item-lit { 0% { opacity: 0.32; } 100% { opacity: 1; } }
-/* The phone's proof of step k rises in at k − 1 + 0.05 (a second node of the same step 0.18 later), for 0.3. */
-[data-8b-live] #calls .phone [data-step] { animation-name: calls-step; animation-timeline: --calls-list; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform-origin: 50% 100%; animation-range: cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * var(--calls-at) / 5.2) cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * (var(--calls-at) + 0.3) / 5.2); }
-[data-8b-live] #calls .phone [data-step="1"] { --calls-at: 0.05; }
-[data-8b-live] #calls .phone [data-step="2"] { --calls-at: 1.05; }
-[data-8b-live] #calls .phone [data-step="3"] { --calls-at: 2.05; }
-[data-8b-live] #calls .phone [data-step="4"] { --calls-at: 3.05; }
-[data-8b-live] #calls .phone [data-step="4"] ~ [data-step="4"] { --calls-at: 3.23; }
-[data-8b-live] #calls .phone [data-step="5"] { --calls-at: 4.05; }
-[data-8b-live] #calls .phone .phone__saved[data-step="5"] { --calls-at: 4.23; }
-@keyframes calls-step { 0% { opacity: 0; translate: 0px 14px; scale: 0.94; } 100% { opacity: 1; translate: 0px 0px; scale: 1; } }
-/* Exit: the phone shrinks, tilts and rises from the section's bottom at the bottom of the view to 30%. */
-[data-8b-live] #calls .calls__device { --calls-rise: -12vh; animation-name: calls-device-exit; animation-timeline: --calls-t1; animation-range: cover calc(100% - 100vh) cover calc(100% - 30vh); animation-timing-function: linear; animation-fill-mode: both; }
-@keyframes calls-device-exit { 0% { translate: 0px 0px; rotate: 0deg; scale: 1; } 100% { translate: 0px var(--calls-rise); rotate: -7deg; scale: 0.8; } }
-@media (max-width: 47.99rem) {
-  [data-8b-live] #calls { --calls-line: 52vh; }
-  [data-8b-live] #calls .calls__device { --calls-rise: -8vh; }
-}
-}
-</style>
-<style data-8b-part="scene:rooms">
-@property --rooms-p { syntax: '<number>'; inherits: true; initial-value: 0; }
-@layer scenes {
-/* A tall hold with a sticky screen; --rooms-p runs 0 → 1 while the stage is stuck, the track moves by --rooms-travel (its measured overflow) over it. */
-[data-8b-live] #rooms .rooms__hold { height: calc(100vh + var(--rooms-travel, 0px) * 1.5); padding-bottom: 0; view-timeline: --rooms-hold block; view-timeline-inset: 0; animation-name: rooms-p; animation-timeline: --rooms-hold; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; }
-@keyframes rooms-p { 0% { --rooms-p: 0; } 100% { --rooms-p: 1; } }
-[data-8b-live] #rooms .rooms__stage { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100vh; padding-top: 4.5rem; overflow: clip; }
-[data-8b-live] #rooms .rooms__track { display: flex; width: max-content; max-width: none; margin: 0; gap: clamp(1rem, 2.4vw, 36px); padding-inline: var(--space-1); translate: calc(var(--rooms-p) * var(--rooms-travel, 0px) * -1) 0px; }
-/* The two voice lines draw ahead of the track: dash offset from 1 − lead (--rooms-dash, measured) to 0 while the stage is stuck. */
-[data-8b-live] #rooms .rooms__line { stroke-dasharray: 1; animation-name: rooms-draw; animation-timeline: --rooms-hold; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; }
-@keyframes rooms-draw { 0% { stroke-dashoffset: var(--rooms-dash, 0); } 100% { stroke-dashoffset: 0; } }
-/* Each place's own progress q: p between --rooms-a (its left edge at the right of the view) and the end line, 1 / span = --rooms-k (the scene script). */
-[data-8b-live] #rooms .rooms__place { flex: none; width: clamp(16rem, 34vw, 30rem); height: min(66vh, 40rem); aspect-ratio: auto; --rooms-q: clamp(0, (var(--rooms-p) - var(--rooms-a, 0)) * var(--rooms-k, 1), 1); }
-[data-8b-live] #rooms .rooms__place:last-child { grid-column: auto; }
-[data-8b-live] #rooms .rooms__place img { left: -8%; width: 116%; translate: calc((1 - var(--rooms-q)) * 7%) 0px; }
-/* Captions rise in turn (0.5 each, 0.3 apart, power2.out = 1 − (1 − t)³): t = (q · (0.5 + 0.3 (m − 1)) − 0.3 j) / 0.5. */
-[data-8b-live] #rooms .rooms__talk > * { --rooms-u: calc(1 - clamp(0, (var(--rooms-q) * var(--rooms-span, 0.8) - var(--rooms-j, 0) * 0.3) * 2, 1)); opacity: calc(1 - var(--rooms-u) * var(--rooms-u) * var(--rooms-u)); translate: 0px calc(var(--rooms-u) * var(--rooms-u) * var(--rooms-u) * 36px); }
-@media (max-width: 47.99rem) {
-  [data-8b-live] #rooms .rooms__place { width: 78vw; height: min(62vh, 34rem); }
-}
-}
-</style>
-<style data-8b-part="scene:voices">
-@layer scenes {
-[data-8b-live] #voices .voices__photo { view-timeline-inset: 0; }
-[data-8b-live] #voices .voices__photo > img { animation-name: voices-div-voices-photo-img-scale; animation-range: cover 0% cover 50%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-@keyframes voices-ul-voices-col-translate { 0% { translate: 0px 14vh; } 100% { translate: 0px 0px; } }
-@keyframes voices-ul-voices-col-translate-2 { 0% { translate: 0px 42vh; } 100% { translate: 0px 0px; } }
-@keyframes voices-div-voices-photo-img-scale { 0% { scale: 1.2; } 100% { scale: 1; } }
-@keyframes voices-li-m-card-translate { 0% { translate: -28px 6vh; } 100% { translate: 0px 0px; } }
-@keyframes voices-li-m-card-translate-2 { 0% { translate: 28px 16vh; } 100% { translate: 0px 0px; } }
-@media (min-width: 48rem) {
-  [data-8b-live] #voices .voices__cols { view-timeline: --voices-t1 block; view-timeline-inset: 0; }
-  [data-8b-live] #voices .voices__photo { view-timeline: --voices-t2 block; }
-  [data-8b-live] #voices .voices__cols > ul:nth-of-type(-n+2) { animation-timeline: --voices-t1; animation-range: cover 0% cover 82vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-  [data-8b-live] #voices .voices__cols > ul:nth-of-type(1) { animation-name: voices-ul-voices-col-translate; }
-  [data-8b-live] #voices .voices__cols > ul:nth-of-type(2) { animation-name: voices-ul-voices-col-translate-2; }
-  [data-8b-live] #voices .voices__photo > img { animation-timeline: --voices-t2; }
-}
-@media (max-width: 47.99rem) {
-  [data-8b-live] #voices .voices__photo { view-timeline: --voices-t1 block; }
-  [data-8b-live] #voices .voices__photo > img { animation-timeline: --voices-t1; }
-  [data-8b-live] #voices .voices__cols > ul:nth-of-type(1) > li { view-timeline: --voices-item block; view-timeline-inset: 0; animation-timeline: --voices-item; animation-range: cover 0% cover 42vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-  [data-8b-live] #voices .voices__cols > ul:nth-of-type(1) > li:nth-of-type(2n+1) { animation-name: voices-li-m-card-translate; }
-  [data-8b-live] #voices .voices__cols > ul:nth-of-type(1) > li:nth-of-type(2n+2) { animation-name: voices-li-m-card-translate-2; }
-  [data-8b-live] #voices .voices__cols > ul:nth-of-type(2) > li { view-timeline: --voices-item-2 block; view-timeline-inset: 0; animation-timeline: --voices-item-2; animation-range: cover 0% cover 42vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-  [data-8b-live] #voices .voices__cols > ul:nth-of-type(2) > li:nth-of-type(2n+1) { animation-name: voices-li-m-card-translate; }
-  [data-8b-live] #voices .voices__cols > ul:nth-of-type(2) > li:nth-of-type(2n+2) { animation-name: voices-li-m-card-translate-2; }
-}
-}
-</style>
-<style data-8b-part="scene:setup">
-@layer scenes {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-8b-live] #setup .setup__card { position: sticky; top: calc(var(--page-nav-h, 5.5rem) + var(--setup-i) * 1.25rem); }
-    @media (max-width: 47.99rem) {
-      [data-8b-live] #setup .setup__card { top: calc(var(--page-nav-h, 5.25rem) + var(--setup-i) * 0.75rem); }
-    }
-  }
-}
-@layer scenes {
-/* Card i steps back while card i + 1 arrives: from that card's natural top (--setup-from, measured on the non-sticky list) at the bottom of the view
-   to its natural top at its own sticky top (--setup-to = natural top − sticky top). The last card never moves. */
-[data-8b-live] #setup .setup__steps { view-timeline: --setup-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #setup .setup__steps > li:not(:last-child) { animation-name: setup-li-setup-card-scale, setup-li-setup-card-filter; animation-timeline: --setup-t1; animation-timing-function: linear; animation-fill-mode: both; transform: none; animation-range: cover var(--setup-from, 0px) cover calc(100vh + var(--setup-to, 0px)); }
-@keyframes setup-li-setup-card-scale { 0% { scale: 1; } 100% { scale: 0.92; } }
-@keyframes setup-li-setup-card-filter { 0% { filter: brightness(1); } 100% { filter: brightness(0.68); } }
 }
 </style>
 <style data-8b-part="scene:start">
@@ -719,27 +467,23 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <img class="nav__logo" src="assets/logo-unspoken.png" alt="Unspoken, back to top" width="360" height="96">
     </a>
     <ul class="nav__links m-text-6" data-8b-items=":scope > li">
-      <li><a class="m-link-2" href="notice.html">Notice</a></li>
-      <li><a class="m-link-2" href="prioritize.html">Prioritize</a></li>
-      <li><a class="m-link-2" href="explain.html">Explain</a></li>
-      <li><a class="m-link-2" href="limits.html">Know the limits</a></li>
+      <li><a class="m-link-2" href="replay.html">Replay</a></li>
+      <li><a class="m-link-2" href="notice.html">Demo</a></li>
+      <li><a class="m-link-2" href="limits.html">Limits</a></li>
       <li><a class="m-link-2" href="evidence.html">Evidence Lab</a></li>
       <li><a class="m-link-2" data-repo="" href="https://github.com/ys3508/Unspoken">Code</a></li>
     </ul>
-    <a class="m-btn-3 nav__cta" href="notice.html"><span class="m-btn__label">Try the demo</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
     <button class="m-icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   </nav>
   <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
     <button class="m-icon-btn menu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <ul class="menu__links m-text-5" data-8b-items=":scope > li">
-      <li><a class="m-link-2" href="notice.html">Notice</a></li>
-      <li><a class="m-link-2" href="prioritize.html">Prioritize</a></li>
-      <li><a class="m-link-2" href="explain.html">Explain</a></li>
-      <li><a class="m-link-2" href="limits.html">Know the limits</a></li>
+      <li><a class="m-link-2" href="replay.html">Replay</a></li>
+      <li><a class="m-link-2" href="notice.html">Demo</a></li>
+      <li><a class="m-link-2" href="limits.html">Limits</a></li>
       <li><a class="m-link-2" href="evidence.html">Evidence Lab</a></li>
       <li><a class="m-link-2" data-repo="" href="https://github.com/ys3508/Unspoken">Code</a></li>
     </ul>
-    <a class="m-btn" href="notice.html"><span class="m-btn__label">Try the demo</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
   </div>
 </header>
 
@@ -767,14 +511,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h1 class="m-text-2 hero__title" id="hero-title">Care should not depend on the ability to ask for it.</h1>
       <div class="hero__lower">
         <p class="m-text-4 hero__lead">A daily monitoring assistant for one older adult and the people who care for them, built on the signals a home can observe.</p>
+        <p class="hero__status m-text-6">A research prototype. Not available to buy or install.</p>
         <ul class="hero__proof m-text-6" data-8b-items=":scope > li">
-          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path class="hero__tick" d="M3 8.5l3 3 7-7"/></svg>Research prototype</li>
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><path class="hero__tick" d="M3 8.5l3 3 7-7"/></svg>Non-camera sensing</li>
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><path class="hero__tick" d="M3 8.5l3 3 7-7"/></svg>Demonstration data</li>
         </ul>
         <div class="hero__actions">
-          <a class="m-btn" href="explain.html#intro-title"><span class="m-btn__label">Experience Unspoken</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
-          <a class="m-link m-text-6" href="evidence.html">Explore the evidence</a>
+          <a class="m-btn" href="#signature"><span class="m-btn__label">Experience Unspoken</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
+          <a class="m-link m-text-6" href="evidence.html">Explore the research</a>
           <!-- video: put the address in href and delete the word hidden -->
           <a class="m-link m-text-6" data-video hidden>Watch the video</a>
         </div>
@@ -784,227 +528,112 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 
-<!-- voice-to-text: the problem, then a two-panel stage: what the home recorded beside what the observer recorded, for the Home Replay example (animation: scene:listen) -->
-<section class="listen" id="listen" data-8b-section="voice-to-text" aria-labelledby="listen-title">
-  <div class="listen__sheet m-band" aria-hidden="true"></div>
-  <div class="listen__head l-wrap">
-    <h2 class="m-text-3 listen__title" id="listen-title">What if asking for help is the hardest part?</h2>
-    <p class="m-text-4 listen__lead" data-8b-motion="readAlong" data-8b-split="words">Some people cannot say when a day went wrong. And no caregiver can watch every hour.</p>
-  </div>
-  <div class="listen__hold">
-    <div class="listen__stage l-wrap">
-      <h3 class="m-text-4 listen__panel-title">What the home sees is not everything that happened.</h3>
-      <div class="listen__panels">
-        <div class="listen__panel listen__panel--voice">
-          <p class="m-text-6 listen__label">What the home recorded</p>
-          <ul class="listen__facts">
-            <li><p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">33 events in 1 min 29 s</span></p></li>
-            <li><p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Cupboard door: 1 event, first at 0:04.0</span></p></li>
-            <li><p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Burner: 2 events, first at 1:01.2</span></p></li>
-          </ul>
-          <div class="listen__wave" aria-hidden="true"><i style="--h:.32"></i><i style="--h:.5"></i><i style="--h:.74"></i><i style="--h:.58"></i><i style="--h:.9"></i><i style="--h:.66"></i><i style="--h:.42"></i><i style="--h:.3"></i><i style="--h:.54"></i><i style="--h:.82"></i><i style="--h:1"></i><i style="--h:.7"></i><i style="--h:.46"></i><i style="--h:.36"></i><i style="--h:.6"></i><i style="--h:.86"></i><i style="--h:.64"></i><i style="--h:.4"></i><i style="--h:.28"></i><i style="--h:.48"></i><i style="--h:.72"></i><i style="--h:.94"></i><i style="--h:.62"></i><i style="--h:.38"></i><i style="--h:.52"></i><i style="--h:.78"></i><i style="--h:.56"></i><i style="--h:.34"></i></div>
-          <div class="listen__track listen__track--voice" aria-hidden="true"></div>
-        </div>
-        <div class="listen__panel listen__panel--read">
-          <p class="m-text-6 listen__label">What the observer recorded</p>
-          <div class="listen__track listen__track--read" data-8b-items=":scope > .listen__row" data-8b-fixed="3">
-            <div class="listen__row"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">One prompt, at 1:29.0</span></p></div>
-            <div class="listen__row"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">This is the moment the experimenter stepped in.</span></p></div>
-            <div class="listen__row"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">The task went on for another 9 min 38 s.</span></p></div>
-          </div>
-        </div>
-      </div>
-      <p class="m-text-7 listen__source">Development example. Sensors record motion, door, water and burner events; a human observer annotated the session separately.</p>
-      <p class="listen__cta"><a class="m-btn-2" href="explain.html#intro-title"><span class="m-btn__label">Replay it yourself, then reveal the observer's record</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a></p>
-    </div>
-  </div>
-</section>
-
-<!-- calls: five product features beside a sticky phone (static above the list on phones) whose screen builds one step per feature (animation: scene:calls) -->
-<section class="calls on-dark" id="calls" data-8b-section="calls" aria-labelledby="calls-title">
-  <div class="calls__sheet m-band-3" aria-hidden="true" data-8b-motion="bandRise"></div>
-  <div class="calls__inner l-wrap">
-    <div class="calls__head">
-      <h2 class="m-text-3" id="calls-title" data-8b-motion="captionIn" data-8b-split="lines">A quieter way to care.</h2>
-      <div class="calls__head-copy">
-        <p class="m-text-4 calls__lead">Three short steps: Notice, Prioritize, Explain. Then a person decides whether and how to check in. Demonstration data only; nothing is live.</p>
-        <a class="m-btn" href="notice.html"><span class="m-btn__label">Try the demo</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
-      </div>
-    </div>
-    <div class="calls__grid">
-      <ul class="calls__list" data-8b-items=":scope > li" data-8b-fixed="5">
-        <li class="calls__item"><h3 class="m-text-5"><a class="m-link-2" href="notice.html">Notice</a></h3><p class="m-text-8">See what changed.</p></li>
-        <li class="calls__item"><h3 class="m-text-5"><a class="m-link-2" href="prioritize.html">Prioritize</a></h3><p class="m-text-8">See what to review first.</p></li>
-        <li class="calls__item"><h3 class="m-text-5"><a class="m-link-2" href="explain.html">Explain</a></h3><p class="m-text-8">See the evidence.</p></li>
-        <li class="calls__item"><h3 class="m-text-5">Personal reference ranges</h3><p class="m-text-8">Each activity is compared with this person's own history, where the demo data supports it.</p></li>
-        <li class="calls__item"><h3 class="m-text-5">What remains unknown</h3><p class="m-text-8">Shown, never hidden.</p></li>
-      </ul>
-      <div class="calls__aside">
-        <div class="calls__sticky">
-          <div class="calls__device">
-            <figure class="phone" aria-label="Example of one item in Unspoken's review list, laboratory demonstration">
-              <div class="phone__screen">
-                <div class="phone__top">
-                  <p class="phone__who">Today's review</p>
-                  <p class="phone__state"><span class="phone__dot" aria-hidden="true"></span>Laboratory demonstration · not a real person's day</p>
-                  <span class="phone__end" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 11v6M12 7h.01"/></svg></span>
-                </div>
-                <p class="phone__number" data-step="2" data-demo="phone-range">Usual range · 4 min 16 s–9 min 50 s</p>
-                <ol class="phone__log">
-                  <li class="phone__msg" data-step="1"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="phone-count">16 finished activities in this sample</span></p></li>
-                  <li class="phone__msg phone__msg--you" data-step="3"><p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="phone-band">Higher review priority · Prepare a cup of soup</span></p><p class="phone__note">Ranked on the task and its duration only</p></li>
-                  <li class="phone__cue" data-step="4">Why am I seeing this?</li>
-                  <li class="phone__msg" data-step="4"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="phone-reason">Recorded 6 min 1 s, within the usual range</span></p></li>
-                  <li class="phone__msg phone__msg--you" data-step="5"><p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="phone-unknown">Not known: whether an error happened</span></p></li>
-                </ol>
-                <p class="phone__saved" data-step="5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Nothing is ever marked safe</p>
-                <div class="phone__bar" aria-hidden="true">
-                  <span><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg>Notice</span>
-                  <span><svg viewBox="0 0 24 24"><path d="M5 19V13M12 19V8M19 19V4"/></svg>Prioritize</span>
-                  <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Explain</span>
-                  <span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Limits</span>
-                </div>
-              </div>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- testimonials: three stat cards (number, definition, comparison, source) beside a photo, then the approved machine-learning sentence and the other checked results with their denominators (animation: scene:voices) -->
-<section class="voices" id="voices" data-8b-section="testimonials" aria-labelledby="voices-title">
-  <div class="voices__sheet m-band" aria-hidden="true" data-8b-motion="bandRise"></div>
-  <div class="voices__inner l-wrap">
-    <h2 class="m-text-3 voices__title" id="voices-title" data-8b-motion="captionIn" data-8b-split="lines">Built on evidence. Not assumptions.</h2>
-    <div class="voices__grid">
-      <figure class="voices__expert">
-        <div class="voices__photo"><img src="images/home/evidence-window.jpg" width="1000" height="1500" alt="A woman with a warm drink looks out of a window on a grey day" loading="lazy" decoding="async"></div>
-        <figcaption class="voices__who m-text-6"><span class="voices__badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg></span><p>Evidence Lab<br><span>Held-out participants, evaluated once. So the product uses the simpler method, and says so.</span></p></figcaption>
-      </figure>
-      <div class="voices__cols">
-        <ul class="voices__col" data-8b-items=":scope > li">
-          <li class="m-card voices__stat"><p class="voices__num m-text-3" data-fig="lg.activities" data-baked>85,801</p><p class="m-text">annotated activities where both references were available and scored, in <span data-fig="lg.households" data-baked>28</span> households</p><p class="m-text-8">Personal references scored better than population references on the primary interval score: difference <span data-fig="lg.is_diff" data-baked>−0.513</span>, 95% CI <span data-fig="lg.is_diff_ci" data-baked>[−0.672, −0.373]</span>. Lower is better.</p><p class="m-text-6"><a class="m-link" href="evidence.html#q1">Household study · Evidence Lab</a></p></li>
-          <li class="m-card voices__stat"><p class="voices__num m-text-3" data-fig="p.td_1" data-baked>73.9%</p><p class="m-text">retrospective top-one hit rate: for each person, whether the finished activity ranked first by task and duration had an annotated error</p><p class="m-text-8"><span data-fig="p.td_hits" data-baked>34</span> of <span data-fig="p.n" data-baked>46</span> people with both labels (of <span data-fig="p.persons" data-baked>74</span>), 95% CI <span data-fig="p.td_ci_1" data-baked>[60.9%, 87.0%]</span>, against <span data-fig="p.random_1" data-baked>39.9%</span> <span data-fig="p.random_ci_1" data-baked>[34.6%, 45.5%]</span> expected from random selection. Retrospective, not real-time; point estimate prespecified, interval computed post hoc.</p><p class="m-text-6"><a class="m-link" href="evidence.html#q2">Laboratory study · Evidence Lab</a></p></li>
-        </ul>
-        <ul class="voices__col" data-8b-items=":scope > li">
-          <li class="m-card voices__stat"><p class="voices__num m-text-3" data-fig="llm.baseline_v" data-baked>0.78</p><p class="m-text">AUROC of the trained task-and-duration baseline, 95% CI <span data-fig="llm.baseline_ci" data-baked>[0.72, 0.82]</span>, on <span data-fig="llm.n_primary" data-baked>302</span> held-out activities</p><p class="m-text-8">A general-purpose LLM ranked worse than the trained baseline: condition A reached <span data-fig="llm.a_v" data-baked>0.64</span>, 95% CI <span data-fig="llm.a_ci" data-baked>[0.58, 0.70]</span>; paired difference <span data-fig="llm.a_diff" data-baked>−0.131 [−0.195, −0.072]</span>.</p><p class="m-text-6"><a class="m-link" href="evidence.html#q3">Laboratory study · Evidence Lab</a></p></li>
+<!-- signature: what the home recorded beside what the observer recorded, for the Replay example (same data file as replay.html). Click to reveal; scrolling never reveals -->
+<section class="sig" id="signature" aria-labelledby="sig-title">
+  <div class="sig__inner l-wrap">
+    <h2 class="m-text-3 sig__title" id="sig-title">What the home sees is not the whole story.</h2>
+    <div class="sig__panels">
+      <div class="sig__panel sig__panel--home">
+        <p class="m-text-6 sig__label">What the home recorded</p>
+        <p class="sig__big"><span data-fig="rp.events" data-baked>33</span> sensor events in <span data-fig="rp.duration" data-baked>1 min 29 s</span></p>
+        <ul class="sig__facts m-text-8">
+          <li data-fig="rp.cupboard" data-baked>Cupboard door: 1 event, first at 0:04.0</li>
+          <li data-fig="rp.burner" data-baked>Burner: 2 events, first at 1:01.2</li>
         </ul>
       </div>
+      <div class="sig__panel sig__panel--obs">
+        <p class="m-text-6 sig__label">What the observer recorded</p>
+        <p class="sig__veil" id="sig-veil">Hidden until you reveal it.</p>
+        <div class="sig__result" id="sig-result" hidden tabindex="-1" aria-labelledby="sig-result-big"></div>
+      </div>
     </div>
-    <p class="m-text voices__ml">We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines.</p>
-    <ul class="voices__more m-text-7">
-      <li>Against task and duration, the sensor model's ranking differed by <span data-fig="a.s2_duration" data-baked>−0.018 [−0.068, +0.034]</span> AUROC. The interval includes zero: inconclusive, not evidence that they are equivalent.</li>
-      <li>Ranked by task and duration, <span data-fig="a.top_err" data-baked>30</span> of <span data-fig="a.top_n" data-baked>46</span> activities in the top tenth had an annotated error, <span data-fig="a.top_rate" data-baked>65%</span> <span data-fig="a.top_ci" data-baked>[50%, 78%]</span>, against <span data-fig="a.routine_err" data-baked>63</span> of <span data-fig="a.routine_n" data-baked>322</span> in the bottom 70%, <span data-fig="a.routine_rate" data-baked>20%</span> <span data-fig="a.routine_ci" data-baked>[15%, 24%]</span> (<span data-fig="a.base_rate" data-baked>28.9%</span> overall).</li>
-      <li>While the task was under way, a per-task timer detected <span data-fig="a.m0_hits" data-baked>33</span> of <span data-fig="a.m0_n" data-baked>133</span> annotated errors, <span data-fig="a.m0" data-baked>24.8%</span> <span data-fig="a.m0_ci" data-baked>[17.5%, 32.2%]</span>.</li>
-      <li>All <span data-fig="lg.favouring" data-baked>28</span> of <span data-fig="lg.households" data-baked>28</span> household point estimates favoured the personal reference (not each household separately significant). Calibration deviation, population vs personal: <span data-fig="lg.gap_m0" data-baked>5.29</span> vs <span data-fig="lg.gap_m1" data-baked>1.63</span> percentage points (difference <span data-fig="lg.gap_diff" data-baked>−3.65</span>, 95% CI <span data-fig="lg.gap_diff_ci" data-baked>[−4.95, −2.35]</span>).</li>
-    </ul>
-    <div class="voices__foot">
-      <p class="m-text-7">Brackets are 95% intervals from a bootstrap that resamples participants (laboratory) or households (household study). Laboratory figures are frozen held-out results; the top-one hit rate's intervals are post hoc.</p>
-      <div class="voices__links"><a class="m-btn-2" href="evidence.html"><span class="m-btn__label">Open the Evidence Lab</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a><a class="m-link m-text-6" href="evidence.html#reproduce">Check the numbers yourself</a></div>
-    </div>
+    <p class="sig__actions"><button type="button" class="m-btn sig__reveal" id="sig-reveal" aria-expanded="false" aria-controls="sig-result"><span class="m-btn__label">Reveal what the observer recorded</span></button></p>
+    <p class="m-text-7 sig__note">Development-set laboratory recording. Not a clinical assessment.</p>
   </div>
 </section>
 
-<!-- how-it-works: three numbered cards, each a research finding and the product decision it led to, that stack on top of each other (animation: scene:setup) -->
-<section class="setup" id="setup" data-8b-section="how-it-works" aria-labelledby="setup-title">
-  <div class="setup__sheet m-band-2" aria-hidden="true"></div>
-  <div class="setup__inner l-wrap">
-    <div class="setup__head">
-      <h2 class="m-text-3" id="setup-title" data-8b-motion="captionIn" data-8b-split="lines">What we learned changed what we built.</h2>
-      <p class="m-text-4">Each result changed the product, including the results that went against what we expected.</p>
-    </div>
-    <ol class="setup__steps" data-8b-items=":scope > li" data-8b-fixed="3">
-      <li class="setup__card" style="--setup-i:0">
-        <p class="setup__num m-text-2" aria-hidden="true">01</p>
-        <div class="setup__copy"><h3 class="m-text-5">Notice</h3><p class="m-text-8 setup__found"><strong>What we found.</strong> Personal patterns matter. Personal history references scored better than population references on the primary interval score.</p><p class="m-text-8 setup__built"><strong>What we built.</strong> Personalized Notice: activity durations are read against the person's own history first.</p><p class="m-text-6"><a class="m-link" href="notice.html">Open Notice</a></p></div>
-        <div class="setup__ui m-text-6" aria-hidden="true">
-          <p class="setup__check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Each activity of the day</p>
-          <p class="setup__check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Beside its usual range</p>
-          <p class="setup__check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Real data · one household day, rounded</p>
-        </div>
-      </li>
-      <li class="setup__card" style="--setup-i:1">
-        <p class="setup__num m-text-2" aria-hidden="true">02</p>
-        <div class="setup__copy"><h3 class="m-text-5">Prioritize</h3><p class="m-text-8 setup__found"><strong>What we found.</strong> We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines.</p><p class="m-text-8 setup__built"><strong>What we built.</strong> Transparent Prioritize: a review order from the documented task and its duration only.</p><p class="m-text-6"><a class="m-link" href="prioritize.html">Open Prioritize</a></p></div>
-        <div class="setup__ui m-text-6" aria-hidden="true">
-          <p class="setup__option setup__option--on">Task and duration<span>Ranked on</span></p>
-          <p class="setup__option">Sensor events<span>Not used to rank</span></p>
-          <p class="setup__check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Laboratory demo · scripted tasks</p>
-        </div>
-      </li>
-      <li class="setup__card on-dark" style="--setup-i:2">
-        <p class="setup__num m-text-2" aria-hidden="true">03</p>
-        <div class="setup__copy"><h3 class="m-text-5">Explain</h3><p class="m-text-8 setup__found"><strong>What we found.</strong> Some things the record cannot show. Only <span data-fig="steps.with_sensor" data-baked>7</span> of <span data-fig="steps.total" data-baked>53</span> documented task steps have a documented sensor: a gap in the documentation, not a measure of what the sensors physically cover.</p><p class="m-text-8 setup__built"><strong>What we built.</strong> Evidence-bounded Explain: what was recorded, what was computed and what is unknown are kept apart.</p><p class="m-text-6"><a class="m-link" href="explain.html">Open Explain</a></p></div>
-        <div class="setup__ui" aria-hidden="true">
-          <p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Recorded · Compared · Ranked on · Not known</span></p>
-          <p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Facts read from the record. No generated explanation is shown.</span></p>
-        </div>
-      </li>
+<!-- product: three previews drawn from the real demo data; each opens its step -->
+<section class="prod on-dark" id="product" aria-labelledby="prod-title">
+  <div class="prod__inner l-wrap">
+    <h2 class="m-text-3 prod__title" id="prod-title">A quieter way to care.</h2>
+    <ol class="prod__cards">
+      <li><a class="prod__card" href="notice.html">
+        <span class="prod__step">1</span>
+        <h3 class="m-text-5">How was the day?</h3>
+        <span class="prod__ui prod__tl" id="prod-tl" aria-hidden="true"></span>
+        <span class="prod__fact"><strong data-fig="notice.n" data-baked>22</strong> recorded activities</span>
+      </a></li>
+      <li><a class="prod__card" href="prioritize.html">
+        <span class="prod__step">2</span>
+        <h3 class="m-text-5">What should I look at first?</h3>
+        <span class="prod__ui prod__row"><span class="prod__rank">01</span><span><span class="prod__task" data-fig="sample.top_title" data-baked>Prepare a cup of soup</span><span class="prod__sub" data-fig="sample.top_duration" data-baked>6 min 1 s</span></span></span>
+        <span class="prod__fact">Reviewing <strong data-fig="sample.review10" data-baked>2</strong> of <strong data-fig="sample.n" data-baked>16</strong></span>
+      </a></li>
+      <li><a class="prod__card" href="explain.html">
+        <span class="prod__step">3</span>
+        <h3 class="m-text-5">Why this one?</h3>
+        <span class="prod__ui prod__ev">
+          <span><b>What was recorded</b><span data-fig="sample.top_duration" data-baked>6 min 1 s</span></span>
+          <span><b>Compared with usual</b><span data-fig="sample.top_cmp" data-baked>Within reference range</span></span>
+          <span><b>Why this appears first</b><span data-fig="task.top_share" data-baked>64 / 100</span></span>
+          <span><b>What we cannot tell</b><span>Whether it contained an error</span></span>
+        </span>
+      </a></li>
+      <li class="prod__person"><p class="m-text-5">Then a person decides.</p></li>
     </ol>
+    <p class="m-text-7 prod__note">A demo sequence, not a data pipeline. The household example and the laboratory examples come from different people.</p>
   </div>
 </section>
 
-<!-- in-person: horizontal track of five photos, each carrying one limit from Know the limits; two curved lines run through all of them (animation: scene:rooms) -->
-<section class="rooms on-dark" id="rooms" data-8b-section="in-person" aria-labelledby="rooms-title">
-  <div class="rooms__sheet m-band-4" aria-hidden="true"></div>
-  <div class="rooms__head l-wrap">
-    <h2 class="m-text-3" id="rooms-title" data-8b-motion="captionIn" data-8b-split="lines">Unspoken defines not only what it can infer, but what it is not allowed to infer.</h2>
-    <div class="rooms__aside">
-      <p class="m-text-4 rooms__lead" data-8b-motion="readAlong" data-8b-split="words">These limits apply to everything Unspoken shows, and come from what the study tested, and from what it did not.</p>
-      <a class="m-btn" href="limits.html"><span class="m-btn__label">Know the limits</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
-    </div>
+<!-- research-driven design: three findings, each with a small chart and the product decision it led to -->
+<section class="rdd" id="research" aria-labelledby="rdd-title">
+  <div class="l-wrap">
+    <h2 class="m-text-3 rdd__title" id="rdd-title">What we learned changed what we built.</h2>
+    <ul class="rdd__cards">
+      <li class="rdd__card">
+        <p class="m-text-6 rdd__k">Notice</p>
+        <div class="rdd__chart" role="img" aria-labelledby="rdd-n-alt">
+          <div class="hbar"><span class="hbar__l">Other homes</span><span class="hbar__t" data-bar="lg.is_m0" data-max="5" style="--v:80.70%" data-baked><i></i></span><span class="hbar__v" data-fig="lg.is_m0" data-baked>4.035</span></div>
+          <div class="hbar"><span class="hbar__l">Personal</span><span class="hbar__t" data-bar="lg.is_m1" data-max="5" style="--v:70.44%" data-baked><i></i></span><span class="hbar__v" data-fig="lg.is_m1" data-baked>3.522</span></div>
+          <p class="visually-hidden" id="rdd-n-alt">Interval score, other homes against personal history; lower is better.</p>
+        </div>
+        <p class="rdd__big"><span data-fig="lg.is_diff" data-baked>−0.513</span> <span class="rdd__ci" data-fig="lg.is_diff_ci" data-baked>[−0.672, −0.373]</span></p>
+        <p class="m-text-8">A person's own history was the better reference across <span data-fig="lg.households" data-baked>28</span> households (<span data-fig="lg.activities" data-baked>85,801</span> activities). Lower is better.</p>
+        <p class="rdd__built">Notice compares with personal history first.</p>
+        <a class="m-link m-text-6" href="evidence.html#q1">See the evidence</a>
+      </li>
+      <li class="rdd__card">
+        <p class="m-text-6 rdd__k">Prioritize</p>
+        <div class="rdd__chart" role="img" aria-labelledby="rdd-p-alt">
+          <div class="hbar"><span class="hbar__l">Task and duration</span><span class="hbar__t has-ci" data-bar="p.td" data-max="100" style="--v:73.91%;--lo:60.87%;--hi:86.96%" data-baked><i></i></span><span class="hbar__v" data-fig="p.td_1" data-baked>73.9%</span></div>
+          <div class="hbar"><span class="hbar__l">By chance</span><span class="hbar__t has-ci" data-bar="p.random" data-max="100" style="--v:39.93%;--lo:34.56%;--hi:45.52%" data-baked><i></i></span><span class="hbar__v" data-fig="p.random_1" data-baked>39.9%</span></div>
+          <p class="visually-hidden" id="rdd-p-alt">Top-ranked activity had an error recorded by the study observer: task and duration against chance.</p>
+        </div>
+        <p class="m-text-8">Choosing one finished activity per person, the top-ranked one had an error recorded by the study observer for <span data-fig="p.td_1" data-baked>73.9%</span> of people, against <span data-fig="p.random_1" data-baked>39.9%</span> by chance.</p>
+        <p class="rdd__built">A transparent review order. Nothing is marked safe.</p>
+        <p class="m-text-7 rdd__small"><span data-fig="p.n" data-baked>46</span> people with both labels; retrospective; 95% CI <span data-fig="p.td_ci_1" data-baked>[60.9%, 87.0%]</span>.</p>
+        <a class="m-link m-text-6" href="evidence.html#q2">See the evidence</a>
+      </li>
+      <li class="rdd__card">
+        <p class="m-text-6 rdd__k">Explain</p>
+        <div class="rdd__chart">
+          <div class="sqgrid" role="img" data-squares="steps" aria-label="7 of 53 documented task steps have a documented sensor" data-baked><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="m-text-8"><span data-fig="steps.with_sensor" data-baked>7</span> of <span data-fig="steps.total" data-baked>53</span> documented task steps have a documented sensor. A documentation gap, not measured sensor coverage.</p>
+        <p class="rdd__built">Explain says "cannot be confirmed", never "did not happen".</p>
+        <a class="m-link m-text-6" href="evidence.html#q5">See the evidence</a>
+      </li>
+    </ul>
   </div>
-  <div class="rooms__hold">
-    <div class="rooms__stage">
-      <p class="rooms__now m-text-6"><i aria-hidden="true"></i>Five of the limits · photographs are illustrative</p>
-      <div class="rooms__track" data-8b-items=":scope > .rooms__place">
-        <svg class="rooms__lines" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-          <path class="rooms__line rooms__line--a" pathLength="1" d="M0 60C40 10 80 10 120 50S200 95 240 55 320 5 360 45 440 95 480 55 560 5 600 45 680 95 720 55 800 5 840 45 920 95 1000 50"/>
-          <path class="rooms__line rooms__line--b" pathLength="1" d="M0 40C40 90 80 90 120 50S200 5 240 45 320 95 360 55 440 5 480 45 560 95 600 55 680 5 720 45 800 95 840 55 920 5 1000 50"/>
-        </svg>
-        <figure class="rooms__place">
-          <img src="images/home/limit-armchair.jpg" width="900" height="600" alt="An empty armchair in warm afternoon light by a window" loading="lazy" decoding="async" style="object-position:40% 50%">
-          <figcaption class="rooms__label m-text-6">Not an emergency or fall detector</figcaption>
-          <div class="rooms__talk">
-            <p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">It reads activities after they end.</span></p>
-            <p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">If someone may need help now, call them, visit, or call emergency services.</span></p>
-          </div>
-        </figure>
-        <figure class="rooms__place">
-          <img src="images/home/limit-hands.jpg" width="900" height="675" alt="Close-up of an older person's hands resting on blue fabric" loading="lazy" decoding="async">
-          <figcaption class="rooms__label m-text-6">No diagnosis, no health judgement</figcaption>
-          <div class="rooms__talk">
-            <p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">It says nothing about a person's health or condition.</span></p>
-            <p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Unspoken makes no statement about anyone's health.</span></p>
-          </div>
-        </figure>
-        <figure class="rooms__place">
-          <img src="images/home/limit-table.jpg" width="900" height="600" alt="A teapot and cups on a checked tablecloth beside a window" loading="lazy" decoding="async" style="object-position:35% 50%">
-          <figcaption class="rooms__label m-text-6">Different is not wrong</figcaption>
-          <div class="rooms__talk">
-            <p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">A change from usual does not establish an error.</span></p>
-            <p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">A reason to check in, not a sign that something is wrong.</span></p>
-          </div>
-        </figure>
-        <figure class="rooms__place">
-          <img src="images/home/limit-cup.jpg" width="900" height="600" alt="A white teacup and saucer in morning light and shadow" loading="lazy" decoding="async">
-          <figcaption class="rooms__label m-text-6">Low priority is not “safe”</figcaption>
-          <div class="rooms__talk">
-            <p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Activities lower in the list still contain errors.</span></p>
-            <p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Nothing is ever marked safe or all clear.</span></p>
-          </div>
-        </figure>
-        <figure class="rooms__place">
-          <img src="images/home/limit-teapot.jpg" width="900" height="1350" alt="A teapot and cups on a table near a window, with a plant" loading="lazy" decoding="async">
-          <figcaption class="rooms__label m-text-6">Most task steps have no documented sensor</figcaption>
-          <div class="rooms__talk">
-            <p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">A gap in the documentation, not a measure of what the sensors physically cover.</span></p>
-            <p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Explanations say what the record cannot confirm.</span></p>
-          </div>
-        </figure>
-      </div>
+</section>
+
+<!-- scientific trust -->
+<section class="trust on-dark" id="trust" aria-labelledby="trust-title">
+  <div class="l-wrap trust__inner">
+    <h2 class="m-text-3" id="trust-title">We let the evidence decide.</h2>
+    <div>
+      <p class="m-text-4">We tested statistical methods, sensor-based machine learning, and large language models before deciding what to build. We found no conclusive evidence of benefit beyond simple task-and-time baselines.</p>
+      <p class="trust__actions"><a class="m-btn" href="evidence.html"><span class="m-btn__label">Explore the evidence</span></a> <a class="m-btn-2 trust__verify" href="evidence.html#reproduce"><span class="m-btn__label">Verify our published results</span></a></p>
     </div>
   </div>
 </section>
@@ -1017,12 +646,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <img src="images/home/closing-curtains.jpg" width="1800" height="1200" alt="Sheer curtains glowing in late afternoon sunlight" loading="lazy" decoding="async">
     </div>
     <div class="start__copy">
-      <h2 class="m-text-3" id="start-title" data-8b-split="words">AI should make uncertainty visible, not hide it.</h2>
-      <p class="m-text-4">Help, even when you cannot ask.</p>
+      <h2 class="m-text-3" id="start-title">Help, even when you cannot ask.</h2>
+      <ul class="start__limits m-text-6">
+        <li>Not an emergency or fall detector</li><li>No diagnosis</li><li>Different is not wrong</li><li>Low priority is not "safe"</li><li>Gaps in what sensors can document</li>
+      </ul>
       <div class="start__actions">
         <a class="m-btn" href="limits.html"><span class="m-btn__label">Know the limits</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
-        <a class="m-link m-text-6" href="evidence.html">Explore the research</a>
-        <a class="m-link m-text-6" data-repo="" href="https://github.com/ys3508/Unspoken">View the code</a>
       </div>
     </div>
   </div>
@@ -1036,24 +665,25 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="footer__inner l-wrap">
     <div class="footer__top">
       <div class="footer__pitch">
-        <h2 class="m-text-5" id="footer-title">Help, even when you cannot ask.</h2>
+        <h2 class="m-text-5" id="footer-title">AI should make uncertainty visible, not hide it.</h2>
         <p class="m-text-4">A privacy-conscious research prototype. Not a medical device, not clinically validated, not an emergency service.</p>
         <a class="m-link m-text-6" href="#hero">Back to the top</a>
       </div>
       <div class="footer__cols m-text-6" data-8b-items=":scope > .footer__col">
-        <div class="footer__col"><h2 class="m-text-6">Product</h2><ul><li><a class="m-link-2" href="notice.html">Notice</a></li><li><a class="m-link-2" href="prioritize.html">Prioritize</a></li><li><a class="m-link-2" href="explain.html">Explain</a></li></ul></div>
-        <div class="footer__col"><h2 class="m-text-6">Research</h2><ul><li><a class="m-link-2" href="limits.html">Know the limits</a></li><li><a class="m-link-2" href="evidence.html">Evidence Lab</a></li><li><a class="m-link-2" href="explain.html#intro-title">Home Replay</a></li><li><a class="m-link-2" href="evidence.html#reproduce">Reproduce the results</a></li><li><a class="m-link-2" data-repo="" href="https://github.com/ys3508/Unspoken">Code on GitHub</a></li></ul></div>
+        <div class="footer__col"><h2 class="m-text-6">Demo</h2><ul><li><a class="m-link-2" href="notice.html">How was the day?</a></li><li><a class="m-link-2" href="prioritize.html">What should I look at first?</a></li><li><a class="m-link-2" href="explain.html">Why this one?</a></li><li><a class="m-link-2" href="replay.html">Replay</a></li></ul></div>
+        <div class="footer__col"><h2 class="m-text-6">Research</h2><ul><li><a class="m-link-2" href="limits.html">Know the limits</a></li><li><a class="m-link-2" href="evidence.html">Evidence Lab</a></li><li><a class="m-link-2" href="evidence.html#reproduce">Reproduce the results</a></li><li><a class="m-link-2" data-repo="" href="https://github.com/ys3508/Unspoken">Code on GitHub</a></li></ul></div>
         <div class="footer__col"><h2 class="m-text-6">Start</h2><ul><li><a class="m-link-2" href="notice.html">Try the demo</a></li><li><a class="m-link-2" href="#hero">Home</a></li></ul></div>
       </div>
     </div>
     <div class="footer__brand">
       <img class="footer__wordmark" src="assets/logo-unspoken-large.png" alt="Unspoken" width="1125" height="300" loading="lazy">
     </div>
+    <p class="footer__credits m-text-7"><span data-author hidden></span><span>AI for Medicine, Open Health AI Collective</span><a class="m-link" data-repo="" href="https://github.com/ys3508/Unspoken">GitHub</a><a class="m-link" data-devpost hidden>Devpost</a><a class="m-link" href="evidence.html#ai-title">How we used AI tools</a></p>
     <div class="footer__legal m-text-7">
       <p>unspoken. · a research prototype · Homepage template: Linea by <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
       <ul data-8b-items=":scope > li"><li><a class="m-link" href="https://creativecommons.org/licenses/by/4.0/">Data licence: CC BY 4.0</a></li><li><a class="m-link" href="https://unsplash.com/license">Photos: Unsplash License</a></li></ul>
     </div>
-    <p class="footer__note m-text-7">Data: CASAS smart-home datasets by Diane Cook and the CASAS team, Washington State University (Zenodo 10.5281/zenodo.15717153; longitudinal households 10.5281/zenodo.15708568 and 10.5281/zenodo.17180309), licensed CC BY 4.0. Laboratory demonstrations are trimmed to the task window, with derived model scores added. The Notice day is rounded by the research team (start times to 15 minutes, durations to 0.1 minute). Photographs are illustrative and do not show study participants.</p>
+    <details class="footer__note m-text-7"><summary>Data and photo credits</summary><p>Data: CASAS smart-home datasets by Diane Cook and the CASAS team, Washington State University (Zenodo 10.5281/zenodo.15717153; longitudinal households 10.5281/zenodo.15708568 and 10.5281/zenodo.17180309), licensed CC BY 4.0. Laboratory demonstrations are trimmed to the task window, with derived model scores added. The Notice day is rounded by the research team (start times to 15 minutes, durations to 0.1 minute). Photographs are illustrative and do not show study participants.</p></details>
   </div>
 </footer>
 
@@ -1285,92 +915,6 @@ scan();
 addEventListener('load', scan);
 document.addEventListener('animationstart', scan, true);
 })();
-</script>
-<script data-8b-part="scene-script:listen">
-motionKit.scene('listen', () => {
-  const root = document.getElementById('listen');
-  const voice = root.querySelector('.listen__panel--voice');
-  const read = root.querySelector('.listen__panel--read');
-  const voiceTrack = root.querySelector('.listen__track--voice');
-  const rows = [...root.querySelectorAll('.listen__track--read > .listen__row')];
-  const wide = matchMedia('(min-width: 48rem)');
-  const pairs = rows.map((row, index) => {
-    const clone = row.cloneNode(true);
-    clone.classList.add('listen__row--voice');
-    const text = clone.querySelector('.m-caption__text');
-    const words = text.textContent.trim().split(/\s+/);
-    text.textContent = '';
-    words.forEach((word, i) => {
-      const span = document.createElement('span');
-      span.className = 'listen__word';
-      span.style.setProperty('--h', (0.45 + 0.55 * Math.abs(Math.sin(i * 1.7 + word.length))).toFixed(2));
-      span.textContent = word;
-      text.append(span, i < words.length - 1 ? ' ' : '');
-    });
-    motionKit.set(clone, { '--i': index, '--n': rows.length });
-    voiceTrack.append(clone);
-    return [row, clone];
-  });
-  root.querySelectorAll('.listen__wave > i').forEach((bar, index) => motionKit.set(bar, { '--listen-k': index }));
-  motionKit.measure(() => pairs.forEach(([row, clone]) => {
-    const shift = wide.matches
-      ? { '--listen-dx': `${-(row.offsetLeft - read.offsetWidth + row.offsetWidth + 32)}px`, '--listen-dy': '0px' }
-      : { '--listen-dx': '0px', '--listen-dy': `${voice.offsetHeight}px` };
-    motionKit.set(row, shift);
-    motionKit.set(clone, shift);
-  }));
-});
-</script>
-<script data-8b-part="scene-script:calls">
-motionKit.scene('calls', () => {
-  const root = document.getElementById('calls');
-  const list = root.querySelector('.calls__list');
-  const items = [...list.children];
-  const first = items[0], last = items[items.length - 1];
-  motionKit.measure(() => {
-    const at = motionKit.box(list), top = motionKit.box(first), end = motionKit.box(last);
-    motionKit.set(root, { '--calls-top': `${top.y - at.y}px`, '--calls-span': `${end.y + end.h - top.y}px` });
-  });
-});
-</script>
-<script data-8b-part="scene-script:rooms">
-motionKit.scene('rooms', () => {
-  const root = document.getElementById('rooms');
-  const track = root.querySelector('.rooms__track');
-  const places = [...track.querySelectorAll('.rooms__place')];
-  const wide = matchMedia('(min-width: 48rem)');
-  places.forEach(place => {
-    const talk = [...place.querySelectorAll('.rooms__talk > *')];
-    talk.forEach((line, j) => motionKit.set(line, { '--rooms-j': j }));
-    motionKit.set(place, { '--rooms-span': 0.5 + 0.3 * Math.max(0, talk.length - 1) });
-  });
-  motionKit.measure(() => {
-    const width = track.scrollWidth;
-    const travel = Math.max(0, width - innerWidth);
-    motionKit.set(root, { '--rooms-travel': `${travel}px`, '--rooms-dash': 1 - Math.min(0.9, (innerWidth * 0.6) / width) });
-    const end = wide.matches ? 0.66 : 0.4;
-    places.forEach(place => {
-      const left = motionKit.box(place).x;
-      const a = (left - innerWidth) / (travel || 1), b = (left - innerWidth * end) / (travel || 1);
-      motionKit.set(place, { '--rooms-a': a, '--rooms-k': 1 / (b - a) });
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:setup">
-motionKit.scene('setup', () => {
-  const steps = document.getElementById('setup').querySelector('.setup__steps');
-  const cards = [...steps.children];
-  motionKit.measure(() => {
-    const gap = parseFloat(getComputedStyle(steps).rowGap) || 0;
-    let natural = 0;
-    cards.slice(0, -1).forEach((card, index) => {
-      natural += card.offsetHeight + gap;
-      const stuck = parseFloat(getComputedStyle(cards[index + 1]).top) || 0;
-      motionKit.set(card, { '--setup-from': `${natural}px`, '--setup-to': `${natural - stuck}px` });
-    });
-  });
-});
 </script>
 <script type="module" src="assets/home-linea.js"></script>
 <script type="module" src="assets/figures.js"></script>
