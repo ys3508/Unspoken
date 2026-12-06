@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unspoken — Replay: what the home recorded</title>
+<title>Unspoken — Replay: see how Unspoken sees a home</title>
 <meta name="description" content="Replay one laboratory recording: what the ambient sensors recorded, then reveal what a study observer recorded.">
 <link rel="icon" href="assets/logo-icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/logo-icon-180.png" sizes="180x180" type="image/png">
@@ -19,7 +19,6 @@
     <p class="masthead__line">Help, even when you cannot ask.</p>
     <nav class="nav" aria-label="Site">
       <a href="notice.html">Demo</a>
-      <a href="replay.html" aria-current="page">Replay</a>
       <a href="limits.html">Limits</a>
       <a href="evidence.html">Evidence Lab</a>
       <a data-repo="" href="https://github.com/ys3508/Unspoken" class="nav__code">Code</a>
@@ -28,7 +27,7 @@
 </header>
 <div class="ws" role="region" aria-label="Demo">
   <div class="wrap ws__inner">
-    <nav class="ws__tabs" aria-label="Demo views"><ul><li><a href="notice.html"><span class="ws__name">Notice</span><span class="ws__q">How was the day?</span></a></li><li><a href="prioritize.html"><span class="ws__name">Prioritize</span><span class="ws__q">What should I look at first?</span></a></li><li><a href="explain.html"><span class="ws__name">Explain</span><span class="ws__q">Why this one?</span></a></li><li><a href="replay.html" aria-current="page"><span class="ws__name">Replay</span><span class="ws__q">What the home recorded</span></a></li></ul></nav>
+    <nav class="ws__tabs" aria-label="Demo views"><ul><li><a href="notice.html"><span class="ws__name">Notice</span><span class="ws__q">How was the day?</span></a></li><li><a href="prioritize.html"><span class="ws__name">Prioritize</span><span class="ws__q">What should I look at first?</span></a></li><li><a href="explain.html"><span class="ws__name">Explain</span><span class="ws__q">Why this one?</span></a></li><li><a href="replay.html" aria-current="page"><span class="ws__name">Replay</span><span class="ws__q">Behind the scenes</span></a></li></ul></nav>
     <p class="ws__source"><span class="ws__tag">Research demo</span> <span class="ws__k">Data:</span> One laboratory recording from a separate study of experimenter prompts. Not one of the Prioritize activities.</p>
   </div>
 </div>
@@ -36,9 +35,9 @@
 <main id="main">
   <section class="rp wrap" id="replay" aria-labelledby="intro-title">
     <div class="rp__head">
-      <p class="eyebrow" id="replay-kicker">Replay · one laboratory recording</p>
-      <h1 id="intro-title">What the home recorded</h1>
-      <p class="rp__lede" id="intro-lede">Someone does one everyday task in a research apartment. You are watching what the home's ambient sensors recorded: no camera, no microphone. An experimenter watched the same moment on video; reveal their record to compare the two.</p>
+      <p class="eyebrow" id="replay-kicker">Behind the scenes · one laboratory recording</p>
+      <h1 id="intro-title">See how Unspoken sees a home</h1>
+      <p class="rp__lede" id="intro-lede">Watch what the home's sensors recorded during one everyday task: no camera, no microphone. Then reveal what an experimenter saw on video.</p>
       <ol class="rp__how" id="rp-how" aria-label="How to watch">
         <li><span class="rp__how-n" aria-hidden="true">1</span> Watch the sensors light up on the floor plan</li>
         <li><span class="rp__how-n" aria-hidden="true">2</span> Ask what they can and cannot tell you</li>
@@ -119,6 +118,13 @@
       <p>Playback finished. You have seen everything the sensors recorded in this part of the task.</p>
       <p class="rp__ready-q">What did the person watching on video record?</p>
     </div>
+
+    <section class="obs" id="observability" aria-labelledby="obs-title" hidden>
+      <h2 id="obs-title">What sensors can and cannot tell</h2>
+      <p class="obs__lede">This is why Unspoken shows some things and not others. Each item is placed where an audit of the available sensor data put it. Observable does not mean medically meaningful.</p>
+      <div class="obs__cols" id="obs-cols"></div>
+      <p class="obs__more"><a href="evidence.html#observability">The full table, with reasons, in the Evidence Lab</a></p>
+    </section>
 
     <p class="nonote" id="no-observer" hidden>This activity comes from the Prioritize review sample. Its export contains no observer annotation and no live model score, so there is nothing to reveal. Its review priority is a prediction from task and duration, not a record of what happened.</p>
 
@@ -217,6 +223,7 @@
   </div>
 </footer>
 
+<script type="module" src="assets/observability.js"></script>
 <script type="module" src="assets/figures.js"></script>
 <script src="assets/replay.js" defer></script>
 </body>

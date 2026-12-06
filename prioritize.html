@@ -19,7 +19,6 @@
     <p class="masthead__line">Help, even when you cannot ask.</p>
     <nav class="nav" aria-label="Site">
       <a href="notice.html" aria-current="page">Demo</a>
-      <a href="replay.html">Replay</a>
       <a href="limits.html">Limits</a>
       <a href="evidence.html">Evidence Lab</a>
       <a data-repo="" href="https://github.com/ys3508/Unspoken" class="nav__code">Code</a>
@@ -28,7 +27,7 @@
 </header>
 <div class="ws" role="region" aria-label="Demo">
   <div class="wrap ws__inner">
-    <nav class="ws__tabs" aria-label="Demo views"><ul><li><a href="notice.html"><span class="ws__name">Notice</span><span class="ws__q">How was the day?</span></a></li><li><a href="prioritize.html" aria-current="page"><span class="ws__name">Prioritize</span><span class="ws__q">What should I look at first?</span></a></li><li><a href="explain.html"><span class="ws__name">Explain</span><span class="ws__q">Why this one?</span></a></li><li><a href="replay.html"><span class="ws__name">Replay</span><span class="ws__q">What the home recorded</span></a></li></ul></nav>
+    <nav class="ws__tabs" aria-label="Demo views"><ul><li><a href="notice.html"><span class="ws__name">Notice</span><span class="ws__q">How was the day?</span></a></li><li><a href="prioritize.html" aria-current="page"><span class="ws__name">Prioritize</span><span class="ws__q">What should I look at first?</span></a></li><li><a href="explain.html"><span class="ws__name">Explain</span><span class="ws__q">Why this one?</span></a></li><li><a href="replay.html"><span class="ws__name">Replay</span><span class="ws__q">Behind the scenes</span></a></li></ul></nav>
     <p class="ws__source"><span class="ws__tag">Research demo</span> <span class="ws__k">Data:</span> <span data-fig="sample.n" data-baked>16</span> completed laboratory activities, from different people than the Notice example.</p>
   </div>
 </div>
@@ -41,7 +40,7 @@
   <section class="pg wrap" id="journal" aria-labelledby="intro-title">
     <div class="pg__head">
       <h1 id="intro-title">What should I look at first?</h1>
-      <p class="pg__lede">Finished activities, ranked by review priority. Choose how many you have time for, then open <strong>Why this one?</strong> for the reasons behind any entry.</p>
+      <p class="pg__lede">If you only have a few minutes, start at the top. Finished laboratory activities, ordered by task type and recorded duration. Choose how many you have time for, then open <strong>Why this one?</strong> for the reasons behind any entry.</p>
     </div>
     <div class="journal__bar">
       <fieldset class="choice" id="budget-choice">
@@ -62,13 +61,11 @@
     <div class="journal__rest" id="journal-rest" hidden></div>
   </section>
 
-  <section class="section wrap pq__reasons" id="bands" aria-labelledby="bands-title">
-    <h2 id="bands-title" class="pg__fold-title">Research behind this list</h2>
-    <details class="textalt">
-    <summary>Why this review order? What the held-out study found</summary>
+  <section class="section wrap pq__found" id="bands" aria-labelledby="bands-title">
+    <h2 id="bands-title">What reviewing in this order found</h2>
+    <p class="pq__found-lede">In a held-out study of people the order had never seen, how often did each part of the order contain an error recorded by the study observer?</p>
     <div class="bands" id="band-figures"></div>
     <p class="pq__line">Even the lowest-priority group contained errors.</p>
-    <p class="caption">Descriptive results, not evidence of improved caregiver decisions or clinical outcomes.</p>
     <p class="source" id="band-source"></p>
     <div class="panel challenge" id="challenge">
       <fieldset class="choice choice--stack" id="challenge-choice">
@@ -80,7 +77,28 @@
         <p class="yield__empty">Pick one to see what the held-out study found.</p>
       </div>
     </div>
-    <p class="caption">Based on the held-out study results, not a test of caregiver behaviour.</p>
+    <p class="caption">Based on the held-out study results, not a test of caregiver behaviour. Computed from the study's summary results; not evidence of improved caregiver decisions or clinical outcomes.</p>
+  </section>
+
+  <section class="section wrap pq__fair" id="baselines" aria-labelledby="fair-title">
+    <h2 id="fair-title">Compared fairly</h2>
+    <p class="pq__found-lede">One finished activity per person, <span data-fig="p.n" data-baked>46</span> people: how often did the first activity reviewed have an error recorded by the study observer?</p>
+    <ul class="fair">
+      <li class="fair__row"><span class="fair__name">A random pick</span><span class="fair__bar" data-fair="p.random_1"><i></i></span><span class="fair__v"><strong data-fig="p.random_1" data-baked>39.9%</strong> <span data-fig="p.random_ci_1" data-baked>[34.6%, 45.5%]</span></span></li>
+      <li class="fair__row"><span class="fair__name">Task type only</span><span class="fair__bar" data-fair="p.t_1"><i></i></span><span class="fair__v"><strong data-fig="p.t_1" data-baked>76.1%</strong> <span data-fig="p.t_ci_1" data-baked>[63.0%, 87.0%]</span></span></li>
+      <li class="fair__row fair__row--ours"><span class="fair__name">Task type and duration <small>this list</small></span><span class="fair__bar" data-fair="p.td_1"><i></i></span><span class="fair__v"><strong data-fig="p.td_1" data-baked>73.9%</strong> <span data-fig="p.td_ci_1" data-baked>[60.9%, 87.0%]</span></span></li>
+    </ul>
+    <p class="pq__fair-note">Task type alone scored slightly higher on this measure: task type and duration minus task type only was <span data-fig="p.td_minus_t" data-baked>−2.17 pp</span> <span data-fig="p.td_minus_t_ci" data-baked>[−10.87, +4.35] pp</span>. Duration is kept because it is what a family member can read and check in each entry, not because it predicts better. In the same study, there was no conclusive evidence that sensor machine learning did better than simple task-and-time baselines.</p>
+    <p class="source">Retrospective laboratory data; points prespecified, intervals added afterwards. Not the same activities as the bars above.</p>
+  </section>
+
+  <section class="section wrap pq__reasons" aria-labelledby="research-title">
+    <h2 id="research-title" class="pg__fold-title">Research behind this list</h2>
+    <details class="textalt">
+      <summary>Ranking accuracy, denominators and what is not shown yet</summary>
+      <p>Across <span data-fig="a.activities" data-baked>460</span> held-out finished activities, ordering by task and full duration separated activities with and without an observer-recorded error with an AUROC of <span data-fig="a.s2_baseline" data-baked>0.760</span>. AUROC measures ranking, not a hit rate.</p>
+      <p>A per-ten comparison with random review (for example “so many more errors for every ten reviewed”) is not shown: it is waiting for the research team to confirm its denominators and uncertainty.</p>
+      <p>Full comparison, including sensor models and language models, in the <a href="evidence.html#q2">Evidence Lab</a>.</p>
     </details>
   </section>
 

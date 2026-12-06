@@ -198,7 +198,6 @@ export function evidenceLines(ep, mode, real) {
 // ------------------------------------------------------------------ rendering (browser only)
 const SVGNS = "http://www.w3.org/2000/svg";
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-const MODES = [["switch", "Personal history"], ["population", "Other households"], ["both", "Compare both"]];
 const SHORT = { inside: "Within usual range", low: "Shorter than usual", high: "Longer than usual" };
 const shortOf = (r) => (r.basis === "none" ? "No personal range yet" : SHORT[r.ref.position]);
 /** The one-line label of a row. Neutral words only; computed from the study's frozen positions, never from rounded values. */
@@ -246,7 +245,7 @@ function row(ep, model, mode, X) {
   sum.append(el("span", "nrow__t", ep.when), cat, bar(ep, mode, X), el("span", "nrow__lab", shortLabel(ep, mode)),
     el("span", "visually-hidden", `, recorded ${ep.recorded.text}`));
   const ul = el("ul", "nep__ev");
-  for (const l of evidenceLines(ep, mode, model.real)) {
+  for (const l of evidenceLines(ep, "both", model.real)) {
     const item = el("li", `nep__line--${l.kind}`);
     item.dataset.kind = l.kind;
     item.append(el("span", "nep__k", KINDS[l.kind].label), document.createTextNode(` ${l.text}`));
@@ -258,46 +257,100 @@ function row(ep, model, mode, X) {
   return li;
 }
 
-/** First screen: how many activities sit outside each usual range, and a few concrete examples. Neutral words only:
-    "outside the usual range" is a difference, never an error. Every number is counted from the day's frozen positions. */
+/* First screen: the day at a glance, and one switch between the two references. Every number is counted from the day's
+   frozen positions, never from rounded values. Neutral words only: "outside the usual range" is a difference, not an
+   error, and fewer marks under the personal reference is a closer fit, not lower risk. */
+export const REF_MODES = [["switch", "Their own history"], ["population", "Other households"]];
 const LONG = { low: "shorter than", high: "longer than", inside: "within" };
-function highlights(model) {
-  const eps = model.episodes;
-  const pos = (ep, m) => { const r = referenceFor(ep, m); return r.basis === m ? r.ref.position : null; };
-  const outP = eps.filter((ep) => { const p = pos(ep, "personal"); return p && p !== "inside"; });
-  const outO = eps.filter((ep) => { const p = pos(ep, "population"); return p && p !== "inside"; });
-  const differ = eps.filter((ep) => { const a = pos(ep, "personal"), b = pos(ep, "population"); return a === "inside" && b && b !== "inside"; });
-  if (!eps.length) return null;
-  const box = el("section", "nhl");
-  box.setAttribute("aria-labelledby", "nhl-title");
-  box.append(el("h2", "nhl__t", "What stood out today"));
-  box.lastChild.id = "nhl-title";
-  const stats = el("ul", "nhl__stats");
-  const stat = (n, t, cls) => { const li = el("li", `nhl__stat ${cls}`); li.append(el("strong", null, String(n)), el("span", null, t)); stats.append(li); };
-  stat(outP.length, "outside their personal usual range", "nhl__stat--pers");
-  stat(outO.length, "outside the range from other households", "nhl__stat--pop");
-  box.append(stats);
-  const cards = el("ul", "nhl__cards");
-  const card = (ep, head, sub, cls) => {
-    const li = el("li", `nhl__card ${cls}`);
-    const top = el("p", "nhl__when");
-    top.append(el("span", null, ep.when), document.createTextNode(` · ${categoryLabel(ep.category)}`));
-    li.append(top, el("p", "nhl__main", head), el("p", "nhl__sub", sub));
-    cards.append(li);
+const posOf = (ep, m) => { const r = referenceFor(ep, m); return r.ref ? r.ref.position : null; };
+/** Activities outside the usual range under one reference ("switch": personal where available; "population"). */
+export const outsideUnder = (model, mode) => model.episodes.filter((ep) => { const p = posOf(ep, mode); return p && p !== "inside"; });
+/** Categories by total recorded time, largest first (from the rounded durations; shown as approximate). */
+export function mainParts(model, n = 4) {
+  const t = new Map();
+  for (const ep of model.episodes) t.set(ep.category, (t.get(ep.category) || 0) + ep.recorded.min);
+  return [...t].sort((a, b) => b[1] - a[1]).slice(0, n).map(([category, min]) => ({ category, min }));
+}
+/** The clearest example of "everyone has their own normal": within the personal range, outside the other-households
+    range; the longest such activity. Null when the day has none. */
+export function spotlightEpisode(model) {
+  const c = model.episodes.filter((ep) => ep.personal && ep.population && ep.personal.position === "inside" && ep.population.position !== "inside");
+  return c.sort((a, b) => b.recorded.min - a.recorded.min)[0] || null;
+}
+
+function overview(model, X) {
+  const n = model.episodes.length;
+  if (!n) return null;
+  const box = el("section", "njo");
+  box.setAttribute("aria-labelledby", "njo-t");
+  const top = el("div", "njo__top");
+  const h = el("h2", "njo__t", "The day at a glance"); h.id = "njo-t";
+  const sw = el("fieldset", "nref");
+  sw.append(el("legend", null, "Compare with"));
+  for (const [val, lab] of REF_MODES) {
+    const l = el("label", "nref__opt"), r = document.createElement("input");
+    r.type = "radio"; r.name = "nref"; r.value = val; r.checked = val === "switch";
+    l.append(r, document.createTextNode(lab)); sw.append(l);
+  }
+  top.append(h, sw);
+
+  const stats = el("ul", "njo__stats");
+  const stat = (big, text, cls) => { const li = el("li", `njo__stat ${cls || ""}`); const b = el("strong", null, big); li.append(b, el("span", null, text)); stats.append(li); return { li, b }; };
+  stat(String(n), "activities recorded");
+  const out = stat("", "outside the usual range", "njo__stat--out");
+  const outSub = el("span", "njo__which"); out.li.append(outSub);
+  const withP = model.episodes.filter((ep) => ep.personal).length;
+  stat(`${withP} of ${n}`, "have enough personal history to compare");
+  const parts = el("div", "njo__parts");
+  parts.append(el("p", "njo__k", "Most of the recorded time"));
+  const pl = el("ul");
+  for (const p of mainParts(model)) {
+    const li = el("li"); li.append(el("i", `nsw nsw--${slug(p.category)}`), document.createTextNode(`${categoryLabel(p.category)} · about ${formatMinutes(p.min)}`)); pl.append(li);
+  }
+  parts.append(pl);
+
+  const ep = spotlightEpisode(model);
+  let spot = null;
+  if (ep) {
+    spot = el("div", "nspot");
+    spot.append(el("p", "nspot__k", "Everyone has their own normal"));
+    const head = el("p", "nspot__h");
+    head.append(el("strong", null, categoryLabel(ep.category)), document.createTextNode(` · ${ep.when} · ${ep.recorded.text}`));
+    spot.append(head);
+    for (const [mode, lab, ref] of [["population", "Other households", ep.population], ["switch", "Their own history", ep.personal]]) {
+      const r = el("div", "nspot__row"); r.dataset.ref = mode;
+      const verdict = ref.position === "inside" ? (mode === "switch" ? "Within their usual" : "Within the usual range") : `${LONG[ref.position].replace(/^./, (c) => c.toUpperCase())} usual`;
+      r.append(el("span", "nspot__lab", lab), bar(ep, mode === "switch" ? "personal" : "population", X), el("span", "nspot__v", `${verdict} (${ref.loText} to ${ref.hiText})`));
+      spot.append(r);
+    }
+    spot.append(el("p", "nspot__n", "Same person, same day: the reference changes the answer."));
+  }
+
+  const cards = el("ul", "nhl__cards njo__cards");
+  cards.setAttribute("aria-live", "polite");
+  const foot = el("p", "njo__foot", "Fewer marks means a closer fit to their own routine. It does not mean lower risk or fewer problems. A difference from usual is a reason to check in; it does not mean something went wrong.");
+
+  const set = (mode) => {
+    const o = outsideUnder(model, mode);
+    out.b.textContent = String(o.length);
+    const other = outsideUnder(model, mode === "switch" ? "population" : "switch").length;
+    outSub.textContent = mode === "switch" ? `using their own history (other households: ${other})` : `using other households (their own history: ${other})`;
+    if (spot) spot.querySelectorAll(".nspot__row").forEach((r) => r.classList.toggle("is-on", r.dataset.ref === mode));
+    cards.textContent = "";
+    for (const e of o.slice(0, 3)) {
+      const li = el("li", `nhl__card ${mode === "switch" ? "nhl__card--pers" : "nhl__card--diff"}`);
+      const w = el("p", "nhl__when"); w.append(el("span", null, e.when), document.createTextNode(` · ${categoryLabel(e.category)}`));
+      const alt = posOf(e, mode === "switch" ? "population" : "switch");
+      li.append(w, el("p", "nhl__main", `${e.recorded.text}, ${LONG[posOf(e, mode)]} ${mode === "switch" ? "their usual" : "the usual range"}`),
+        el("p", "nhl__sub", alt ? `${mode === "switch" ? "Other households" : "Their own history"}: ${LONG[alt]} the usual range.` : ""));
+      cards.append(li);
+    }
+    if (o.length > 3) cards.append(el("li", "nhl__more", `${o.length - 3} more in the list below`));
   };
-  for (const ep of outP.slice(0, 2)) {
-    const o = pos(ep, "population");
-    card(ep, `${ep.recorded.text}, ${LONG[pos(ep, "personal")]} their usual`,
-      o ? `Compared with other households: ${LONG[o]} the usual range.` : "No range from other households.", "nhl__card--pers");
-  }
-  if (differ.length) {
-    const ep = differ[0];
-    card(ep, `Usual for them, ${LONG[pos(ep, "population")]} other households`,
-      `${ep.recorded.text}. A range from other households would mark this as different; this person's own history does not.`, "nhl__card--diff");
-  }
-  box.append(cards);
-  box.append(el("p", "nhl__foot", "A difference from usual is a reason to check in. It does not mean something went wrong."));
-  return box;
+  box.append(top, stats, parts);
+  if (spot) box.append(spot);
+  box.append(el("p", "njo__k njo__k--cards", "Outside the usual range today"), cards, foot);
+  return { box, sw, set };
 }
 
 /** The whole day on one 24-hour line, from the rounded start times and durations of the real day. */
@@ -364,9 +417,9 @@ function realDisclosure(file) {
   return d;
 }
 
-/** Notice view. container: the day; about: the "About this data" fold; counts: the live in/out summary. */
+/** Notice view. container: the day; about: the "About this data" fold. */
 export function renderNotice(container, file, synthetic, model = synthetic ? fromSynthetic(file) : fromV3(file),
-  about = document.getElementById("notice-about"), counts = document.getElementById("notice-counts")) {
+  about = document.getElementById("notice-about")) {
   container.textContent = "";
   const X = axis(model);
   if (synthetic) {
@@ -376,18 +429,10 @@ export function renderNotice(container, file, synthetic, model = synthetic ? fro
       el("p", "nsynth__sub", "Every value in this day was written by hand to show how Notice works. It is not observed data from any person, not a research result and not clinical validation."));
     container.append(banner);
   }
-  const hl = highlights(model);
-  if (hl) container.append(hl);
+  const ov = overview(model, X);
+  if (ov) container.append(ov.box);
   const tl = timeline(model);
   if (tl) container.append(tl);
-
-  const controls = el("fieldset", "nmode");
-  controls.append(el("legend", null, "Usual range from"));
-  for (const [val, lab] of MODES) {
-    const l = el("label", "nmode__opt"), r = document.createElement("input");
-    r.type = "radio"; r.name = "nmode"; r.value = val; r.checked = val === "switch";
-    l.append(r, document.createTextNode(` ${lab}`)); controls.append(l);
-  }
   const key = el("p", "nkey");
   key.innerHTML = `<span class="nkey__item"><i class="nkey__sw nkey__sw--pers"></i>Personal usual range</span>
     <span class="nkey__item"><i class="nkey__sw nkey__sw--pop"></i>Usual range from other households</span>
@@ -396,27 +441,17 @@ export function renderNotice(container, file, synthetic, model = synthetic ? fro
   const list = el("ol", "nrows");
   list.setAttribute("aria-label", "Activities of the day, in the order they happened");
   const head = el("div", "nrows__bar");
-  head.append(controls, key);
+  const lt = el("h2", "nrows__t", "Every activity"); 
+  head.append(lt, key);
   container.append(head, list);
 
   const draw = (mode) => {
     const open = new Set([...list.querySelectorAll("details[open]")].map((d) => d.parentElement.dataset.order));
     list.textContent = "";
     model.episodes.forEach((ep) => { const li = row(ep, model, mode, X); li.dataset.order = ep.order; if (open.has(String(ep.order))) li.firstChild.open = true; list.append(li); });
-    const shown = mode === "both" ? "switch" : mode;
-    const refs = model.episodes.map((ep) => referenceFor(ep, shown));
-    const inside = refs.filter((r) => r.ref && r.ref.position === "inside").length;
-    const outside = refs.filter((r) => r.ref && r.ref.position !== "inside").length;
-    const none = refs.length - inside - outside;
-    if (counts) {
-      counts.innerHTML = "";
-      const pill = (n, t) => { const sp = el("span", "nsum__pill"); sp.append(el("strong", null, String(n)), document.createTextNode(` ${t}`)); return sp; };
-      counts.append(pill(inside, "within usual range"), pill(outside, "outside usual range"));
-      if (none) counts.append(pill(none, "without a usual range yet"));
-      counts.append(el("span", "nsum__which", shown === "switch" ? "Personal history where available" : "Usual range from other households"));
-    }
+    if (ov) ov.set(mode);
   };
-  controls.addEventListener("change", (e) => draw(e.target.value));
+  if (ov) ov.sw.addEventListener("change", (e) => draw(e.target.value));
   draw("switch");
 
   if (about) {
@@ -427,6 +462,33 @@ export function renderNotice(container, file, synthetic, model = synthetic ? fro
   if (src) src.textContent = synthetic
     ? `Source: ${file.provenance} The study results on the Evidence Lab come from real CASAS household data and are kept separate from this scenario.`
     : "Source: longitudinal study, frozen protocol tag longitudinal-protocol-v1; the day is the study's preset example, all activities in file order, with the rounding stated above. Activity boundaries and durations come from annotators, not from the sensors alone.";
+}
+
+/** The P2 "ordinary day" card: a different household and day, from raw sensor events. Timeline only (the study's stop
+    rule fired), with what each line is not: first movement is not a confirmed wake-up time, and quiet between front-door
+    events is not a confirmed time out. */
+export function rhythmLines(card) {
+  const lines = [{ when: card.first_activity, what: "First movement outside the bedroom and bathroom", not: "Not a confirmed wake-up time." }];
+  for (const [a, b] of card.quiet_between_front_door_events)
+    lines.push({ when: `${a}–${b}`, what: "Quiet in the home, between two front-door events", not: "Not confirmed as time out of the home." });
+  return lines;
+}
+export function renderRhythm(container, data) {
+  const card = data.card, hm = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  container.textContent = "";
+  const band = el("div", "nrh__band");
+  band.setAttribute("aria-hidden", "true");
+  for (const [a, b] of card.quiet_between_front_door_events) {
+    const q = el("span", "nrh__quiet"); q.style.left = `${100 * hm(a) / 1440}%`; q.style.width = `${100 * (hm(b) - hm(a)) / 1440}%`; band.append(q);
+  }
+  const f = el("span", "nrh__first"); f.style.left = `${100 * hm(card.first_activity) / 1440}%`; band.append(f);
+  const ticks = el("div", "ntl__ticks"); ticks.setAttribute("aria-hidden", "true");
+  for (const h of [0, 6, 12, 18, 24]) { const t = el("span", null, `${String(h).padStart(2, "0")}:00`); t.style.left = `${100 * h / 24}%`; ticks.append(t); }
+  const ol = el("ol", "nrh__list");
+  for (const l of rhythmLines(card)) {
+    const li = el("li"); li.append(el("span", "nrh__t", l.when), el("span", "nrh__w", l.what), el("span", "nrh__not", l.not)); ol.append(li);
+  }
+  container.append(band, ticks, ol, el("p", "nrh__sum", `About ${card.quiet_minutes} minutes of quiet between front-door events that day.`));
 }
 
 async function main() {
@@ -446,6 +508,10 @@ async function main() {
   if (resolved.show) {
     renderNotice(out, resolved.file, resolved.synthetic, resolved.model);
   } else showState(out, "unavailable", `No day is shown. ${resolved.reason} Notice shows no simulated or borrowed data unless it is labelled as such.`);
+  if (status.approved("rhythm_card_ordinary")) {
+    try { renderRhythm(document.getElementById("nrh-card"), await loadJSON("data/rhythm-card.json")); document.getElementById("sensor-day").hidden = false; } catch (e) { /* the section stays hidden */ }
+  }
+  if (status.approved("rhythm_p2_results")) for (const id of ["nev-p2", "nev-p2-method"]) { const t = document.getElementById(id); if (t) t.hidden = false; }
 }
 
 if (typeof document !== "undefined") main();

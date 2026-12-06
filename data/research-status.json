@@ -1,6 +1,6 @@
 {
  "_comment": "Single source of truth for what the site may present. Change a status here, never in page code. Only 'frozen_approved' and 'approved_for_integration' items may be shown publicly as results.",
- "updated": "2026-12-04",
+ "updated": "2026-12-06",
  "status_labels": {
   "frozen_approved": "Frozen and approved",
   "implemented_not_evaluated": "Implemented but not evaluated",
@@ -74,7 +74,7 @@
   "canonical_reporting_evidence_lab": {
    "status": "approved_for_integration",
    "owner": "owner",
-   "note": "Owner decision 2026-12-04: data/canonical-reporting.json, a byte-identical copy of closeout/public_docs/CANONICAL_REPORTING.json, is approved for the homepage and Evidence Lab. Covers the Prioritize one-activity-per-person top-one hit rates (P-*; points prespecified, intervals post hoc), the TRACE S2 single locked run (T-*; internally authored cases) and the TRACE-Synthetic pilots (S*; invented scenarios, not a formal evaluation). Display only, with each claim's denominator and limitations; deployment itself is still not authorised."
+   "note": "Owner decision 2026-12-04: data/canonical-reporting.json, a byte-identical copy of closeout/public_docs/CANONICAL_REPORTING.json, is approved for the homepage and Evidence Lab. Covers the Prioritize one-activity-per-person top-one hit rates (P-*; points prespecified, intervals post hoc), the TRACE S2 single locked run (T-*; internally authored cases) and the TRACE-Synthetic pilots (S*; invented scenarios, not a formal evaluation). Display only, with each claim's denominator and limitations; deployment itself is still not authorised. Owner decision 2026-12-06: the P-* random / task-only / task + duration comparison may also be shown on the Prioritize page."
   },
   "longitudinal_results": {
    "status": "frozen_approved",
@@ -100,6 +100,21 @@
    "status": "evaluation_pending",
    "owner": "research",
    "note": "A separate session is auditing; integrate approved corrections only."
+  },
+  "rhythm_card_ordinary": {
+   "status": "approved_for_integration",
+   "owner": "owner",
+   "note": "Owner decision 2026-12-06 (docs/product-polish/plan_v1.md, D1/D4): the P2 'ordinary day' timeline card (rhythm-health-v1, branch long-stay-analysis db6c684), exported by web/scripts/export_rhythm.py to data/rhythm-card.json. Timeline only: first movement outside bedroom and bathroom, quiet periods between front-door events. No usual ranges (stop condition), no night bedroom exits, no last-report times, never the most-different day. A different household and day from the Notice example; never combined with it."
+  },
+  "rhythm_p2_results": {
+   "status": "approved_for_integration",
+   "owner": "owner",
+   "note": "Owner decision 2026-12-06 (D2/D3): P2 first-activity interval scores, prespecified (dd8bbe0), household study time hold-out (11 homes) with the 3-home RW transfer shown beside it, and the independent-implementation agreement count. A different measure from the longitudinal study; never combined with it."
+  },
+  "observability_summary": {
+   "status": "approved_for_integration",
+   "owner": "owner",
+   "note": "Owner decision 2026-12-06 (D6): data/observability.json, an English transcription of docs/observability-audit.md section 4 (5860be3). Short summary on Replay, full matrix in the Evidence Lab."
   },
   "clinical_effectiveness": {
    "status": "not_supported",

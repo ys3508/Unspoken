@@ -68,6 +68,23 @@ export const FIGURES = {
   "a.top_ci_1": (e) => ci(e.studyA.review_bands.review_first.ci95, 1),
   "a.routine_rate_1": (e) => pct(e.studyA.review_bands.routine.rate, 1),
   "a.routine_ci_1": (e) => ci(e.studyA.review_bands.routine.ci95, 1),
+  // P2 daily-rhythm study (data/rhythm-card.json; approved subset of rhythm-health-v1): time of first activity, hours
+  "rh.homes": (e) => String(e.rhythm.first_activity.hh.homes),
+  "rh.better": (e) => String(e.rhythm.first_activity.hh.personal_minus_group.homes_personal_better),
+  "rh.diff": (e) => signed(e.rhythm.first_activity.hh.personal_minus_group.mean, 2),
+  "rh.diff_ci": (e) => ciSigned(e.rhythm.first_activity.hh.personal_minus_group.ci, 2),
+  "rh.rw_homes": (e) => String(e.rhythm.first_activity.rw_transfer.homes),
+  "rh.rw_better": (e) => String(e.rhythm.first_activity.rw_transfer.personal_minus_group.homes_personal_better),
+  "rh.rw_diff": (e) => signed(e.rhythm.first_activity.rw_transfer.personal_minus_group.mean, 2),
+  "rh.rw_diff_ci": (e) => ciSigned(e.rhythm.first_activity.rw_transfer.personal_minus_group.ci, 2),
+  "rh.days": (e) => e.rhythm.first_activity.hh.evaluated_days.toLocaleString("en-US"),
+  "rh.width": (e) => e.rhythm.first_activity.hh.personal_range_width_median_hours.toFixed(2),
+  "rh.trace_agree": (e) => e.rhythm.traceability.agree.toLocaleString("en-US"),
+  "rh.trace_days": (e) => e.rhythm.traceability.days.toLocaleString("en-US"),
+  // Middle review band (canonical A5-review_next)
+  "a.next_rate_1": (e) => pct(e.studyA.review_bands.review_next.rate, 1),
+  "a.next_n": (e) => String(e.studyA.review_bands.review_next.n),
+  "a.next_err": (e) => String(e.studyA.review_bands.review_next.n_error),
   // Demo data sizes: laboratory review sample (data/review-sample.json) and the household day (data/longitudinal-demo-v3.json)
   "sample.n": (e) => String(e.sample.activities.length),
   "sample.review10": (e) => String(budgetCount(0.1, e.sample.activities.length)),
@@ -157,6 +174,7 @@ export const FIGURES = {
   "p.t": (e) => disp(e, "P-H_T"),
   "p.t_1": (e) => pct1(claim(e, "P-H_T").estimate.value),
   "p.t_ci": (e) => cid(e, "P-H_T"),
+  "p.t_ci_1": (e) => ciPct1(claim(e, "P-H_T").ci.value),
   "p.random": (e) => disp(e, "P-C"),
   "p.random_ci": (e) => cid(e, "P-C"),
   "p.random_1": (e) => pct1(claim(e, "P-C").estimate.value),
@@ -293,7 +311,7 @@ if (typeof document !== "undefined") {
   // Lab aggregates and longitudinal aggregates are separate files; a missing one leaves only its own figures as "—".
   const extra = { longitudinal: "longitudinal-results.json", canonical: "canonical-reporting.json", sample: "review-sample.json",
     noticeDay: "longitudinal-demo-v3.json", replay: "replay-example.json", layout: "sensor-layout.json", taskProps: "task-proportions.json",
-    verification: "verification-run.json" };
+    verification: "verification-run.json", rhythm: "rhythm-card.json" };
   Promise.allSettled([loadJSON("data/evidence.json"), ...Object.values(extra).map((f) => loadJSON(`data/${f}`))]).then(([a, ...rest]) => {
     const ev = a.status === "fulfilled" ? a.value : {};
     Object.keys(extra).forEach((k, i) => { if (rest[i].status === "fulfilled") ev[k] = rest[i].value; });

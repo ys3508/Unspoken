@@ -71,7 +71,7 @@
     if (isReview) { initReview(ex, events, END); }
     else {
     $("model-name").textContent = ex.model.name;
-    $("intro-lede").textContent = `Someone does one scripted task, ${ex.task_title.toLowerCase()}, in a research apartment. You are watching what the home's ambient sensors recorded: no camera, no microphone. An experimenter watched the same moment on video; reveal their record to compare the two.`;
+    $("intro-lede").textContent = `Watch what the home's sensors recorded while someone did one scripted task, ${ex.task_title.replace(/\.$/, "").toLowerCase()}: no camera, no microphone. Then reveal what an experimenter saw on video.`;
     $("about-rule").textContent = `A fixed rule chose it. First, the task whose events come most often from sensors with a documented location (here: ${ex.task_title}). Then, among that task's ${ex.selection.n_candidates} development recordings in which the observer issued a prompt, the one with the median time to the first prompt (number ${ex.selection.candidate_rank} of ${ex.selection.n_candidates}).`;
     $("about-model").textContent = `${ex.model.name} scores every 10 seconds from the task and the time elapsed only; it does not read the sensor events. It alerts at the first score at or above a threshold fixed in advance (about 10 unmatched alerts per 100 unprompted activities). The scores shown were produced by a model that did not train on this participant.`;
     $("about-provenance").textContent = `Source: ${ex.provenance}.`;
@@ -355,7 +355,7 @@
   // Curated review-list activity: no observer annotation and no live score in its export. Say so plainly.
   function initReview(ex, events, END) {
     const band = { review_first: "higher", review_next: "middle", routine: "lower" }[ex.priority_band];
-    $("replay-kicker").textContent = "Replay · an activity from the review list";
+    $("replay-kicker").textContent = "Behind the scenes · an activity from the review list";
     $("replay-source").innerHTML = "";
     const back = document.createElement("a"); back.href = "prioritize.html#journal"; back.textContent = "← Back to the review list";
     const def = document.createElement("a"); def.href = "replay.html"; def.textContent = "Default recording with the observer reveal";

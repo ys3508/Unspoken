@@ -18,7 +18,6 @@
     <p class="wordmark"><a href="index.html"><img src="assets/logo-unspoken.png" alt="Unspoken, home" width="360" height="96"></a></p>
     <p class="masthead__line">Help, even when you cannot ask.</p>
     <nav class="nav" aria-label="Site">
-      <a href="replay.html">Replay</a>
       <a href="notice.html">Demo</a>
       <a href="limits.html">Limits</a>
       <a href="evidence.html" aria-current="page">Evidence Lab</a>
@@ -132,6 +131,30 @@
       </dl>
       <p class="source">Source: frozen protocol tag <code data-fig="lg.tag" data-baked>longitudinal-protocol-v1</code>; approved aggregate exported by <code>web/scripts/export_longitudinal.py</code>. Retrospective comparison on annotated activities; it does not show that a system can recognise or segment activities on its own, or work prospectively in a home. Kept apart from the research-apartment recordings used on Prioritize and Explain, and from the synthetic scenario on Notice.</p>
       <p class="source">Data: Diane Cook and the CASAS team, Washington State University. CASAS Smart Home dataset, free living (v1), <a href="https://doi.org/10.5281/zenodo.15708568">doi:10.5281/zenodo.15708568</a>; CASAS Smart Home dataset (aruba, cairo, milan, tulum) (v1), <a href="https://doi.org/10.5281/zenodo.17180309">doi:10.5281/zenodo.17180309</a>. Cook, Crandall, Thomas &amp; Krishnan (2013), CASAS: A Smart Home in a Box, IEEE Computer 46(7), <a href="https://doi.org/10.1109/MC.2012.328">doi:10.1109/MC.2012.328</a>. Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes by Unspoken: subset selection, event de-duplication, activity-label harmonisation, quality exclusions, duration reference intervals, rounded aggregate metrics. No endorsement implied.</p>
+    </details>
+  </div>
+
+<div class="qsub" aria-labelledby="rhythm-title">
+    <h3 id="rhythm-title">Daily rhythm study (for the Notice timeline)</h3>
+    <p><span class="status-tag" data-status="rhythm_p2_results" data-prefix="Results: ">…</span> <span class="status-tag" data-status="rhythm_card_ordinary" data-prefix="Timeline example: ">…</span></p>
+    <p class="section__lede">A second, pre-registered check of personal references with a different measure: the time of the first movement outside the bedroom and bathroom each day, from raw sensor events with no annotations. The rules were committed before any number was computed, and the test used later records of the household study that no earlier analysis had used.</p>
+    <div class="lfind">
+      <p class="lfind__claim">Personal ranges again fitted better than ranges from other households, but they were too wide to show.</p>
+      <ul>
+        <li><span class="lfind__tag">Primary</span> Interval score in hours, lower is better. Personal minus other households: <span data-fig="rh.diff" data-baked>−1.27</span>, 95% CI <span data-fig="rh.diff_ci" data-baked>[−2.31, −0.45]</span>; <span data-fig="rh.better" data-baked>8</span> of <span data-fig="rh.homes" data-baked>11</span> households scored better with their own history; <span data-fig="rh.days" data-baked>12,620</span> evaluated days.</li>
+        <li><span class="lfind__tag">Transfer</span> In <span data-fig="rh.rw_homes" data-baked>3</span> homes from a separate set: <span data-fig="rh.rw_diff" data-baked>−0.65</span>, 95% CI <span data-fig="rh.rw_diff_ci" data-baked>[−1.35, +0.07]</span>. That interval includes zero.</li>
+        <li><span class="lfind__tag">Stop rule</span> Personal ranges were a median <span data-fig="rh.width" data-baked>4.15</span> hours wide, above the prespecified 4-hour limit. So Notice shows the timeline without a usual range.</li>
+        <li><span class="lfind__tag">Traceability</span> Two independent implementations agree on <span data-fig="rh.trace_agree" data-baked>16,390</span> of <span data-fig="rh.trace_days" data-baked>16,390</span> evaluated days.</li>
+      </ul>
+    </div>
+    <details class="ldetail">
+      <summary>What this study did not show</summary>
+      <dl>
+        <dt>Different measure</dt><dd>Hours of the day, not activity durations; not combined with the study above, and household counts are not added.</dd>
+        <dt>Not shown on the site</dt><dd>Night-time exits from the bedroom: sensors triggering back and forth inflate the count, so it does not show how often someone got up. Sensor status: in these homes a quiet room and a failed sensor could not be told apart, so that part was reduced by its own stop rule.</dd>
+        <dt>Not claimed</dt><dd>Notifications, change detection, medical meaning or fall detection. First movement is not a confirmed wake-up time, and quiet between front-door events is not a confirmed time out of the home.</dd>
+      </dl>
+      <p class="source">Source: pre-registration commit <code>dd8bbe0</code>; results rhythm-health-v1, approved subset exported by <code>web/scripts/export_rhythm.py</code>. Data: Diane Cook and the CASAS team, Washington State University; CASAS raw sensor events, <a href="https://doi.org/10.5281/zenodo.16343844">doi:10.5281/zenodo.16343844</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. No endorsement implied.</p>
     </details>
   </div>
     
@@ -397,6 +420,13 @@
     </details>
   </section>
 
+  <section class="section wrap" id="observability" aria-labelledby="obs-title" hidden>
+    <p class="question__num">What sensors can and cannot tell</p>
+    <h2 id="obs-title">Observable, inferred, descriptive, or not observable</h2>
+    <p class="section__lede">An audit of the available sensor data placed each kind of information in one of four classes. This is why Notice and Replay show some things and not others. Observable does not mean medically meaningful.</p>
+    <div id="obs-table"></div>
+  </section>
+
   <section class="section wrap" aria-labelledby="arch-title">
     <p class="eyebrow">03 · How we built it</p>
     <h2 id="arch-title">How the system is built</h2>
@@ -643,6 +673,7 @@ python3.14 -m venv .venv &amp;&amp; .venv/bin/python -m pip install -r requireme
   </div>
 </footer>
 
+<script type="module" src="assets/observability.js"></script>
 <script type="module" src="assets/figures.js"></script>
 <script type="module" src="assets/evidence.js"></script>
 </body>

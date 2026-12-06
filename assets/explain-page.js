@@ -25,8 +25,12 @@ export function cardFacts(a, props) {
   };
 }
 
+/** Where each card's content comes from: observed in the record, computed with a fixed rule, or unknown. */
+export const CARD_SOURCE = { rec: "Observed", cmp: "Computed", rank: "Computed", unk: "Unknown" };
 function card(cls, title, big, small) {
   const c = h("article", `xcard xcard--${cls}`);
+  const src = CARD_SOURCE[cls];
+  if (src) c.append(h("span", `xsrc xsrc--${src.toLowerCase()}`, src));
   c.append(h("h3", "xcard__t", title));
   if (big instanceof Node) c.append(big); else c.append(h("p", "xcard__big", big));
   for (const s of small) c.append(s instanceof Node ? s : h("p", "xcard__s", s));
@@ -48,6 +52,8 @@ function rangeBar(a) {
   return wrap;
 }
 
+const recLink = (a) => { const p = h("p", "xq__link"); const l = h("a", "btn btn--ghost btn--sm", "See the recorded events"); l.href = `replay.html?activity=${encodeURIComponent(a.key)}`; l.id = "why-record-top"; p.append(l); return p; };
+
 function render(a, acts, props, ctx, resolved, file) {
   const f = cardFacts(a, props);
   $("why-name").textContent = a.task_title.replace(/\.$/, "");
@@ -67,7 +73,8 @@ function render(a, acts, props, ctx, resolved, file) {
   body.append(
     q("know", "What we know",
       card("rec", "What was recorded", f.duration, [`Recorded duration · ${f.events} sensor events`]),
-      card("cmp", "Compared with usual", rangeBar(a), [f.cmpLabel])),
+      card("cmp", "Compared with usual", rangeBar(a), [f.cmpLabel]),
+      recLink(a)),
     q("rank", higher ? "Why it ranks higher" : "Why it ranks where it does",
       card("rank", f.rankTitle, f.share || "—", rankSmall),
       h("p", "xq__s", leadLine), foot && h("p", "xq__s xq__foot", foot)),

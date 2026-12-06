@@ -315,6 +315,11 @@
   .feat__h { font-family: var(--font-2); font-weight: 400; font-size: clamp(2.3rem, 4vw, 3.5rem); line-height: 1; }
   .feat__p { max-width: 28rem; font-size: 1.125rem; line-height: 1.5; color: #353D38; }
   .feat__note { color: #4A5149; }
+  .talk { display: grid; gap: .8rem; align-content: center; padding: 2rem; }
+  .talk__q { margin: 0; justify-self: start; padding: .7rem 1.3rem; border-radius: 1.4rem 1.4rem 1.4rem .4rem; background: var(--color-2); color: var(--color-1); font-family: var(--font-2); font-size: 1.45rem; line-height: 1.25; }
+  .talk__q:nth-child(2) { justify-self: center; }
+  .talk__q:nth-child(3) { justify-self: end; }
+  .proof__neg { margin: 1.6rem 0 0; max-width: 46rem; color: #353D38; }
   .panel { padding: clamp(1.125rem, 2vw, 1.5rem); border-radius: var(--radius-2); background: var(--color-6); color: var(--color-2); box-shadow: 0 2rem 4rem -2rem rgba(30, 36, 32, 0.55); }
   .panel__top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.75rem; }
   .panel__title { font-family: var(--font-2); font-size: 1.5rem; line-height: 1.1; }
@@ -534,7 +539,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </a>
     <ul class="nav__links m-text-6" data-8b-items=":scope > li">
       <li><a class="m-link-2" href="notice.html">Demo</a></li>
-      <li><a class="m-link-2" href="replay.html">Replay</a></li>
       <li><a class="m-link-2" href="evidence.html">Evidence Lab</a></li>
       <li><a class="m-link-2" href="limits.html">Limits</a></li>
       <li><a class="m-link-2" data-repo="" href="https://github.com/ys3508/Unspoken">Code</a></li>
@@ -545,7 +549,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <button class="m-icon-btn menu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <ul class="menu__links m-text-5" data-8b-items=":scope > li">
       <li><a class="m-link-2" href="notice.html">Demo</a></li>
-      <li><a class="m-link-2" href="replay.html">Replay</a></li>
       <li><a class="m-link-2" href="evidence.html">Evidence Lab</a></li>
       <li><a class="m-link-2" href="limits.html">Limits</a></li>
       <li><a class="m-link-2" data-repo="" href="https://github.com/ys3508/Unspoken">Code</a></li>
@@ -598,7 +601,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 
-<!-- 3 · see what matters: the three product steps, each with a real product view -->
+<!-- 3 · see what matters: four uses; the first three with a real product view -->
 <section class="see" id="product" aria-labelledby="see-title">
   <div class="l-wrap">
     <h2 class="sec-title see__title" id="see-title">See what matters.</h2>
@@ -606,9 +609,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <article class="feat" aria-labelledby="f1">
       <div class="feat__text">
         <p class="kick feat__k"><b>01</b> Notice</p>
-        <h3 class="feat__h" id="f1">Know their usual.</h3>
-        <p class="feat__p">Each activity is compared with the person’s own history, not an average stranger. What is normal for them stays quiet.</p>
-        <a class="m-link m-text-6" href="notice.html">Open Notice</a>
+        <h3 class="feat__h" id="f1">Understand their day, and their normal.</h3>
+        <p class="feat__p">Scattered home records become a day you can read. Each activity is compared with the person’s own history, not an average stranger, so what is normal for them stays quiet.</p>
+        <a class="m-btn" href="notice.html"><span class="m-btn__label">Open the daily journal</span></a>
       </div>
       <figure class="panel" aria-label="One recorded day, compared with this person’s usual and with ranges for most people">
         <div class="panel__top"><p class="panel__title">One day, against their usual</p><p class="panel__meta">One real home · rounded</p></div>
@@ -661,7 +664,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <article class="feat" aria-labelledby="f3">
       <div class="feat__text">
         <p class="kick feat__k"><b>03</b> Explain</p>
-        <h3 class="feat__h" id="f3">Understand why.</h3>
+        <h3 class="feat__h" id="f3">See the evidence behind every note.</h3>
         <p class="feat__p">Every item shows what was recorded, what it was compared with, and why it sits where it does.</p>
         <a class="m-link m-text-6" href="explain.html">Open Explain</a>
       </div>
@@ -672,6 +675,19 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <div><span class="evlist__n">2</span><dt>Compared with usual</dt><dd><span data-fig="sample.top_cmp" data-baked>Within reference range</span><small>Typical range for this task, from error-free development activities.</small></dd></div>
           <div><span class="evlist__n">3</span><dt>Why it appears first</dt><dd>Most errors of the eight task types<small>Observer-recorded errors in development data: <span data-fig="task.top_share" data-baked>64 / 100</span>.</small></dd></div>
         </dl>
+      </figure>
+    </article>
+    <article class="feat feat--talk" aria-labelledby="f4">
+      <div class="feat__text">
+        <p class="kick feat__k"><b>04</b> Talk</p>
+        <h3 class="feat__h" id="f4">Start better conversations.</h3>
+        <p class="feat__p">Knowing a little more about the day gives a call somewhere to start, beyond “How are you?”.</p>
+        <p class="m-text-7 feat__note">Intended use. Not yet studied with families. The questions are general suggestions, not health judgements.</p>
+      </div>
+      <figure class="panel talk" aria-label="Example conversation starters">
+        <p class="talk__q">“How was your evening?”</p>
+        <p class="talk__q">“How have you been feeling lately?”</p>
+        <p class="talk__q">“What have you been cooking this week?”</p>
       </figure>
     </article>
     <p class="m-text-7 see__note">The household day is one real home’s record. The review order and explanation use laboratory demonstrations, not a real person's day, from different people.</p>
@@ -710,7 +726,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <p class="proof__stat"><span class="proof__num" data-fig="lg.households" data-baked>28</span><span class="proof__lbl">real households</span></p>
         </div>
         <p class="proof__claim">In <span><span data-fig="lg.favouring" data-baked>28</span> of <span data-fig="lg.households" data-baked>28</span></span> households, the estimate favoured a person’s own history.</p>
-        <p class="m-text-7 proof__small">Household-level point estimates. Not every household, or every activity, differs significantly on its own. <a class="m-link" href="evidence.html#q1">See the analysis</a></p>
+        <p class="m-text-7 proof__small">Household-level point estimates. Not every household, or every activity, differs significantly on its own. A second, pre-registered check with a different measure, on records no earlier analysis had used, favoured their own history in <span data-fig="rh.better" data-baked>8</span> of <span data-fig="rh.homes" data-baked>11</span> households. <a class="m-link" href="evidence.html#q1">See the analysis</a></p>
       </div>
       <div class="proof__card proof__card--dark">
         <p class="kick proof__k">The review order works better than chance</p>
@@ -721,12 +737,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text-7 proof__small">Share of people whose first-reviewed activity had an error recorded by the study observer. One finished activity per person, <span data-fig="p.n" data-baked>46</span> people, laboratory data, retrospective; 95% CI <span data-fig="p.td_ci_1" data-baked>[60.9%, 87.0%]</span>. <a class="m-link" href="evidence.html#q2" style="color:inherit">Full comparison</a></p>
       </div>
     </div>
+    <p class="proof__neg m-text-6">And what did not work: in the same studies, sensor machine learning and untrained language models did not rank better than a simple task-and-time baseline. <a class="m-link" href="evidence.html#q3">See why</a></p>
     <p class="proof__methods" aria-label="What we built and tested">
       <a href="evidence.html#q1">Personal statistical models</a>
       <a href="evidence.html#q3">Sensor machine learning</a>
       <a href="evidence.html#llm-panel">LLMs compared with simple baselines</a>
       <a href="evidence.html#q4">Evidence-linked explanations (TRACE)</a>
-      <a href="evidence.html#reproduce">Reproducible in one command</a>
+      <a href="evidence.html#reproduce">Published figures re-checked in one command</a>
     </p>
     <div class="proof__actions">
       <a class="m-btn" href="evidence.html"><span class="m-btn__label">Explore the Evidence Lab</span></a>
@@ -738,8 +755,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- observer test: what the home recorded beside what the observer recorded, for the Replay example (same data file as replay.html). Click to reveal; scrolling never reveals -->
 <section class="sig" id="signature" aria-labelledby="sig-title">
   <div class="sig__inner l-wrap">
-    <h2 class="sig__title" id="sig-title">Try the observer test.</h2>
-    <p class="sig__lead m-text-8">One laboratory recording: first what the sensors saw, then what the study observer wrote down.</p>
+    <h2 class="sig__title" id="sig-title">See how Unspoken sees a home.</h2>
+    <p class="sig__lead m-text-8">Behind the scenes, with one laboratory recording: first what the sensors recorded, then what the study observer wrote down.</p>
     <div class="sig__panels">
       <div class="sig__panel sig__panel--home">
         <p class="m-text-6 sig__label">What the home recorded</p>
@@ -772,7 +789,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text-4 start__line">Everyday care, a little better informed.</p>
       <div class="start__actions">
         <a class="m-btn" href="notice.html"><span class="m-btn__label">Experience Unspoken</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
-        <a class="m-link m-text-6" href="replay.html">Watch a home replay</a>
+        <a class="m-link m-text-6" href="replay.html">See how it sees a home</a>
         <a class="m-link m-text-6" data-video hidden>Watch the video</a>
       </div>
     </div>

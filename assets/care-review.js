@@ -19,7 +19,18 @@ async function main() {
   const A = ev.studyA;
   challenge(status, A);
   bands(status, A);
+  fairBars();
   await journal(status, cfg, sample);
+}
+
+// ---------------------------------------------------------------- fair comparison bars: width from the figure text itself
+function fairBars() {
+  const set = () => document.querySelectorAll(".fair__row").forEach((r) => {
+    const v = parseFloat(r.querySelector(".fair__v strong")?.textContent);
+    const i = r.querySelector(".fair__bar i");
+    if (i && Number.isFinite(v)) i.style.width = `${v}%`;
+  });
+  set(); setTimeout(set, 800);   // figures.js may fill the numbers after this script runs
 }
 
 // ---------------------------------------------------------------- challenge
