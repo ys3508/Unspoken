@@ -1,0 +1,7 @@
+{
+ "by": "owner directive (corrective pilot instruction: close experimental execution afterwards regardless of outcome)",
+ "closed": "2026-12-03",
+ "corrective_batch": "msgbatch_[redacted]",
+ "effect": "tsyn/provider.py refuses every submission; no further pilot, corrective run or evaluation",
+ "first_pilot_batch": "msgbatch_[redacted]"
+}

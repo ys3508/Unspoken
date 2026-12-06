@@ -1,0 +1,278 @@
+{
+  "version": "prioritize-reporting/1",
+  "definitions_and_limitations": "REPORTING.md",
+  "sources_sha256": {
+    "data/final/holdout/results_studyA.json": "b450105287c221e01be6f0221a015a87df51f1f1056761a0393ac6e0b116a2fa",
+    "data/final/holdout/internal/llm_merge.json": "393c81aaada38caa4b20900443b5f4f39fc174f50ef6aacb8a41a246ab34b204",
+    "release-prep/final-research/posthoc/results.json": "830dc3475a2e8c98de733df5c45f4111705865c88f0995e729427cba8c33e9e8"
+  },
+  "study_A_option_A": {
+    "positives": 133,
+    "error_free": 327,
+    "persons": 74
+  },
+  "primary_online_M0": {
+    "detected": 33,
+    "n_positive": 133,
+    "sensitivity": 0.24812030075187969,
+    "ci95": [
+      0.17475728155339806,
+      0.32167832167832167
+    ],
+    "unmatched": 26,
+    "n_error_free": 327,
+    "unmatched_per_100": 7.951070336391437,
+    "unmatched_per_100_ci95": [
+      5.015673981191223,
+      11.28048780487805
+    ]
+  },
+  "secondary_retrospective": {
+    "n": 460,
+    "n_positive": 133,
+    "task_plus_duration_auroc": {
+      "estimate": 0.759628428870341,
+      "ci95": [
+        0.7229774986620687,
+        0.7940319057728422
+      ]
+    },
+    "paired_M2_minus_baseline": {
+      "M2_final - task_prior": {
+        "auroc": {
+          "diff": 0.008656963509691584,
+          "ci": [
+            -0.04334624219421121,
+            0.05799844974160368
+          ]
+        },
+        "auprc": {
+          "diff": 0.05358368634109889,
+          "ci": [
+            -0.023913678608877744,
+            0.12940340285131965
+          ]
+        }
+      },
+      "M2_final - task_plus_duration": {
+        "auroc": {
+          "diff": -0.018084201329010674,
+          "ci": [
+            -0.06827070556411503,
+            0.03371498539095078
+          ]
+        },
+        "auprc": {
+          "diff": 0.009004353046238811,
+          "ci": [
+            -0.061907256316419704,
+            0.0819946976580505
+          ]
+        }
+      }
+    }
+  },
+  "prespecified_stable_bands": {
+    "review_first": {
+      "n": 46,
+      "n_error": 30,
+      "error_rate": 0.6521739130434783,
+      "ci": [
+        0.5,
+        0.782608695652174
+      ]
+    },
+    "review_next": {
+      "n": 92,
+      "n_error": 40,
+      "error_rate": 0.43478260869565216,
+      "ci": [
+        0.32967032967032966,
+        0.534895466290815
+      ]
+    },
+    "routine": {
+      "n": 322,
+      "n_error": 63,
+      "error_rate": 0.1956521739130435,
+      "ci": [
+        0.14733071629623354,
+        0.24272525179203336
+      ]
+    }
+  },
+  "posthoc_remaining_90": {
+    "n_error": 103,
+    "n": 414,
+    "rate": 0.24879227053140096,
+    "ci95": null
+  },
+  "descriptive_overall": {
+    "n_error": 133,
+    "n": 460,
+    "rate": 0.2891304347826087
+  },
+  "descriptive_stable_top_vs_overall": {
+    "exact_ratio": "300/133",
+    "ci95": null
+  },
+  "frozen_seeded_top10": {
+    "n_selected": 46,
+    "n_positive_selected": 31,
+    "n_positive_total": 133,
+    "top10_precision": {
+      "estimate": 0.6739130434782609,
+      "ci95": [
+        0.5217391304347826,
+        0.8125
+      ]
+    },
+    "top10_recall": {
+      "estimate": 0.23308270676691728,
+      "ci95": [
+        0.19258547008547008,
+        0.28440366972477066
+      ]
+    }
+  },
+  "mixed_participant_top1_posthoc_CIs": {
+    "H_TD": {
+      "exact_sum_over_participants": "34",
+      "denominator_participants": 46,
+      "exact_mean": "17/23",
+      "unit": "percent",
+      "estimate": 73.91304347826087,
+      "posthoc_percentile_95": [
+        60.86956521739131,
+        86.95652173913044
+      ]
+    },
+    "H_T": {
+      "exact_sum_over_participants": "35",
+      "denominator_participants": 46,
+      "exact_mean": "35/46",
+      "unit": "percent",
+      "estimate": 76.08695652173913,
+      "posthoc_percentile_95": [
+        63.04347826086957,
+        86.95652173913044
+      ]
+    },
+    "C": {
+      "exact_sum_over_participants": "1543/84",
+      "denominator_participants": 46,
+      "exact_mean": "1543/3864",
+      "unit": "percent",
+      "estimate": 39.93271221532091,
+      "posthoc_percentile_95": [
+        34.559847308488614,
+        45.52031573498964
+      ]
+    },
+    "H_TD_minus_C": {
+      "exact_sum_over_participants": "1313/84",
+      "denominator_participants": 46,
+      "exact_mean": "1313/3864",
+      "unit": "percentage points",
+      "estimate": 33.980331262939956,
+      "posthoc_percentile_95": [
+        23.107919254658384,
+        44.40747929606625
+      ]
+    },
+    "H_T_minus_C": {
+      "exact_sum_over_participants": "1397/84",
+      "denominator_participants": 46,
+      "exact_mean": "1397/3864",
+      "unit": "percentage points",
+      "estimate": 36.15424430641822,
+      "posthoc_percentile_95": [
+        26.618077122153213,
+        45.52309782608697
+      ]
+    },
+    "H_TD_minus_H_T": {
+      "exact_sum_over_participants": "-1",
+      "denominator_participants": 46,
+      "exact_mean": "-1/46",
+      "unit": "percentage points",
+      "estimate": -2.1739130434782608,
+      "posthoc_percentile_95": [
+        -10.869565217391305,
+        4.3478260869565215
+      ]
+    }
+  },
+  "primary_LLM_comparison_subset": {
+    "n": 302,
+    "n_positive": 88,
+    "n_people": 74,
+    "mixed": 40,
+    "auroc": {
+      "task_plus_duration": {
+        "estimate": 0.7751964740866609,
+        "ci95": [
+          0.7196692138991462,
+          0.824994816517509
+        ]
+      },
+      "LLM_A": {
+        "estimate": 0.644142948173322,
+        "ci95": [
+          0.580403420758662,
+          0.6955962458750535
+        ]
+      },
+      "LLM_B": {
+        "estimate": 0.6437977909940527,
+        "ci95": [
+          0.5714076246334311,
+          0.7061322130332047
+        ]
+      },
+      "LLM_C": {
+        "estimate": 0.5917056074766356,
+        "ci95": [
+          0.5258637275688525,
+          0.6519050146120376
+        ]
+      }
+    },
+    "paired_auroc": {
+      "LLM_A - task_plus_duration": {
+        "diff": -0.13105352591333896,
+        "ci": [
+          -0.1953685184820326,
+          -0.07184780011655023
+        ]
+      },
+      "LLM_B - task_plus_duration": {
+        "diff": -0.13139868309260827,
+        "ci": [
+          -0.20887573207798954,
+          -0.060663533374360604
+        ]
+      },
+      "LLM_C - task_plus_duration": {
+        "diff": -0.18349086661002534,
+        "ci": [
+          -0.26509473741142053,
+          -0.10932595052647948
+        ]
+      }
+    }
+  },
+  "trace": {
+    "status": "locked internally designed engineering test, not real LLM evaluation",
+    "source": "TRACE 03aeb9a: docs/trace-integration-handoff.md; data/trace/real_test.json",
+    "boundary_false_accepts": 0,
+    "boundary_cases": 80,
+    "wilson95_upper_percent_rounded": 4.6,
+    "demonstrates_rate_below_2_percent": false,
+    "scored_LLM_calls": 0,
+    "planned_LLM_calls": 660
+  },
+  "notice": {
+    "status": "separate closed longitudinal duration-interval study; no numbers pooled or recomputed"
+  }
+}

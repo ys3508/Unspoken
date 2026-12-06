@@ -1,0 +1,14 @@
+{
+  "analysis": "Prioritize conditional within-participant top-one, post-hoc exploratory intervals",
+  "input": "data/final/holdout/internal/retro_scores.npz",
+  "sha256": "78fa80f9e0dfc9137c9a82bc168a92b0609eeb711209b43773528307d5f59367",
+  "columns": ["persons", "y", "task_plus_duration", "task_prior"],
+  "expected": {"activities": 460, "positive": 133, "participants": 74, "mixed": 46},
+  "point_gate_exact_means": ["34/46", "35/46", "1543/3864"],
+  "order": "lexicographic ascending saved participant key",
+  "eligibility": "within the saved primary-eligible cohort, at least one y=1 and one y=0",
+  "ties": "exact equality to each participant's maximum saved method score; average all corresponding y",
+  "comparator": "per-participant mean y; no simulated draw",
+  "bootstrap": {"unit": "mixed participant", "paired": true, "generator": "PCG64", "seed": 20261202, "replicates": 2000, "sample_size": 46, "replacement": true, "percentiles": [2.5, 97.5], "quantile_method": "linear"},
+  "metrics": ["H_TD", "H_T", "C", "H_TD_minus_C", "H_T_minus_C", "H_TD_minus_H_T"]
+}

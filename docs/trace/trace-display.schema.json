@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TRACE display, synthetic engineering examples only",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "origin", "status", "selector", "sentences", "evidence", "qualification", "abstention"],
+  "properties": {
+    "version": {"const": "trace-display/1"},
+    "origin": {"const": "synthetic"},
+    "status": {"enum": ["ok", "parse_failure", "empty"]},
+    "selector": {"enum": ["E0", "supplied"]},
+    "qualification": {"const": "Ranking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."},
+    "abstention": {"enum": [null, "No substantive verified explanation."]},
+    "sentences": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["type", "text", "ids"],
+      "properties": {"type": {"enum": ["FIXED", "TASK_IS", "DURATION_IS", "DURATION_COMPARED_TO_TYPICAL", "TASK_ERROR_RATE", "SENSOR_COUNT_IS", "SENSOR_NOT_RECORDED", "ORDER_OBSERVED", "GAP_IS", "REPEAT_OBSERVED", "RANK_REASON", "RANK_DURATION_EFFECT", "SILENCE_IS_COMMON", "CANNOT_CONFIRM_STEP", "STEP_HAS_SENSOR", "STEP_HAS_NO_SENSOR"]}, "text": {"type": "string"}, "ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}}
+    }},
+    "evidence": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["id", "type", "source", "n", "limitation"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "type": {"type": "string"}, "source": {"type": "string"}, "n": {"type": ["integer", "null"], "minimum": 0}, "limitation": {"type": "string"}}
+    }}
+  },
+  "$defs": {"id": {"type": "string", "pattern": "^[a-f0-9]{6}:[0-9]{2,}$"}}
+}

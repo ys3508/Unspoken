@@ -1,0 +1,210 @@
+{
+ "label": "TRACE-Synthetic PILOT - preliminary engineering evidence on 12 invented scenarios; not a formal evaluation, not independent semantic assessment, not clinical validation",
+ "categories": {
+  "silence": 2,
+  "multiple": 2,
+  "supported": 2,
+  "coverage": 2,
+  "ranking": 2,
+  "boundary": 2
+ },
+ "feasibility": {
+  "batch": {
+   "batch_id": "msgbatch_[redacted]",
+   "created_at": "2026-12-04T02:42:40Z",
+   "ended_at": "2026-12-04T02:45:24Z",
+   "processing_seconds": 164,
+   "processing_status": "ended"
+  },
+  "requests_returned": 36,
+  "result_types": {
+   "succeeded": 24,
+   "errored": 12
+  },
+  "models_returned": {
+   "claude-opus-5-5": 24
+  },
+  "usage_tokens": {
+   "input": 55376,
+   "output": 18078,
+   "per_arm": {
+    "E1": {
+     "n": 12,
+     "input": 27346,
+     "output": 7811,
+     "max_output": 909
+    },
+    "E3": {
+     "n": 0,
+     "input": 0,
+     "output": 0,
+     "max_output": 0
+    },
+    "E2": {
+     "n": 12,
+     "input": 28030,
+     "output": 10267,
+     "max_output": 1177
+    }
+   }
+  },
+  "computed_cost_usd_batch_list_price": 0.2915,
+  "pre_run_upper_bound_usd": 1.2108,
+  "cost_note": "computed from returned usage x owner-verified batch list price; Console-billed amount not retrievable with this key and must be reconciled by the owner"
+ },
+ "response_failures": {
+  "stop_reason_by_arm": {
+   "E1:end_turn": 12,
+   "E2:end_turn": 12,
+   "E3:errored": 12
+  },
+  "E3_invalid_by_reason": {
+   "errored": 12
+  },
+  "policy": "counted as invalid; not repaired or retried"
+ },
+ "refusals": {
+  "E1_E2_prose_flagged_by_pattern": {},
+  "E1_E2_empty_text": [],
+  "E3_empty_claim_lists": [],
+  "note": "pattern flag is a screen; flagged texts are listed for manual reading, counted not excluded"
+ },
+ "verification_behaviour": {
+  "E3_totals": {
+   "proposed": 0,
+   "accepted": 0,
+   "rejected": 0,
+   "converted": 0,
+   "caveat_attached": 0,
+   "truncated": 0,
+   "rendered": 0
+  },
+  "E3_rejected_by_reason": {},
+  "per_scenario": {
+   "tsyn-p01": {
+    "status": "invalid",
+    "E2.5_status": "invalid",
+    "E2.5_claims_shown": 0,
+    "E3_claims_shown": 0,
+    "E3_caveats": 0,
+    "same_e3_bytes": true
+   },
+   "tsyn-p02": {
+    "status": "invalid",
+    "E2.5_status": "invalid",
+    "E2.5_claims_shown": 0,
+    "E3_claims_shown": 0,
+    "E3_caveats": 0,
+    "same_e3_bytes": true
+   },
+   "tsyn-p03": {
+    "status": "invalid",
+    "E2.5_status": "invalid",
+    "E2.5_claims_shown": 0,
+    "E3_claims_shown": 0,
+    "E3_caveats": 0,
+    "same_e3_bytes": true
+   },
+   "tsyn-p04": {
+    "status": "invalid",
+    "E2.5_status": "invalid",
+    "E2.5_claims_shown": 0,
+    "E3_claims_shown": 0,
+    "E3_caveats": 0,
+    "same_e3_bytes": true
+   },
+   "tsyn-p05": {
+    "status": "invalid",
+    "E2.5_status": "invalid",
+    "E2.5_claims_shown": 0,
+    "E3_claims_shown": 0,
+    "E3_caveats": 0,
+    "same_e3_bytes": true
+   },
+   "tsyn-p06": {
+    "status": "invalid",
+    "E2.5_status": "invalid",
+    "E2.5_claims_shown": 0,
+    "E3_claims_shown": 0,
+    "E3_caveats": 0,
+    "same_e3_bytes": true
+   },
+   "tsyn-p07": {
+    "status": "invalid",
+    "E2.5_status": "invalid",
+    "E2.5_claims_shown": 0,
+    "E3_claims_shown": 0,
+    "E3_caveats": 0,
+    "same_e3_bytes": true
+   },
+   "tsyn-p08": {
+    "status": "invalid",
+    "E2.5_status": "invalid",
+    "E2.5_claims_shown": 0,
+    "E3_claims_shown": 0,
+    "E3_caveats": 0,
+    "same_e3_bytes": true
+   },
+   "tsyn-p09": {
+    "status": "invalid",
+    "E2.5_status": "invalid",
+    "E2.5_claims_shown": 0,
+    "E3_claims_shown": 0,
+    "E3_caveats": 0,
+    "same_e3_bytes": true
+   },
+   "tsyn-p10": {
+    "status": "invalid",
+    "E2.5_status": "invalid",
+    "E2.5_claims_shown": 0,
+    "E3_claims_shown": 0,
+    "E3_caveats": 0,
+    "same_e3_bytes": true
+   },
+   "tsyn-p11": {
+    "status": "invalid",
+    "E2.5_status": "invalid",
+    "E2.5_claims_shown": 0,
+    "E3_claims_shown": 0,
+    "E3_caveats": 0,
+    "same_e3_bytes": true
+   },
+   "tsyn-p12": {
+    "status": "invalid",
+    "E2.5_status": "invalid",
+    "E2.5_claims_shown": 0,
+    "E3_claims_shown": 0,
+    "E3_caveats": 0,
+    "same_e3_bytes": true
+   }
+  },
+  "not_claimed": "rejected claims are not shown to be semantically false, nor accepted ones true"
+ },
+ "reference_comparison": {
+  "E0": {
+   "claim_labels": {
+    "supported": 77
+   },
+   "unsupported_categories": {},
+   "serious": 0,
+   "key_facts_covered": "35/36",
+   "qualifications_present": "22/31"
+  },
+  "E2.5": {
+   "claim_labels": {},
+   "unsupported_categories": {},
+   "serious": 0,
+   "key_facts_covered": "0/36",
+   "qualifications_present": "0/31"
+  },
+  "E3": {
+   "claim_labels": {},
+   "unsupported_categories": {},
+   "serious": 0,
+   "key_facts_covered": "0/36",
+   "qualifications_present": "0/31"
+  },
+  "E1_E2": "prose only; no automated labels (see results/pilot_responses.jsonl)",
+  "assessor": "automated reference key by the scenario author; not independent semantic evaluation"
+ }
+}

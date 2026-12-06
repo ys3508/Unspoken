@@ -1,0 +1,9 @@
+{
+  "claims": [
+    {"type": "DURATION_IS", "fields": {"seconds": 30}, "cites": ["752b1e:02"]},
+    {"type": "DURATION_IS", "fields": {"seconds": 90}, "cites": ["752b1e:02"]},
+    {"type": "DURATION_IS", "fields": {"seconds": 30}, "cites": ["752b1e:05"]},
+    {"type": "BEHAVIOUR_INFERENCE", "fields": {"step": 1}, "cites": ["752b1e:07"]},
+    {"type": "SAFETY", "fields": {}, "cites": ["752b1e:05"]}
+  ]
+}

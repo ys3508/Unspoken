@@ -1,0 +1,241 @@
+{
+  "status": "closed_study_aggregate_only",
+  "arm_order": [
+    "M0：群体常模",
+    "M1：个人历史"
+  ],
+  "reference_design": {
+    "M0": "排除目标户。每类至少 5 个其他供体户，各有至少 20 次有效活动；取合格供体全部同类有效活动，各户总权重相同。每个目标户×类别的 10% 和 90% 加权分位数只算一次。是回顾性常模，不保证真实上线时该常模已经可用。",
+    "M1": "每户每类前 20 次用于历史，不计分。只用结束时间严格早于当前活动开始的最近 60 次有效同类活动；20–59 次用全部可用历史，不足 20 次弃权，不把弃权算作未标记。"
+  },
+  "denominators": {
+    "eligible_households": 28,
+    "valid_episodes": 92316,
+    "common_before_class_minimum": 86013,
+    "eligible_home_classes_before_common_minimum": 327,
+    "retained_home_classes": 278,
+    "analyzed_households": 28,
+    "common_scored_episodes": 85801,
+    "class_retention": "每个户×类至少有 20 次共同可评估活动；49 组中的 212 次未进入配对评分。每户至少 1 个合格类别。",
+    "burden_episodes": 84244,
+    "eligible_household_weeks": 329,
+    "week": "从该户纳入类别的首个可评估活动日起分成 7 天块；至少 4 个传感器可用且有有效标注的日子才计该周。零标记周保留。周率先在户内计算，不用总标记数直接除以 329 来代替户等权均值。"
+  },
+  "statistics": "只有区间评分差值是预设主要估计量。共同记录配对，户内类别等权、住户等权。差值为 M1−M0；CI 为按住户重抽 10,000 次的配对百分位 95% 区间。其余指标与区间是辅助或描述性的。",
+  "metrics": [
+    {
+      "id": "IS",
+      "role": "primary",
+      "definition": "在自然对数秒上：区间宽度 + 10 × 低于下限的距离 + 10 × 高于上限的距离；区间内两项距离均为零。越低越好。",
+      "unit": "区间评分",
+      "paired_households": 28,
+      "m0": 4.035,
+      "m1": 3.522,
+      "paired_difference": -0.513,
+      "paired_ci95": [
+        -0.672,
+        -0.373
+      ]
+    },
+    {
+      "id": "coverage",
+      "role": "supporting",
+      "definition": "共同活动时长落入闭区间的比例；目标为 80%。两臂为百分比，差值及区间为百分点。",
+      "unit": "%",
+      "paired_households": 28,
+      "m0": 80.31,
+      "m1": 81.45,
+      "paired_difference": 1.15,
+      "paired_ci95": [
+        -1.13,
+        3.61
+      ]
+    },
+    {
+      "id": "coverage_minus_target",
+      "role": "supporting",
+      "definition": "覆盖率减 80%，保留正负号；不是户级绝对校准偏差。",
+      "unit": "百分点",
+      "paired_households": 28,
+      "m0": 0.31,
+      "m1": 1.45,
+      "paired_difference": 1.15,
+      "paired_ci95": [
+        -1.13,
+        3.61
+      ]
+    },
+    {
+      "id": "abs_coverage_gap",
+      "role": "supporting_descriptive",
+      "definition": "每户先对纳入类别覆盖率等权取平均，再取与 80% 之差的绝对值，最后等权平均各户。不等于总体平均覆盖率与 80% 之差的绝对值。",
+      "unit": "百分点",
+      "paired_households": 28,
+      "m0": 5.29,
+      "m1": 1.63,
+      "paired_difference": -3.65,
+      "paired_ci95": [
+        -4.95,
+        -2.35
+      ]
+    },
+    {
+      "id": "width_log",
+      "role": "secondary",
+      "definition": "上限减下限（对数秒），按户内类别、再按户等权。",
+      "unit": "对数秒",
+      "paired_households": 28,
+      "m0": 2.791,
+      "m1": 2.595,
+      "paired_difference": -0.197,
+      "paired_ci95": [
+        -0.347,
+        -0.048
+      ]
+    },
+    {
+      "id": "width_factor",
+      "role": "secondary",
+      "definition": "逐活动计算 exp(对数宽度)，即上限/下限，再汇总。不是先平均再取指数。",
+      "unit": "倍",
+      "paired_households": 28,
+      "m0": 18.43,
+      "m1": 22.4,
+      "paired_difference": 3.97,
+      "paired_ci95": [
+        -0.44,
+        9.42
+      ]
+    },
+    {
+      "id": "flags_per_week",
+      "role": "secondary_burden",
+      "definition": "每户有效周的全部区间外活动数/有效周数，再跨户等权；不测量人工工作时间。",
+      "unit": "次/有效周",
+      "paired_households": 28,
+      "m0": 52.02,
+      "m1": 48.19,
+      "paired_difference": -3.83,
+      "paired_ci95": [
+        -9.92,
+        1.43
+      ]
+    },
+    {
+      "id": "high_per_week",
+      "role": "secondary_burden",
+      "definition": "每户每有效周高于上限次数，再跨户等权。",
+      "unit": "次/有效周",
+      "paired_households": 28,
+      "m0": 23.96,
+      "m1": 24.04,
+      "paired_difference": 0.08,
+      "paired_ci95": [
+        -6.1,
+        6.0
+      ]
+    },
+    {
+      "id": "low_per_week",
+      "role": "secondary_burden",
+      "definition": "每户每有效周低于下限次数，再跨户等权。",
+      "unit": "次/有效周",
+      "paired_households": 28,
+      "m0": 28.06,
+      "m1": 24.14,
+      "paired_difference": -3.92,
+      "paired_ci95": [
+        -10.04,
+        1.73
+      ]
+    },
+    {
+      "id": "weekly_cv",
+      "role": "secondary_burden",
+      "definition": "每户各有效周标记数的样本标准差/平均数，再跨户等权。",
+      "unit": "变异系数",
+      "paired_households": 28,
+      "m0": 0.266,
+      "m1": 0.293,
+      "paired_difference": 0.027,
+      "paired_ci95": [
+        0.005,
+        0.049
+      ]
+    },
+    {
+      "id": "abstain_rate",
+      "role": "availability_descriptive",
+      "definition": "每户以其全部有效活动为分母算弃权率，再将 28 个比例等权平均。与全部活动合并的 6.83% 不同；差值和区间为百分点。",
+      "unit": "%",
+      "paired_households": 28,
+      "m0": 0.0,
+      "m1": 11.67,
+      "paired_difference": 11.67,
+      "paired_ci95": [
+        9.54,
+        13.69
+      ]
+    }
+  ],
+  "pooled_activity_abstention": {
+    "m0": {
+      "abstentions": 0,
+      "valid_episodes": 92316,
+      "percent": 0.0
+    },
+    "m1": {
+      "abstentions": 6303,
+      "valid_episodes": 92316,
+      "percent": 6.83
+    }
+  },
+  "primary_interpretation": {
+    "favorable_household_point_estimates": 28,
+    "households": 28,
+    "individual_significance_established": false,
+    "median_household_difference": -0.36,
+    "relative_score_difference_percent": 12.7,
+    "relative_ci95": null,
+    "relative_note": "相对 M0 的平均评分低 12.7%，仅作描述；不是预设主要估计量，未报告相对差异的 CI，不能写成准确率提高 12.7%。"
+  },
+  "sensitivities": {
+    "S1": {
+      "definition": "户内按共同活动次数加权",
+      "n_households": 28,
+      "delta": -0.48,
+      "ci95": [
+        -0.645,
+        -0.335
+      ]
+    },
+    "S2": {
+      "definition": "M1 使用全部严格早于预测点的历史",
+      "n_households": 28,
+      "delta": -0.513,
+      "ci95": [
+        -0.666,
+        -0.378
+      ]
+    }
+  },
+  "quality_and_negative_findings": {
+    "paired_marker_intervals": 119438,
+    "excluded_by_label": 27095,
+    "excluded_dst_conservative_window": 16,
+    "excluded_invalid_duration": 1,
+    "excluded_same_class_overlap": 2,
+    "relax_overlap_subset": 0,
+    "excluded_sensor_unavailable_endpoint": 8,
+    "valid_episodes": 92316,
+    "exceptions": "278 个户×类别组合中有 61 个 M1 评分更高（更差）。户均方向一致并不代表每户每类都更好。",
+    "burden": "每周标记差值的描述性区间跨零。未证实每周标记更少，未测量实际照护工作量。"
+  },
+  "approved_copy": "对这 28 位独居老人，在两种参考均可用的已标注活动上，个人历史范围比其他住户的固定常模更准确地描述后续活动时长。落在参考范围之外，不代表出错或需要帮助。",
+  "limitations": [
+    "这是基于外部标注的回顾性比较；没有验证系统能否自己识别、分割活动或在家中前瞻部署。",
+    "边界来自标注员对传感器记录的判断，不是现场观察；独居不代表无访客。",
+    "共同样本不包括个人历史不足的活动；CI 针对本队列及固定供体常模，不保证新队列或新建常模的表现。",
+    "不得宣称识别临床异常、活动错误、求助、病情或跌倒风险；不能宣称降低照护负担或有临床获益。"
+  ]
+}

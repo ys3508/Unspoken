@@ -1,0 +1,80 @@
+{
+  "status": "Prioritize conditional within-participant top-one, post-hoc exploratory intervals",
+  "input_sha256": "78fa80f9e0dfc9137c9a82bc168a92b0609eeb711209b43773528307d5f59367",
+  "config_sha256": "1bd758b053e9fe0e5b1248ac5d16efb8e95286dd7f1ce9e5a7ea81e9af33335d",
+  "code_sha256": "4445c093368a1c0ca8d19072a9b55eb464e29502241a0414e30582875bb375ad",
+  "python": "3.14.0",
+  "numpy": "2.5.2",
+  "mixed_participants_with_tied_max": {
+    "H_TD": 0,
+    "H_T": 0
+  },
+  "results": {
+    "H_TD": {
+      "exact_sum_over_participants": "34",
+      "denominator_participants": 46,
+      "exact_mean": "17/23",
+      "unit": "percent",
+      "estimate": 73.91304347826087,
+      "posthoc_percentile_95": [
+        60.86956521739131,
+        86.95652173913044
+      ]
+    },
+    "H_T": {
+      "exact_sum_over_participants": "35",
+      "denominator_participants": 46,
+      "exact_mean": "35/46",
+      "unit": "percent",
+      "estimate": 76.08695652173913,
+      "posthoc_percentile_95": [
+        63.04347826086957,
+        86.95652173913044
+      ]
+    },
+    "C": {
+      "exact_sum_over_participants": "1543/84",
+      "denominator_participants": 46,
+      "exact_mean": "1543/3864",
+      "unit": "percent",
+      "estimate": 39.93271221532091,
+      "posthoc_percentile_95": [
+        34.559847308488614,
+        45.52031573498964
+      ]
+    },
+    "H_TD_minus_C": {
+      "exact_sum_over_participants": "1313/84",
+      "denominator_participants": 46,
+      "exact_mean": "1313/3864",
+      "unit": "percentage points",
+      "estimate": 33.980331262939956,
+      "posthoc_percentile_95": [
+        23.107919254658384,
+        44.40747929606625
+      ]
+    },
+    "H_T_minus_C": {
+      "exact_sum_over_participants": "1397/84",
+      "denominator_participants": 46,
+      "exact_mean": "1397/3864",
+      "unit": "percentage points",
+      "estimate": 36.15424430641822,
+      "posthoc_percentile_95": [
+        26.618077122153213,
+        45.52309782608697
+      ]
+    },
+    "H_TD_minus_H_T": {
+      "exact_sum_over_participants": "-1",
+      "denominator_participants": 46,
+      "exact_mean": "-1/46",
+      "unit": "percentage points",
+      "estimate": -2.1739130434782608,
+      "posthoc_percentile_95": [
+        -10.869565217391305,
+        4.3478260869565215
+      ]
+    }
+  }
+}

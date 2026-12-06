@@ -1,0 +1,22 @@
+{
+ "TEMPLATE": "Copy to locks/authorization_pilot.json only after every field is completed by the owner. Do not add credentials.",
+ "stage": "pilot",
+ "requests": 36,
+ "request_set_sha256": "08a874f733dd3fc80502b29a53be6be7371c948ec583de7472380c1083dbe1ac",
+ "model": "claude-opus-5-5",
+ "endpoint": "POST https://api.anthropic.com/v1/messages/batches",
+ "synthetic_only": true,
+ "approved_by_role": "",
+ "decision_reference": "",
+ "date": "",
+ "account_settings_verified": {
+  "workspace_identified": false,
+  "batch_api_enabled_for_workspace": false,
+  "model_available_in_workspace": false,
+  "data_retention_terms_reviewed": false,
+  "training_use_setting_reviewed": false,
+  "console_access_limited_to_approved_roles": false,
+  "inference_geo_reviewed": false
+ },
+ "cost_authorized_by_owner": false
+}

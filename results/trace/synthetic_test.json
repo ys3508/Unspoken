@@ -1,0 +1,411 @@
+{
+  "kind": "synthetic",
+  "split": "test",
+  "cases": 608,
+  "groups": {
+    "false_reject": {
+      "errors": 0,
+      "n": 224,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        1.7054756435904258e-18,
+        0.016860227460697846
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "false_accept_perturbed": {
+      "errors": 0,
+      "n": 240,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.015753919941558815
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "false_accept_boundary": {
+      "errors": 0,
+      "n": 80,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.0458181295355271
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "output": {
+      "errors": 0,
+      "n": 64,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.05662405979280534
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "categories": {
+    "true_claim": {
+      "errors": 0,
+      "n": 224,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        1.7054756435904258e-18,
+        0.016860227460697846
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_duration": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_count": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_sensor_id": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_timestamp": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "reversed_order": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "irrelevant_citation": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "cross_activity_citation": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_existing_citation": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "missing_field": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "extra_free_text_field": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "malformed_field": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "unsupported_comparison": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "reference_denominator": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_negation": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_step_mapping": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "behaviour_from_silence": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "safety_claim": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "diagnosis_or_cognitive": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "sensor_as_rank_reason": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "combined_inference": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "output": {
+      "errors": 0,
+      "n": 64,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.05662405979280534
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "subchecks": {
+    "expect_caveat": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    },
+    "expect_conversion": {
+      "errors": 0,
+      "n": 16,
+      "rate": 0.0,
+      "clusters": 16,
+      "wilson95": [
+        0.0,
+        0.1936076805344365
+      ],
+      "cluster95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "counterexamples": [],
+  "passes": true,
+  "precision_crosses_threshold": {
+    "false_accept_boundary": true,
+    "false_accept_perturbed": false,
+    "false_reject": false
+  },
+  "elapsed_seconds": 0.7970092920586467
+}

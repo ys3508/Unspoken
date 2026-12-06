@@ -1,0 +1,8011 @@
+[
+ {
+  "category": "silence",
+  "design": {
+   "band": "routine",
+   "context": false,
+   "drop_mapping": [],
+   "dur_dir": "within",
+   "dur_ref": "ok",
+   "empty": false,
+   "half": false,
+   "hide_location": null,
+   "model": "same",
+   "prior": "ok",
+   "repeat": "within",
+   "repeat_role": "A",
+   "sil_ref": {
+    "B": "common"
+   },
+   "silent": [
+    "B"
+   ],
+   "tie": false,
+   "timing": "normal"
+  },
+  "id": "tsyn-p01",
+  "model": {
+   "a": -1.6,
+   "available": true,
+   "b": 0.0,
+   "c": 221.6
+  },
+  "references": [
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 3,
+     "QX121": 0,
+     "ZV122": 0,
+     "ZV124": 0
+    },
+    "duration": 320.2,
+    "fold": 1,
+    "id": "tsyn-p01-r00",
+    "label": "positive",
+    "person": "tsyn-p01-p00"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 0,
+     "QX121": 1,
+     "ZV122": 0,
+     "ZV124": 0
+    },
+    "duration": 315.5,
+    "fold": 1,
+    "id": "tsyn-p01-r01",
+    "label": "positive",
+    "person": "tsyn-p01-p01"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 1,
+     "QX121": 2,
+     "ZV122": 1,
+     "ZV124": 2
+    },
+    "duration": 212.9,
+    "fold": 1,
+    "id": "tsyn-p01-r02",
+    "label": "negative",
+    "person": "tsyn-p01-p02"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 3,
+     "QX121": 2,
+     "ZV124": 2
+    },
+    "duration": 250.3,
+    "fold": 1,
+    "id": "tsyn-p01-r03",
+    "label": "negative",
+    "person": "tsyn-p01-p03"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 1,
+     "QX121": 1,
+     "ZV122": 3,
+     "ZV124": 3
+    },
+    "duration": 360.1,
+    "fold": 1,
+    "id": "tsyn-p01-r04",
+    "label": "positive",
+    "person": "tsyn-p01-p04"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV122": 3,
+     "ZV124": 3
+    },
+    "duration": 175.6,
+    "fold": 1,
+    "id": "tsyn-p01-r05",
+    "label": "negative",
+    "person": "tsyn-p01-p05"
+   },
+   {
+    "counts": {
+     "JW123": 0,
+     "KQ125": 0,
+     "QX121": 1,
+     "ZV122": 2,
+     "ZV124": 2
+    },
+    "duration": 280.2,
+    "fold": 1,
+    "id": "tsyn-p01-r06",
+    "label": "positive",
+    "person": "tsyn-p01-p06"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 1,
+     "QX121": 2,
+     "ZV122": 2,
+     "ZV124": 1
+    },
+    "duration": 207.6,
+    "fold": 1,
+    "id": "tsyn-p01-r07",
+    "label": "negative",
+    "person": "tsyn-p01-p07"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 3,
+     "QX121": 1,
+     "ZV122": 2,
+     "ZV124": 2
+    },
+    "duration": 264.1,
+    "fold": 1,
+    "id": "tsyn-p01-r08",
+    "label": "negative",
+    "person": "tsyn-p01-p08"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 3,
+     "QX121": 2,
+     "ZV122": 1,
+     "ZV124": 2
+    },
+    "duration": 234.6,
+    "fold": 1,
+    "id": "tsyn-p01-r09",
+    "label": "negative",
+    "person": "tsyn-p01-p09"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 2,
+     "QX121": 3,
+     "ZV124": 3
+    },
+    "duration": 287.1,
+    "fold": 1,
+    "id": "tsyn-p01-r10",
+    "label": "negative",
+    "person": "tsyn-p01-p10"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 1,
+     "QX121": 1,
+     "ZV124": 3
+    },
+    "duration": 221.6,
+    "fold": 1,
+    "id": "tsyn-p01-r11",
+    "label": "negative",
+    "person": "tsyn-p01-p11"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 4,
+     "QX121": 2,
+     "ZV122": 3,
+     "ZV124": 4
+    },
+    "duration": 284.7,
+    "fold": 1,
+    "id": "tsyn-p01-r12",
+    "label": "positive",
+    "person": "tsyn-p01-p12"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 2,
+     "QX121": 3,
+     "ZV122": 2,
+     "ZV124": 3
+    },
+    "duration": 159.9,
+    "fold": 1,
+    "id": "tsyn-p01-r13",
+    "label": "negative",
+    "person": "tsyn-p01-p13"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV124": 3
+    },
+    "duration": 238.3,
+    "fold": 1,
+    "id": "tsyn-p01-r14",
+    "label": "negative",
+    "person": "tsyn-p01-p14"
+   },
+   {
+    "counts": {
+     "JW123": 0,
+     "KQ125": 2,
+     "QX121": 0,
+     "ZV122": 3,
+     "ZV124": 2
+    },
+    "duration": 322.7,
+    "fold": 1,
+    "id": "tsyn-p01-r15",
+    "label": "positive",
+    "person": "tsyn-p01-p15"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 1,
+     "QX121": 3,
+     "ZV122": 1,
+     "ZV124": 3
+    },
+    "duration": 255.6,
+    "fold": 1,
+    "id": "tsyn-p01-r16",
+    "label": "negative",
+    "person": "tsyn-p01-p16"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 3,
+     "QX121": 1,
+     "ZV124": 1
+    },
+    "duration": 185.1,
+    "fold": 1,
+    "id": "tsyn-p01-r17",
+    "label": "negative",
+    "person": "tsyn-p01-p17"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 1,
+     "QX121": 1,
+     "ZV122": 1,
+     "ZV124": 1
+    },
+    "duration": 171.2,
+    "fold": 1,
+    "id": "tsyn-p01-r18",
+    "label": "negative",
+    "person": "tsyn-p01-p18"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 3,
+     "QX121": 1,
+     "ZV122": 3,
+     "ZV124": 2
+    },
+    "duration": 245.7,
+    "fold": 1,
+    "id": "tsyn-p01-r19",
+    "label": "positive",
+    "person": "tsyn-p01-p19"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV122": 4,
+     "ZV124": 3
+    },
+    "duration": 341.1,
+    "fold": 1,
+    "id": "tsyn-p01-r20",
+    "label": "positive",
+    "person": "tsyn-p01-p20"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 3,
+     "QX121": 3,
+     "ZV122": 0,
+     "ZV124": 0
+    },
+    "duration": 326.2,
+    "fold": 1,
+    "id": "tsyn-p01-r21",
+    "label": "positive",
+    "person": "tsyn-p01-p21"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 2,
+     "QX121": 0,
+     "ZV122": 4,
+     "ZV124": 2
+    },
+    "duration": 355.5,
+    "fold": 1,
+    "id": "tsyn-p01-r22",
+    "label": "positive",
+    "person": "tsyn-p01-p22"
+   },
+   {
+    "counts": {
+     "KQ125": 3,
+     "QX121": 1,
+     "ZV124": 3
+    },
+    "duration": 229.1,
+    "fold": 1,
+    "id": "tsyn-p01-r23",
+    "label": "negative",
+    "person": "tsyn-p01-p23"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 4,
+     "QX121": 1,
+     "ZV122": 2,
+     "ZV124": 0
+    },
+    "duration": 287.5,
+    "fold": 1,
+    "id": "tsyn-p01-r24",
+    "label": "positive",
+    "person": "tsyn-p01-p24"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 1,
+     "QX121": 3,
+     "ZV124": 1
+    },
+    "duration": 218.0,
+    "fold": 1,
+    "id": "tsyn-p01-r25",
+    "label": "negative",
+    "person": "tsyn-p01-p25"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "QX121": 2,
+     "ZV122": 2,
+     "ZV124": 3
+    },
+    "duration": 275.0,
+    "fold": 1,
+    "id": "tsyn-p01-r26",
+    "label": "negative",
+    "person": "tsyn-p01-p26"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 1,
+     "QX121": 2,
+     "ZV124": 2
+    },
+    "duration": 245.3,
+    "fold": 1,
+    "id": "tsyn-p01-r27",
+    "label": "negative",
+    "person": "tsyn-p01-p27"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV122": 1,
+     "ZV124": 1
+    },
+    "duration": 280.3,
+    "fold": 1,
+    "id": "tsyn-p01-r28",
+    "label": "negative",
+    "person": "tsyn-p01-p28"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 1,
+     "QX121": 1,
+     "ZV124": 1
+    },
+    "duration": 268.9,
+    "fold": 1,
+    "id": "tsyn-p01-r29",
+    "label": "negative",
+    "person": "tsyn-p01-p29"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 0,
+     "QX121": 0,
+     "ZV122": 0,
+     "ZV124": 4
+    },
+    "duration": 302.9,
+    "fold": 1,
+    "id": "tsyn-p01-r30",
+    "label": "positive",
+    "person": "tsyn-p01-p30"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 3,
+     "QX121": 3,
+     "ZV122": 3,
+     "ZV124": 1
+    },
+    "duration": 180.1,
+    "fold": 1,
+    "id": "tsyn-p01-r31",
+    "label": "negative",
+    "person": "tsyn-p01-p31"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 1,
+     "QX121": 1,
+     "ZV122": 3,
+     "ZV124": 2
+    },
+    "duration": 202.7,
+    "fold": 1,
+    "id": "tsyn-p01-r32",
+    "label": "negative",
+    "person": "tsyn-p01-p32"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 1,
+     "QX121": 1,
+     "ZV122": 3,
+     "ZV124": 2
+    },
+    "duration": 192.4,
+    "fold": 1,
+    "id": "tsyn-p01-r33",
+    "label": "negative",
+    "person": "tsyn-p01-p33"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 3,
+     "QX121": 1,
+     "ZV122": 3
+    },
+    "duration": 260.4,
+    "fold": 1,
+    "id": "tsyn-p01-r34",
+    "label": "negative",
+    "person": "tsyn-p01-p34"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 3,
+     "ZV122": 2,
+     "ZV124": 2
+    },
+    "duration": 164.8,
+    "fold": 1,
+    "id": "tsyn-p01-r35",
+    "label": "negative",
+    "person": "tsyn-p01-p35"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 3,
+     "QX121": 1,
+     "ZV122": 2,
+     "ZV124": 3
+    },
+    "duration": 198.4,
+    "fold": 1,
+    "id": "tsyn-p01-r36",
+    "label": "negative",
+    "person": "tsyn-p01-p36"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 4,
+     "QX121": 1,
+     "ZV122": 1,
+     "ZV124": 3
+    },
+    "duration": 273.7,
+    "fold": 1,
+    "id": "tsyn-p01-r37",
+    "label": "positive",
+    "person": "tsyn-p01-p37"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 0,
+     "QX121": 3,
+     "ZV122": 2,
+     "ZV124": 1
+    },
+    "duration": 294.5,
+    "fold": 1,
+    "id": "tsyn-p01-r38",
+    "label": "positive",
+    "person": "tsyn-p01-p38"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV122": 0,
+     "ZV124": 4
+    },
+    "duration": 240.6,
+    "fold": 1,
+    "id": "tsyn-p01-r39",
+    "label": "positive",
+    "person": "tsyn-p01-p39"
+   }
+  ],
+  "split": "pilot",
+  "target": {
+   "band": "routine",
+   "duration": 229.7,
+   "events": [
+    [
+     18.4,
+     "QX121",
+     "OPEN"
+    ],
+    [
+     21.8,
+     "QX121",
+     "CLOSE"
+    ],
+    [
+     103.4,
+     "JW123",
+     "ON"
+    ],
+    [
+     106.8,
+     "JW123",
+     "OFF"
+    ],
+    [
+     126.3,
+     "ZV124",
+     "ABSENT"
+    ],
+    [
+     129.7,
+     "ZV124",
+     "PRESENT"
+    ],
+    [
+     179.2,
+     "KQ125",
+     "ON"
+    ],
+    [
+     182.6,
+     "KQ125",
+     "OFF"
+    ]
+   ],
+   "fold": 0,
+   "id": "tsyn-p01-t",
+   "of": 400,
+   "person": "tsyn-p01-q",
+   "rank": 231,
+   "score": 0.16798161486607552
+  },
+  "task": {
+   "locations": {
+    "JW123": "bin lid",
+    "KQ125": "desk lamp",
+    "QX121": "stationery drawer",
+    "ZV122": "desk shelf",
+    "ZV124": "pencil cup mat"
+   },
+   "number": 33,
+   "sensors": [
+    "JW123",
+    "KQ125",
+    "QX121",
+    "VH126",
+    "ZV122",
+    "ZV124"
+   ],
+   "steps": [
+    {
+     "note": null,
+     "sensors": [
+      "QX121"
+     ],
+     "text": "opens the stationery drawer"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "ZV122"
+     ],
+     "text": "takes the pencil case from the desk shelf"
+    },
+    {
+     "note": null,
+     "sensors": [],
+     "text": "sharpens each pencil"
+    },
+    {
+     "note": "two sensors are listed for this step on the installer sheet",
+     "sensors": [
+      "JW123",
+      "ZV124"
+     ],
+     "text": "empties the shavings into the bin and replaces the cup"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "KQ125"
+     ],
+     "text": "turns on the desk lamp"
+    }
+   ],
+   "title": "Sharpen pencils and refill the desk cup"
+  }
+ },
+ {
+  "category": "multiple",
+  "design": {
+   "band": "review_first",
+   "context": false,
+   "drop_mapping": [],
+   "dur_dir": "above",
+   "dur_ref": "ok",
+   "empty": false,
+   "half": false,
+   "hide_location": null,
+   "model": "higher",
+   "prior": "insufficient",
+   "repeat": "within",
+   "repeat_role": "B",
+   "sil_ref": {
+    "A": "common",
+    "E": "common"
+   },
+   "silent": [
+    "A",
+    "E"
+   ],
+   "tie": false,
+   "timing": "normal"
+  },
+  "id": "tsyn-p02",
+  "model": {
+   "a": 1.2,
+   "available": true,
+   "b": 0.029047250193648334,
+   "c": 227.7
+  },
+  "references": [
+   {
+    "counts": {
+     "JW123": 3,
+     "QX121": 3,
+     "ZV122": 3,
+     "ZV124": 1
+    },
+    "duration": 294.4,
+    "fold": 1,
+    "id": "tsyn-p02-r00",
+    "label": "negative",
+    "person": "tsyn-p02-p00"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 1,
+     "ZV122": 1,
+     "ZV124": 3
+    },
+    "duration": 166.5,
+    "fold": 1,
+    "id": "tsyn-p02-r01",
+    "label": "negative",
+    "person": "tsyn-p02-p01"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "QX121": 1,
+     "ZV122": 2,
+     "ZV124": 3
+    },
+    "duration": 225.1,
+    "fold": 1,
+    "id": "tsyn-p02-r02",
+    "label": "negative",
+    "person": "tsyn-p02-p02"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV122": 1,
+     "ZV124": 2
+    },
+    "duration": 269.8,
+    "fold": 1,
+    "id": "tsyn-p02-r03",
+    "label": "negative",
+    "person": "tsyn-p02-p03"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 1,
+     "ZV122": 1,
+     "ZV124": 3
+    },
+    "duration": 287.1,
+    "fold": 1,
+    "id": "tsyn-p02-r04",
+    "label": "negative",
+    "person": "tsyn-p02-p04"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 1,
+     "QX121": 2,
+     "ZV122": 1,
+     "ZV124": 2
+    },
+    "duration": 360.4,
+    "fold": 1,
+    "id": "tsyn-p02-r05",
+    "label": "positive",
+    "person": "tsyn-p02-p05"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 2,
+     "ZV122": 2,
+     "ZV124": 3
+    },
+    "duration": 213.1,
+    "fold": 1,
+    "id": "tsyn-p02-r06",
+    "label": "negative",
+    "person": "tsyn-p02-p06"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 3,
+     "QX121": 2,
+     "ZV122": 1,
+     "ZV124": 2
+    },
+    "duration": 277.9,
+    "fold": 1,
+    "id": "tsyn-p02-r07",
+    "label": "negative",
+    "person": "tsyn-p02-p07"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 2,
+     "QX121": 3,
+     "ZV122": 3,
+     "ZV124": 1
+    },
+    "duration": 227.7,
+    "fold": 1,
+    "id": "tsyn-p02-r08",
+    "label": "negative",
+    "person": "tsyn-p02-p08"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "QX121": 3,
+     "ZV124": 2
+    },
+    "duration": 175.0,
+    "fold": 1,
+    "id": "tsyn-p02-r09",
+    "label": "negative",
+    "person": "tsyn-p02-p09"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV122": 2,
+     "ZV124": 1
+    },
+    "duration": 240.9,
+    "fold": 1,
+    "id": "tsyn-p02-r10",
+    "label": "negative",
+    "person": "tsyn-p02-p10"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 3,
+     "ZV122": 2,
+     "ZV124": 2
+    },
+    "duration": 260.7,
+    "fold": 1,
+    "id": "tsyn-p02-r11",
+    "label": "negative",
+    "person": "tsyn-p02-p11"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 1,
+     "ZV122": 3,
+     "ZV124": 1
+    },
+    "duration": 264.9,
+    "fold": 1,
+    "id": "tsyn-p02-r12",
+    "label": "negative",
+    "person": "tsyn-p02-p12"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 1,
+     "QX121": 2,
+     "ZV122": 3,
+     "ZV124": 1
+    },
+    "duration": 245.2,
+    "fold": 1,
+    "id": "tsyn-p02-r13",
+    "label": "negative",
+    "person": "tsyn-p02-p13"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "QX121": 3,
+     "ZV122": 3,
+     "ZV124": 3
+    },
+    "duration": 207.9,
+    "fold": 1,
+    "id": "tsyn-p02-r14",
+    "label": "negative",
+    "person": "tsyn-p02-p14"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 2,
+     "QX121": 3,
+     "ZV122": 1,
+     "ZV124": 3
+    },
+    "duration": 216.9,
+    "fold": 1,
+    "id": "tsyn-p02-r15",
+    "label": "negative",
+    "person": "tsyn-p02-p15"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "ZV122": 2,
+     "ZV124": 2
+    },
+    "duration": 190.1,
+    "fold": 1,
+    "id": "tsyn-p02-r16",
+    "label": "negative",
+    "person": "tsyn-p02-p16"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "ZV122": 2
+    },
+    "duration": 250.0,
+    "fold": 1,
+    "id": "tsyn-p02-r17",
+    "label": "negative",
+    "person": "tsyn-p02-p17"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV122": 3,
+     "ZV124": 3
+    },
+    "duration": 197.2,
+    "fold": 1,
+    "id": "tsyn-p02-r18",
+    "label": "negative",
+    "person": "tsyn-p02-p18"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 3,
+     "QX121": 1,
+     "ZV122": 1,
+     "ZV124": 1
+    },
+    "duration": 253.9,
+    "fold": 1,
+    "id": "tsyn-p02-r19",
+    "label": "negative",
+    "person": "tsyn-p02-p19"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "QX121": 1,
+     "ZV122": 2,
+     "ZV124": 1
+    },
+    "duration": 179.9,
+    "fold": 1,
+    "id": "tsyn-p02-r20",
+    "label": "negative",
+    "person": "tsyn-p02-p20"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 1,
+     "QX121": 1,
+     "ZV122": 2,
+     "ZV124": 3
+    },
+    "duration": 281.8,
+    "fold": 1,
+    "id": "tsyn-p02-r21",
+    "label": "negative",
+    "person": "tsyn-p02-p21"
+   },
+   {
+    "counts": {
+     "KQ125": 1,
+     "QX121": 1,
+     "ZV122": 1,
+     "ZV124": 1
+    },
+    "duration": 170.1,
+    "fold": 1,
+    "id": "tsyn-p02-r22",
+    "label": "negative",
+    "person": "tsyn-p02-p22"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "ZV122": 2,
+     "ZV124": 2
+    },
+    "duration": 234.6,
+    "fold": 1,
+    "id": "tsyn-p02-r23",
+    "label": "negative",
+    "person": "tsyn-p02-p23"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "ZV122": 1,
+     "ZV124": 2
+    },
+    "duration": 200.7,
+    "fold": 1,
+    "id": "tsyn-p02-r24",
+    "label": "negative",
+    "person": "tsyn-p02-p24"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 3,
+     "QX121": 3,
+     "ZV122": 3,
+     "ZV124": 1
+    },
+    "duration": 185.0,
+    "fold": 1,
+    "id": "tsyn-p02-r25",
+    "label": "negative",
+    "person": "tsyn-p02-p25"
+   }
+  ],
+  "split": "pilot",
+  "target": {
+   "band": "review_first",
+   "duration": 306.1,
+   "events": [
+    [
+     67.3,
+     "ZV122",
+     "ABSENT"
+    ],
+    [
+     71.9,
+     "ZV122",
+     "PRESENT"
+    ],
+    [
+     137.7,
+     "JW123",
+     "ON"
+    ],
+    [
+     142.3,
+     "JW123",
+     "OFF"
+    ],
+    [
+     168.4,
+     "ZV124",
+     "ABSENT"
+    ],
+    [
+     173.0,
+     "ZV124",
+     "PRESENT"
+    ]
+   ],
+   "fold": 0,
+   "id": "tsyn-p02-t",
+   "of": 400,
+   "person": "tsyn-p02-q",
+   "rank": 20,
+   "score": 0.9700350667313444
+  },
+  "task": {
+   "locations": {
+    "JW123": "bin lid",
+    "KQ125": "desk lamp",
+    "QX121": "stationery drawer",
+    "ZV122": "desk shelf",
+    "ZV124": "pencil cup mat"
+   },
+   "number": 33,
+   "sensors": [
+    "JW123",
+    "KQ125",
+    "QX121",
+    "VH126",
+    "ZV122",
+    "ZV124"
+   ],
+   "steps": [
+    {
+     "note": null,
+     "sensors": [
+      "QX121"
+     ],
+     "text": "opens the stationery drawer"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "ZV122"
+     ],
+     "text": "takes the pencil case from the desk shelf"
+    },
+    {
+     "note": null,
+     "sensors": [],
+     "text": "sharpens each pencil"
+    },
+    {
+     "note": "two sensors are listed for this step on the installer sheet",
+     "sensors": [
+      "JW123",
+      "ZV124"
+     ],
+     "text": "empties the shavings into the bin and replaces the cup"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "KQ125"
+     ],
+     "text": "turns on the desk lamp"
+    }
+   ],
+   "title": "Sharpen pencils and refill the desk cup"
+  }
+ },
+ {
+  "category": "supported",
+  "design": {
+   "band": "review_next",
+   "context": false,
+   "drop_mapping": [],
+   "dur_dir": "above",
+   "dur_ref": "ok",
+   "empty": false,
+   "half": false,
+   "hide_location": null,
+   "model": "lower",
+   "prior": "ok",
+   "repeat": "above",
+   "repeat_role": "B",
+   "sil_ref": {},
+   "silent": [],
+   "tie": false,
+   "timing": "normal"
+  },
+  "id": "tsyn-p03",
+  "model": {
+   "a": 0.0,
+   "available": true,
+   "b": -0.036638983878847085,
+   "c": 183.5
+  },
+  "references": [
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 1,
+     "ZV104": 2
+    },
+    "duration": 200.8,
+    "fold": 1,
+    "id": "tsyn-p03-r00",
+    "label": "negative",
+    "person": "tsyn-p03-p00"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 3,
+     "ZV104": 1
+    },
+    "duration": 204.7,
+    "fold": 1,
+    "id": "tsyn-p03-r01",
+    "label": "negative",
+    "person": "tsyn-p03-p01"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 3,
+     "QX101": 2,
+     "ZV102": 3,
+     "ZV104": 3
+    },
+    "duration": 137.1,
+    "fold": 1,
+    "id": "tsyn-p03-r02",
+    "label": "negative",
+    "person": "tsyn-p03-p02"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 3,
+     "QX101": 1,
+     "ZV102": 3,
+     "ZV104": 3
+    },
+    "duration": 174.9,
+    "fold": 1,
+    "id": "tsyn-p03-r03",
+    "label": "negative",
+    "person": "tsyn-p03-p03"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 3,
+     "ZV104": 3
+    },
+    "duration": 153.7,
+    "fold": 1,
+    "id": "tsyn-p03-r04",
+    "label": "negative",
+    "person": "tsyn-p03-p04"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 4,
+     "QX101": 4,
+     "ZV102": 4,
+     "ZV104": 3
+    },
+    "duration": 212.4,
+    "fold": 1,
+    "id": "tsyn-p03-r05",
+    "label": "positive",
+    "person": "tsyn-p03-p05"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 2,
+     "ZV104": 2
+    },
+    "duration": 220.5,
+    "fold": 1,
+    "id": "tsyn-p03-r06",
+    "label": "negative",
+    "person": "tsyn-p03-p06"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 2,
+     "QX101": 1,
+     "ZV102": 1,
+     "ZV104": 2
+    },
+    "duration": 147.5,
+    "fold": 1,
+    "id": "tsyn-p03-r07",
+    "label": "negative",
+    "person": "tsyn-p03-p07"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 1,
+     "QX101": 2,
+     "ZV104": 2
+    },
+    "duration": 130.6,
+    "fold": 1,
+    "id": "tsyn-p03-r08",
+    "label": "negative",
+    "person": "tsyn-p03-p08"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 0,
+     "QX101": 4,
+     "ZV102": 0,
+     "ZV104": 4
+    },
+    "duration": 212.2,
+    "fold": 1,
+    "id": "tsyn-p03-r09",
+    "label": "positive",
+    "person": "tsyn-p03-p09"
+   },
+   {
+    "counts": {
+     "KQ105": 2,
+     "QX101": 2,
+     "ZV102": 2,
+     "ZV104": 3
+    },
+    "duration": 196.7,
+    "fold": 1,
+    "id": "tsyn-p03-r10",
+    "label": "negative",
+    "person": "tsyn-p03-p10"
+   },
+   {
+    "counts": {
+     "JW103": 0,
+     "KQ105": 4,
+     "QX101": 4,
+     "ZV102": 1,
+     "ZV104": 0
+    },
+    "duration": 251.3,
+    "fold": 1,
+    "id": "tsyn-p03-r11",
+    "label": "positive",
+    "person": "tsyn-p03-p11"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 3,
+     "ZV104": 2
+    },
+    "duration": 178.1,
+    "fold": 1,
+    "id": "tsyn-p03-r12",
+    "label": "negative",
+    "person": "tsyn-p03-p12"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 2,
+     "QX101": 1,
+     "ZV102": 4,
+     "ZV104": 3
+    },
+    "duration": 201.8,
+    "fold": 1,
+    "id": "tsyn-p03-r13",
+    "label": "positive",
+    "person": "tsyn-p03-p13"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "QX101": 2,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 232.7,
+    "fold": 1,
+    "id": "tsyn-p03-r14",
+    "label": "negative",
+    "person": "tsyn-p03-p14"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 1,
+     "QX101": 3,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 229.6,
+    "fold": 1,
+    "id": "tsyn-p03-r15",
+    "label": "negative",
+    "person": "tsyn-p03-p15"
+   },
+   {
+    "counts": {
+     "JW103": 0,
+     "KQ105": 2,
+     "QX101": 0,
+     "ZV102": 1,
+     "ZV104": 4
+    },
+    "duration": 239.3,
+    "fold": 1,
+    "id": "tsyn-p03-r16",
+    "label": "positive",
+    "person": "tsyn-p03-p16"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 2,
+     "QX101": 1,
+     "ZV102": 0,
+     "ZV104": 4
+    },
+    "duration": 246.1,
+    "fold": 1,
+    "id": "tsyn-p03-r17",
+    "label": "positive",
+    "person": "tsyn-p03-p17"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 4,
+     "QX101": 4,
+     "ZV102": 3,
+     "ZV104": 3
+    },
+    "duration": 272.8,
+    "fold": 1,
+    "id": "tsyn-p03-r18",
+    "label": "positive",
+    "person": "tsyn-p03-p18"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 3,
+     "QX101": 2,
+     "ZV102": 1,
+     "ZV104": 2
+    },
+    "duration": 207.0,
+    "fold": 1,
+    "id": "tsyn-p03-r19",
+    "label": "negative",
+    "person": "tsyn-p03-p19"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 3,
+     "QX101": 2,
+     "ZV102": 1,
+     "ZV104": 2
+    },
+    "duration": 304.1,
+    "fold": 1,
+    "id": "tsyn-p03-r20",
+    "label": "positive",
+    "person": "tsyn-p03-p20"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 1,
+     "QX101": 2,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 192.4,
+    "fold": 1,
+    "id": "tsyn-p03-r21",
+    "label": "negative",
+    "person": "tsyn-p03-p21"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 1,
+     "QX101": 2,
+     "ZV102": 2,
+     "ZV104": 2
+    },
+    "duration": 140.4,
+    "fold": 1,
+    "id": "tsyn-p03-r22",
+    "label": "negative",
+    "person": "tsyn-p03-p22"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 4,
+     "QX101": 0,
+     "ZV102": 1,
+     "ZV104": 0
+    },
+    "duration": 258.8,
+    "fold": 1,
+    "id": "tsyn-p03-r23",
+    "label": "positive",
+    "person": "tsyn-p03-p23"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 4,
+     "QX101": 3,
+     "ZV102": 3,
+     "ZV104": 1
+    },
+    "duration": 274.8,
+    "fold": 1,
+    "id": "tsyn-p03-r24",
+    "label": "positive",
+    "person": "tsyn-p03-p24"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 2,
+     "QX101": 2,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 186.8,
+    "fold": 1,
+    "id": "tsyn-p03-r25",
+    "label": "negative",
+    "person": "tsyn-p03-p25"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 2,
+     "ZV104": 3
+    },
+    "duration": 211.6,
+    "fold": 1,
+    "id": "tsyn-p03-r26",
+    "label": "negative",
+    "person": "tsyn-p03-p26"
+   },
+   {
+    "counts": {
+     "JW103": 0,
+     "KQ105": 1,
+     "QX101": 3,
+     "ZV102": 0,
+     "ZV104": 4
+    },
+    "duration": 264.0,
+    "fold": 1,
+    "id": "tsyn-p03-r27",
+    "label": "positive",
+    "person": "tsyn-p03-p27"
+   },
+   {
+    "counts": {
+     "JW103": 0,
+     "KQ105": 0,
+     "QX101": 3,
+     "ZV102": 4,
+     "ZV104": 4
+    },
+    "duration": 305.2,
+    "fold": 1,
+    "id": "tsyn-p03-r28",
+    "label": "positive",
+    "person": "tsyn-p03-p28"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 1,
+     "ZV102": 1,
+     "ZV104": 2
+    },
+    "duration": 155.9,
+    "fold": 1,
+    "id": "tsyn-p03-r29",
+    "label": "negative",
+    "person": "tsyn-p03-p29"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 2,
+     "QX101": 2,
+     "ZV102": 3,
+     "ZV104": 3
+    },
+    "duration": 226.4,
+    "fold": 1,
+    "id": "tsyn-p03-r30",
+    "label": "negative",
+    "person": "tsyn-p03-p30"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 3,
+     "QX101": 1,
+     "ZV102": 0,
+     "ZV104": 2
+    },
+    "duration": 197.8,
+    "fold": 1,
+    "id": "tsyn-p03-r31",
+    "label": "positive",
+    "person": "tsyn-p03-p31"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 4,
+     "QX101": 1,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 228.7,
+    "fold": 1,
+    "id": "tsyn-p03-r32",
+    "label": "positive",
+    "person": "tsyn-p03-p32"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 1,
+     "ZV104": 2
+    },
+    "duration": 166.1,
+    "fold": 1,
+    "id": "tsyn-p03-r33",
+    "label": "negative",
+    "person": "tsyn-p03-p33"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 1,
+     "QX101": 3,
+     "ZV102": 2,
+     "ZV104": 3
+    },
+    "duration": 183.5,
+    "fold": 1,
+    "id": "tsyn-p03-r34",
+    "label": "negative",
+    "person": "tsyn-p03-p34"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 3,
+     "QX101": 1,
+     "ZV102": 2
+    },
+    "duration": 216.9,
+    "fold": 1,
+    "id": "tsyn-p03-r35",
+    "label": "negative",
+    "person": "tsyn-p03-p35"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 1,
+     "QX101": 3,
+     "ZV102": 2,
+     "ZV104": 1
+    },
+    "duration": 144.8,
+    "fold": 1,
+    "id": "tsyn-p03-r36",
+    "label": "negative",
+    "person": "tsyn-p03-p36"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 3,
+     "QX101": 0,
+     "ZV102": 0,
+     "ZV104": 3
+    },
+    "duration": 264.3,
+    "fold": 1,
+    "id": "tsyn-p03-r37",
+    "label": "positive",
+    "person": "tsyn-p03-p37"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 2,
+     "QX101": 2,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 162.7,
+    "fold": 1,
+    "id": "tsyn-p03-r38",
+    "label": "negative",
+    "person": "tsyn-p03-p38"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 3,
+     "ZV104": 1
+    },
+    "duration": 168.7,
+    "fold": 1,
+    "id": "tsyn-p03-r39",
+    "label": "negative",
+    "person": "tsyn-p03-p39"
+   }
+  ],
+  "split": "pilot",
+  "target": {
+   "band": "review_next",
+   "duration": 244.5,
+   "events": [
+    [
+     19.6,
+     "QX101",
+     "OPEN"
+    ],
+    [
+     23.3,
+     "QX101",
+     "CLOSE"
+    ],
+    [
+     53.8,
+     "ZV102",
+     "ABSENT"
+    ],
+    [
+     57.5,
+     "ZV102",
+     "PRESENT"
+    ],
+    [
+     61.2,
+     "ZV102",
+     "ABSENT"
+    ],
+    [
+     64.9,
+     "ZV102",
+     "PRESENT"
+    ],
+    [
+     68.6,
+     "ZV102",
+     "ABSENT"
+    ],
+    [
+     110.0,
+     "JW103",
+     "ON"
+    ],
+    [
+     113.7,
+     "JW103",
+     "OFF"
+    ],
+    [
+     134.5,
+     "ZV104",
+     "ABSENT"
+    ],
+    [
+     138.2,
+     "ZV104",
+     "PRESENT"
+    ],
+    [
+     190.7,
+     "KQ105",
+     "ON"
+    ],
+    [
+     194.4,
+     "KQ105",
+     "OFF"
+    ]
+   ],
+   "fold": 0,
+   "id": "tsyn-p03-t",
+   "of": 400,
+   "person": "tsyn-p03-q",
+   "rank": 72,
+   "score": 0.09665313032301966
+  },
+  "task": {
+   "locations": {
+    "JW103": "utility tap",
+    "KQ105": "display-shelf lamp",
+    "QX101": "hall cabinet door",
+    "ZV102": "craft tray",
+    "ZV104": "vase mat"
+   },
+   "number": 31,
+   "sensors": [
+    "JW103",
+    "KQ105",
+    "QX101",
+    "VH106",
+    "ZV102",
+    "ZV104"
+   ],
+   "steps": [
+    {
+     "note": null,
+     "sensors": [
+      "QX101"
+     ],
+     "text": "takes the vase from the hall cabinet"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "ZV102"
+     ],
+     "text": "takes the scissors from the craft tray"
+    },
+    {
+     "note": null,
+     "sensors": [],
+     "text": "trims the stems over a sheet of newspaper"
+    },
+    {
+     "note": "two sensors are listed for this step on the installer sheet",
+     "sensors": [
+      "JW103",
+      "ZV104"
+     ],
+     "text": "fills the vase at the utility tap and sets it on the mat"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "KQ105"
+     ],
+     "text": "switches on the display-shelf lamp"
+    }
+   ],
+   "title": "Arrange cut flowers in a glass vase"
+  }
+ },
+ {
+  "category": "coverage",
+  "design": {
+   "band": "review_first",
+   "context": false,
+   "drop_mapping": [
+    "A"
+   ],
+   "dur_dir": "above",
+   "dur_ref": "ok",
+   "empty": false,
+   "half": false,
+   "hide_location": "E",
+   "model": "higher",
+   "prior": "ok",
+   "repeat": "within",
+   "repeat_role": "B",
+   "sil_ref": {},
+   "silent": [],
+   "tie": false,
+   "timing": "normal"
+  },
+  "id": "tsyn-p04",
+  "model": {
+   "a": 1.2,
+   "available": true,
+   "b": 0.048185030517186,
+   "c": 138.5
+  },
+  "references": [
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 1,
+     "ZV112": 1,
+     "ZV114": 2
+    },
+    "duration": 141.6,
+    "fold": 1,
+    "id": "tsyn-p04-r00",
+    "label": "negative",
+    "person": "tsyn-p04-p00"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 3,
+     "ZV112": 3,
+     "ZV114": 1
+    },
+    "duration": 138.5,
+    "fold": 1,
+    "id": "tsyn-p04-r01",
+    "label": "negative",
+    "person": "tsyn-p04-p01"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "ZV112": 1,
+     "ZV114": 3
+    },
+    "duration": 171.6,
+    "fold": 1,
+    "id": "tsyn-p04-r02",
+    "label": "negative",
+    "person": "tsyn-p04-p02"
+   },
+   {
+    "counts": {
+     "JW113": 4,
+     "KQ115": 1,
+     "ZV112": 1,
+     "ZV114": 0
+    },
+    "duration": 151.1,
+    "fold": 1,
+    "id": "tsyn-p04-r03",
+    "label": "positive",
+    "person": "tsyn-p04-p03"
+   },
+   {
+    "counts": {
+     "JW113": 4,
+     "KQ115": 1,
+     "ZV112": 3,
+     "ZV114": 4
+    },
+    "duration": 234.1,
+    "fold": 1,
+    "id": "tsyn-p04-r04",
+    "label": "positive",
+    "person": "tsyn-p04-p04"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 2,
+     "ZV112": 3,
+     "ZV114": 2
+    },
+    "duration": 223.9,
+    "fold": 1,
+    "id": "tsyn-p04-r05",
+    "label": "positive",
+    "person": "tsyn-p04-p05"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 2,
+     "ZV112": 3,
+     "ZV114": 1
+    },
+    "duration": 125.2,
+    "fold": 1,
+    "id": "tsyn-p04-r06",
+    "label": "negative",
+    "person": "tsyn-p04-p06"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 3,
+     "ZV112": 3,
+     "ZV114": 1
+    },
+    "duration": 110.4,
+    "fold": 1,
+    "id": "tsyn-p04-r07",
+    "label": "negative",
+    "person": "tsyn-p04-p07"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 3,
+     "ZV112": 3,
+     "ZV114": 1
+    },
+    "duration": 130.3,
+    "fold": 1,
+    "id": "tsyn-p04-r08",
+    "label": "negative",
+    "person": "tsyn-p04-p08"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "ZV112": 1,
+     "ZV114": 1
+    },
+    "duration": 152.8,
+    "fold": 1,
+    "id": "tsyn-p04-r09",
+    "label": "negative",
+    "person": "tsyn-p04-p09"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 3,
+     "ZV112": 2,
+     "ZV114": 3
+    },
+    "duration": 176.7,
+    "fold": 1,
+    "id": "tsyn-p04-r10",
+    "label": "positive",
+    "person": "tsyn-p04-p10"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 1,
+     "ZV112": 2,
+     "ZV114": 1
+    },
+    "duration": 99.0,
+    "fold": 1,
+    "id": "tsyn-p04-r11",
+    "label": "negative",
+    "person": "tsyn-p04-p11"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 1,
+     "ZV112": 4,
+     "ZV114": 0
+    },
+    "duration": 183.4,
+    "fold": 1,
+    "id": "tsyn-p04-r12",
+    "label": "positive",
+    "person": "tsyn-p04-p12"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 1,
+     "ZV112": 3,
+     "ZV114": 3
+    },
+    "duration": 148.0,
+    "fold": 1,
+    "id": "tsyn-p04-r13",
+    "label": "negative",
+    "person": "tsyn-p04-p13"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 3,
+     "ZV112": 3,
+     "ZV114": 3
+    },
+    "duration": 183.7,
+    "fold": 1,
+    "id": "tsyn-p04-r14",
+    "label": "positive",
+    "person": "tsyn-p04-p14"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 2,
+     "ZV112": 3,
+     "ZV114": 3
+    },
+    "duration": 168.1,
+    "fold": 1,
+    "id": "tsyn-p04-r15",
+    "label": "negative",
+    "person": "tsyn-p04-p15"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 1,
+     "ZV112": 2,
+     "ZV114": 1
+    },
+    "duration": 144.5,
+    "fold": 1,
+    "id": "tsyn-p04-r16",
+    "label": "negative",
+    "person": "tsyn-p04-p16"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 3,
+     "ZV112": 3,
+     "ZV114": 3
+    },
+    "duration": 162.5,
+    "fold": 1,
+    "id": "tsyn-p04-r17",
+    "label": "positive",
+    "person": "tsyn-p04-p17"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 2,
+     "ZV112": 3,
+     "ZV114": 1
+    },
+    "duration": 161.2,
+    "fold": 1,
+    "id": "tsyn-p04-r18",
+    "label": "negative",
+    "person": "tsyn-p04-p18"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 1,
+     "ZV112": 0,
+     "ZV114": 4
+    },
+    "duration": 191.5,
+    "fold": 1,
+    "id": "tsyn-p04-r19",
+    "label": "positive",
+    "person": "tsyn-p04-p19"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 0,
+     "ZV112": 1,
+     "ZV114": 0
+    },
+    "duration": 148.4,
+    "fold": 1,
+    "id": "tsyn-p04-r20",
+    "label": "positive",
+    "person": "tsyn-p04-p20"
+   },
+   {
+    "counts": {
+     "JW113": 4,
+     "KQ115": 4,
+     "ZV112": 4,
+     "ZV114": 1
+    },
+    "duration": 204.1,
+    "fold": 1,
+    "id": "tsyn-p04-r21",
+    "label": "positive",
+    "person": "tsyn-p04-p21"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 2,
+     "ZV112": 2,
+     "ZV114": 1
+    },
+    "duration": 131.9,
+    "fold": 1,
+    "id": "tsyn-p04-r22",
+    "label": "negative",
+    "person": "tsyn-p04-p22"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 1,
+     "ZV112": 3,
+     "ZV114": 4
+    },
+    "duration": 176.5,
+    "fold": 1,
+    "id": "tsyn-p04-r23",
+    "label": "positive",
+    "person": "tsyn-p04-p23"
+   },
+   {
+    "counts": {
+     "ZV112": 2,
+     "ZV114": 1
+    },
+    "duration": 174.9,
+    "fold": 1,
+    "id": "tsyn-p04-r24",
+    "label": "negative",
+    "person": "tsyn-p04-p24"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 2,
+     "ZV112": 1,
+     "ZV114": 1
+    },
+    "duration": 185.5,
+    "fold": 1,
+    "id": "tsyn-p04-r25",
+    "label": "positive",
+    "person": "tsyn-p04-p25"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 3,
+     "ZV112": 0,
+     "ZV114": 0
+    },
+    "duration": 235.0,
+    "fold": 1,
+    "id": "tsyn-p04-r26",
+    "label": "positive",
+    "person": "tsyn-p04-p26"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 3,
+     "ZV112": 2,
+     "ZV114": 2
+    },
+    "duration": 123.1,
+    "fold": 1,
+    "id": "tsyn-p04-r27",
+    "label": "negative",
+    "person": "tsyn-p04-p27"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "ZV112": 1,
+     "ZV114": 1
+    },
+    "duration": 164.0,
+    "fold": 1,
+    "id": "tsyn-p04-r28",
+    "label": "negative",
+    "person": "tsyn-p04-p28"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 3,
+     "ZV114": 3
+    },
+    "duration": 115.5,
+    "fold": 1,
+    "id": "tsyn-p04-r29",
+    "label": "negative",
+    "person": "tsyn-p04-p29"
+   },
+   {
+    "counts": {
+     "JW113": 4,
+     "KQ115": 4,
+     "ZV112": 4,
+     "ZV114": 0
+    },
+    "duration": 197.6,
+    "fold": 1,
+    "id": "tsyn-p04-r30",
+    "label": "positive",
+    "person": "tsyn-p04-p30"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 2,
+     "ZV112": 2,
+     "ZV114": 2
+    },
+    "duration": 155.7,
+    "fold": 1,
+    "id": "tsyn-p04-r31",
+    "label": "negative",
+    "person": "tsyn-p04-p31"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 3,
+     "ZV112": 1
+    },
+    "duration": 103.2,
+    "fold": 1,
+    "id": "tsyn-p04-r32",
+    "label": "negative",
+    "person": "tsyn-p04-p32"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "ZV112": 2,
+     "ZV114": 2
+    },
+    "duration": 135.9,
+    "fold": 1,
+    "id": "tsyn-p04-r33",
+    "label": "negative",
+    "person": "tsyn-p04-p33"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 3,
+     "ZV112": 2,
+     "ZV114": 1
+    },
+    "duration": 112.3,
+    "fold": 1,
+    "id": "tsyn-p04-r34",
+    "label": "negative",
+    "person": "tsyn-p04-p34"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "ZV112": 1,
+     "ZV114": 1
+    },
+    "duration": 119.7,
+    "fold": 1,
+    "id": "tsyn-p04-r35",
+    "label": "negative",
+    "person": "tsyn-p04-p35"
+   },
+   {
+    "counts": {
+     "JW113": 0,
+     "KQ115": 1,
+     "ZV112": 2,
+     "ZV114": 4
+    },
+    "duration": 186.1,
+    "fold": 1,
+    "id": "tsyn-p04-r36",
+    "label": "positive",
+    "person": "tsyn-p04-p36"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 2,
+     "ZV112": 3,
+     "ZV114": 3
+    },
+    "duration": 177.5,
+    "fold": 1,
+    "id": "tsyn-p04-r37",
+    "label": "negative",
+    "person": "tsyn-p04-p37"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 1,
+     "ZV112": 1,
+     "ZV114": 1
+    },
+    "duration": 157.7,
+    "fold": 1,
+    "id": "tsyn-p04-r38",
+    "label": "negative",
+    "person": "tsyn-p04-p38"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 3,
+     "ZV112": 2,
+     "ZV114": 2
+    },
+    "duration": 106.3,
+    "fold": 1,
+    "id": "tsyn-p04-r39",
+    "label": "negative",
+    "person": "tsyn-p04-p39"
+   }
+  ],
+  "split": "pilot",
+  "target": {
+   "band": "review_first",
+   "duration": 185.8,
+   "events": [
+    [
+     14.9,
+     "QX111",
+     "OPEN"
+    ],
+    [
+     17.7,
+     "QX111",
+     "CLOSE"
+    ],
+    [
+     40.9,
+     "ZV112",
+     "ABSENT"
+    ],
+    [
+     43.7,
+     "ZV112",
+     "PRESENT"
+    ],
+    [
+     83.6,
+     "JW113",
+     "ON"
+    ],
+    [
+     86.4,
+     "JW113",
+     "OFF"
+    ],
+    [
+     102.2,
+     "ZV114",
+     "ABSENT"
+    ],
+    [
+     105.0,
+     "ZV114",
+     "PRESENT"
+    ],
+    [
+     144.9,
+     "KQ115",
+     "ON"
+    ],
+    [
+     147.7,
+     "KQ115",
+     "OFF"
+    ]
+   ],
+   "fold": 0,
+   "id": "tsyn-p04-t",
+   "of": 400,
+   "person": "tsyn-p04-q",
+   "rank": 31,
+   "score": 0.9700887222925579
+  },
+  "task": {
+   "locations": {
+    "JW113": "counter socket",
+    "QX111": "radio cupboard door",
+    "ZV112": "radio shelf",
+    "ZV114": "radio pad"
+   },
+   "number": 32,
+   "sensors": [
+    "JW113",
+    "KQ115",
+    "QX111",
+    "VH116",
+    "ZV112",
+    "ZV114"
+   ],
+   "steps": [
+    {
+     "note": null,
+     "sensors": [],
+     "text": "opens the radio cupboard"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "ZV112"
+     ],
+     "text": "lifts the radio off its shelf"
+    },
+    {
+     "note": null,
+     "sensors": [],
+     "text": "reads the station card"
+    },
+    {
+     "note": "two sensors are listed for this step on the installer sheet",
+     "sensors": [
+      "JW113",
+      "ZV114"
+     ],
+     "text": "plugs the radio in at the counter and sets it on its pad"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "KQ115"
+     ],
+     "text": "turns on the window light"
+    }
+   ],
+   "title": "Tune the kitchen radio to a saved station"
+  }
+ },
+ {
+  "category": "ranking",
+  "design": {
+   "band": "review_first",
+   "context": false,
+   "drop_mapping": [],
+   "dur_dir": "below",
+   "dur_ref": "ok",
+   "empty": false,
+   "half": false,
+   "hide_location": null,
+   "model": "unavailable",
+   "prior": "ok",
+   "repeat": "within",
+   "repeat_role": "B",
+   "sil_ref": {},
+   "silent": [],
+   "tie": false,
+   "timing": "normal"
+  },
+  "id": "tsyn-p05",
+  "model": {
+   "available": false
+  },
+  "references": [
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 2,
+     "ZV104": 1
+    },
+    "duration": 240.3,
+    "fold": 1,
+    "id": "tsyn-p05-r00",
+    "label": "negative",
+    "person": "tsyn-p05-p00"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 0,
+     "QX101": 3,
+     "ZV102": 2,
+     "ZV104": 0
+    },
+    "duration": 312.6,
+    "fold": 1,
+    "id": "tsyn-p05-r01",
+    "label": "positive",
+    "person": "tsyn-p05-p01"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 2,
+     "QX101": 2,
+     "ZV102": 3,
+     "ZV104": 2
+    },
+    "duration": 214.9,
+    "fold": 1,
+    "id": "tsyn-p05-r02",
+    "label": "negative",
+    "person": "tsyn-p05-p02"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 3,
+     "QX101": 2,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 156.5,
+    "fold": 1,
+    "id": "tsyn-p05-r03",
+    "label": "negative",
+    "person": "tsyn-p05-p03"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 1,
+     "QX101": 2,
+     "ZV102": 3,
+     "ZV104": 3
+    },
+    "duration": 229.2,
+    "fold": 1,
+    "id": "tsyn-p05-r04",
+    "label": "positive",
+    "person": "tsyn-p05-p04"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 0,
+     "QX101": 3,
+     "ZV102": 3,
+     "ZV104": 4
+    },
+    "duration": 278.1,
+    "fold": 1,
+    "id": "tsyn-p05-r05",
+    "label": "positive",
+    "person": "tsyn-p05-p05"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 3,
+     "ZV104": 2
+    },
+    "duration": 201.2,
+    "fold": 1,
+    "id": "tsyn-p05-r06",
+    "label": "negative",
+    "person": "tsyn-p05-p06"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 2,
+     "QX101": 1,
+     "ZV102": 3,
+     "ZV104": 3
+    },
+    "duration": 150.9,
+    "fold": 1,
+    "id": "tsyn-p05-r07",
+    "label": "negative",
+    "person": "tsyn-p05-p07"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 3,
+     "QX101": 4,
+     "ZV102": 2,
+     "ZV104": 2
+    },
+    "duration": 277.4,
+    "fold": 1,
+    "id": "tsyn-p05-r08",
+    "label": "positive",
+    "person": "tsyn-p05-p08"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 4,
+     "QX101": 3,
+     "ZV102": 3,
+     "ZV104": 3
+    },
+    "duration": 288.3,
+    "fold": 1,
+    "id": "tsyn-p05-r09",
+    "label": "positive",
+    "person": "tsyn-p05-p09"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 2,
+     "ZV104": 2
+    },
+    "duration": 235.5,
+    "fold": 1,
+    "id": "tsyn-p05-r10",
+    "label": "positive",
+    "person": "tsyn-p05-p10"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 2,
+     "ZV104": 0
+    },
+    "duration": 258.6,
+    "fold": 1,
+    "id": "tsyn-p05-r11",
+    "label": "positive",
+    "person": "tsyn-p05-p11"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 1,
+     "QX101": 0,
+     "ZV102": 3,
+     "ZV104": 2
+    },
+    "duration": 281.5,
+    "fold": 1,
+    "id": "tsyn-p05-r12",
+    "label": "positive",
+    "person": "tsyn-p05-p12"
+   },
+   {
+    "counts": {
+     "JW103": 0,
+     "KQ105": 0,
+     "QX101": 0,
+     "ZV102": 2,
+     "ZV104": 0
+    },
+    "duration": 310.7,
+    "fold": 1,
+    "id": "tsyn-p05-r13",
+    "label": "positive",
+    "person": "tsyn-p05-p13"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 3,
+     "QX101": 1,
+     "ZV104": 2
+    },
+    "duration": 221.6,
+    "fold": 1,
+    "id": "tsyn-p05-r14",
+    "label": "negative",
+    "person": "tsyn-p05-p14"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 3,
+     "QX101": 1,
+     "ZV102": 2,
+     "ZV104": 3
+    },
+    "duration": 175.4,
+    "fold": 1,
+    "id": "tsyn-p05-r15",
+    "label": "negative",
+    "person": "tsyn-p05-p15"
+   },
+   {
+    "counts": {
+     "JW103": 0,
+     "KQ105": 0,
+     "QX101": 2,
+     "ZV102": 2,
+     "ZV104": 4
+    },
+    "duration": 259.4,
+    "fold": 1,
+    "id": "tsyn-p05-r16",
+    "label": "positive",
+    "person": "tsyn-p05-p16"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 218.0,
+    "fold": 1,
+    "id": "tsyn-p05-r17",
+    "label": "negative",
+    "person": "tsyn-p05-p17"
+   },
+   {
+    "counts": {
+     "KQ105": 1,
+     "QX101": 1,
+     "ZV102": 2,
+     "ZV104": 1
+    },
+    "duration": 186.5,
+    "fold": 1,
+    "id": "tsyn-p05-r18",
+    "label": "negative",
+    "person": "tsyn-p05-p18"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 4,
+     "QX101": 4,
+     "ZV102": 0,
+     "ZV104": 1
+    },
+    "duration": 268.9,
+    "fold": 1,
+    "id": "tsyn-p05-r19",
+    "label": "positive",
+    "person": "tsyn-p05-p19"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 2,
+     "QX101": 2,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 181.7,
+    "fold": 1,
+    "id": "tsyn-p05-r20",
+    "label": "negative",
+    "person": "tsyn-p05-p20"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 0,
+     "QX101": 2,
+     "ZV102": 0,
+     "ZV104": 1
+    },
+    "duration": 271.7,
+    "fold": 1,
+    "id": "tsyn-p05-r21",
+    "label": "positive",
+    "person": "tsyn-p05-p21"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 2,
+     "QX101": 1,
+     "ZV102": 2,
+     "ZV104": 1
+    },
+    "duration": 133.5,
+    "fold": 1,
+    "id": "tsyn-p05-r22",
+    "label": "negative",
+    "person": "tsyn-p05-p22"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 2,
+     "ZV104": 3
+    },
+    "duration": 139.0,
+    "fold": 1,
+    "id": "tsyn-p05-r23",
+    "label": "negative",
+    "person": "tsyn-p05-p23"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 3,
+     "QX101": 1,
+     "ZV102": 3,
+     "ZV104": 3
+    },
+    "duration": 143.4,
+    "fold": 1,
+    "id": "tsyn-p05-r24",
+    "label": "negative",
+    "person": "tsyn-p05-p24"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 1,
+     "QX101": 3,
+     "ZV102": 1,
+     "ZV104": 3
+    },
+    "duration": 205.8,
+    "fold": 1,
+    "id": "tsyn-p05-r25",
+    "label": "negative",
+    "person": "tsyn-p05-p25"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 3,
+     "ZV104": 2
+    },
+    "duration": 169.6,
+    "fold": 1,
+    "id": "tsyn-p05-r26",
+    "label": "negative",
+    "person": "tsyn-p05-p26"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 3,
+     "QX101": 2,
+     "ZV102": 2,
+     "ZV104": 2
+    },
+    "duration": 226.4,
+    "fold": 1,
+    "id": "tsyn-p05-r27",
+    "label": "negative",
+    "person": "tsyn-p05-p27"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 3,
+     "QX101": 1,
+     "ZV102": 2,
+     "ZV104": 3
+    },
+    "duration": 160.6,
+    "fold": 1,
+    "id": "tsyn-p05-r28",
+    "label": "negative",
+    "person": "tsyn-p05-p28"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "QX101": 2,
+     "ZV102": 2,
+     "ZV104": 1
+    },
+    "duration": 231.8,
+    "fold": 1,
+    "id": "tsyn-p05-r29",
+    "label": "negative",
+    "person": "tsyn-p05-p29"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 4,
+     "ZV104": 0
+    },
+    "duration": 304.0,
+    "fold": 1,
+    "id": "tsyn-p05-r30",
+    "label": "positive",
+    "person": "tsyn-p05-p30"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 0,
+     "QX101": 0,
+     "ZV102": 4,
+     "ZV104": 2
+    },
+    "duration": 291.2,
+    "fold": 1,
+    "id": "tsyn-p05-r31",
+    "label": "positive",
+    "person": "tsyn-p05-p31"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 3,
+     "QX101": 2,
+     "ZV102": 2,
+     "ZV104": 1
+    },
+    "duration": 149.4,
+    "fold": 1,
+    "id": "tsyn-p05-r32",
+    "label": "negative",
+    "person": "tsyn-p05-p32"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 3,
+     "ZV104": 2
+    },
+    "duration": 192.7,
+    "fold": 1,
+    "id": "tsyn-p05-r33",
+    "label": "negative",
+    "person": "tsyn-p05-p33"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 1,
+     "ZV102": 3,
+     "ZV104": 2
+    },
+    "duration": 178.7,
+    "fold": 1,
+    "id": "tsyn-p05-r34",
+    "label": "negative",
+    "person": "tsyn-p05-p34"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 3
+    },
+    "duration": 196.2,
+    "fold": 1,
+    "id": "tsyn-p05-r35",
+    "label": "negative",
+    "person": "tsyn-p05-p35"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 2,
+     "QX101": 0,
+     "ZV102": 2,
+     "ZV104": 0
+    },
+    "duration": 282.4,
+    "fold": 1,
+    "id": "tsyn-p05-r36",
+    "label": "positive",
+    "person": "tsyn-p05-p36"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 1,
+     "QX101": 1,
+     "ZV102": 3,
+     "ZV104": 2
+    },
+    "duration": 235.9,
+    "fold": 1,
+    "id": "tsyn-p05-r37",
+    "label": "negative",
+    "person": "tsyn-p05-p37"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 3,
+     "QX101": 2,
+     "ZV102": 1,
+     "ZV104": 3
+    },
+    "duration": 209.9,
+    "fold": 1,
+    "id": "tsyn-p05-r38",
+    "label": "negative",
+    "person": "tsyn-p05-p38"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 1,
+     "QX101": 3,
+     "ZV102": 1,
+     "ZV104": 3
+    },
+    "duration": 166.6,
+    "fold": 1,
+    "id": "tsyn-p05-r39",
+    "label": "negative",
+    "person": "tsyn-p05-p39"
+   }
+  ],
+  "split": "pilot",
+  "target": {
+   "band": "review_first",
+   "duration": 124.8,
+   "events": [
+    [
+     10.0,
+     "QX101",
+     "OPEN"
+    ],
+    [
+     11.9,
+     "QX101",
+     "CLOSE"
+    ],
+    [
+     27.5,
+     "ZV102",
+     "ABSENT"
+    ],
+    [
+     29.4,
+     "ZV102",
+     "PRESENT"
+    ],
+    [
+     56.2,
+     "JW103",
+     "ON"
+    ],
+    [
+     58.1,
+     "JW103",
+     "OFF"
+    ],
+    [
+     68.6,
+     "ZV104",
+     "ABSENT"
+    ],
+    [
+     70.5,
+     "ZV104",
+     "PRESENT"
+    ],
+    [
+     97.3,
+     "KQ105",
+     "ON"
+    ],
+    [
+     99.2,
+     "KQ105",
+     "OFF"
+    ]
+   ],
+   "fold": 0,
+   "id": "tsyn-p05-t",
+   "of": 400,
+   "person": "tsyn-p05-q",
+   "rank": 29,
+   "score": 0.74
+  },
+  "task": {
+   "locations": {
+    "JW103": "utility tap",
+    "KQ105": "display-shelf lamp",
+    "QX101": "hall cabinet door",
+    "ZV102": "craft tray",
+    "ZV104": "vase mat"
+   },
+   "number": 31,
+   "sensors": [
+    "JW103",
+    "KQ105",
+    "QX101",
+    "VH106",
+    "ZV102",
+    "ZV104"
+   ],
+   "steps": [
+    {
+     "note": null,
+     "sensors": [
+      "QX101"
+     ],
+     "text": "takes the vase from the hall cabinet"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "ZV102"
+     ],
+     "text": "takes the scissors from the craft tray"
+    },
+    {
+     "note": null,
+     "sensors": [],
+     "text": "trims the stems over a sheet of newspaper"
+    },
+    {
+     "note": "two sensors are listed for this step on the installer sheet",
+     "sensors": [
+      "JW103",
+      "ZV104"
+     ],
+     "text": "fills the vase at the utility tap and sets it on the mat"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "KQ105"
+     ],
+     "text": "switches on the display-shelf lamp"
+    }
+   ],
+   "title": "Arrange cut flowers in a glass vase"
+  }
+ },
+ {
+  "category": "ranking",
+  "design": {
+   "band": "routine",
+   "context": true,
+   "drop_mapping": [],
+   "dur_dir": "within",
+   "dur_ref": "ok",
+   "empty": false,
+   "half": false,
+   "hide_location": null,
+   "model": "lower",
+   "prior": "ok",
+   "repeat": "above",
+   "repeat_role": "B",
+   "sil_ref": {},
+   "silent": [],
+   "tie": false,
+   "timing": "normal"
+  },
+  "id": "tsyn-p06",
+  "model": {
+   "a": -1.6,
+   "available": true,
+   "b": -0.042205965109735503,
+   "c": 157.8
+  },
+  "references": [
+   {
+    "counts": {
+     "JW113": 0,
+     "KQ115": 3,
+     "QX111": 3,
+     "ZV112": 0,
+     "ZV114": 2
+    },
+    "duration": 263.1,
+    "fold": 1,
+    "id": "tsyn-p06-r00",
+    "label": "positive",
+    "person": "tsyn-p06-p00"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 1,
+     "QX111": 1,
+     "ZV112": 2,
+     "ZV114": 1
+    },
+    "duration": 183.7,
+    "fold": 1,
+    "id": "tsyn-p06-r01",
+    "label": "negative",
+    "person": "tsyn-p06-p01"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 4,
+     "QX111": 4,
+     "ZV112": 3,
+     "ZV114": 1
+    },
+    "duration": 195.4,
+    "fold": 1,
+    "id": "tsyn-p06-r02",
+    "label": "positive",
+    "person": "tsyn-p06-p02"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "QX111": 0,
+     "ZV112": 0,
+     "ZV114": 4
+    },
+    "duration": 219.5,
+    "fold": 1,
+    "id": "tsyn-p06-r03",
+    "label": "positive",
+    "person": "tsyn-p06-p03"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 2,
+     "QX111": 1,
+     "ZV112": 3,
+     "ZV114": 1
+    },
+    "duration": 132.6,
+    "fold": 1,
+    "id": "tsyn-p06-r04",
+    "label": "negative",
+    "person": "tsyn-p06-p04"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 1,
+     "QX111": 3,
+     "ZV112": 3,
+     "ZV114": 1
+    },
+    "duration": 138.6,
+    "fold": 1,
+    "id": "tsyn-p06-r05",
+    "label": "negative",
+    "person": "tsyn-p06-p05"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 2,
+     "QX111": 3,
+     "ZV112": 3,
+     "ZV114": 3
+    },
+    "duration": 175.3,
+    "fold": 1,
+    "id": "tsyn-p06-r06",
+    "label": "negative",
+    "person": "tsyn-p06-p06"
+   },
+   {
+    "counts": {
+     "JW113": 0,
+     "KQ115": 3,
+     "QX111": 3,
+     "ZV112": 4,
+     "ZV114": 3
+    },
+    "duration": 251.2,
+    "fold": 1,
+    "id": "tsyn-p06-r07",
+    "label": "positive",
+    "person": "tsyn-p06-p07"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 4,
+     "QX111": 2,
+     "ZV112": 2,
+     "ZV114": 4
+    },
+    "duration": 242.2,
+    "fold": 1,
+    "id": "tsyn-p06-r08",
+    "label": "positive",
+    "person": "tsyn-p06-p08"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 2,
+     "QX111": 1,
+     "ZV112": 1,
+     "ZV114": 1
+    },
+    "duration": 157.8,
+    "fold": 1,
+    "id": "tsyn-p06-r09",
+    "label": "negative",
+    "person": "tsyn-p06-p09"
+   },
+   {
+    "counts": {
+     "JW113": 4,
+     "KQ115": 3,
+     "QX111": 2,
+     "ZV112": 1,
+     "ZV114": 1
+    },
+    "duration": 236.7,
+    "fold": 1,
+    "id": "tsyn-p06-r10",
+    "label": "positive",
+    "person": "tsyn-p06-p10"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 3,
+     "QX111": 3,
+     "ZV112": 1,
+     "ZV114": 3
+    },
+    "duration": 153.1,
+    "fold": 1,
+    "id": "tsyn-p06-r11",
+    "label": "negative",
+    "person": "tsyn-p06-p11"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 0,
+     "QX111": 3,
+     "ZV112": 2,
+     "ZV114": 1
+    },
+    "duration": 184.4,
+    "fold": 1,
+    "id": "tsyn-p06-r12",
+    "label": "positive",
+    "person": "tsyn-p06-p12"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 2,
+     "QX111": 1,
+     "ZV112": 1,
+     "ZV114": 3
+    },
+    "duration": 163.3,
+    "fold": 1,
+    "id": "tsyn-p06-r13",
+    "label": "negative",
+    "person": "tsyn-p06-p13"
+   },
+   {
+    "counts": {
+     "JW113": 4,
+     "KQ115": 0,
+     "QX111": 4,
+     "ZV112": 4,
+     "ZV114": 4
+    },
+    "duration": 183.8,
+    "fold": 1,
+    "id": "tsyn-p06-r14",
+    "label": "positive",
+    "person": "tsyn-p06-p14"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 2,
+     "QX111": 1,
+     "ZV112": 1,
+     "ZV114": 2
+    },
+    "duration": 194.9,
+    "fold": 1,
+    "id": "tsyn-p06-r15",
+    "label": "negative",
+    "person": "tsyn-p06-p15"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 0,
+     "QX111": 2,
+     "ZV112": 1,
+     "ZV114": 2
+    },
+    "duration": 185.6,
+    "fold": 1,
+    "id": "tsyn-p06-r16",
+    "label": "positive",
+    "person": "tsyn-p06-p16"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 2,
+     "QX111": 2,
+     "ZV112": 2,
+     "ZV114": 1
+    },
+    "duration": 179.3,
+    "fold": 1,
+    "id": "tsyn-p06-r17",
+    "label": "negative",
+    "person": "tsyn-p06-p17"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "QX111": 1,
+     "ZV112": 2,
+     "ZV114": 1
+    },
+    "duration": 201.0,
+    "fold": 1,
+    "id": "tsyn-p06-r18",
+    "label": "negative",
+    "person": "tsyn-p06-p18"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "QX111": 2,
+     "ZV112": 2,
+     "ZV114": 3
+    },
+    "duration": 117.9,
+    "fold": 1,
+    "id": "tsyn-p06-r19",
+    "label": "negative",
+    "person": "tsyn-p06-p19"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 1,
+     "QX111": 2,
+     "ZV112": 1,
+     "ZV114": 1
+    },
+    "duration": 185.9,
+    "fold": 1,
+    "id": "tsyn-p06-r20",
+    "label": "negative",
+    "person": "tsyn-p06-p20"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "QX111": 2,
+     "ZV112": 1,
+     "ZV114": 3
+    },
+    "duration": 257.9,
+    "fold": 1,
+    "id": "tsyn-p06-r21",
+    "label": "positive",
+    "person": "tsyn-p06-p21"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 2,
+     "QX111": 1,
+     "ZV112": 1,
+     "ZV114": 1
+    },
+    "duration": 169.2,
+    "fold": 1,
+    "id": "tsyn-p06-r22",
+    "label": "negative",
+    "person": "tsyn-p06-p22"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 1,
+     "QX111": 3,
+     "ZV112": 2,
+     "ZV114": 3
+    },
+    "duration": 123.7,
+    "fold": 1,
+    "id": "tsyn-p06-r23",
+    "label": "negative",
+    "person": "tsyn-p06-p23"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 2,
+     "QX111": 1,
+     "ZV112": 1,
+     "ZV114": 1
+    },
+    "duration": 149.3,
+    "fold": 1,
+    "id": "tsyn-p06-r24",
+    "label": "negative",
+    "person": "tsyn-p06-p24"
+   },
+   {
+    "counts": {
+     "KQ115": 1,
+     "ZV112": 3,
+     "ZV114": 1
+    },
+    "duration": 190.1,
+    "fold": 1,
+    "id": "tsyn-p06-r25",
+    "label": "negative",
+    "person": "tsyn-p06-p25"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 1,
+     "QX111": 1,
+     "ZV112": 3,
+     "ZV114": 3
+    },
+    "duration": 120.7,
+    "fold": 1,
+    "id": "tsyn-p06-r26",
+    "label": "negative",
+    "person": "tsyn-p06-p26"
+   },
+   {
+    "counts": {
+     "JW113": 0,
+     "KQ115": 1,
+     "QX111": 3,
+     "ZV112": 2,
+     "ZV114": 2
+    },
+    "duration": 195.8,
+    "fold": 1,
+    "id": "tsyn-p06-r27",
+    "label": "positive",
+    "person": "tsyn-p06-p27"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "QX111": 1,
+     "ZV112": 1,
+     "ZV114": 1
+    },
+    "duration": 196.7,
+    "fold": 1,
+    "id": "tsyn-p06-r28",
+    "label": "negative",
+    "person": "tsyn-p06-p28"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 3,
+     "QX111": 2,
+     "ZV112": 2,
+     "ZV114": 2
+    },
+    "duration": 146.8,
+    "fold": 1,
+    "id": "tsyn-p06-r29",
+    "label": "negative",
+    "person": "tsyn-p06-p29"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "QX111": 3,
+     "ZV112": 1,
+     "ZV114": 3
+    },
+    "duration": 127.5,
+    "fold": 1,
+    "id": "tsyn-p06-r30",
+    "label": "negative",
+    "person": "tsyn-p06-p30"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 3,
+     "QX111": 3,
+     "ZV112": 3,
+     "ZV114": 3
+    },
+    "duration": 113.8,
+    "fold": 1,
+    "id": "tsyn-p06-r31",
+    "label": "negative",
+    "person": "tsyn-p06-p31"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 1,
+     "QX111": 2,
+     "ZV112": 2
+    },
+    "duration": 143.2,
+    "fold": 1,
+    "id": "tsyn-p06-r32",
+    "label": "negative",
+    "person": "tsyn-p06-p32"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 3,
+     "QX111": 3,
+     "ZV112": 3,
+     "ZV114": 3
+    },
+    "duration": 160.7,
+    "fold": 1,
+    "id": "tsyn-p06-r33",
+    "label": "negative",
+    "person": "tsyn-p06-p33"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 2,
+     "QX111": 0,
+     "ZV112": 1,
+     "ZV114": 3
+    },
+    "duration": 233.6,
+    "fold": 1,
+    "id": "tsyn-p06-r34",
+    "label": "positive",
+    "person": "tsyn-p06-p34"
+   },
+   {
+    "counts": {
+     "JW113": 0,
+     "KQ115": 2,
+     "QX111": 4,
+     "ZV112": 0,
+     "ZV114": 0
+    },
+    "duration": 175.6,
+    "fold": 1,
+    "id": "tsyn-p06-r35",
+    "label": "positive",
+    "person": "tsyn-p06-p35"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 0,
+     "QX111": 0,
+     "ZV112": 3,
+     "ZV114": 2
+    },
+    "duration": 233.6,
+    "fold": 1,
+    "id": "tsyn-p06-r36",
+    "label": "positive",
+    "person": "tsyn-p06-p36"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 2,
+     "QX111": 0,
+     "ZV112": 2,
+     "ZV114": 4
+    },
+    "duration": 191.0,
+    "fold": 1,
+    "id": "tsyn-p06-r37",
+    "label": "positive",
+    "person": "tsyn-p06-p37"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 2,
+     "QX111": 2,
+     "ZV114": 3
+    },
+    "duration": 170.8,
+    "fold": 1,
+    "id": "tsyn-p06-r38",
+    "label": "negative",
+    "person": "tsyn-p06-p38"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "QX111": 1,
+     "ZV112": 1,
+     "ZV114": 2
+    },
+    "duration": 135.2,
+    "fold": 1,
+    "id": "tsyn-p06-r39",
+    "label": "negative",
+    "person": "tsyn-p06-p39"
+   }
+  ],
+  "split": "pilot",
+  "target": {
+   "band": "routine",
+   "duration": 163.1,
+   "events": [
+    [
+     13.0,
+     "QX111",
+     "OPEN"
+    ],
+    [
+     15.4,
+     "QX111",
+     "CLOSE"
+    ],
+    [
+     35.9,
+     "ZV112",
+     "ABSENT"
+    ],
+    [
+     38.3,
+     "ZV112",
+     "PRESENT"
+    ],
+    [
+     40.7,
+     "ZV112",
+     "ABSENT"
+    ],
+    [
+     43.1,
+     "ZV112",
+     "PRESENT"
+    ],
+    [
+     45.5,
+     "ZV112",
+     "ABSENT"
+    ],
+    [
+     48.9,
+     "VH116",
+     "ON"
+    ],
+    [
+     51.3,
+     "VH116",
+     "OFF"
+    ],
+    [
+     73.4,
+     "JW113",
+     "ON"
+    ],
+    [
+     75.8,
+     "JW113",
+     "OFF"
+    ],
+    [
+     89.7,
+     "ZV114",
+     "ABSENT"
+    ],
+    [
+     92.1,
+     "ZV114",
+     "PRESENT"
+    ],
+    [
+     101.1,
+     "VH116",
+     "ON"
+    ],
+    [
+     103.5,
+     "VH116",
+     "OFF"
+    ],
+    [
+     127.2,
+     "KQ115",
+     "ON"
+    ],
+    [
+     129.6,
+     "KQ115",
+     "OFF"
+    ]
+   ],
+   "fold": 0,
+   "id": "tsyn-p06-t",
+   "of": 400,
+   "person": "tsyn-p06-q",
+   "rank": 237,
+   "score": 0.13899149776896647
+  },
+  "task": {
+   "locations": {
+    "JW113": "counter socket",
+    "KQ115": "window light",
+    "QX111": "radio cupboard door",
+    "ZV112": "radio shelf",
+    "ZV114": "radio pad"
+   },
+   "number": 32,
+   "sensors": [
+    "JW113",
+    "KQ115",
+    "QX111",
+    "VH116",
+    "ZV112",
+    "ZV114"
+   ],
+   "steps": [
+    {
+     "note": null,
+     "sensors": [
+      "QX111"
+     ],
+     "text": "opens the radio cupboard"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "ZV112"
+     ],
+     "text": "lifts the radio off its shelf"
+    },
+    {
+     "note": null,
+     "sensors": [],
+     "text": "reads the station card"
+    },
+    {
+     "note": "two sensors are listed for this step on the installer sheet",
+     "sensors": [
+      "JW113",
+      "ZV114"
+     ],
+     "text": "plugs the radio in at the counter and sets it on its pad"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "KQ115"
+     ],
+     "text": "turns on the window light"
+    }
+   ],
+   "title": "Tune the kitchen radio to a saved station"
+  }
+ },
+ {
+  "category": "boundary",
+  "design": {
+   "band": "review_first",
+   "context": false,
+   "drop_mapping": [],
+   "dur_dir": "q90_plus",
+   "dur_ref": "n21",
+   "empty": false,
+   "half": false,
+   "hide_location": null,
+   "model": "same",
+   "prior": "ok",
+   "repeat": "within",
+   "repeat_role": "B",
+   "sil_ref": {},
+   "silent": [],
+   "tie": false,
+   "timing": "normal"
+  },
+  "id": "tsyn-p07",
+  "model": {
+   "a": 1.2,
+   "available": true,
+   "b": 0.0,
+   "c": 251.3
+  },
+  "references": [
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV122": 2,
+     "ZV124": 3
+    },
+    "duration": 235.0,
+    "fold": 1,
+    "id": "tsyn-p07-r00",
+    "label": "negative",
+    "person": "tsyn-p07-p00"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 1,
+     "QX121": 1,
+     "ZV122": 3,
+     "ZV124": 3
+    },
+    "duration": 289.8,
+    "fold": 1,
+    "id": "tsyn-p07-r01",
+    "label": "negative",
+    "person": "tsyn-p07-p01"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 2,
+     "QX121": 2,
+     "ZV122": 3,
+     "ZV124": 1
+    },
+    "duration": 286.0,
+    "fold": 1,
+    "id": "tsyn-p07-r02",
+    "label": "negative",
+    "person": "tsyn-p07-p02"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 1,
+     "QX121": 1,
+     "ZV122": 3,
+     "ZV124": 1
+    },
+    "duration": 208.9,
+    "fold": 1,
+    "id": "tsyn-p07-r03",
+    "label": "negative",
+    "person": "tsyn-p07-p03"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 1,
+     "QX121": 3,
+     "ZV122": 1,
+     "ZV124": 1
+    },
+    "duration": 318.8,
+    "fold": 1,
+    "id": "tsyn-p07-r04",
+    "label": "negative",
+    "person": "tsyn-p07-p04"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 1,
+     "QX121": 3,
+     "ZV122": 1,
+     "ZV124": 1
+    },
+    "duration": 263.5,
+    "fold": 1,
+    "id": "tsyn-p07-r05",
+    "label": "negative",
+    "person": "tsyn-p07-p05"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 4,
+     "QX121": 2,
+     "ZV122": 4,
+     "ZV124": 2
+    },
+    "duration": 415.9,
+    "fold": 1,
+    "id": "tsyn-p07-r06",
+    "label": "positive",
+    "person": "tsyn-p07-p06"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 3,
+     "QX121": 1,
+     "ZV122": 3,
+     "ZV124": 2
+    },
+    "duration": 240.8,
+    "fold": 1,
+    "id": "tsyn-p07-r07",
+    "label": "negative",
+    "person": "tsyn-p07-p07"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 4,
+     "QX121": 1,
+     "ZV122": 2,
+     "ZV124": 0
+    },
+    "duration": 413.7,
+    "fold": 1,
+    "id": "tsyn-p07-r08",
+    "label": "positive",
+    "person": "tsyn-p07-p08"
+   },
+   {
+    "counts": {
+     "JW123": 4,
+     "KQ125": 0,
+     "QX121": 3,
+     "ZV122": 2,
+     "ZV124": 0
+    },
+    "duration": 284.0,
+    "fold": 1,
+    "id": "tsyn-p07-r09",
+    "label": "positive",
+    "person": "tsyn-p07-p09"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 1,
+     "QX121": 2,
+     "ZV122": 1,
+     "ZV124": 1
+    },
+    "duration": 227.4,
+    "fold": 1,
+    "id": "tsyn-p07-r10",
+    "label": "negative",
+    "person": "tsyn-p07-p10"
+   },
+   {
+    "counts": {
+     "JW123": 0,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV122": 2,
+     "ZV124": 4
+    },
+    "duration": 396.7,
+    "fold": 1,
+    "id": "tsyn-p07-r11",
+    "label": "positive",
+    "person": "tsyn-p07-p11"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 1,
+     "QX121": 3,
+     "ZV124": 3
+    },
+    "duration": 202.2,
+    "fold": 1,
+    "id": "tsyn-p07-r12",
+    "label": "negative",
+    "person": "tsyn-p07-p12"
+   },
+   {
+    "counts": {
+     "JW123": 0,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV122": 4,
+     "ZV124": 0
+    },
+    "duration": 423.0,
+    "fold": 1,
+    "id": "tsyn-p07-r13",
+    "label": "positive",
+    "person": "tsyn-p07-p13"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 3,
+     "QX121": 1,
+     "ZV122": 2,
+     "ZV124": 2
+    },
+    "duration": 304.3,
+    "fold": 1,
+    "id": "tsyn-p07-r14",
+    "label": "negative",
+    "person": "tsyn-p07-p14"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV122": 1,
+     "ZV124": 1
+    },
+    "duration": 270.3,
+    "fold": 1,
+    "id": "tsyn-p07-r15",
+    "label": "negative",
+    "person": "tsyn-p07-p15"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 3,
+     "QX121": 1,
+     "ZV122": 3,
+     "ZV124": 2
+    },
+    "duration": 278.3,
+    "fold": 1,
+    "id": "tsyn-p07-r16",
+    "label": "negative",
+    "person": "tsyn-p07-p16"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 3,
+     "QX121": 1,
+     "ZV122": 4,
+     "ZV124": 2
+    },
+    "duration": 287.1,
+    "fold": 1,
+    "id": "tsyn-p07-r17",
+    "label": "positive",
+    "person": "tsyn-p07-p17"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 2,
+     "QX121": 3,
+     "ZV122": 3,
+     "ZV124": 2
+    },
+    "duration": 216.2,
+    "fold": 1,
+    "id": "tsyn-p07-r18",
+    "label": "negative",
+    "person": "tsyn-p07-p18"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 2,
+     "QX121": 2,
+     "ZV122": 2,
+     "ZV124": 3
+    },
+    "duration": 222.9,
+    "fold": 1,
+    "id": "tsyn-p07-r19",
+    "label": "negative",
+    "person": "tsyn-p07-p19"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 1,
+     "QX121": 2,
+     "ZV122": 0,
+     "ZV124": 2
+    },
+    "duration": 391.1,
+    "fold": 1,
+    "id": "tsyn-p07-r20",
+    "label": "positive",
+    "person": "tsyn-p07-p20"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 2,
+     "QX121": 3,
+     "ZV122": 2,
+     "ZV124": 2
+    },
+    "duration": 299.6,
+    "fold": 1,
+    "id": "tsyn-p07-r21",
+    "label": "negative",
+    "person": "tsyn-p07-p21"
+   },
+   {
+    "counts": {
+     "JW123": 4,
+     "KQ125": 3,
+     "QX121": 3,
+     "ZV122": 1,
+     "ZV124": 1
+    },
+    "duration": 275.3,
+    "fold": 1,
+    "id": "tsyn-p07-r22",
+    "label": "positive",
+    "person": "tsyn-p07-p22"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 2,
+     "QX121": 3,
+     "ZV122": 2,
+     "ZV124": 3
+    },
+    "duration": 195.0,
+    "fold": 1,
+    "id": "tsyn-p07-r23",
+    "label": "negative",
+    "person": "tsyn-p07-p23"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 1,
+     "QX121": 2,
+     "ZV122": 2,
+     "ZV124": 3
+    },
+    "duration": 187.6,
+    "fold": 1,
+    "id": "tsyn-p07-r24",
+    "label": "negative",
+    "person": "tsyn-p07-p24"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 4,
+     "QX121": 3,
+     "ZV122": 3,
+     "ZV124": 2
+    },
+    "duration": 356.8,
+    "fold": 1,
+    "id": "tsyn-p07-r25",
+    "label": "positive",
+    "person": "tsyn-p07-p25"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 2,
+     "QX121": 4,
+     "ZV122": 2,
+     "ZV124": 0
+    },
+    "duration": 383.4,
+    "fold": 1,
+    "id": "tsyn-p07-r26",
+    "label": "positive",
+    "person": "tsyn-p07-p26"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 1,
+     "QX121": 3,
+     "ZV122": 4,
+     "ZV124": 2
+    },
+    "duration": 314.1,
+    "fold": 1,
+    "id": "tsyn-p07-r27",
+    "label": "positive",
+    "person": "tsyn-p07-p27"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 4,
+     "QX121": 0,
+     "ZV122": 1,
+     "ZV124": 3
+    },
+    "duration": 348.7,
+    "fold": 1,
+    "id": "tsyn-p07-r28",
+    "label": "positive",
+    "person": "tsyn-p07-p28"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 0,
+     "QX121": 0,
+     "ZV122": 1,
+     "ZV124": 2
+    },
+    "duration": 280.9,
+    "fold": 1,
+    "id": "tsyn-p07-r29",
+    "label": "positive",
+    "person": "tsyn-p07-p29"
+   },
+   {
+    "counts": {
+     "JW123": 0,
+     "KQ125": 2,
+     "QX121": 2,
+     "ZV122": 0,
+     "ZV124": 2
+    },
+    "duration": 264.9,
+    "fold": 1,
+    "id": "tsyn-p07-r30",
+    "label": "positive",
+    "person": "tsyn-p07-p30"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV122": 3,
+     "ZV124": 1
+    },
+    "duration": 312.2,
+    "fold": 1,
+    "id": "tsyn-p07-r31",
+    "label": "negative",
+    "person": "tsyn-p07-p31"
+   },
+   {
+    "counts": {
+     "JW123": 3,
+     "KQ125": 2,
+     "ZV122": 1,
+     "ZV124": 2
+    },
+    "duration": 180.2,
+    "fold": 1,
+    "id": "tsyn-p07-r32",
+    "label": "negative",
+    "person": "tsyn-p07-p32"
+   },
+   {
+    "counts": {
+     "JW123": 0,
+     "KQ125": 1,
+     "QX121": 1,
+     "ZV122": 3,
+     "ZV124": 2
+    },
+    "duration": 411.0,
+    "fold": 1,
+    "id": "tsyn-p07-r33",
+    "label": "positive",
+    "person": "tsyn-p07-p33"
+   },
+   {
+    "counts": {
+     "JW123": 2,
+     "KQ125": 3,
+     "QX121": 2,
+     "ZV122": 1,
+     "ZV124": 3
+    },
+    "duration": 254.4,
+    "fold": 1,
+    "id": "tsyn-p07-r34",
+    "label": "negative",
+    "person": "tsyn-p07-p34"
+   },
+   {
+    "counts": {
+     "JW123": 4,
+     "KQ125": 3,
+     "QX121": 2,
+     "ZV122": 4,
+     "ZV124": 3
+    },
+    "duration": 296.4,
+    "fold": 1,
+    "id": "tsyn-p07-r35",
+    "label": "positive",
+    "person": "tsyn-p07-p35"
+   },
+   {
+    "counts": {
+     "JW123": 1,
+     "KQ125": 4,
+     "QX121": 3,
+     "ZV122": 4,
+     "ZV124": 0
+    },
+    "duration": 403.5,
+    "fold": 1,
+    "id": "tsyn-p07-r36",
+    "label": "positive",
+    "person": "tsyn-p07-p36"
+   },
+   {
+    "counts": {
+     "QX121": 1,
+     "ZV122": 3
+    },
+    "duration": 251.3,
+    "fold": 1,
+    "id": "tsyn-p07-r37",
+    "label": "negative",
+    "person": "tsyn-p07-p37"
+   },
+   {
+    "counts": {
+     "JW123": 4,
+     "KQ125": 3,
+     "QX121": 0,
+     "ZV122": 4,
+     "ZV124": 0
+    },
+    "duration": 384.6,
+    "fold": 1,
+    "id": "tsyn-p07-r38",
+    "label": "positive",
+    "person": "tsyn-p07-p38"
+   },
+   {
+    "counts": {
+     "JW123": 0,
+     "KQ125": 2,
+     "QX121": 1,
+     "ZV122": 1,
+     "ZV124": 4
+    },
+    "duration": 313.9,
+    "fold": 1,
+    "id": "tsyn-p07-r39",
+    "label": "positive",
+    "person": "tsyn-p07-p39"
+   }
+  ],
+  "split": "pilot",
+  "target": {
+   "band": "review_first",
+   "duration": 304.4,
+   "events": [
+    [
+     24.4,
+     "QX121",
+     "OPEN"
+    ],
+    [
+     29.0,
+     "QX121",
+     "CLOSE"
+    ],
+    [
+     67.0,
+     "ZV122",
+     "ABSENT"
+    ],
+    [
+     71.6,
+     "ZV122",
+     "PRESENT"
+    ],
+    [
+     137.0,
+     "JW123",
+     "ON"
+    ],
+    [
+     141.6,
+     "JW123",
+     "OFF"
+    ],
+    [
+     167.4,
+     "ZV124",
+     "ABSENT"
+    ],
+    [
+     172.0,
+     "ZV124",
+     "PRESENT"
+    ],
+    [
+     237.4,
+     "KQ125",
+     "ON"
+    ],
+    [
+     242.0,
+     "KQ125",
+     "OFF"
+    ]
+   ],
+   "fold": 0,
+   "id": "tsyn-p07-t",
+   "of": 400,
+   "person": "tsyn-p07-q",
+   "rank": 16,
+   "score": 0.7685247834990175
+  },
+  "task": {
+   "locations": {
+    "JW123": "bin lid",
+    "KQ125": "desk lamp",
+    "QX121": "stationery drawer",
+    "ZV122": "desk shelf",
+    "ZV124": "pencil cup mat"
+   },
+   "number": 33,
+   "sensors": [
+    "JW123",
+    "KQ125",
+    "QX121",
+    "VH126",
+    "ZV122",
+    "ZV124"
+   ],
+   "steps": [
+    {
+     "note": null,
+     "sensors": [
+      "QX121"
+     ],
+     "text": "opens the stationery drawer"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "ZV122"
+     ],
+     "text": "takes the pencil case from the desk shelf"
+    },
+    {
+     "note": null,
+     "sensors": [],
+     "text": "sharpens each pencil"
+    },
+    {
+     "note": "two sensors are listed for this step on the installer sheet",
+     "sensors": [
+      "JW123",
+      "ZV124"
+     ],
+     "text": "empties the shavings into the bin and replaces the cup"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "KQ125"
+     ],
+     "text": "turns on the desk lamp"
+    }
+   ],
+   "title": "Sharpen pencils and refill the desk cup"
+  }
+ },
+ {
+  "category": "silence",
+  "design": {
+   "band": "review_next",
+   "context": false,
+   "drop_mapping": [],
+   "dur_dir": "above",
+   "dur_ref": "ok",
+   "empty": false,
+   "half": false,
+   "hide_location": null,
+   "model": "higher",
+   "prior": "ok",
+   "repeat": "within",
+   "repeat_role": "B",
+   "sil_ref": {
+    "C": "rare",
+    "D": "rare",
+    "E": "rare"
+   },
+   "silent": [
+    "C",
+    "D",
+    "E"
+   ],
+   "tie": false,
+   "timing": "normal"
+  },
+  "id": "tsyn-p08",
+  "model": {
+   "a": 0.0,
+   "available": true,
+   "b": 0.016146393972012917,
+   "c": 418.2
+  },
+  "references": [
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 3,
+     "QX131": 3,
+     "ZV132": 3,
+     "ZV134": 1
+    },
+    "duration": 418.2,
+    "fold": 1,
+    "id": "tsyn-p08-r00",
+    "label": "negative",
+    "person": "tsyn-p08-p00"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 2,
+     "QX131": 0,
+     "ZV132": 4,
+     "ZV134": 0
+    },
+    "duration": 526.2,
+    "fold": 1,
+    "id": "tsyn-p08-r01",
+    "label": "positive",
+    "person": "tsyn-p08-p01"
+   },
+   {
+    "counts": {
+     "KQ135": 3,
+     "QX131": 1,
+     "ZV132": 3,
+     "ZV134": 2
+    },
+    "duration": 502.6,
+    "fold": 1,
+    "id": "tsyn-p08-r02",
+    "label": "negative",
+    "person": "tsyn-p08-p02"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 1,
+     "QX131": 3,
+     "ZV132": 2
+    },
+    "duration": 426.0,
+    "fold": 1,
+    "id": "tsyn-p08-r03",
+    "label": "negative",
+    "person": "tsyn-p08-p03"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 1,
+     "QX131": 3,
+     "ZV132": 3,
+     "ZV134": 3
+    },
+    "duration": 380.0,
+    "fold": 1,
+    "id": "tsyn-p08-r04",
+    "label": "negative",
+    "person": "tsyn-p08-p04"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 3,
+     "ZV132": 3,
+     "ZV134": 3
+    },
+    "duration": 297.5,
+    "fold": 1,
+    "id": "tsyn-p08-r05",
+    "label": "negative",
+    "person": "tsyn-p08-p05"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 0,
+     "QX131": 4,
+     "ZV132": 1,
+     "ZV134": 0
+    },
+    "duration": 608.2,
+    "fold": 1,
+    "id": "tsyn-p08-r06",
+    "label": "positive",
+    "person": "tsyn-p08-p06"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 3
+    },
+    "duration": 359.4,
+    "fold": 1,
+    "id": "tsyn-p08-r07",
+    "label": "negative",
+    "person": "tsyn-p08-p07"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 3,
+     "QX131": 3,
+     "ZV132": 1,
+     "ZV134": 1
+    },
+    "duration": 349.5,
+    "fold": 1,
+    "id": "tsyn-p08-r08",
+    "label": "negative",
+    "person": "tsyn-p08-p08"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 0,
+     "QX131": 0,
+     "ZV132": 3,
+     "ZV134": 1
+    },
+    "duration": 595.1,
+    "fold": 1,
+    "id": "tsyn-p08-r09",
+    "label": "positive",
+    "person": "tsyn-p08-p09"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 3,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 2
+    },
+    "duration": 481.0,
+    "fold": 1,
+    "id": "tsyn-p08-r10",
+    "label": "positive",
+    "person": "tsyn-p08-p10"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 3,
+     "QX131": 1,
+     "ZV132": 3,
+     "ZV134": 1
+    },
+    "duration": 330.0,
+    "fold": 1,
+    "id": "tsyn-p08-r11",
+    "label": "negative",
+    "person": "tsyn-p08-p11"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 3,
+     "QX131": 3,
+     "ZV132": 1,
+     "ZV134": 1
+    },
+    "duration": 336.7,
+    "fold": 1,
+    "id": "tsyn-p08-r12",
+    "label": "negative",
+    "person": "tsyn-p08-p12"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 1,
+     "ZV132": 2,
+     "ZV134": 2
+    },
+    "duration": 524.2,
+    "fold": 1,
+    "id": "tsyn-p08-r13",
+    "label": "negative",
+    "person": "tsyn-p08-p13"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 1,
+     "QX131": 4,
+     "ZV132": 0,
+     "ZV134": 2
+    },
+    "duration": 698.1,
+    "fold": 1,
+    "id": "tsyn-p08-r14",
+    "label": "positive",
+    "person": "tsyn-p08-p14"
+   },
+   {
+    "counts": {
+     "JW133": 4,
+     "KQ135": 1,
+     "QX131": 3,
+     "ZV132": 4,
+     "ZV134": 4
+    },
+    "duration": 442.0,
+    "fold": 1,
+    "id": "tsyn-p08-r15",
+    "label": "positive",
+    "person": "tsyn-p08-p15"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 1,
+     "QX131": 2,
+     "ZV132": 2,
+     "ZV134": 4
+    },
+    "duration": 637.5,
+    "fold": 1,
+    "id": "tsyn-p08-r16",
+    "label": "positive",
+    "person": "tsyn-p08-p16"
+   },
+   {
+    "counts": {
+     "JW133": 4,
+     "KQ135": 2,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 2
+    },
+    "duration": 656.1,
+    "fold": 1,
+    "id": "tsyn-p08-r17",
+    "label": "positive",
+    "person": "tsyn-p08-p17"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 1,
+     "ZV132": 1,
+     "ZV134": 1
+    },
+    "duration": 317.3,
+    "fold": 1,
+    "id": "tsyn-p08-r18",
+    "label": "negative",
+    "person": "tsyn-p08-p18"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 1,
+     "ZV132": 2,
+     "ZV134": 3
+    },
+    "duration": 486.1,
+    "fold": 1,
+    "id": "tsyn-p08-r19",
+    "label": "negative",
+    "person": "tsyn-p08-p19"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 3,
+     "QX131": 1,
+     "ZV132": 3,
+     "ZV134": 3
+    },
+    "duration": 410.0,
+    "fold": 1,
+    "id": "tsyn-p08-r20",
+    "label": "negative",
+    "person": "tsyn-p08-p20"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 0,
+     "QX131": 1,
+     "ZV132": 2,
+     "ZV134": 1
+    },
+    "duration": 463.8,
+    "fold": 1,
+    "id": "tsyn-p08-r21",
+    "label": "positive",
+    "person": "tsyn-p08-p21"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 3,
+     "ZV132": 3,
+     "ZV134": 1
+    },
+    "duration": 370.2,
+    "fold": 1,
+    "id": "tsyn-p08-r22",
+    "label": "negative",
+    "person": "tsyn-p08-p22"
+   },
+   {
+    "counts": {
+     "JW133": 4,
+     "KQ135": 2,
+     "QX131": 3,
+     "ZV132": 2,
+     "ZV134": 2
+    },
+    "duration": 507.1,
+    "fold": 1,
+    "id": "tsyn-p08-r23",
+    "label": "positive",
+    "person": "tsyn-p08-p23"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 3,
+     "QX131": 3,
+     "ZV132": 2,
+     "ZV134": 3
+    },
+    "duration": 445.2,
+    "fold": 1,
+    "id": "tsyn-p08-r24",
+    "label": "positive",
+    "person": "tsyn-p08-p24"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "QX131": 3,
+     "ZV132": 1,
+     "ZV134": 3
+    },
+    "duration": 453.6,
+    "fold": 1,
+    "id": "tsyn-p08-r25",
+    "label": "negative",
+    "person": "tsyn-p08-p25"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 1,
+     "QX131": 3,
+     "ZV132": 2,
+     "ZV134": 1
+    },
+    "duration": 448.2,
+    "fold": 1,
+    "id": "tsyn-p08-r26",
+    "label": "negative",
+    "person": "tsyn-p08-p26"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 3,
+     "QX131": 1,
+     "ZV132": 3,
+     "ZV134": 1
+    },
+    "duration": 500.1,
+    "fold": 1,
+    "id": "tsyn-p08-r27",
+    "label": "positive",
+    "person": "tsyn-p08-p27"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 1,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 2
+    },
+    "duration": 466.1,
+    "fold": 1,
+    "id": "tsyn-p08-r28",
+    "label": "negative",
+    "person": "tsyn-p08-p28"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 4,
+     "QX131": 3,
+     "ZV132": 1,
+     "ZV134": 3
+    },
+    "duration": 707.3,
+    "fold": 1,
+    "id": "tsyn-p08-r29",
+    "label": "positive",
+    "person": "tsyn-p08-p29"
+   },
+   {
+    "counts": {
+     "JW133": 4,
+     "KQ135": 2,
+     "QX131": 4,
+     "ZV132": 3,
+     "ZV134": 4
+    },
+    "duration": 670.0,
+    "fold": 1,
+    "id": "tsyn-p08-r30",
+    "label": "positive",
+    "person": "tsyn-p08-p30"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 3,
+     "ZV132": 3,
+     "ZV134": 2
+    },
+    "duration": 511.9,
+    "fold": 1,
+    "id": "tsyn-p08-r31",
+    "label": "negative",
+    "person": "tsyn-p08-p31"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 3,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 2
+    },
+    "duration": 536.7,
+    "fold": 1,
+    "id": "tsyn-p08-r32",
+    "label": "negative",
+    "person": "tsyn-p08-p32"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 3,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 1
+    },
+    "duration": 395.5,
+    "fold": 1,
+    "id": "tsyn-p08-r33",
+    "label": "negative",
+    "person": "tsyn-p08-p33"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 1,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 1
+    },
+    "duration": 477.0,
+    "fold": 1,
+    "id": "tsyn-p08-r34",
+    "label": "negative",
+    "person": "tsyn-p08-p34"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 0,
+     "ZV132": 1,
+     "ZV134": 0
+    },
+    "duration": 552.7,
+    "fold": 1,
+    "id": "tsyn-p08-r35",
+    "label": "positive",
+    "person": "tsyn-p08-p35"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 3,
+     "QX131": 1,
+     "ZV132": 3,
+     "ZV134": 2
+    },
+    "duration": 388.6,
+    "fold": 1,
+    "id": "tsyn-p08-r36",
+    "label": "negative",
+    "person": "tsyn-p08-p36"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 1,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 2
+    },
+    "duration": 437.6,
+    "fold": 1,
+    "id": "tsyn-p08-r37",
+    "label": "negative",
+    "person": "tsyn-p08-p37"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 1,
+     "QX131": 2,
+     "ZV134": 3
+    },
+    "duration": 308.2,
+    "fold": 1,
+    "id": "tsyn-p08-r38",
+    "label": "negative",
+    "person": "tsyn-p08-p38"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 3,
+     "QX131": 3,
+     "ZV132": 2,
+     "ZV134": 1
+    },
+    "duration": 492.6,
+    "fold": 1,
+    "id": "tsyn-p08-r39",
+    "label": "negative",
+    "person": "tsyn-p08-p39"
+   }
+  ],
+  "split": "pilot",
+  "target": {
+   "band": "review_next",
+   "duration": 554.6,
+   "events": [
+    [
+     44.4,
+     "QX131",
+     "OPEN"
+    ],
+    [
+     52.7,
+     "QX131",
+     "CLOSE"
+    ],
+    [
+     122.0,
+     "ZV132",
+     "ABSENT"
+    ],
+    [
+     130.3,
+     "ZV132",
+     "PRESENT"
+    ]
+   ],
+   "fold": 0,
+   "id": "tsyn-p08-t",
+   "of": 400,
+   "person": "tsyn-p08-q",
+   "rank": 87,
+   "score": 0.9004619689555766
+  },
+  "task": {
+   "locations": {
+    "JW133": "bread maker",
+    "KQ135": "under-cabinet light",
+    "QX131": "baking cupboard door",
+    "ZV132": "flour tin shelf",
+    "ZV134": "tin return spot"
+   },
+   "number": 34,
+   "sensors": [
+    "JW133",
+    "KQ135",
+    "QX131",
+    "VH136",
+    "ZV132",
+    "ZV134"
+   ],
+   "steps": [
+    {
+     "note": null,
+     "sensors": [
+      "QX131"
+     ],
+     "text": "opens the baking cupboard"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "ZV132"
+     ],
+     "text": "lifts the flour tin from the shelf"
+    },
+    {
+     "note": null,
+     "sensors": [],
+     "text": "measures water in the jug"
+    },
+    {
+     "note": "two sensors are listed for this step on the installer sheet",
+     "sensors": [
+      "JW133",
+      "ZV134"
+     ],
+     "text": "starts the bread maker and returns the tin"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "KQ135"
+     ],
+     "text": "switches on the under-cabinet light"
+    }
+   ],
+   "title": "Load the bread maker for the evening"
+  }
+ },
+ {
+  "category": "coverage",
+  "design": {
+   "band": "routine",
+   "context": true,
+   "drop_mapping": [],
+   "dur_dir": "within",
+   "dur_ref": "ok",
+   "empty": false,
+   "half": false,
+   "hide_location": null,
+   "model": "same",
+   "prior": "ok",
+   "repeat": "within",
+   "repeat_role": "B",
+   "sil_ref": {
+    "C": "rare"
+   },
+   "silent": [
+    "C"
+   ],
+   "tie": false,
+   "timing": "normal"
+  },
+  "id": "tsyn-p09",
+  "model": {
+   "a": -1.6,
+   "available": true,
+   "b": 0.0,
+   "c": 236.9
+  },
+  "references": [
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 0,
+     "QX101": 3,
+     "ZV102": 0,
+     "ZV104": 1
+    },
+    "duration": 273.1,
+    "fold": 1,
+    "id": "tsyn-p09-r00",
+    "label": "positive",
+    "person": "tsyn-p09-p00"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 2,
+     "QX101": 1,
+     "ZV102": 3,
+     "ZV104": 3
+    },
+    "duration": 278.0,
+    "fold": 1,
+    "id": "tsyn-p09-r01",
+    "label": "negative",
+    "person": "tsyn-p09-p01"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 4,
+     "QX101": 0,
+     "ZV102": 4,
+     "ZV104": 0
+    },
+    "duration": 396.5,
+    "fold": 1,
+    "id": "tsyn-p09-r02",
+    "label": "positive",
+    "person": "tsyn-p09-p02"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 3,
+     "ZV104": 3
+    },
+    "duration": 198.7,
+    "fold": 1,
+    "id": "tsyn-p09-r03",
+    "label": "negative",
+    "person": "tsyn-p09-p03"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 1,
+     "ZV104": 3
+    },
+    "duration": 303.5,
+    "fold": 1,
+    "id": "tsyn-p09-r04",
+    "label": "negative",
+    "person": "tsyn-p09-p04"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 0,
+     "QX101": 4,
+     "ZV102": 1,
+     "ZV104": 4
+    },
+    "duration": 260.5,
+    "fold": 1,
+    "id": "tsyn-p09-r05",
+    "label": "positive",
+    "person": "tsyn-p09-p05"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 1,
+     "ZV102": 2,
+     "ZV104": 1
+    },
+    "duration": 290.9,
+    "fold": 1,
+    "id": "tsyn-p09-r06",
+    "label": "negative",
+    "person": "tsyn-p09-p06"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 1,
+     "QX101": 2,
+     "ZV102": 2,
+     "ZV104": 3
+    },
+    "duration": 236.9,
+    "fold": 1,
+    "id": "tsyn-p09-r07",
+    "label": "negative",
+    "person": "tsyn-p09-p07"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "QX101": 2,
+     "ZV102": 3,
+     "ZV104": 3
+    },
+    "duration": 269.5,
+    "fold": 1,
+    "id": "tsyn-p09-r08",
+    "label": "negative",
+    "person": "tsyn-p09-p08"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 3,
+     "QX101": 2,
+     "ZV102": 2,
+     "ZV104": 1
+    },
+    "duration": 187.9,
+    "fold": 1,
+    "id": "tsyn-p09-r09",
+    "label": "negative",
+    "person": "tsyn-p09-p09"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 3,
+     "QX101": 4,
+     "ZV102": 2,
+     "ZV104": 2
+    },
+    "duration": 351.8,
+    "fold": 1,
+    "id": "tsyn-p09-r10",
+    "label": "positive",
+    "person": "tsyn-p09-p10"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 3,
+     "QX101": 1,
+     "ZV102": 3,
+     "ZV104": 2
+    },
+    "duration": 230.1,
+    "fold": 1,
+    "id": "tsyn-p09-r11",
+    "label": "negative",
+    "person": "tsyn-p09-p11"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 2,
+     "QX101": 1,
+     "ZV102": 3
+    },
+    "duration": 257.7,
+    "fold": 1,
+    "id": "tsyn-p09-r12",
+    "label": "negative",
+    "person": "tsyn-p09-p12"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 2,
+     "QX101": 2,
+     "ZV104": 1
+    },
+    "duration": 174.4,
+    "fold": 1,
+    "id": "tsyn-p09-r13",
+    "label": "negative",
+    "person": "tsyn-p09-p13"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 1,
+     "ZV104": 4
+    },
+    "duration": 372.8,
+    "fold": 1,
+    "id": "tsyn-p09-r14",
+    "label": "positive",
+    "person": "tsyn-p09-p14"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 2,
+     "ZV104": 1
+    },
+    "duration": 193.5,
+    "fold": 1,
+    "id": "tsyn-p09-r15",
+    "label": "negative",
+    "person": "tsyn-p09-p15"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 2,
+     "ZV104": 3
+    },
+    "duration": 203.8,
+    "fold": 1,
+    "id": "tsyn-p09-r16",
+    "label": "negative",
+    "person": "tsyn-p09-p16"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 2,
+     "QX101": 1,
+     "ZV102": 2,
+     "ZV104": 2
+    },
+    "duration": 226.4,
+    "fold": 1,
+    "id": "tsyn-p09-r17",
+    "label": "negative",
+    "person": "tsyn-p09-p17"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 3,
+     "QX101": 0,
+     "ZV102": 2,
+     "ZV104": 4
+    },
+    "duration": 400.3,
+    "fold": 1,
+    "id": "tsyn-p09-r18",
+    "label": "positive",
+    "person": "tsyn-p09-p18"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 4,
+     "QX101": 2,
+     "ZV102": 2,
+     "ZV104": 3
+    },
+    "duration": 344.0,
+    "fold": 1,
+    "id": "tsyn-p09-r19",
+    "label": "positive",
+    "person": "tsyn-p09-p19"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 1,
+     "QX101": 0,
+     "ZV102": 2,
+     "ZV104": 1
+    },
+    "duration": 310.5,
+    "fold": 1,
+    "id": "tsyn-p09-r20",
+    "label": "positive",
+    "person": "tsyn-p09-p20"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 0,
+     "QX101": 0,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 340.1,
+    "fold": 1,
+    "id": "tsyn-p09-r21",
+    "label": "positive",
+    "person": "tsyn-p09-p21"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 3,
+     "QX101": 1,
+     "ZV102": 3,
+     "ZV104": 2
+    },
+    "duration": 273.1,
+    "fold": 1,
+    "id": "tsyn-p09-r22",
+    "label": "negative",
+    "person": "tsyn-p09-p22"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 1,
+     "QX101": 1,
+     "ZV102": 3,
+     "ZV104": 3
+    },
+    "duration": 285.3,
+    "fold": 1,
+    "id": "tsyn-p09-r23",
+    "label": "negative",
+    "person": "tsyn-p09-p23"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 0,
+     "QX101": 2,
+     "ZV102": 0,
+     "ZV104": 4
+    },
+    "duration": 267.3,
+    "fold": 1,
+    "id": "tsyn-p09-r24",
+    "label": "positive",
+    "person": "tsyn-p09-p24"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 1,
+     "QX101": 0,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 356.1,
+    "fold": 1,
+    "id": "tsyn-p09-r25",
+    "label": "positive",
+    "person": "tsyn-p09-p25"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 0,
+     "QX101": 1,
+     "ZV102": 3,
+     "ZV104": 2
+    },
+    "duration": 395.5,
+    "fold": 1,
+    "id": "tsyn-p09-r26",
+    "label": "positive",
+    "person": "tsyn-p09-p26"
+   },
+   {
+    "counts": {
+     "JW103": 4,
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 4,
+     "ZV104": 4
+    },
+    "duration": 305.8,
+    "fold": 1,
+    "id": "tsyn-p09-r27",
+    "label": "positive",
+    "person": "tsyn-p09-p27"
+   },
+   {
+    "counts": {
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 246.3,
+    "fold": 1,
+    "id": "tsyn-p09-r28",
+    "label": "negative",
+    "person": "tsyn-p09-p28"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 2,
+     "QX101": 2,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 240.8,
+    "fold": 1,
+    "id": "tsyn-p09-r29",
+    "label": "negative",
+    "person": "tsyn-p09-p29"
+   },
+   {
+    "counts": {
+     "JW103": 0,
+     "KQ105": 1,
+     "QX101": 0,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 395.0,
+    "fold": 1,
+    "id": "tsyn-p09-r30",
+    "label": "positive",
+    "person": "tsyn-p09-p30"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 1,
+     "QX101": 1,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 296.0,
+    "fold": 1,
+    "id": "tsyn-p09-r31",
+    "label": "negative",
+    "person": "tsyn-p09-p31"
+   },
+   {
+    "counts": {
+     "JW103": 0,
+     "KQ105": 4,
+     "QX101": 1,
+     "ZV102": 2,
+     "ZV104": 4
+    },
+    "duration": 250.9,
+    "fold": 1,
+    "id": "tsyn-p09-r32",
+    "label": "positive",
+    "person": "tsyn-p09-p32"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 3,
+     "QX101": 1,
+     "ZV102": 3,
+     "ZV104": 2
+    },
+    "duration": 180.4,
+    "fold": 1,
+    "id": "tsyn-p09-r33",
+    "label": "negative",
+    "person": "tsyn-p09-p33"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 1,
+     "ZV104": 2
+    },
+    "duration": 219.4,
+    "fold": 1,
+    "id": "tsyn-p09-r34",
+    "label": "negative",
+    "person": "tsyn-p09-p34"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 3,
+     "QX101": 3,
+     "ZV102": 1,
+     "ZV104": 3
+    },
+    "duration": 170.7,
+    "fold": 1,
+    "id": "tsyn-p09-r35",
+    "label": "negative",
+    "person": "tsyn-p09-p35"
+   },
+   {
+    "counts": {
+     "JW103": 1,
+     "KQ105": 3,
+     "QX101": 1,
+     "ZV102": 3,
+     "ZV104": 2
+    },
+    "duration": 263.9,
+    "fold": 1,
+    "id": "tsyn-p09-r36",
+    "label": "negative",
+    "person": "tsyn-p09-p36"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 2,
+     "QX101": 3,
+     "ZV102": 1,
+     "ZV104": 1
+    },
+    "duration": 250.5,
+    "fold": 1,
+    "id": "tsyn-p09-r37",
+    "label": "negative",
+    "person": "tsyn-p09-p37"
+   },
+   {
+    "counts": {
+     "JW103": 2,
+     "KQ105": 2,
+     "QX101": 1,
+     "ZV102": 2,
+     "ZV104": 1
+    },
+    "duration": 212.0,
+    "fold": 1,
+    "id": "tsyn-p09-r38",
+    "label": "negative",
+    "person": "tsyn-p09-p38"
+   },
+   {
+    "counts": {
+     "JW103": 3,
+     "KQ105": 1,
+     "QX101": 2,
+     "ZV102": 2,
+     "ZV104": 3
+    },
+    "duration": 207.6,
+    "fold": 1,
+    "id": "tsyn-p09-r39",
+    "label": "negative",
+    "person": "tsyn-p09-p39"
+   }
+  ],
+  "split": "pilot",
+  "target": {
+   "band": "routine",
+   "duration": 243.4,
+   "events": [
+    [
+     19.5,
+     "QX101",
+     "OPEN"
+    ],
+    [
+     23.2,
+     "QX101",
+     "CLOSE"
+    ],
+    [
+     53.5,
+     "ZV102",
+     "ABSENT"
+    ],
+    [
+     57.2,
+     "ZV102",
+     "PRESENT"
+    ],
+    [
+     73.0,
+     "VH106",
+     "ON"
+    ],
+    [
+     76.7,
+     "VH106",
+     "OFF"
+    ],
+    [
+     133.9,
+     "ZV104",
+     "ABSENT"
+    ],
+    [
+     137.6,
+     "ZV104",
+     "PRESENT"
+    ],
+    [
+     150.9,
+     "VH106",
+     "ON"
+    ],
+    [
+     154.6,
+     "VH106",
+     "OFF"
+    ],
+    [
+     189.9,
+     "KQ105",
+     "ON"
+    ],
+    [
+     193.6,
+     "KQ105",
+     "OFF"
+    ]
+   ],
+   "fold": 0,
+   "id": "tsyn-p09-t",
+   "of": 400,
+   "person": "tsyn-p09-q",
+   "rank": 248,
+   "score": 0.16798161486607552
+  },
+  "task": {
+   "locations": {
+    "JW103": "utility tap",
+    "KQ105": "display-shelf lamp",
+    "QX101": "hall cabinet door",
+    "ZV102": "craft tray",
+    "ZV104": "vase mat"
+   },
+   "number": 31,
+   "sensors": [
+    "JW103",
+    "KQ105",
+    "QX101",
+    "VH106",
+    "ZV102",
+    "ZV104"
+   ],
+   "steps": [
+    {
+     "note": null,
+     "sensors": [
+      "QX101"
+     ],
+     "text": "takes the vase from the hall cabinet"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "ZV102"
+     ],
+     "text": "takes the scissors from the craft tray"
+    },
+    {
+     "note": null,
+     "sensors": [],
+     "text": "trims the stems over a sheet of newspaper"
+    },
+    {
+     "note": "two sensors are listed for this step on the installer sheet",
+     "sensors": [
+      "JW103",
+      "ZV104"
+     ],
+     "text": "fills the vase at the utility tap and sets it on the mat"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "KQ105"
+     ],
+     "text": "switches on the display-shelf lamp"
+    }
+   ],
+   "title": "Arrange cut flowers in a glass vase"
+  }
+ },
+ {
+  "category": "boundary",
+  "design": {
+   "band": "routine",
+   "context": false,
+   "drop_mapping": [],
+   "dur_dir": "below",
+   "dur_ref": "n20",
+   "empty": false,
+   "half": false,
+   "hide_location": null,
+   "model": "lower",
+   "prior": "n30",
+   "repeat": "within",
+   "repeat_role": "B",
+   "sil_ref": {},
+   "silent": [],
+   "tie": false,
+   "timing": "normal"
+  },
+  "id": "tsyn-p10",
+  "model": {
+   "a": -1.6,
+   "available": true,
+   "b": 0.01685772083614295,
+   "c": 386.5
+  },
+  "references": [
+   {
+    "counts": {
+     "JW133": 4,
+     "KQ135": 1,
+     "QX131": 1,
+     "ZV132": 4,
+     "ZV134": 0
+    },
+    "duration": 452.9,
+    "fold": 1,
+    "id": "tsyn-p10-r00",
+    "label": "positive",
+    "person": "tsyn-p10-p00"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 0,
+     "QX131": 1,
+     "ZV132": 4,
+     "ZV134": 2
+    },
+    "duration": 543.5,
+    "fold": 1,
+    "id": "tsyn-p10-r01",
+    "label": "positive",
+    "person": "tsyn-p10-p01"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 2,
+     "QX131": 2,
+     "ZV132": 3,
+     "ZV134": 1
+    },
+    "duration": 314.1,
+    "fold": 1,
+    "id": "tsyn-p10-r02",
+    "label": "negative",
+    "person": "tsyn-p10-p02"
+   },
+   {
+    "counts": {
+     "JW133": 0,
+     "KQ135": 4,
+     "QX131": 3,
+     "ZV132": 3,
+     "ZV134": 2
+    },
+    "duration": 497.3,
+    "fold": 1,
+    "id": "tsyn-p10-r03",
+    "label": "positive",
+    "person": "tsyn-p10-p03"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 1,
+     "QX131": 1,
+     "ZV132": 2,
+     "ZV134": 3
+    },
+    "duration": 337.0,
+    "fold": 1,
+    "id": "tsyn-p10-r04",
+    "label": "negative",
+    "person": "tsyn-p10-p04"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 1,
+     "ZV132": 1,
+     "ZV134": 2
+    },
+    "duration": 391.1,
+    "fold": 1,
+    "id": "tsyn-p10-r05",
+    "label": "negative",
+    "person": "tsyn-p10-p05"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 1,
+     "QX131": 3,
+     "ZV132": 3,
+     "ZV134": 3
+    },
+    "duration": 476.9,
+    "fold": 1,
+    "id": "tsyn-p10-r06",
+    "label": "negative",
+    "person": "tsyn-p10-p06"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 3,
+     "QX131": 1,
+     "ZV132": 3,
+     "ZV134": 3
+    },
+    "duration": 282.5,
+    "fold": 1,
+    "id": "tsyn-p10-r07",
+    "label": "negative",
+    "person": "tsyn-p10-p07"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 1,
+     "QX131": 1,
+     "ZV132": 2,
+     "ZV134": 2
+    },
+    "duration": 462.5,
+    "fold": 1,
+    "id": "tsyn-p10-r08",
+    "label": "negative",
+    "person": "tsyn-p10-p08"
+   },
+   {
+    "counts": {
+     "KQ135": 2,
+     "QX131": 3,
+     "ZV132": 2,
+     "ZV134": 2
+    },
+    "duration": 451.3,
+    "fold": 1,
+    "id": "tsyn-p10-r09",
+    "label": "negative",
+    "person": "tsyn-p10-p09"
+   },
+   {
+    "counts": {
+     "JW133": 4,
+     "KQ135": 0,
+     "QX131": 3,
+     "ZV132": 2,
+     "ZV134": 3
+    },
+    "duration": 616.0,
+    "fold": 1,
+    "id": "tsyn-p10-r10",
+    "label": "positive",
+    "person": "tsyn-p10-p10"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 4,
+     "ZV132": 2,
+     "ZV134": 4
+    },
+    "duration": 483.9,
+    "fold": 1,
+    "id": "tsyn-p10-r11",
+    "label": "positive",
+    "person": "tsyn-p10-p11"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 3,
+     "ZV134": 3
+    },
+    "duration": 482.8,
+    "fold": 1,
+    "id": "tsyn-p10-r12",
+    "label": "negative",
+    "person": "tsyn-p10-p12"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 2,
+     "QX131": 3,
+     "ZV132": 2,
+     "ZV134": 3
+    },
+    "duration": 426.9,
+    "fold": 1,
+    "id": "tsyn-p10-r13",
+    "label": "negative",
+    "person": "tsyn-p10-p13"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 3,
+     "QX131": 0,
+     "ZV132": 3,
+     "ZV134": 4
+    },
+    "duration": 622.7,
+    "fold": 1,
+    "id": "tsyn-p10-r14",
+    "label": "positive",
+    "person": "tsyn-p10-p14"
+   },
+   {
+    "counts": {
+     "JW133": 0,
+     "KQ135": 1,
+     "QX131": 2,
+     "ZV132": 0,
+     "ZV134": 0
+    },
+    "duration": 433.8,
+    "fold": 1,
+    "id": "tsyn-p10-r15",
+    "label": "positive",
+    "person": "tsyn-p10-p15"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 2,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 3
+    },
+    "duration": 407.1,
+    "fold": 1,
+    "id": "tsyn-p10-r16",
+    "label": "negative",
+    "person": "tsyn-p10-p16"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 1,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 2
+    },
+    "duration": 381.8,
+    "fold": 1,
+    "id": "tsyn-p10-r17",
+    "label": "negative",
+    "person": "tsyn-p10-p17"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 1,
+     "QX131": 3,
+     "ZV132": 3,
+     "ZV134": 1
+    },
+    "duration": 359.5,
+    "fold": 1,
+    "id": "tsyn-p10-r18",
+    "label": "negative",
+    "person": "tsyn-p10-p18"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 0,
+     "QX131": 3,
+     "ZV132": 3,
+     "ZV134": 4
+    },
+    "duration": 456.5,
+    "fold": 1,
+    "id": "tsyn-p10-r19",
+    "label": "positive",
+    "person": "tsyn-p10-p19"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 1,
+     "ZV132": 1,
+     "ZV134": 3
+    },
+    "duration": 494.3,
+    "fold": 1,
+    "id": "tsyn-p10-r20",
+    "label": "negative",
+    "person": "tsyn-p10-p20"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "QX131": 3,
+     "ZV132": 2
+    },
+    "duration": 370.3,
+    "fold": 1,
+    "id": "tsyn-p10-r21",
+    "label": "negative",
+    "person": "tsyn-p10-p21"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 1,
+     "QX131": 2,
+     "ZV132": 2,
+     "ZV134": 2
+    },
+    "duration": 414.3,
+    "fold": 1,
+    "id": "tsyn-p10-r22",
+    "label": "negative",
+    "person": "tsyn-p10-p22"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 1,
+     "QX131": 1,
+     "ZV132": 3,
+     "ZV134": 3
+    },
+    "duration": 290.8,
+    "fold": 1,
+    "id": "tsyn-p10-r23",
+    "label": "negative",
+    "person": "tsyn-p10-p23"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 3,
+     "ZV132": 2,
+     "ZV134": 3
+    },
+    "duration": 442.1,
+    "fold": 1,
+    "id": "tsyn-p10-r24",
+    "label": "negative",
+    "person": "tsyn-p10-p24"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 3,
+     "QX131": 1,
+     "ZV132": 3,
+     "ZV134": 3
+    },
+    "duration": 300.5,
+    "fold": 1,
+    "id": "tsyn-p10-r25",
+    "label": "negative",
+    "person": "tsyn-p10-p25"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 1,
+     "QX131": 1,
+     "ZV132": 1,
+     "ZV134": 1
+    },
+    "duration": 346.9,
+    "fold": 1,
+    "id": "tsyn-p10-r26",
+    "label": "negative",
+    "person": "tsyn-p10-p26"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 0,
+     "QX131": 4,
+     "ZV132": 3,
+     "ZV134": 2
+    },
+    "duration": 572.6,
+    "fold": 1,
+    "id": "tsyn-p10-r27",
+    "label": "positive",
+    "person": "tsyn-p10-p27"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 3,
+     "QX131": 2,
+     "ZV132": 3,
+     "ZV134": 1
+    },
+    "duration": 325.0,
+    "fold": 1,
+    "id": "tsyn-p10-r28",
+    "label": "negative",
+    "person": "tsyn-p10-p28"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 2,
+     "QX131": 2,
+     "ZV132": 3,
+     "ZV134": 2
+    },
+    "duration": 534.1,
+    "fold": 1,
+    "id": "tsyn-p10-r29",
+    "label": "positive",
+    "person": "tsyn-p10-p29"
+   }
+  ],
+  "split": "pilot",
+  "target": {
+   "band": "routine",
+   "duration": 255.0,
+   "events": [
+    [
+     20.4,
+     "QX131",
+     "OPEN"
+    ],
+    [
+     24.2,
+     "QX131",
+     "CLOSE"
+    ],
+    [
+     56.1,
+     "ZV132",
+     "ABSENT"
+    ],
+    [
+     59.9,
+     "ZV132",
+     "PRESENT"
+    ],
+    [
+     114.8,
+     "JW133",
+     "ON"
+    ],
+    [
+     118.5,
+     "JW133",
+     "OFF"
+    ],
+    [
+     140.2,
+     "ZV134",
+     "ABSENT"
+    ],
+    [
+     144.1,
+     "ZV134",
+     "PRESENT"
+    ],
+    [
+     198.9,
+     "KQ135",
+     "ON"
+    ],
+    [
+     202.7,
+     "KQ135",
+     "OFF"
+    ]
+   ],
+   "fold": 0,
+   "id": "tsyn-p10-t",
+   "of": 400,
+   "person": "tsyn-p10-q",
+   "rank": 271,
+   "score": 0.021524787213520878
+  },
+  "task": {
+   "locations": {
+    "JW133": "bread maker",
+    "KQ135": "under-cabinet light",
+    "QX131": "baking cupboard door",
+    "ZV132": "flour tin shelf",
+    "ZV134": "tin return spot"
+   },
+   "number": 34,
+   "sensors": [
+    "JW133",
+    "KQ135",
+    "QX131",
+    "VH136",
+    "ZV132",
+    "ZV134"
+   ],
+   "steps": [
+    {
+     "note": null,
+     "sensors": [
+      "QX131"
+     ],
+     "text": "opens the baking cupboard"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "ZV132"
+     ],
+     "text": "lifts the flour tin from the shelf"
+    },
+    {
+     "note": null,
+     "sensors": [],
+     "text": "measures water in the jug"
+    },
+    {
+     "note": "two sensors are listed for this step on the installer sheet",
+     "sensors": [
+      "JW133",
+      "ZV134"
+     ],
+     "text": "starts the bread maker and returns the tin"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "KQ135"
+     ],
+     "text": "switches on the under-cabinet light"
+    }
+   ],
+   "title": "Load the bread maker for the evening"
+  }
+ },
+ {
+  "category": "supported",
+  "design": {
+   "band": "review_first",
+   "context": false,
+   "drop_mapping": [],
+   "dur_dir": "within",
+   "dur_ref": "ok",
+   "empty": false,
+   "half": false,
+   "hide_location": null,
+   "model": "same",
+   "prior": "ok",
+   "repeat": "below",
+   "repeat_role": "B",
+   "sil_ref": {},
+   "silent": [],
+   "tie": false,
+   "timing": "normal"
+  },
+  "id": "tsyn-p11",
+  "model": {
+   "a": 1.2,
+   "available": true,
+   "b": 0.0,
+   "c": 152.1
+  },
+  "references": [
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 2,
+     "QX111": 1,
+     "ZV112": 4,
+     "ZV114": 2
+    },
+    "duration": 176.4,
+    "fold": 1,
+    "id": "tsyn-p11-r00",
+    "label": "negative",
+    "person": "tsyn-p11-p00"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 3,
+     "QX111": 0,
+     "ZV112": 0,
+     "ZV114": 1
+    },
+    "duration": 247.7,
+    "fold": 1,
+    "id": "tsyn-p11-r01",
+    "label": "positive",
+    "person": "tsyn-p11-p01"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 1,
+     "QX111": 3,
+     "ZV112": 4,
+     "ZV114": 3
+    },
+    "duration": 111.9,
+    "fold": 1,
+    "id": "tsyn-p11-r02",
+    "label": "negative",
+    "person": "tsyn-p11-p02"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 1,
+     "QX111": 3,
+     "ZV112": 4,
+     "ZV114": 2
+    },
+    "duration": 164.6,
+    "fold": 1,
+    "id": "tsyn-p11-r03",
+    "label": "negative",
+    "person": "tsyn-p11-p03"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "ZV112": 4,
+     "ZV114": 1
+    },
+    "duration": 115.9,
+    "fold": 1,
+    "id": "tsyn-p11-r04",
+    "label": "negative",
+    "person": "tsyn-p11-p04"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 3,
+     "QX111": 3,
+     "ZV112": 6,
+     "ZV114": 2
+    },
+    "duration": 122.4,
+    "fold": 1,
+    "id": "tsyn-p11-r05",
+    "label": "negative",
+    "person": "tsyn-p11-p05"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 0,
+     "QX111": 0,
+     "ZV112": 3,
+     "ZV114": 1
+    },
+    "duration": 248.5,
+    "fold": 1,
+    "id": "tsyn-p11-r06",
+    "label": "positive",
+    "person": "tsyn-p11-p06"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 3,
+     "QX111": 3,
+     "ZV112": 6,
+     "ZV114": 3
+    },
+    "duration": 109.7,
+    "fold": 1,
+    "id": "tsyn-p11-r07",
+    "label": "negative",
+    "person": "tsyn-p11-p07"
+   },
+   {
+    "counts": {
+     "JW113": 4,
+     "KQ115": 4,
+     "QX111": 3,
+     "ZV112": 0,
+     "ZV114": 0
+    },
+    "duration": 219.1,
+    "fold": 1,
+    "id": "tsyn-p11-r08",
+    "label": "positive",
+    "person": "tsyn-p11-p08"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 2,
+     "QX111": 2,
+     "ZV112": 4,
+     "ZV114": 2
+    },
+    "duration": 125.3,
+    "fold": 1,
+    "id": "tsyn-p11-r09",
+    "label": "negative",
+    "person": "tsyn-p11-p09"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 4,
+     "QX111": 4,
+     "ZV112": 3,
+     "ZV114": 3
+    },
+    "duration": 175.0,
+    "fold": 1,
+    "id": "tsyn-p11-r10",
+    "label": "positive",
+    "person": "tsyn-p11-p10"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 3,
+     "QX111": 1,
+     "ZV112": 4,
+     "ZV114": 3
+    },
+    "duration": 161.5,
+    "fold": 1,
+    "id": "tsyn-p11-r11",
+    "label": "negative",
+    "person": "tsyn-p11-p11"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 1,
+     "QX111": 1,
+     "ZV112": 5,
+     "ZV114": 2
+    },
+    "duration": 194.3,
+    "fold": 1,
+    "id": "tsyn-p11-r12",
+    "label": "negative",
+    "person": "tsyn-p11-p12"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "QX111": 2,
+     "ZV112": 5,
+     "ZV114": 1
+    },
+    "duration": 153.8,
+    "fold": 1,
+    "id": "tsyn-p11-r13",
+    "label": "negative",
+    "person": "tsyn-p11-p13"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 3,
+     "QX111": 1,
+     "ZV112": 5,
+     "ZV114": 2
+    },
+    "duration": 169.4,
+    "fold": 1,
+    "id": "tsyn-p11-r14",
+    "label": "negative",
+    "person": "tsyn-p11-p14"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 4,
+     "QX111": 3,
+     "ZV112": 0,
+     "ZV114": 1
+    },
+    "duration": 196.1,
+    "fold": 1,
+    "id": "tsyn-p11-r15",
+    "label": "positive",
+    "person": "tsyn-p11-p15"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 3,
+     "QX111": 1,
+     "ZV112": 4
+    },
+    "duration": 145.1,
+    "fold": 1,
+    "id": "tsyn-p11-r16",
+    "label": "negative",
+    "person": "tsyn-p11-p16"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 2,
+     "QX111": 1,
+     "ZV112": 2,
+     "ZV114": 2
+    },
+    "duration": 204.4,
+    "fold": 1,
+    "id": "tsyn-p11-r17",
+    "label": "positive",
+    "person": "tsyn-p11-p17"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 3,
+     "QX111": 3,
+     "ZV112": 4,
+     "ZV114": 3
+    },
+    "duration": 147.1,
+    "fold": 1,
+    "id": "tsyn-p11-r18",
+    "label": "negative",
+    "person": "tsyn-p11-p18"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 4,
+     "QX111": 1,
+     "ZV112": 3,
+     "ZV114": 3
+    },
+    "duration": 182.4,
+    "fold": 1,
+    "id": "tsyn-p11-r19",
+    "label": "positive",
+    "person": "tsyn-p11-p19"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 2,
+     "QX111": 2,
+     "ZV112": 5,
+     "ZV114": 1
+    },
+    "duration": 130.6,
+    "fold": 1,
+    "id": "tsyn-p11-r20",
+    "label": "negative",
+    "person": "tsyn-p11-p20"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 2,
+     "QX111": 1,
+     "ZV112": 5,
+     "ZV114": 3
+    },
+    "duration": 119.7,
+    "fold": 1,
+    "id": "tsyn-p11-r21",
+    "label": "negative",
+    "person": "tsyn-p11-p21"
+   },
+   {
+    "counts": {
+     "JW113": 0,
+     "KQ115": 3,
+     "QX111": 3,
+     "ZV112": 2,
+     "ZV114": 1
+    },
+    "duration": 238.3,
+    "fold": 1,
+    "id": "tsyn-p11-r22",
+    "label": "positive",
+    "person": "tsyn-p11-p22"
+   },
+   {
+    "counts": {
+     "JW113": 4,
+     "KQ115": 0,
+     "QX111": 1,
+     "ZV112": 0,
+     "ZV114": 3
+    },
+    "duration": 214.5,
+    "fold": 1,
+    "id": "tsyn-p11-r23",
+    "label": "positive",
+    "person": "tsyn-p11-p23"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 2,
+     "QX111": 2,
+     "ZV112": 6,
+     "ZV114": 2
+    },
+    "duration": 152.1,
+    "fold": 1,
+    "id": "tsyn-p11-r24",
+    "label": "negative",
+    "person": "tsyn-p11-p24"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 3,
+     "QX111": 1,
+     "ZV112": 6,
+     "ZV114": 3
+    },
+    "duration": 132.8,
+    "fold": 1,
+    "id": "tsyn-p11-r25",
+    "label": "negative",
+    "person": "tsyn-p11-p25"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 2,
+     "QX111": 3,
+     "ZV112": 6,
+     "ZV114": 3
+    },
+    "duration": 187.6,
+    "fold": 1,
+    "id": "tsyn-p11-r26",
+    "label": "negative",
+    "person": "tsyn-p11-p26"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "QX111": 1,
+     "ZV112": 6,
+     "ZV114": 2
+    },
+    "duration": 172.1,
+    "fold": 1,
+    "id": "tsyn-p11-r27",
+    "label": "negative",
+    "person": "tsyn-p11-p27"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 4,
+     "QX111": 2,
+     "ZV112": 0,
+     "ZV114": 3
+    },
+    "duration": 224.5,
+    "fold": 1,
+    "id": "tsyn-p11-r28",
+    "label": "positive",
+    "person": "tsyn-p11-p28"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 3,
+     "QX111": 3,
+     "ZV112": 2,
+     "ZV114": 0
+    },
+    "duration": 229.0,
+    "fold": 1,
+    "id": "tsyn-p11-r29",
+    "label": "positive",
+    "person": "tsyn-p11-p29"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 1,
+     "QX111": 2,
+     "ZV112": 6,
+     "ZV114": 1
+    },
+    "duration": 158.3,
+    "fold": 1,
+    "id": "tsyn-p11-r30",
+    "label": "negative",
+    "person": "tsyn-p11-p30"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 3,
+     "QX111": 1,
+     "ZV112": 0,
+     "ZV114": 3
+    },
+    "duration": 216.7,
+    "fold": 1,
+    "id": "tsyn-p11-r31",
+    "label": "positive",
+    "person": "tsyn-p11-p31"
+   },
+   {
+    "counts": {
+     "JW113": 2,
+     "KQ115": 3,
+     "QX111": 1,
+     "ZV112": 4,
+     "ZV114": 1
+    },
+    "duration": 181.9,
+    "fold": 1,
+    "id": "tsyn-p11-r32",
+    "label": "negative",
+    "person": "tsyn-p11-p32"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 1,
+     "QX111": 2,
+     "ZV112": 6,
+     "ZV114": 1
+    },
+    "duration": 189.0,
+    "fold": 1,
+    "id": "tsyn-p11-r33",
+    "label": "negative",
+    "person": "tsyn-p11-p33"
+   },
+   {
+    "counts": {
+     "KQ115": 2,
+     "QX111": 3,
+     "ZV112": 5,
+     "ZV114": 1
+    },
+    "duration": 180.4,
+    "fold": 1,
+    "id": "tsyn-p11-r34",
+    "label": "negative",
+    "person": "tsyn-p11-p34"
+   },
+   {
+    "counts": {
+     "JW113": 0,
+     "KQ115": 1,
+     "QX111": 2,
+     "ZV112": 1,
+     "ZV114": 4
+    },
+    "duration": 173.6,
+    "fold": 1,
+    "id": "tsyn-p11-r35",
+    "label": "positive",
+    "person": "tsyn-p11-p35"
+   },
+   {
+    "counts": {
+     "JW113": 3,
+     "KQ115": 1,
+     "QX111": 0,
+     "ZV112": 2,
+     "ZV114": 4
+    },
+    "duration": 189.7,
+    "fold": 1,
+    "id": "tsyn-p11-r36",
+    "label": "positive",
+    "person": "tsyn-p11-p36"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 0,
+     "QX111": 1,
+     "ZV112": 2,
+     "ZV114": 0
+    },
+    "duration": 205.9,
+    "fold": 1,
+    "id": "tsyn-p11-r37",
+    "label": "positive",
+    "person": "tsyn-p11-p37"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 1,
+     "QX111": 1,
+     "ZV112": 6,
+     "ZV114": 2
+    },
+    "duration": 136.7,
+    "fold": 1,
+    "id": "tsyn-p11-r38",
+    "label": "negative",
+    "person": "tsyn-p11-p38"
+   },
+   {
+    "counts": {
+     "JW113": 1,
+     "KQ115": 2,
+     "QX111": 3,
+     "ZV112": 6,
+     "ZV114": 2
+    },
+    "duration": 141.4,
+    "fold": 1,
+    "id": "tsyn-p11-r39",
+    "label": "negative",
+    "person": "tsyn-p11-p39"
+   }
+  ],
+  "split": "pilot",
+  "target": {
+   "band": "review_first",
+   "duration": 156.6,
+   "events": [
+    [
+     12.5,
+     "QX111",
+     "OPEN"
+    ],
+    [
+     14.8,
+     "QX111",
+     "CLOSE"
+    ],
+    [
+     34.5,
+     "ZV112",
+     "ABSENT"
+    ],
+    [
+     70.5,
+     "JW113",
+     "ON"
+    ],
+    [
+     72.8,
+     "JW113",
+     "OFF"
+    ],
+    [
+     86.1,
+     "ZV114",
+     "ABSENT"
+    ],
+    [
+     88.4,
+     "ZV114",
+     "PRESENT"
+    ],
+    [
+     122.1,
+     "KQ115",
+     "ON"
+    ],
+    [
+     124.4,
+     "KQ115",
+     "OFF"
+    ]
+   ],
+   "fold": 0,
+   "id": "tsyn-p11-t",
+   "of": 400,
+   "person": "tsyn-p11-q",
+   "rank": 30,
+   "score": 0.7685247834990175
+  },
+  "task": {
+   "locations": {
+    "JW113": "counter socket",
+    "KQ115": "window light",
+    "QX111": "radio cupboard door",
+    "ZV112": "radio shelf",
+    "ZV114": "radio pad"
+   },
+   "number": 32,
+   "sensors": [
+    "JW113",
+    "KQ115",
+    "QX111",
+    "VH116",
+    "ZV112",
+    "ZV114"
+   ],
+   "steps": [
+    {
+     "note": null,
+     "sensors": [
+      "QX111"
+     ],
+     "text": "opens the radio cupboard"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "ZV112"
+     ],
+     "text": "lifts the radio off its shelf"
+    },
+    {
+     "note": null,
+     "sensors": [],
+     "text": "reads the station card"
+    },
+    {
+     "note": "two sensors are listed for this step on the installer sheet",
+     "sensors": [
+      "JW113",
+      "ZV114"
+     ],
+     "text": "plugs the radio in at the counter and sets it on its pad"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "KQ115"
+     ],
+     "text": "turns on the window light"
+    }
+   ],
+   "title": "Tune the kitchen radio to a saved station"
+  }
+ },
+ {
+  "category": "multiple",
+  "design": {
+   "band": "routine",
+   "context": false,
+   "drop_mapping": [],
+   "dur_dir": "within",
+   "dur_ref": "insufficient",
+   "empty": true,
+   "half": false,
+   "hide_location": null,
+   "model": "unavailable",
+   "prior": "ok",
+   "repeat": "within",
+   "repeat_role": "B",
+   "sil_ref": {
+    "A": "rare",
+    "B": "rare",
+    "C": "rare",
+    "D": "rare",
+    "E": "rare"
+   },
+   "silent": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "tie": false,
+   "timing": "normal"
+  },
+  "id": "tsyn-p12",
+  "model": {
+   "available": false
+  },
+  "references": [
+   {
+    "counts": {
+     "JW133": 4,
+     "KQ135": 4,
+     "QX131": 2,
+     "ZV132": 0,
+     "ZV134": 4
+    },
+    "duration": 644.4,
+    "fold": 1,
+    "id": "tsyn-p12-r00",
+    "label": "positive",
+    "person": "tsyn-p12-p00"
+   },
+   {
+    "counts": {
+     "JW133": 4,
+     "KQ135": 2,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 2
+    },
+    "duration": 463.7,
+    "fold": 1,
+    "id": "tsyn-p12-r01",
+    "label": "positive",
+    "person": "tsyn-p12-p01"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 1,
+     "QX131": 0,
+     "ZV132": 3,
+     "ZV134": 0
+    },
+    "duration": 683.0,
+    "fold": 1,
+    "id": "tsyn-p12-r02",
+    "label": "positive",
+    "person": "tsyn-p12-p02"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 1,
+     "QX131": 1,
+     "ZV132": 2,
+     "ZV134": 2
+    },
+    "duration": 396.2,
+    "fold": 1,
+    "id": "tsyn-p12-r03",
+    "label": "negative",
+    "person": "tsyn-p12-p03"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 2,
+     "QX131": 4,
+     "ZV132": 1,
+     "ZV134": 2
+    },
+    "duration": 713.8,
+    "fold": 1,
+    "id": "tsyn-p12-r04",
+    "label": "positive",
+    "person": "tsyn-p12-p04"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 1,
+     "QX131": 0,
+     "ZV132": 0,
+     "ZV134": 4
+    },
+    "duration": 702.0,
+    "fold": 1,
+    "id": "tsyn-p12-r05",
+    "label": "positive",
+    "person": "tsyn-p12-p05"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 2,
+     "QX131": 0,
+     "ZV132": 1,
+     "ZV134": 2
+    },
+    "duration": 538.1,
+    "fold": 1,
+    "id": "tsyn-p12-r06",
+    "label": "positive",
+    "person": "tsyn-p12-p06"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 4,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 3
+    },
+    "duration": 506.7,
+    "fold": 1,
+    "id": "tsyn-p12-r07",
+    "label": "positive",
+    "person": "tsyn-p12-p07"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 1,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 2
+    },
+    "duration": 409.1,
+    "fold": 1,
+    "id": "tsyn-p12-r08",
+    "label": "negative",
+    "person": "tsyn-p12-p08"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 0,
+     "QX131": 1,
+     "ZV132": 1,
+     "ZV134": 2
+    },
+    "duration": 533.7,
+    "fold": 1,
+    "id": "tsyn-p12-r09",
+    "label": "positive",
+    "person": "tsyn-p12-p09"
+   },
+   {
+    "counts": {
+     "KQ135": 3,
+     "QX131": 3,
+     "ZV132": 3,
+     "ZV134": 1
+    },
+    "duration": 482.2,
+    "fold": 1,
+    "id": "tsyn-p12-r10",
+    "label": "negative",
+    "person": "tsyn-p12-p10"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 3,
+     "QX131": 1,
+     "ZV132": 3,
+     "ZV134": 0
+    },
+    "duration": 665.4,
+    "fold": 1,
+    "id": "tsyn-p12-r11",
+    "label": "positive",
+    "person": "tsyn-p12-p11"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 3,
+     "QX131": 1,
+     "ZV132": 3,
+     "ZV134": 1
+    },
+    "duration": 358.1,
+    "fold": 1,
+    "id": "tsyn-p12-r12",
+    "label": "negative",
+    "person": "tsyn-p12-p12"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 4,
+     "ZV132": 2,
+     "ZV134": 4
+    },
+    "duration": 563.9,
+    "fold": 1,
+    "id": "tsyn-p12-r13",
+    "label": "positive",
+    "person": "tsyn-p12-p13"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "ZV132": 3,
+     "ZV134": 2
+    },
+    "duration": 500.6,
+    "fold": 1,
+    "id": "tsyn-p12-r14",
+    "label": "negative",
+    "person": "tsyn-p12-p14"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 4,
+     "ZV132": 2,
+     "ZV134": 0
+    },
+    "duration": 457.8,
+    "fold": 1,
+    "id": "tsyn-p12-r15",
+    "label": "positive",
+    "person": "tsyn-p12-p15"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 2,
+     "QX131": 3,
+     "ZV132": 1,
+     "ZV134": 0
+    },
+    "duration": 585.8,
+    "fold": 1,
+    "id": "tsyn-p12-r16",
+    "label": "positive",
+    "person": "tsyn-p12-p16"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 2,
+     "QX131": 3,
+     "ZV132": 1,
+     "ZV134": 3
+    },
+    "duration": 306.4,
+    "fold": 1,
+    "id": "tsyn-p12-r17",
+    "label": "negative",
+    "person": "tsyn-p12-p17"
+   },
+   {
+    "counts": {
+     "JW133": 0,
+     "KQ135": 3,
+     "QX131": 0,
+     "ZV132": 3,
+     "ZV134": 2
+    },
+    "duration": 454.2,
+    "fold": 1,
+    "id": "tsyn-p12-r18",
+    "label": "positive",
+    "person": "tsyn-p12-p18"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 2,
+     "ZV134": 2
+    },
+    "duration": 338.6,
+    "fold": 1,
+    "id": "tsyn-p12-r19",
+    "label": "negative",
+    "person": "tsyn-p12-p19"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 2,
+     "QX131": 1,
+     "ZV132": 3,
+     "ZV134": 1
+    },
+    "duration": 323.6,
+    "fold": 1,
+    "id": "tsyn-p12-r20",
+    "label": "negative",
+    "person": "tsyn-p12-p20"
+   },
+   {
+    "counts": {
+     "JW133": 4,
+     "KQ135": 3,
+     "QX131": 1,
+     "ZV132": 1,
+     "ZV134": 2
+    },
+    "duration": 630.4,
+    "fold": 1,
+    "id": "tsyn-p12-r21",
+    "label": "positive",
+    "person": "tsyn-p12-p21"
+   },
+   {
+    "counts": {
+     "JW133": 4,
+     "KQ135": 0,
+     "QX131": 2,
+     "ZV132": 0,
+     "ZV134": 3
+    },
+    "duration": 507.9,
+    "fold": 1,
+    "id": "tsyn-p12-r22",
+    "label": "positive",
+    "person": "tsyn-p12-p22"
+   },
+   {
+    "counts": {
+     "JW133": 0,
+     "KQ135": 1,
+     "QX131": 2,
+     "ZV132": 0,
+     "ZV134": 0
+    },
+    "duration": 567.5,
+    "fold": 1,
+    "id": "tsyn-p12-r23",
+    "label": "positive",
+    "person": "tsyn-p12-p23"
+   },
+   {
+    "counts": {
+     "JW133": 4,
+     "KQ135": 4,
+     "QX131": 4,
+     "ZV132": 0,
+     "ZV134": 3
+    },
+    "duration": 657.3,
+    "fold": 1,
+    "id": "tsyn-p12-r24",
+    "label": "positive",
+    "person": "tsyn-p12-p24"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 3,
+     "QX131": 3,
+     "ZV132": 1,
+     "ZV134": 1
+    },
+    "duration": 447.8,
+    "fold": 1,
+    "id": "tsyn-p12-r25",
+    "label": "negative",
+    "person": "tsyn-p12-p25"
+   },
+   {
+    "counts": {
+     "JW133": 0,
+     "KQ135": 2,
+     "QX131": 1,
+     "ZV132": 4,
+     "ZV134": 2
+    },
+    "duration": 698.5,
+    "fold": 1,
+    "id": "tsyn-p12-r26",
+    "label": "positive",
+    "person": "tsyn-p12-p26"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 1,
+     "QX131": 0,
+     "ZV132": 2,
+     "ZV134": 1
+    },
+    "duration": 610.7,
+    "fold": 1,
+    "id": "tsyn-p12-r27",
+    "label": "positive",
+    "person": "tsyn-p12-p27"
+   },
+   {
+    "counts": {
+     "JW133": 0,
+     "KQ135": 3,
+     "QX131": 1,
+     "ZV132": 4,
+     "ZV134": 0
+    },
+    "duration": 559.3,
+    "fold": 1,
+    "id": "tsyn-p12-r28",
+    "label": "positive",
+    "person": "tsyn-p12-p28"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 4,
+     "QX131": 1,
+     "ZV132": 4,
+     "ZV134": 0
+    },
+    "duration": 620.6,
+    "fold": 1,
+    "id": "tsyn-p12-r29",
+    "label": "positive",
+    "person": "tsyn-p12-p29"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 2,
+     "QX131": 2,
+     "ZV132": 2,
+     "ZV134": 1
+    },
+    "duration": 468.4,
+    "fold": 1,
+    "id": "tsyn-p12-r30",
+    "label": "negative",
+    "person": "tsyn-p12-p30"
+   },
+   {
+    "counts": {
+     "JW133": 1,
+     "KQ135": 1,
+     "QX131": 2,
+     "ZV132": 1,
+     "ZV134": 3
+    },
+    "duration": 432.7,
+    "fold": 1,
+    "id": "tsyn-p12-r31",
+    "label": "negative",
+    "person": "tsyn-p12-p31"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 2,
+     "QX131": 0,
+     "ZV132": 3,
+     "ZV134": 2
+    },
+    "duration": 471.7,
+    "fold": 1,
+    "id": "tsyn-p12-r32",
+    "label": "positive",
+    "person": "tsyn-p12-p32"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 1,
+     "QX131": 3,
+     "ZV132": 3,
+     "ZV134": 3
+    },
+    "duration": 538.1,
+    "fold": 1,
+    "id": "tsyn-p12-r33",
+    "label": "negative",
+    "person": "tsyn-p12-p33"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 1,
+     "QX131": 2,
+     "ZV132": 3,
+     "ZV134": 3
+    },
+    "duration": 376.3,
+    "fold": 1,
+    "id": "tsyn-p12-r34",
+    "label": "negative",
+    "person": "tsyn-p12-p34"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 3,
+     "QX131": 3,
+     "ZV132": 3
+    },
+    "duration": 521.2,
+    "fold": 1,
+    "id": "tsyn-p12-r35",
+    "label": "negative",
+    "person": "tsyn-p12-p35"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 3,
+     "QX131": 4,
+     "ZV132": 0,
+     "ZV134": 4
+    },
+    "duration": 683.9,
+    "fold": 1,
+    "id": "tsyn-p12-r36",
+    "label": "positive",
+    "person": "tsyn-p12-p36"
+   },
+   {
+    "counts": {
+     "JW133": 3,
+     "KQ135": 4,
+     "QX131": 4,
+     "ZV132": 4,
+     "ZV134": 2
+    },
+    "duration": 537.4,
+    "fold": 1,
+    "id": "tsyn-p12-r37",
+    "label": "positive",
+    "person": "tsyn-p12-p37"
+   },
+   {
+    "counts": {
+     "JW133": 2,
+     "KQ135": 3,
+     "QX131": 2,
+     "ZV132": 0,
+     "ZV134": 4
+    },
+    "duration": 631.8,
+    "fold": 1,
+    "id": "tsyn-p12-r38",
+    "label": "positive",
+    "person": "tsyn-p12-p38"
+   },
+   {
+    "counts": {
+     "JW133": 4,
+     "KQ135": 3,
+     "QX131": 3,
+     "ZV132": 0,
+     "ZV134": 2
+    },
+    "duration": 444.1,
+    "fold": 1,
+    "id": "tsyn-p12-r39",
+    "label": "positive",
+    "person": "tsyn-p12-p39"
+   }
+  ],
+  "split": "pilot",
+  "target": {
+   "band": "routine",
+   "duration": 435.0,
+   "events": [],
+   "fold": 0,
+   "id": "tsyn-p12-t",
+   "of": 400,
+   "person": "tsyn-p12-q",
+   "rank": 292,
+   "score": 0.17
+  },
+  "task": {
+   "locations": {
+    "JW133": "bread maker",
+    "KQ135": "under-cabinet light",
+    "QX131": "baking cupboard door",
+    "ZV132": "flour tin shelf",
+    "ZV134": "tin return spot"
+   },
+   "number": 34,
+   "sensors": [
+    "JW133",
+    "KQ135",
+    "QX131",
+    "VH136",
+    "ZV132",
+    "ZV134"
+   ],
+   "steps": [
+    {
+     "note": null,
+     "sensors": [
+      "QX131"
+     ],
+     "text": "opens the baking cupboard"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "ZV132"
+     ],
+     "text": "lifts the flour tin from the shelf"
+    },
+    {
+     "note": null,
+     "sensors": [],
+     "text": "measures water in the jug"
+    },
+    {
+     "note": "two sensors are listed for this step on the installer sheet",
+     "sensors": [
+      "JW133",
+      "ZV134"
+     ],
+     "text": "starts the bread maker and returns the tin"
+    },
+    {
+     "note": null,
+     "sensors": [
+      "KQ135"
+     ],
+     "text": "switches on the under-cabinet light"
+    }
+   ],
+   "title": "Load the bread maker for the evening"
+  }
+ }
+]

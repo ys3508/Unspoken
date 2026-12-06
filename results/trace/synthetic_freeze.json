@@ -1,0 +1,28 @@
+{
+  "hashes": {
+    "scripts/trace_engine/__init__.py": "b31be27de2551b6e0b9dd0efc4eed9166bc9f185644ecb4dd761d00a32ecd776",
+    "scripts/trace_engine/config.py": "be5ab0f5e4e4012d1cea31bc06fbf9f1c9eb5b4d0261788f21476b62ee74a8ca",
+    "scripts/trace_engine/costs.py": "1e4dead1f73f400bcd39b38b7ab77a8091a244ef1b93ec51e8cc72e8fffd2141",
+    "scripts/trace_engine/data.py": "ce6cefc4cc6e0cf6aa9e3ac92f780d0d7aa189a18d345b1b46148bc81c55f590",
+    "scripts/trace_engine/e0.py": "e65a460694c08046f3269e4797a4eb252086f42dc834f14f0b63cb2e54895034",
+    "scripts/trace_engine/interface.py": "ff8edcbb5af7e1934965714aaaf35b9efc731fd3fee56c8d987527ecd73e2f8a",
+    "scripts/trace_engine/jsonio.py": "83d66e30485f410325f60105a066dd2e31af1eb89215c61ef54b1063a06ffcc9",
+    "scripts/trace_engine/ledger.py": "0dc4cffdf3401cbecf546ed65e8d261cf746e005adb654e6619e18a04caa6976",
+    "scripts/trace_engine/prompts.py": "d12350fa527c2e5d5eb3a5b01351e4b08c97d4b04b7b35d7a78a7fa0d3a91d6e",
+    "scripts/trace_engine/references.py": "83ccd2b514e3763c053ca224ff52c09212a0351bd8ae45ad313da7b3fec0fdb2",
+    "scripts/trace_engine/renderer.py": "9ac7ee0d432f71d6ed244557addcd4849256cf5fad8d91e82a8fbab8a403fed1",
+    "scripts/trace_engine/sampling.py": "31efafd75a1ca4b45e51866da610ca9af62670f512db42ee475a6550a7f2412f",
+    "scripts/trace_engine/schema.py": "2cc342538e2d3c7650cd9ac150fdbf9d32e2502097399db98f07811e95e1a100",
+    "scripts/trace_engine/verifier.py": "38647a144f5ae54f5c282ee4e267eb7e709ff611df690cdd57086971b276bf23",
+    "scripts/trace_suite/score.py": "1d8fc916023d20faf9fef97a2e4f0beb5a93c78dc2f73145c64c8e4057ed6fa6",
+    "scripts/trace_suite/synthetic.py": "0ecb14ceb3a629d5166c64410d52038a31f61de68a313932a303856aa258917c",
+    "docs/protocol-amendment-6-trace.md": "b643a39f33fa65ee9c2a9582fa647c62276775d595a88f06f0cad4a4d07563f7",
+    "tests/trace_fixtures/medication.json": "1413d93120895ddf5e1b81ab41d85bf36190af6414d8d9d0cd28d071699a4b2d",
+    "requirements-lock.txt": "80653daee424b6b669e95ce4a4c18448fe08484bb612c62bbd058b5a92d3ea5d",
+    "scripts/trace_review.py": "4541917e5d48c43088b0e0ad69de1bd2038ad5aadc8f7c667b8c9c7123542917",
+    "scripts/phase2c_analyse.py": "1cb58e9806200a2d39527b6996b3fb756895fb053e8745c73fb92588b3cdf572",
+    "scripts/run_llm_baseline.py": "d942da7d24cfb9804185577975ceaabe9a334cd115f716171c5c5d620fc788a2",
+    "scripts/unspoken_data.py": "e974f887c289f9dfdbfb5df65a74f94cb4a08a8601ed3ba9845f42149b1c12cb"
+  },
+  "git_head": "dbcab206df8b89fa5b9a85dcb50b018650e9bea0"
+}

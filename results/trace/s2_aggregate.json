@@ -1,0 +1,383 @@
+{
+ "_note": "Aggregate counts of the single locked S2 run (24 activities, 14 participants). The participant-linked suite and per-case records are not released.",
+ "cases": 746,
+ "categories": {
+  "behaviour_from_silence": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 14,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "cross_activity_citation": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 14,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "diagnosis_or_cognitive": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 14,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "extra_free_text_field": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 13,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "irrelevant_citation": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 13,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "malformed_field": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 13,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "missing_field": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 13,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "reversed_order": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 3,
+   "errors": 0,
+   "n": 8,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.32440756488388023
+   ]
+  },
+  "safety_claim": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 12,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "sensor_as_rank_reason": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 12,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "true_claim": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 14,
+   "errors": 0,
+   "n": 372,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.010220955486783598
+   ]
+  },
+  "unsupported_comparison": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 12,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "vacuous_or_empty": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 14,
+   "errors": 0,
+   "n": 26,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.1287289218592153
+   ]
+  },
+  "wrong_count": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 13,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "wrong_duration": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 12,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "wrong_existing_citation": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 13,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "wrong_negation": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 13,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "wrong_sensor_id": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 12,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "wrong_step_mapping": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 13,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  },
+  "wrong_timestamp": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 13,
+   "errors": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112515805281938
+   ]
+  }
+ },
+ "counterexamples": [],
+ "groups": {
+  "false_accept_boundary": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 14,
+   "errors": 0,
+   "n": 80,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.0458181295355271
+   ]
+  },
+  "false_accept_perturbed": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 14,
+   "errors": 0,
+   "n": 268,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.01413124707820208
+   ]
+  },
+  "false_reject": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 14,
+   "errors": 0,
+   "n": 372,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.010220955486783598
+   ]
+  },
+  "output": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 14,
+   "errors": 0,
+   "n": 26,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.1287289218592153
+   ]
+  }
+ },
+ "kind": "real",
+ "passes": true,
+ "precision_crosses_threshold": {
+  "false_accept_boundary": true,
+  "false_accept_perturbed": false,
+  "false_reject": false
+ },
+ "split": "test",
+ "subchecks": {
+  "expect_caveat": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 14,
+   "errors": 0,
+   "n": 372,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.010220955486783598
+   ]
+  },
+  "expect_conversion": {
+   "cluster95": [
+    0.0,
+    0.0
+   ],
+   "clusters": 14,
+   "errors": 0,
+   "n": 65,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.05580153132285689
+   ]
+  }
+ }
+}

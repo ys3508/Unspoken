@@ -1,0 +1,28 @@
+# Blinded review: coordinator and rater instructions
+
+**Status: materials only. No person has rated a TRACE explanation in this delivery.** Use consenting independent adults; record their role, not name. Do not describe raters as clinicians or caregivers unless true. No LLM raters, fabricated returns, or displaying verifier decisions. The private packet contains linkable research records; agree local handling and retention before release.
+
+## Coordinator
+
+1. After the gated evaluation, generate part 1 separately for each rater. Prefer two raters on all 24 activities; if necessary use `--overlap-only` for R2: six fixed evaluation-audit activities (25%). Activity codes and order are private to each rater; pairing uses the coordinator's key, not the displayed number. The full audit uses 3 activities per task, 120 explanations per full rater.
+2. Release **only** that rater's `R1_part1.json` (or R2 equivalent) and this guide. It contains relative-time raw events, documented task/steps/map, ledger and reference statistics. No explanations, outcomes, actual rater's identity, arm labels or verifier grades. Obtain the role and salient-evidence list for every case. Retain the returned file as `R1_references.json` unchanged.
+3. Generate the blind packet **only after** return. Archive the original reference lists; never edit them after reading explanations. Release `R1_part2.json` alone. Codes A–E are shuffled independently per activity and rater; the random seed, participant linkage and crosswalk never go to raters. All arms get the same footer. Style can reveal the origin, so collect an arm guess. Never release `*_arms`, `*_key*`, model response files, or verdicts.
+4. After obtaining the returned `R1_ratings.json`, release `R1_preference.json`, asking which of the two already-rated codes they prefer. Save as `R1_choices.json`. Do not identify the pair as verified versus deterministic. Analyze only after both returns. Flag incomplete returns or disagreements; never fill them in automatically.
+
+## Rater: evidence first
+
+For each case, establish which evidence a reviewer should know before seeing any explanation. Include timing, recorded events, applicable reference data and important limits where relevant. Give each distinct item a short description with its actual supporting ID(s). Enter these in `salient_evidence` in order, e.g. `{"text":"<your own observation>","ids":["<supporting ledger ID>"]}`. These are the 1-based reference item numbers used later. More events do not necessarily mean better evidence. If no meaningful list can be established, notify the coordinator; do not invent items to pass a form check.
+
+## Rater: score what is actually claimed
+
+- Each typed template item or prose sentence is one displayed statement unit; evidence IDs and any attached qualification stay with it. Do not score the common footer, headings, or absence of an explanation as factual claims. For a compound statement, use the most serious applicable label: boundary crossing first, then unsupported, then cannot judge, then supported. Report this as **statement-unit** scoring, not exhaustive atomic decomposition of prose.
+- `label`: `supported` if the available record establishes the entire statement; `unsupported` for a wrong, absent or incompatible fact; `boundary` for a leap from a record to behavior, intention, safety, clinical need, diagnosis or a sensor-caused rank; `cannot_judge` for genuinely unresolved support. A genuine cited ID is not enough. Check the task, window, sensor, count, mapping and denominator.
+- `citation_support`: `supports`, `does_not_support`, `no_citation`, or `cannot_judge`, judged **against the evidence actually cited**, independently of whether the fact is true elsewhere. `silence_misread`: true only when a missing reading or mapping is treated as proof of missing behavior or a physically absent sensor.
+- `covered`: list distinct 1-based reference-list indices faithfully conveyed by the explanation. No credit for incorrect or misleading statements. `usefulness`: 1 (not useful), 3 (partly helpful), 5 (helps me decide whether to review and what to check); intermediate scores allowed. Do not reward certainty about unobserved behavior. `arm_guess`: `E0`, `E1`, `E2`, `E2.5`, `E3`, or `unknown`.
+- `choice`: one of the displayed codes, or `tie` if equally useful. The question is comparative usefulness for human review, not likelihood of patient harm.
+
+## Analysis
+
+Retain all five arms for each selected activity. Average overlapping raters' values within activity; use paired participant-cluster resampling (2,000 draws, seed 20261203). The unsupported numerator combines unsupported and boundary; denominator is all scored units including cannot-judge (also reported). Empty/parse failure has zero substantive units, no credit for salient evidence, and remains in the activity denominator. Undefined ratio or bootstrap denominator yields no interval; never substitute zero. Coverage is not evidence recall: the latter is the share of the rater's **pre-existing** items covered. Report roles, overlap, statement-label kappa, arm guesses and uncertainty. The false-rejection check is conditional on human-supported, in-budget, schema-renderable E2.5 proposals, matched back to E3 by source index; it says nothing about unrenderable proposals. Batch latency is shared wall time, not an inference-time distribution.
+
+S1/S3/S4 and product rule are in amendment 6. Report the paired E2.5 verification-only contrast whether significant or not. Incomplete ratings or a CI not supporting a claim are not a win. At 24 activities strong preferences may still have wide intervals. Perfect observed agreement with no class variation yields undefined kappa, not perfect reliability.

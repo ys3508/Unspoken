@@ -1,0 +1,10 @@
+{
+  "origin": "synthetic",
+  "version": "trace-input/1",
+  "activity": {
+    "id": "synthetic-demo", "person": "sim-A", "task": 2, "fold": 0, "duration": 30,
+    "ranking": {"rank": 4, "of": 20, "score": 0.43, "band": "review_next"},
+    "events": [{"t": 2, "sensor": "M001", "msg": "ON"}, {"t": 8, "sensor": "M001", "msg": "OFF"}]
+  },
+  "training": []
+}

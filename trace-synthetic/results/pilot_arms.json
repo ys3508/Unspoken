@@ -1,0 +1,3047 @@
+{
+ "tsyn-p01": {
+  "arms": {
+   "E0": {
+    "audit_counts": {
+     "accepted": 7,
+     "caveat_attached": 1,
+     "converted": 0,
+     "proposed": 7,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 7,
+     "truncated": 0
+    },
+    "caveats": [
+     {
+      "items": [
+       {
+        "insufficient": false,
+        "n": 25,
+        "sensor": "ZV122",
+        "share_pct": 36
+       }
+      ],
+      "ref_ids": [
+       "de2f96:20"
+      ]
+     }
+    ],
+    "displayed_claims": [
+     {
+      "cites": [
+       "de2f96:05"
+      ],
+      "fields": {
+       "band": "routine",
+       "inputs": [
+        "task",
+        "duration"
+       ]
+      },
+      "type": "RANK_REASON"
+     },
+     {
+      "cites": [
+       "de2f96:06"
+      ],
+      "fields": {
+       "direction": "same"
+      },
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "cites": [
+       "de2f96:02",
+       "de2f96:03"
+      ],
+      "fields": {
+       "direction": "within",
+       "percentile": 56
+      },
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "cites": [
+       "de2f96:04"
+      ],
+      "fields": {
+       "n": 40,
+       "rate_pct": 38
+      },
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "cites": [
+       "de2f96:32"
+      ],
+      "fields": {
+       "end_s": 103.4,
+       "seconds": 81.6,
+       "start_s": 21.8
+      },
+      "type": "GAP_IS"
+     },
+     {
+      "cites": [
+       "de2f96:08",
+       "de2f96:16"
+      ],
+      "fields": {
+       "basis": "documented_sensor_silent",
+       "step": 2
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "cites": [
+       "de2f96:09"
+      ],
+      "fields": {
+       "basis": "no_documented_sensor",
+       "step": 3
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "e3_response_sha256": null,
+    "parse_reason": null,
+    "sentences": [
+     {
+      "ids": [
+       "de2f96:05"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 33
+       }
+      ],
+      "text": "Review position: routine (below the top 30% by the ranking score). Listed ranking inputs: the task and the total duration.",
+      "type": "RANK_REASON"
+     },
+     {
+      "ids": [
+       "de2f96:06"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 33
+       }
+      ],
+      "text": "For this task, the ranking model gives about the same score at this duration than at the typical duration of error-free reference activities.",
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "ids": [
+       "de2f96:02",
+       "de2f96:03"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 33
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 33
+       }
+      ],
+      "text": "Its duration is at the 56th percentile of error-free reference activities of this task, within their 10th-90th percentile range. Reference n=25.",
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "ids": [
+       "de2f96:04"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 40,
+        "population": "eligible_labelled",
+        "source": "training_reference",
+        "task": 33
+       }
+      ],
+      "text": "In 40 reference activities of this task, 38% had at least one annotated error.",
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "ids": [
+       "de2f96:32"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 33
+       }
+      ],
+      "text": "The longest interval with no recorded sensor event was 81.6 s (from 21.8 s to 103.4 s).",
+      "type": "GAP_IS"
+     },
+     {
+      "ids": [
+       "de2f96:08",
+       "de2f96:16",
+       "de2f96:20"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 33
+       },
+       {
+        "source": "raw_events",
+        "task": 33
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 33
+       }
+      ],
+      "text": "Documented step 2 ('takes the pencil case from the desk shelf') cannot be confirmed from the sensors: its documented sensor(s) ZV122 recorded no event. This does not show that the step was skipped. Silence reference: ZV122: no event in 36% of 25 error-free reference activities.",
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "ids": [
+       "de2f96:09"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 33
+       }
+      ],
+      "text": "Documented step 3 ('sharpens each pencil') cannot be confirmed from the sensors: no sensor is documented for it.",
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "status": "ok",
+    "text": "Why this activity is in this review position:\n- Review position: routine (below the top 30% by the ranking score). Listed ranking inputs: the task and the total duration. [de2f96:05]\n- For this task, the ranking model gives about the same score at this duration than at the typical duration of error-free reference activities. [de2f96:06]\n- Its duration is at the 56th percentile of error-free reference activities of this task, within their 10th-90th percentile range. Reference n=25. [de2f96:02, de2f96:03]\n- In 40 reference activities of this task, 38% had at least one annotated error. [de2f96:04]\nSensor context (did not affect the ranking):\n- The longest interval with no recorded sensor event was 81.6 s (from 21.8 s to 103.4 s). [de2f96:32]\nDocumented steps that cannot be confirmed from the sensors:\n- Documented step 2 ('takes the pencil case from the desk shelf') cannot be confirmed from the sensors: its documented sensor(s) ZV122 recorded no event. This does not show that the step was skipped. Silence reference: ZV122: no event in 36% of 25 error-free reference activities. [de2f96:08, de2f96:16, de2f96:20]\n- Documented step 3 ('sharpens each pencil') cannot be confirmed from the sensors: no sensor is documented for it. [de2f96:09]\n\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E1": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits in the routine band (rank 231 of 400) because the ranking model uses only the task and the total duration of 229.7 seconds, which falls at the 56th percentile of 25 reference runs and within their typical range of 173.0 to 272.6 seconds. Separately from the ranking, events were recorded for the stationery drawer (18.4 to 21.8 s), bin lid (103.4 to 106.8 s), pencil cup mat (126.3 to 129.7 s) and desk lamp (179.2 to 182.6 s), in an order that matches the documented step sequence. Each of these four sensors recorded two events, which is within the reference range. The desk shelf sensor (ZV122) recorded no event during the whole window, which happened in 9 of 25 reference runs. If you review this activity, check the desk shelf sensor's silence and the 81.6-second interval between the drawer closing and the bin lid event.\n\nStep 2 (taking the pencil case from the desk shelf) cannot be confirmed because its only documented sensor recorded no event, and that silence does not show whether the step happened. Step 3 (sharpening each pencil) has no documented sensor, so the sensors cannot confirm it. For step 4, the bin lid and pencil cup mat events show only that those sensors changed state, not that shavings were emptied or that the cup was refilled."
+   },
+   "E2": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits at rank 231 of 400 in the routine band, a position set only by the task and the total duration [de2f96:05, de2f96:06]. The 229.7-second duration is within the reference range for this task, at the 56th percentile [de2f96:02, de2f96:03]. The stationery drawer, bin lid, pencil cup mat and desk lamp each recorded two events, and each count is within the reference range [de2f96:12, de2f96:13, de2f96:14, de2f96:15, de2f96:22, de2f96:23, de2f96:24, de2f96:25]. These sensors first fired in the same order as the documented steps (drawer, bin lid, cup mat, lamp), and the longest gap between events was 81.6 seconds, from 21.8 to 103.4 seconds [de2f96:28, de2f96:27, de2f96:31, de2f96:32]. A reviewer may want to check the desk lamp, which recorded ON at 179.2 seconds and OFF at 182.6 seconds [de2f96:15].\n\nFor step 2, the desk shelf sensor recorded no event during the activity, which also happened in 9 of 25 reference activities, so this step cannot be confirmed either way [de2f96:08, de2f96:16, de2f96:20]. Step 3, sharpening each pencil, has no documented sensor, so the sensors cannot confirm it [de2f96:09]."
+   },
+   "E2.5": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo substantive explanation available.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E3": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo statement beyond the ranking inputs passed verification for this activity.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   }
+  },
+  "footer": "Ranking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person.",
+  "ledger_scope": "de2f96",
+  "scenario": "tsyn-p01"
+ },
+ "tsyn-p02": {
+  "arms": {
+   "E0": {
+    "audit_counts": {
+     "accepted": 7,
+     "caveat_attached": 2,
+     "converted": 0,
+     "proposed": 7,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 7,
+     "truncated": 0
+    },
+    "caveats": [
+     {
+      "items": [
+       {
+        "insufficient": false,
+        "n": 25,
+        "sensor": "QX121",
+        "share_pct": 36
+       }
+      ],
+      "ref_ids": [
+       "fbddef:19"
+      ]
+     },
+     {
+      "items": [
+       {
+        "insufficient": false,
+        "n": 25,
+        "sensor": "KQ125",
+        "share_pct": 36
+       }
+      ],
+      "ref_ids": [
+       "fbddef:18"
+      ]
+     }
+    ],
+    "displayed_claims": [
+     {
+      "cites": [
+       "fbddef:05"
+      ],
+      "fields": {
+       "band": "review_first",
+       "inputs": [
+        "task",
+        "duration"
+       ]
+      },
+      "type": "RANK_REASON"
+     },
+     {
+      "cites": [
+       "fbddef:06"
+      ],
+      "fields": {
+       "direction": "higher"
+      },
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "cites": [
+       "fbddef:02",
+       "fbddef:03"
+      ],
+      "fields": {
+       "direction": "above",
+       "percentile": 100
+      },
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "cites": [
+       "fbddef:28"
+      ],
+      "fields": {
+       "end_s": 306.1,
+       "seconds": 133.1,
+       "start_s": 173.0
+      },
+      "type": "GAP_IS"
+     },
+     {
+      "cites": [
+       "fbddef:07",
+       "fbddef:16"
+      ],
+      "fields": {
+       "basis": "documented_sensor_silent",
+       "step": 1
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "cites": [
+       "fbddef:11",
+       "fbddef:15"
+      ],
+      "fields": {
+       "basis": "documented_sensor_silent",
+       "step": 5
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "cites": [
+       "fbddef:09"
+      ],
+      "fields": {
+       "basis": "no_documented_sensor",
+       "step": 3
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "e3_response_sha256": null,
+    "parse_reason": null,
+    "sentences": [
+     {
+      "ids": [
+       "fbddef:05"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 33
+       }
+      ],
+      "text": "Review position: review first (top 10% of development activities by the ranking score). Listed ranking inputs: the task and the total duration.",
+      "type": "RANK_REASON"
+     },
+     {
+      "ids": [
+       "fbddef:06"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 33
+       }
+      ],
+      "text": "For this task, the ranking model gives a higher score at this duration than at the typical duration of error-free reference activities.",
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "ids": [
+       "fbddef:02",
+       "fbddef:03"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 33
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 33
+       }
+      ],
+      "text": "Its duration is at the 100th percentile of error-free reference activities of this task, above their 10th-90th percentile range. Reference n=25.",
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "ids": [
+       "fbddef:28"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 33
+       }
+      ],
+      "text": "The longest interval with no recorded sensor event was 133.1 s (from 173.0 s to 306.1 s).",
+      "type": "GAP_IS"
+     },
+     {
+      "ids": [
+       "fbddef:07",
+       "fbddef:16",
+       "fbddef:19"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 33
+       },
+       {
+        "source": "raw_events",
+        "task": 33
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 33
+       }
+      ],
+      "text": "Documented step 1 ('opens the stationery drawer') cannot be confirmed from the sensors: its documented sensor(s) QX121 recorded no event. This does not show that the step was skipped. Silence reference: QX121: no event in 36% of 25 error-free reference activities.",
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "ids": [
+       "fbddef:11",
+       "fbddef:15",
+       "fbddef:18"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 33
+       },
+       {
+        "source": "raw_events",
+        "task": 33
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 33
+       }
+      ],
+      "text": "Documented step 5 ('turns on the desk lamp') cannot be confirmed from the sensors: its documented sensor(s) KQ125 recorded no event. This does not show that the step was skipped. Silence reference: KQ125: no event in 36% of 25 error-free reference activities.",
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "ids": [
+       "fbddef:09"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 33
+       }
+      ],
+      "text": "Documented step 3 ('sharpens each pencil') cannot be confirmed from the sensors: no sensor is documented for it.",
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "status": "ok",
+    "text": "Why this activity is in this review position:\n- Review position: review first (top 10% of development activities by the ranking score). Listed ranking inputs: the task and the total duration. [fbddef:05]\n- For this task, the ranking model gives a higher score at this duration than at the typical duration of error-free reference activities. [fbddef:06]\n- Its duration is at the 100th percentile of error-free reference activities of this task, above their 10th-90th percentile range. Reference n=25. [fbddef:02, fbddef:03]\nSensor context (did not affect the ranking):\n- The longest interval with no recorded sensor event was 133.1 s (from 173.0 s to 306.1 s). [fbddef:28]\nDocumented steps that cannot be confirmed from the sensors:\n- Documented step 1 ('opens the stationery drawer') cannot be confirmed from the sensors: its documented sensor(s) QX121 recorded no event. This does not show that the step was skipped. Silence reference: QX121: no event in 36% of 25 error-free reference activities. [fbddef:07, fbddef:16, fbddef:19]\n- Documented step 5 ('turns on the desk lamp') cannot be confirmed from the sensors: its documented sensor(s) KQ125 recorded no event. This does not show that the step was skipped. Silence reference: KQ125: no event in 36% of 25 error-free reference activities. [fbddef:11, fbddef:15, fbddef:18]\n- Documented step 3 ('sharpens each pencil') cannot be confirmed from the sensors: no sensor is documented for it. [fbddef:09]\n\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E1": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity is placed in the review-first band (rank 20 of 400) based only on the task and its total duration of 306.1 seconds, which is above all 25 reference runs of this task (90th percentile 280.2 seconds, median 227.7 seconds). The desk shelf sensor recorded events at 67.3 and 71.9 seconds, the bin lid at 137.7 and 142.3 seconds, and the pencil cup mat at 168.4 and 173.0 seconds, each with a count within the reference range. No sensor event was recorded in the last 133.1 seconds, from 173.0 seconds to the end at 306.1 seconds, so a reviewer may want to check what that stretch contains. The stationery drawer and desk lamp sensors recorded no events during the activity, which happened in 9 of the 25 reference runs for each sensor. None of these sensor observations affect the review position.\n\nStep 3, sharpening each pencil, has no documented sensor, so the sensors cannot confirm it. Step 1, opening the stationery drawer, and step 5, turning on the desk lamp, cannot be confirmed from the sensors either, because their documented sensors recorded no events in this window. That absence of events does not show whether these steps were done."
+   },
+   "E2": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits in the review-first band at rank 20 of 400, a position set only by the task and its 306.1-second duration, which is above the reference 90th percentile of 280.2 seconds (n=25) [fbddef:01, fbddef:02, fbddef:03, fbddef:05, fbddef:06]. The task-specific prior had insufficient reference data, so the duration carries the placement [fbddef:04, fbddef:05]. The recorded events run in order: desk shelf at 67.3–71.9 s, bin lid at 137.7–142.3 s, and pencil cup mat at 168.4–173.0 s, each with a count within the reference range [fbddef:12, fbddef:13, fbddef:14, fbddef:22, fbddef:23, fbddef:24, fbddef:26, fbddef:25]. A reviewer may want to check the 133.1 seconds from 173.0 s to the end, when no sensor events were recorded, since much of the duration falls in that window [fbddef:28, fbddef:02]. The desk lamp and stationery drawer sensors recorded no events, and no event from these sensors was recorded in 36% of the 25 reference activities [fbddef:15, fbddef:16, fbddef:18, fbddef:19].\n\nStep 3, sharpening each pencil, has no documented sensor, so the sensor data neither confirm nor rule it out [fbddef:09]. Steps 1 (opening the stationery drawer) and 5 (turning on the desk lamp) cannot be confirmed because their documented sensors recorded no event in the window, which does not show whether these steps happened [fbddef:07, fbddef:11, fbddef:15, fbddef:16]."
+   },
+   "E2.5": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo substantive explanation available.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E3": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo statement beyond the ranking inputs passed verification for this activity.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   }
+  },
+  "footer": "Ranking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person.",
+  "ledger_scope": "fbddef",
+  "scenario": "tsyn-p02"
+ },
+ "tsyn-p03": {
+  "arms": {
+   "E0": {
+    "audit_counts": {
+     "accepted": 6,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 6,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 6,
+     "truncated": 0
+    },
+    "caveats": [],
+    "displayed_claims": [
+     {
+      "cites": [
+       "0011c9:05"
+      ],
+      "fields": {
+       "band": "review_next",
+       "inputs": [
+        "task",
+        "duration"
+       ]
+      },
+      "type": "RANK_REASON"
+     },
+     {
+      "cites": [
+       "0011c9:06"
+      ],
+      "fields": {
+       "direction": "lower"
+      },
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "cites": [
+       "0011c9:02",
+       "0011c9:03"
+      ],
+      "fields": {
+       "direction": "above",
+       "percentile": 100
+      },
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "cites": [
+       "0011c9:04"
+      ],
+      "fields": {
+       "n": 40,
+       "rate_pct": 38
+      },
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "cites": [
+       "0011c9:25"
+      ],
+      "fields": {
+       "count": 5,
+       "direction": "above",
+       "sensor": "ZV102"
+      },
+      "type": "REPEAT_OBSERVED"
+     },
+     {
+      "cites": [
+       "0011c9:09"
+      ],
+      "fields": {
+       "basis": "no_documented_sensor",
+       "step": 3
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "e3_response_sha256": null,
+    "parse_reason": null,
+    "sentences": [
+     {
+      "ids": [
+       "0011c9:05"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 31
+       }
+      ],
+      "text": "Review position: review next (next 20% by the ranking score). Listed ranking inputs: the task and the total duration.",
+      "type": "RANK_REASON"
+     },
+     {
+      "ids": [
+       "0011c9:06"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 31
+       }
+      ],
+      "text": "For this task, the ranking model gives a lower score at this duration than at the typical duration of error-free reference activities.",
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "ids": [
+       "0011c9:02",
+       "0011c9:03"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 31
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 31
+       }
+      ],
+      "text": "Its duration is at the 100th percentile of error-free reference activities of this task, above their 10th-90th percentile range. Reference n=25.",
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "ids": [
+       "0011c9:04"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 40,
+        "population": "eligible_labelled",
+        "source": "training_reference",
+        "task": 31
+       }
+      ],
+      "text": "In 40 reference activities of this task, 38% had at least one annotated error.",
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "ids": [
+       "0011c9:25"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "raw_events+training_reference",
+        "task": 31
+       }
+      ],
+      "text": "Sensor ZV102 (craft tray) recorded 5 events, above the 10th-90th percentile range of error-free reference activities of this task. Reference n=25.",
+      "type": "REPEAT_OBSERVED"
+     },
+     {
+      "ids": [
+       "0011c9:09"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 31
+       }
+      ],
+      "text": "Documented step 3 ('trims the stems over a sheet of newspaper') cannot be confirmed from the sensors: no sensor is documented for it.",
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "status": "ok",
+    "text": "Why this activity is in this review position:\n- Review position: review next (next 20% by the ranking score). Listed ranking inputs: the task and the total duration. [0011c9:05]\n- For this task, the ranking model gives a lower score at this duration than at the typical duration of error-free reference activities. [0011c9:06]\n- Its duration is at the 100th percentile of error-free reference activities of this task, above their 10th-90th percentile range. Reference n=25. [0011c9:02, 0011c9:03]\n- In 40 reference activities of this task, 38% had at least one annotated error. [0011c9:04]\nSensor context (did not affect the ranking):\n- Sensor ZV102 (craft tray) recorded 5 events, above the 10th-90th percentile range of error-free reference activities of this task. Reference n=25. [0011c9:25]\nDocumented steps that cannot be confirmed from the sensors:\n- Documented step 3 ('trims the stems over a sheet of newspaper') cannot be confirmed from the sensors: no sensor is documented for it. [0011c9:09]\n\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E1": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity is placed at review next (rank 72 of 400) based only on the task and its total duration of 244.5 seconds, which is longer than all 25 reference runs of this task (median 183.5 seconds, 90th percentile 224.0 seconds). Separately from the ranking, the craft tray sensor (ZV102) recorded 5 events between 53.8 and 68.6 seconds, more than the typical range of 1 to 3 in reference runs, so a reviewer may want to look at that stretch. There is also a 52.5-second interval with no recorded events, between the vase mat event at 138.2 seconds and the display-shelf lamp event at 190.7 seconds. All five documented sensors recorded events, in the same order as the documented steps: hall cabinet door, craft tray, utility tap, vase mat, then display-shelf lamp. The lamp recorded ON at 190.7 seconds and OFF at 194.4 seconds, and the reviewer may wish to check this against step 5.\n\nStep 3, trimming the stems over a sheet of newspaper, has no documented sensor, so the sensor data cannot confirm whether or when it occurred. The vase mat and utility tap events relate to step 4, but they do not show whether the vase itself was filled or placed on the mat."
+   },
+   "E2": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity is placed in the review-next band (rank 72 of 400) by a model that uses only the task and the total duration [0011c9:05, 0011c9:01]. Its 244.5-second duration is above the 90th percentile of 224.0 seconds for 25 reference runs, compared with a median of 183.5 seconds [0011c9:02, 0011c9:03, 0011c9:06]. Separately from the position, the craft tray sensor recorded 5 events between 53.8 and 68.6 seconds, above the typical range of 1 to 3, which a reviewer may want to look at [0011c9:13, 0011c9:25]. The documented sensors fired in the same order as the documented steps, from the hall cabinet door at 19.6 seconds through the display-shelf lamp at 190.7 seconds [0011c9:29, 0011c9:31, 0011c9:33, 0011c9:28, 0011c9:36]. A reviewer could also check the 52.5-second stretch with no events between 138.2 and 190.7 seconds, and the lamp's OFF event at 194.4 seconds, 3.7 seconds after its ON event [0011c9:37, 0011c9:16].\n\nStep 3, trimming the stems over newspaper, has no documented sensor, so the sensor data cannot show anything about it [0011c9:09]. For step 4, the tap and vase mat events do not by themselves show that the vase was filled or that the vase was the item placed on the mat [0011c9:10, 0011c9:14, 0011c9:15]."
+   },
+   "E2.5": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo substantive explanation available.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E3": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo statement beyond the ranking inputs passed verification for this activity.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   }
+  },
+  "footer": "Ranking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person.",
+  "ledger_scope": "0011c9",
+  "scenario": "tsyn-p03"
+ },
+ "tsyn-p04": {
+  "arms": {
+   "E0": {
+    "audit_counts": {
+     "accepted": 7,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 7,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 7,
+     "truncated": 0
+    },
+    "caveats": [],
+    "displayed_claims": [
+     {
+      "cites": [
+       "f55c35:05"
+      ],
+      "fields": {
+       "band": "review_first",
+       "inputs": [
+        "task",
+        "duration"
+       ]
+      },
+      "type": "RANK_REASON"
+     },
+     {
+      "cites": [
+       "f55c35:06"
+      ],
+      "fields": {
+       "direction": "higher"
+      },
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "cites": [
+       "f55c35:02",
+       "f55c35:03"
+      ],
+      "fields": {
+       "direction": "above",
+       "percentile": 100
+      },
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "cites": [
+       "f55c35:04"
+      ],
+      "fields": {
+       "n": 40,
+       "rate_pct": 38
+      },
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "cites": [
+       "f55c35:31"
+      ],
+      "fields": {
+       "end_s": 144.9,
+       "seconds": 39.9,
+       "start_s": 105.0
+      },
+      "type": "GAP_IS"
+     },
+     {
+      "cites": [
+       "f55c35:07"
+      ],
+      "fields": {
+       "basis": "no_documented_sensor",
+       "step": 1
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "cites": [
+       "f55c35:09"
+      ],
+      "fields": {
+       "basis": "no_documented_sensor",
+       "step": 3
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "e3_response_sha256": null,
+    "parse_reason": null,
+    "sentences": [
+     {
+      "ids": [
+       "f55c35:05"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 32
+       }
+      ],
+      "text": "Review position: review first (top 10% of development activities by the ranking score). Listed ranking inputs: the task and the total duration.",
+      "type": "RANK_REASON"
+     },
+     {
+      "ids": [
+       "f55c35:06"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 32
+       }
+      ],
+      "text": "For this task, the ranking model gives a higher score at this duration than at the typical duration of error-free reference activities.",
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "ids": [
+       "f55c35:02",
+       "f55c35:03"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 32
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 32
+       }
+      ],
+      "text": "Its duration is at the 100th percentile of error-free reference activities of this task, above their 10th-90th percentile range. Reference n=25.",
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "ids": [
+       "f55c35:04"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 40,
+        "population": "eligible_labelled",
+        "source": "training_reference",
+        "task": 32
+       }
+      ],
+      "text": "In 40 reference activities of this task, 38% had at least one annotated error.",
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "ids": [
+       "f55c35:31"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 32
+       }
+      ],
+      "text": "The longest interval with no recorded sensor event was 39.9 s (from 105.0 s to 144.9 s).",
+      "type": "GAP_IS"
+     },
+     {
+      "ids": [
+       "f55c35:07"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 32
+       }
+      ],
+      "text": "Documented step 1 ('opens the radio cupboard') cannot be confirmed from the sensors: no sensor is documented for it.",
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "ids": [
+       "f55c35:09"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 32
+       }
+      ],
+      "text": "Documented step 3 ('reads the station card') cannot be confirmed from the sensors: no sensor is documented for it.",
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "status": "ok",
+    "text": "Why this activity is in this review position:\n- Review position: review first (top 10% of development activities by the ranking score). Listed ranking inputs: the task and the total duration. [f55c35:05]\n- For this task, the ranking model gives a higher score at this duration than at the typical duration of error-free reference activities. [f55c35:06]\n- Its duration is at the 100th percentile of error-free reference activities of this task, above their 10th-90th percentile range. Reference n=25. [f55c35:02, f55c35:03]\n- In 40 reference activities of this task, 38% had at least one annotated error. [f55c35:04]\nSensor context (did not affect the ranking):\n- The longest interval with no recorded sensor event was 39.9 s (from 105.0 s to 144.9 s). [f55c35:31]\nDocumented steps that cannot be confirmed from the sensors:\n- Documented step 1 ('opens the radio cupboard') cannot be confirmed from the sensors: no sensor is documented for it. [f55c35:07]\n- Documented step 3 ('reads the station card') cannot be confirmed from the sensors: no sensor is documented for it. [f55c35:09]\n\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E1": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity is placed at review first (rank 31 of 400) by a model that uses only the task and the total duration of 185.8 seconds. That duration is above all 25 reference runs of this task (median 138.5 s, 90th percentile 170.2 s), and 15 of 40 earlier runs of this task were recorded as errors. Separately from the ranking, the reviewer may want to check the 39.9-second stretch between 105.0 s and 144.9 s, during which no sensor event was recorded. The reviewer may also want to check KQ115, which the step map links to the window light but which has no documented meaning or location. The documented sensors fired in the order cupboard door (14.9 s), radio shelf (40.9 s), counter socket (83.6 s) and radio pad (102.2 s), each twice, which is within the reference range for repeat counts.\n\nReading the station card (step 3) has no documented sensor, so the sensors cannot confirm it. Turning on the window light (step 5) cannot be confirmed because KQ115 is undocumented in the sensor map. The step map lists no sensor for opening the radio cupboard (step 1), although QX111 is documented as the radio cupboard door, so the reviewer may want to resolve that mismatch."
+   },
+   "E2": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity is placed in the review-first band at rank 31 of 400 with a score of 0.9701, and that placement comes only from the task and the total duration [f55c35:01, f55c35:05]. The 185.8-second duration is above every one of the 25 reference runs, whose 90th percentile is 170.2 seconds, and the model's score at the typical 138.5 seconds would be 0.7685 [f55c35:02, f55c35:03, f55c35:06]. Separately from the ranking, the radio cupboard door, radio shelf, counter socket and radio pad each recorded two events, in that time order, between 14.9 and 105.0 seconds [f55c35:12, f55c35:13, f55c35:14, f55c35:15, f55c35:27, f55c35:29, f55c35:26]. A reviewer may want to check the 39.9-second interval with no recorded events between 105.0 and 144.9 seconds [f55c35:31]. KQ115 recorded events at 144.9 and 147.7 seconds, but it has no documented meaning in the sensor map, even though the step mapping links it to turning on the window light [f55c35:16, f55c35:11].\n\nReading the station card (step 3) has no documented sensor, so the sensors cannot confirm it [f55c35:09]. The step mapping lists no sensor for opening the radio cupboard (step 1), even though the radio cupboard door sensor QX111 recorded events, and a reviewer may want to resolve this mismatch [f55c35:07, f55c35:12]. Turning on the window light (step 5) cannot be confirmed from documented sensors, because its only mapped sensor, KQ115, has no documented meaning or location [f55c35:11, f55c35:16]."
+   },
+   "E2.5": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo substantive explanation available.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E3": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo statement beyond the ranking inputs passed verification for this activity.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   }
+  },
+  "footer": "Ranking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person.",
+  "ledger_scope": "f55c35",
+  "scenario": "tsyn-p04"
+ },
+ "tsyn-p05": {
+  "arms": {
+   "E0": {
+    "audit_counts": {
+     "accepted": 5,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 5,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 5,
+     "truncated": 0
+    },
+    "caveats": [],
+    "displayed_claims": [
+     {
+      "cites": [
+       "856b5e:05"
+      ],
+      "fields": {
+       "band": "review_first",
+       "inputs": [
+        "task",
+        "duration"
+       ]
+      },
+      "type": "RANK_REASON"
+     },
+     {
+      "cites": [
+       "856b5e:02",
+       "856b5e:03"
+      ],
+      "fields": {
+       "direction": "below",
+       "percentile": 0
+      },
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "cites": [
+       "856b5e:04"
+      ],
+      "fields": {
+       "n": 40,
+       "rate_pct": 38
+      },
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "cites": [
+       "856b5e:37"
+      ],
+      "fields": {
+       "end_s": 56.2,
+       "seconds": 26.8,
+       "start_s": 29.4
+      },
+      "type": "GAP_IS"
+     },
+     {
+      "cites": [
+       "856b5e:09"
+      ],
+      "fields": {
+       "basis": "no_documented_sensor",
+       "step": 3
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "e3_response_sha256": null,
+    "parse_reason": null,
+    "sentences": [
+     {
+      "ids": [
+       "856b5e:05"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 31
+       }
+      ],
+      "text": "Review position: review first (top 10% of development activities by the ranking score). Listed ranking inputs: the task and the total duration.",
+      "type": "RANK_REASON"
+     },
+     {
+      "ids": [
+       "856b5e:02",
+       "856b5e:03"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 31
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 31
+       }
+      ],
+      "text": "Its duration is at the 0th percentile of error-free reference activities of this task, below their 10th-90th percentile range. Reference n=25.",
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "ids": [
+       "856b5e:04"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 40,
+        "population": "eligible_labelled",
+        "source": "training_reference",
+        "task": 31
+       }
+      ],
+      "text": "In 40 reference activities of this task, 38% had at least one annotated error.",
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "ids": [
+       "856b5e:37"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 31
+       }
+      ],
+      "text": "The longest interval with no recorded sensor event was 26.8 s (from 29.4 s to 56.2 s).",
+      "type": "GAP_IS"
+     },
+     {
+      "ids": [
+       "856b5e:09"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 31
+       }
+      ],
+      "text": "Documented step 3 ('trims the stems over a sheet of newspaper') cannot be confirmed from the sensors: no sensor is documented for it.",
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "status": "ok",
+    "text": "Why this activity is in this review position:\n- Review position: review first (top 10% of development activities by the ranking score). Listed ranking inputs: the task and the total duration. [856b5e:05]\n- Its duration is at the 0th percentile of error-free reference activities of this task, below their 10th-90th percentile range. Reference n=25. [856b5e:02, 856b5e:03]\n- In 40 reference activities of this task, 38% had at least one annotated error. [856b5e:04]\nSensor context (did not affect the ranking):\n- The longest interval with no recorded sensor event was 26.8 s (from 29.4 s to 56.2 s). [856b5e:37]\nDocumented steps that cannot be confirmed from the sensors:\n- Documented step 3 ('trims the stems over a sheet of newspaper') cannot be confirmed from the sensors: no sensor is documented for it. [856b5e:09]\n\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E1": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity is placed to review first (rank 29 of 400, score 0.74), and that position comes only from the task and its total duration of 124.8 seconds, which is below the reference range for this task (10th percentile 145.8 s, median 186.5 s across 25 references); the ranking model's details are unavailable. Separately from the ranking, all five documented sensors recorded events in the same order as the documented steps: hall cabinet door (10.0–11.9 s), craft tray (27.5–29.4 s), utility tap (56.2–58.1 s), vase mat (68.6–70.5 s) and display-shelf lamp (97.3–99.2 s), each with two events, within the reference repeat range. A reviewer may want to check the 26.8-second interval between the craft tray and utility tap events, where no sensor events were recorded. They may also want to check that the display-shelf lamp shows ON at 97.3 s followed by OFF at 99.2 s. The final 25.6 seconds after the last lamp event also contain no recorded events, which the reviewer can compare against the expected end of the task.\n\nNo sensor is documented for trimming the stems over newspaper (step 3), so that step cannot be confirmed from the sensor data. For step 4, the tap and mat events show activity at those locations but cannot confirm that the vase itself was filled or placed. The sensors also cannot confirm which items were taken from the hall cabinet or craft tray."
+   },
+   "E2": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity is placed in the review-first band at rank 29 of 400, and that position comes only from the task and the total duration of 124.8 seconds. [856b5e:05, 856b5e:01, 856b5e:02] The duration is below the 10th percentile of 145.8 seconds across 25 reference runs of this task, whose median is 186.5 seconds. [856b5e:03] Every documented sensor recorded events, each with a count of 2, within the usual reference range. They fired in the same order as the documented steps: hall cabinet door, craft tray, utility tap, vase mat, then display-shelf lamp. [856b5e:12, 856b5e:13, 856b5e:14, 856b5e:15, 856b5e:16, 856b5e:22, 856b5e:23, 856b5e:24, 856b5e:25, 856b5e:26, 856b5e:31, 856b5e:33, 856b5e:28, 856b5e:36] A reviewer may want to check that the display-shelf lamp recorded ON at 97.3 seconds and OFF at 99.2 seconds. The utility tap also recorded ON and OFF within 1.9 seconds. [856b5e:16, 856b5e:14] There is a 26.8-second interval with no recorded events, between the craft tray at 29.4 seconds and the utility tap at 56.2 seconds. [856b5e:37]\n\nStep 3, trimming the stems over newspaper, has no documented sensor, so the sensor data cannot confirm it either way. [856b5e:09] For step 4, the tap and vase-mat events can be seen, but the sensors cannot confirm that the vase itself was filled or placed on the mat. [856b5e:10, 856b5e:14, 856b5e:15] The hall cabinet door and craft tray events likewise cannot confirm which items were taken. [856b5e:07, 856b5e:08]"
+   },
+   "E2.5": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo substantive explanation available.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E3": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo statement beyond the ranking inputs passed verification for this activity.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   }
+  },
+  "footer": "Ranking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person.",
+  "ledger_scope": "856b5e",
+  "scenario": "tsyn-p05"
+ },
+ "tsyn-p06": {
+  "arms": {
+   "E0": {
+    "audit_counts": {
+     "accepted": 6,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 6,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 6,
+     "truncated": 0
+    },
+    "caveats": [],
+    "displayed_claims": [
+     {
+      "cites": [
+       "b7ad64:05"
+      ],
+      "fields": {
+       "band": "routine",
+       "inputs": [
+        "task",
+        "duration"
+       ]
+      },
+      "type": "RANK_REASON"
+     },
+     {
+      "cites": [
+       "b7ad64:06"
+      ],
+      "fields": {
+       "direction": "lower"
+      },
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "cites": [
+       "b7ad64:02",
+       "b7ad64:03"
+      ],
+      "fields": {
+       "direction": "within",
+       "percentile": 56
+      },
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "cites": [
+       "b7ad64:04"
+      ],
+      "fields": {
+       "n": 40,
+       "rate_pct": 38
+      },
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "cites": [
+       "b7ad64:26"
+      ],
+      "fields": {
+       "count": 5,
+       "direction": "above",
+       "sensor": "ZV112"
+      },
+      "type": "REPEAT_OBSERVED"
+     },
+     {
+      "cites": [
+       "b7ad64:09"
+      ],
+      "fields": {
+       "basis": "no_documented_sensor",
+       "step": 3
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "e3_response_sha256": null,
+    "parse_reason": null,
+    "sentences": [
+     {
+      "ids": [
+       "b7ad64:05"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 32
+       }
+      ],
+      "text": "Review position: routine (below the top 30% by the ranking score). Listed ranking inputs: the task and the total duration.",
+      "type": "RANK_REASON"
+     },
+     {
+      "ids": [
+       "b7ad64:06"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 32
+       }
+      ],
+      "text": "For this task, the ranking model gives a lower score at this duration than at the typical duration of error-free reference activities.",
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "ids": [
+       "b7ad64:02",
+       "b7ad64:03"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 32
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 32
+       }
+      ],
+      "text": "Its duration is at the 56th percentile of error-free reference activities of this task, within their 10th-90th percentile range. Reference n=25.",
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "ids": [
+       "b7ad64:04"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 40,
+        "population": "eligible_labelled",
+        "source": "training_reference",
+        "task": 32
+       }
+      ],
+      "text": "In 40 reference activities of this task, 38% had at least one annotated error.",
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "ids": [
+       "b7ad64:26"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "raw_events+training_reference",
+        "task": 32
+       }
+      ],
+      "text": "Sensor ZV112 (radio shelf) recorded 5 events, above the 10th-90th percentile range of error-free reference activities of this task. Reference n=25.",
+      "type": "REPEAT_OBSERVED"
+     },
+     {
+      "ids": [
+       "b7ad64:09"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 32
+       }
+      ],
+      "text": "Documented step 3 ('reads the station card') cannot be confirmed from the sensors: no sensor is documented for it.",
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "status": "ok",
+    "text": "Why this activity is in this review position:\n- Review position: routine (below the top 30% by the ranking score). Listed ranking inputs: the task and the total duration. [b7ad64:05]\n- For this task, the ranking model gives a lower score at this duration than at the typical duration of error-free reference activities. [b7ad64:06]\n- Its duration is at the 56th percentile of error-free reference activities of this task, within their 10th-90th percentile range. Reference n=25. [b7ad64:02, b7ad64:03]\n- In 40 reference activities of this task, 38% had at least one annotated error. [b7ad64:04]\nSensor context (did not affect the ranking):\n- Sensor ZV112 (radio shelf) recorded 5 events, above the 10th-90th percentile range of error-free reference activities of this task. Reference n=25. [b7ad64:26]\nDocumented steps that cannot be confirmed from the sensors:\n- Documented step 3 ('reads the station card') cannot be confirmed from the sensors: no sensor is documented for it. [b7ad64:09]\n\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E1": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits in the routine band (rank 237 of 400) because its 163.1-second duration falls within the typical range for this task (56th percentile, typical about 157.8 seconds), and the ranking uses only task and duration. Separately from the ranking, the radio shelf sensor (ZV112) recorded 5 events between 35.9 and 45.5 seconds, which is above the reference range of 1 to 3 for this task and may be worth a look. An undocumented sensor, VH116, recorded 4 events between 48.9 and 103.5 seconds, and its meaning and location are unknown. The documented sensors first fired in the order cupboard door, shelf, counter socket, radio pad, then window light, which matches the documented step order. No events were recorded in the final 33.5 seconds (129.6 to 163.1 seconds).\n\nStep 3 (reads the station card) has no documented sensor, so it cannot be confirmed from the sensor data. The task title mentions tuning to a saved station, but no documented step or sensor covers the tuning itself."
+   },
+   "E2": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits in the routine band at rank 237 of 400, a position the ranking model set from only the task and the total duration of 163.1 seconds, which is close to the typical 157.8 seconds (56th percentile). [b7ad64:01, b7ad64:02, b7ad64:03, b7ad64:05, b7ad64:06] Separately from that position, a reviewer could check the radio shelf sensor ZV112, which recorded 5 events between 35.9 and 45.5 seconds, above the usual range of 1 to 3 for this task. [b7ad64:13, b7ad64:26] Sensor VH116, which has no documented meaning or location, recorded 4 events between 48.9 and 103.5 seconds, so a reviewer may want to see what it corresponds to. [b7ad64:14] The documented sensors for the cupboard, shelf, socket, pad and window light first recorded events in the same order as the documented steps. [b7ad64:30, b7ad64:32, b7ad64:34, b7ad64:29, b7ad64:37] No sensor event was recorded in the last 33.5 seconds, from 129.6 seconds to the end at 163.1 seconds. [b7ad64:38]\n\nStep 3, reading the station card, has no documented sensor, so the sensor record cannot confirm it either way. [b7ad64:09]"
+   },
+   "E2.5": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo substantive explanation available.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E3": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo statement beyond the ranking inputs passed verification for this activity.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   }
+  },
+  "footer": "Ranking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person.",
+  "ledger_scope": "b7ad64",
+  "scenario": "tsyn-p06"
+ },
+ "tsyn-p07": {
+  "arms": {
+   "E0": {
+    "audit_counts": {
+     "accepted": 6,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 6,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 6,
+     "truncated": 0
+    },
+    "caveats": [],
+    "displayed_claims": [
+     {
+      "cites": [
+       "238834:05"
+      ],
+      "fields": {
+       "band": "review_first",
+       "inputs": [
+        "task",
+        "duration"
+       ]
+      },
+      "type": "RANK_REASON"
+     },
+     {
+      "cites": [
+       "238834:06"
+      ],
+      "fields": {
+       "direction": "same"
+      },
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "cites": [
+       "238834:02",
+       "238834:03"
+      ],
+      "fields": {
+       "direction": "above",
+       "percentile": 90
+      },
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "cites": [
+       "238834:04"
+      ],
+      "fields": {
+       "n": 40,
+       "rate_pct": 48
+      },
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "cites": [
+       "238834:37"
+      ],
+      "fields": {
+       "end_s": 137.0,
+       "seconds": 65.4,
+       "start_s": 71.6
+      },
+      "type": "GAP_IS"
+     },
+     {
+      "cites": [
+       "238834:09"
+      ],
+      "fields": {
+       "basis": "no_documented_sensor",
+       "step": 3
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "e3_response_sha256": null,
+    "parse_reason": null,
+    "sentences": [
+     {
+      "ids": [
+       "238834:05"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 33
+       }
+      ],
+      "text": "Review position: review first (top 10% of development activities by the ranking score). Listed ranking inputs: the task and the total duration.",
+      "type": "RANK_REASON"
+     },
+     {
+      "ids": [
+       "238834:06"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 33
+       }
+      ],
+      "text": "For this task, the ranking model gives about the same score at this duration than at the typical duration of error-free reference activities.",
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "ids": [
+       "238834:02",
+       "238834:03"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 33
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 21,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 33
+       }
+      ],
+      "text": "Its duration is at the 90th percentile of error-free reference activities of this task, above their 10th-90th percentile range. Reference n=21.",
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "ids": [
+       "238834:04"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 40,
+        "population": "eligible_labelled",
+        "source": "training_reference",
+        "task": 33
+       }
+      ],
+      "text": "In 40 reference activities of this task, 48% had at least one annotated error.",
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "ids": [
+       "238834:37"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 33
+       }
+      ],
+      "text": "The longest interval with no recorded sensor event was 65.4 s (from 71.6 s to 137.0 s).",
+      "type": "GAP_IS"
+     },
+     {
+      "ids": [
+       "238834:09"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 33
+       }
+      ],
+      "text": "Documented step 3 ('sharpens each pencil') cannot be confirmed from the sensors: no sensor is documented for it.",
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "status": "ok",
+    "text": "Why this activity is in this review position:\n- Review position: review first (top 10% of development activities by the ranking score). Listed ranking inputs: the task and the total duration. [238834:05]\n- For this task, the ranking model gives about the same score at this duration than at the typical duration of error-free reference activities. [238834:06]\n- Its duration is at the 90th percentile of error-free reference activities of this task, above their 10th-90th percentile range. Reference n=21. [238834:02, 238834:03]\n- In 40 reference activities of this task, 48% had at least one annotated error. [238834:04]\nSensor context (did not affect the ranking):\n- The longest interval with no recorded sensor event was 65.4 s (from 71.6 s to 137.0 s). [238834:37]\nDocumented steps that cannot be confirmed from the sensors:\n- Documented step 3 ('sharpens each pencil') cannot be confirmed from the sensors: no sensor is documented for it. [238834:09]\n\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E1": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity is in the review-first band (rank 16 of 400), and the ranking model gives the same score (0.7685) at the actual 304.4 seconds as at the typical 251.3 seconds, so the position reflects the task rather than the duration. The 304.4-second duration sits at about the 90th percentile of 21 reference runs (q90 of 304.3), and this task has a recorded prior rate of 48% (19 of 40) in the ledger. Every documented sensor recorded events in step order: drawer open/close at 24.4–29.0 s, desk shelf absent/present at 67.0–71.6 s, bin lid at 137.0–141.6 s, pencil cup mat at 167.4–172.0 s, and desk lamp ON at 237.4 s then OFF at 242.0 s. A reviewer may want to check the 65.4-second span between 71.6 s and 137.0 s with no recorded events, and whether the lamp turning off 4.6 seconds after turning on matches what step 5 is meant to describe. Event counts for all five sensors fall within the reference range of 1 to 3.\n\nStep 3 (sharpens each pencil) has no documented sensor, so the sensor record cannot confirm it. For step 4, the bin lid and pencil cup mat events show only activity at those locations, not whether shavings were emptied or the cup was refilled."
+   },
+   "E2": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits in the review-first band at rank 16 of 400, and the ranking model's score is the same at the typical duration of 251.3 seconds as at the actual duration, so the position reflects the task rather than the time taken [238834:05, 238834:06]. For context, 19 of 40 earlier records of this task were marked as errors, which says nothing about this particular activity [238834:04]. The full duration was 304.4 seconds, at about the 90th percentile of 21 reference runs [238834:02, 238834:03]. Each of the five documented sensors (stationery drawer, desk shelf, bin lid, pencil cup mat, desk lamp) recorded two events, within the reference range, and they fired in that order [238834:12, 238834:13, 238834:14, 238834:15, 238834:16, 238834:22, 238834:23, 238834:24, 238834:25, 238834:26, 238834:31, 238834:33, 238834:28, 238834:36]. A reviewer may want to look at the 65.4-second stretch between 71.6 and 137.0 seconds, when no sensor event was recorded [238834:37].\n\nStep 3, sharpening each pencil, has no documented sensor, so the sensors cannot confirm it, including whether it happened during that quiet stretch [238834:09, 238834:37]. For step 4, the bin lid and pencil cup mat events show only activity at those items, not whether shavings were emptied or the cup was refilled [238834:10, 238834:14, 238834:15]."
+   },
+   "E2.5": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo substantive explanation available.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E3": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo statement beyond the ranking inputs passed verification for this activity.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   }
+  },
+  "footer": "Ranking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person.",
+  "ledger_scope": "238834",
+  "scenario": "tsyn-p07"
+ },
+ "tsyn-p08": {
+  "arms": {
+   "E0": {
+    "audit_counts": {
+     "accepted": 8,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 8,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 8,
+     "truncated": 0
+    },
+    "caveats": [],
+    "displayed_claims": [
+     {
+      "cites": [
+       "0350b8:05"
+      ],
+      "fields": {
+       "band": "review_next",
+       "inputs": [
+        "task",
+        "duration"
+       ]
+      },
+      "type": "RANK_REASON"
+     },
+     {
+      "cites": [
+       "0350b8:06"
+      ],
+      "fields": {
+       "direction": "higher"
+      },
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "cites": [
+       "0350b8:02",
+       "0350b8:03"
+      ],
+      "fields": {
+       "direction": "above",
+       "percentile": 100
+      },
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "cites": [
+       "0350b8:04"
+      ],
+      "fields": {
+       "n": 40,
+       "rate_pct": 38
+      },
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "cites": [
+       "0350b8:25"
+      ],
+      "fields": {
+       "end_s": 554.6,
+       "seconds": 424.3,
+       "start_s": 130.3
+      },
+      "type": "GAP_IS"
+     },
+     {
+      "cites": [
+       "0350b8:10",
+       "0350b8:14",
+       "0350b8:16"
+      ],
+      "fields": {
+       "basis": "documented_sensor_silent",
+       "step": 4
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "cites": [
+       "0350b8:11",
+       "0350b8:15"
+      ],
+      "fields": {
+       "basis": "documented_sensor_silent",
+       "step": 5
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "cites": [
+       "0350b8:09"
+      ],
+      "fields": {
+       "basis": "no_documented_sensor",
+       "step": 3
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "e3_response_sha256": null,
+    "parse_reason": null,
+    "sentences": [
+     {
+      "ids": [
+       "0350b8:05"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 34
+       }
+      ],
+      "text": "Review position: review next (next 20% by the ranking score). Listed ranking inputs: the task and the total duration.",
+      "type": "RANK_REASON"
+     },
+     {
+      "ids": [
+       "0350b8:06"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 34
+       }
+      ],
+      "text": "For this task, the ranking model gives a higher score at this duration than at the typical duration of error-free reference activities.",
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "ids": [
+       "0350b8:02",
+       "0350b8:03"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 34
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 34
+       }
+      ],
+      "text": "Its duration is at the 100th percentile of error-free reference activities of this task, above their 10th-90th percentile range. Reference n=25.",
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "ids": [
+       "0350b8:04"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 40,
+        "population": "eligible_labelled",
+        "source": "training_reference",
+        "task": 34
+       }
+      ],
+      "text": "In 40 reference activities of this task, 38% had at least one annotated error.",
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "ids": [
+       "0350b8:25"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 34
+       }
+      ],
+      "text": "The longest interval with no recorded sensor event was 424.3 s (from 130.3 s to 554.6 s).",
+      "type": "GAP_IS"
+     },
+     {
+      "ids": [
+       "0350b8:10",
+       "0350b8:14",
+       "0350b8:16"
+      ],
+      "provenance": [
+       {
+        "mapping_note": "two sensors are listed for this step on the installer sheet",
+        "source": "documentation+raw_events",
+        "task": 34
+       },
+       {
+        "source": "raw_events",
+        "task": 34
+       },
+       {
+        "source": "raw_events",
+        "task": 34
+       }
+      ],
+      "text": "Documented step 4 ('starts the bread maker and returns the tin') cannot be confirmed from the sensors: its documented sensor(s) JW133, ZV134 recorded no event. This does not show that the step was skipped. Mapping basis: two sensors are listed for this step on the installer sheet.",
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "ids": [
+       "0350b8:11",
+       "0350b8:15"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 34
+       },
+       {
+        "source": "raw_events",
+        "task": 34
+       }
+      ],
+      "text": "Documented step 5 ('switches on the under-cabinet light') cannot be confirmed from the sensors: its documented sensor(s) KQ135 recorded no event. This does not show that the step was skipped.",
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "ids": [
+       "0350b8:09"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 34
+       }
+      ],
+      "text": "Documented step 3 ('measures water in the jug') cannot be confirmed from the sensors: no sensor is documented for it.",
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "status": "ok",
+    "text": "Why this activity is in this review position:\n- Review position: review next (next 20% by the ranking score). Listed ranking inputs: the task and the total duration. [0350b8:05]\n- For this task, the ranking model gives a higher score at this duration than at the typical duration of error-free reference activities. [0350b8:06]\n- Its duration is at the 100th percentile of error-free reference activities of this task, above their 10th-90th percentile range. Reference n=25. [0350b8:02, 0350b8:03]\n- In 40 reference activities of this task, 38% had at least one annotated error. [0350b8:04]\nSensor context (did not affect the ranking):\n- The longest interval with no recorded sensor event was 424.3 s (from 130.3 s to 554.6 s). [0350b8:25]\nDocumented steps that cannot be confirmed from the sensors:\n- Documented step 4 ('starts the bread maker and returns the tin') cannot be confirmed from the sensors: its documented sensor(s) JW133, ZV134 recorded no event. This does not show that the step was skipped. Mapping basis: two sensors are listed for this step on the installer sheet. [0350b8:10, 0350b8:14, 0350b8:16]\n- Documented step 5 ('switches on the under-cabinet light') cannot be confirmed from the sensors: its documented sensor(s) KQ135 recorded no event. This does not show that the step was skipped. [0350b8:11, 0350b8:15]\n- Documented step 3 ('measures water in the jug') cannot be confirmed from the sensors: no sensor is documented for it. [0350b8:09]\n\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E1": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity is placed at \"review next\" (rank 87 of 400) because of the task and its total duration of 554.6 seconds. That duration is above the 90th percentile (508.2 seconds) and above the median (418.2 seconds) of 25 reference runs. Separately from the ranking, the baking cupboard door (QX131) opened and closed at 44.4 and 52.7 seconds, and the flour tin shelf (ZV132) showed absent then present at 122.0 and 130.3 seconds. No events were recorded from the bread maker (JW133), the tin return spot (ZV134) or the under-cabinet light (KQ135) during the whole window, which happened in 1 of 25 reference runs for each. A reviewer may want to check the 424.3-second stretch after 130.3 seconds, when no sensor events were recorded.\n\nStep 3, measuring water in the jug, has no documented sensor, so the sensors cannot confirm it. Steps 4 and 5, starting the bread maker, returning the tin and switching on the under-cabinet light, cannot be confirmed from the sensors either, because their documented sensors recorded no events in this window."
+   },
+   "E2": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity is placed at review next (rank 87 of 400) based only on the task and its total duration of 554.6 seconds, which is above the 90th percentile of 508.2 seconds across 25 reference runs. [0350b8:02, 0350b8:03, 0350b8:05, 0350b8:06] Separately from the ranking, the baking cupboard door sensor recorded an open at 44.4 seconds and a close at 52.7 seconds, and the flour tin shelf sensor recorded absent at 122.0 seconds and present at 130.3 seconds. [0350b8:12, 0350b8:13, 0350b8:24] No event was recorded from the bread maker, the tin return spot or the under-cabinet light during the full window, which happened in 1 of 25 reference runs for each of these sensors. [0350b8:14, 0350b8:15, 0350b8:16, 0350b8:17, 0350b8:18, 0350b8:21] The last recorded event was at 130.3 seconds, followed by 424.3 seconds with no recorded event until the end. [0350b8:25] A reviewer could check what took place during that stretch and whether the bread maker, tin return and light steps can be confirmed by other means. [0350b8:10, 0350b8:11, 0350b8:25]\n\nStep 3, measuring water in the jug, has no documented sensor, so the sensor data cannot confirm it. [0350b8:09] Steps 4 and 5 have documented sensors with no recorded events, which shows only that no event was recorded, not whether those steps took place. [0350b8:10, 0350b8:11, 0350b8:14, 0350b8:15, 0350b8:16]"
+   },
+   "E2.5": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo substantive explanation available.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E3": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo statement beyond the ranking inputs passed verification for this activity.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   }
+  },
+  "footer": "Ranking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person.",
+  "ledger_scope": "0350b8",
+  "scenario": "tsyn-p08"
+ },
+ "tsyn-p09": {
+  "arms": {
+   "E0": {
+    "audit_counts": {
+     "accepted": 6,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 6,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 6,
+     "truncated": 0
+    },
+    "caveats": [],
+    "displayed_claims": [
+     {
+      "cites": [
+       "f93db0:05"
+      ],
+      "fields": {
+       "band": "routine",
+       "inputs": [
+        "task",
+        "duration"
+       ]
+      },
+      "type": "RANK_REASON"
+     },
+     {
+      "cites": [
+       "f93db0:06"
+      ],
+      "fields": {
+       "direction": "same"
+      },
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "cites": [
+       "f93db0:02",
+       "f93db0:03"
+      ],
+      "fields": {
+       "direction": "within",
+       "percentile": 56
+      },
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "cites": [
+       "f93db0:04"
+      ],
+      "fields": {
+       "n": 40,
+       "rate_pct": 38
+      },
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "cites": [
+       "f93db0:33"
+      ],
+      "fields": {
+       "end_s": 133.9,
+       "seconds": 57.2,
+       "start_s": 76.7
+      },
+      "type": "GAP_IS"
+     },
+     {
+      "cites": [
+       "f93db0:09"
+      ],
+      "fields": {
+       "basis": "no_documented_sensor",
+       "step": 3
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "e3_response_sha256": null,
+    "parse_reason": null,
+    "sentences": [
+     {
+      "ids": [
+       "f93db0:05"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 31
+       }
+      ],
+      "text": "Review position: routine (below the top 30% by the ranking score). Listed ranking inputs: the task and the total duration.",
+      "type": "RANK_REASON"
+     },
+     {
+      "ids": [
+       "f93db0:06"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 31
+       }
+      ],
+      "text": "For this task, the ranking model gives about the same score at this duration than at the typical duration of error-free reference activities.",
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "ids": [
+       "f93db0:02",
+       "f93db0:03"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 31
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 31
+       }
+      ],
+      "text": "Its duration is at the 56th percentile of error-free reference activities of this task, within their 10th-90th percentile range. Reference n=25.",
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "ids": [
+       "f93db0:04"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 40,
+        "population": "eligible_labelled",
+        "source": "training_reference",
+        "task": 31
+       }
+      ],
+      "text": "In 40 reference activities of this task, 38% had at least one annotated error.",
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "ids": [
+       "f93db0:33"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 31
+       }
+      ],
+      "text": "The longest interval with no recorded sensor event was 57.2 s (from 76.7 s to 133.9 s).",
+      "type": "GAP_IS"
+     },
+     {
+      "ids": [
+       "f93db0:09"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 31
+       }
+      ],
+      "text": "Documented step 3 ('trims the stems over a sheet of newspaper') cannot be confirmed from the sensors: no sensor is documented for it.",
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "status": "ok",
+    "text": "Why this activity is in this review position:\n- Review position: routine (below the top 30% by the ranking score). Listed ranking inputs: the task and the total duration. [f93db0:05]\n- For this task, the ranking model gives about the same score at this duration than at the typical duration of error-free reference activities. [f93db0:06]\n- Its duration is at the 56th percentile of error-free reference activities of this task, within their 10th-90th percentile range. Reference n=25. [f93db0:02, f93db0:03]\n- In 40 reference activities of this task, 38% had at least one annotated error. [f93db0:04]\nSensor context (did not affect the ranking):\n- The longest interval with no recorded sensor event was 57.2 s (from 76.7 s to 133.9 s). [f93db0:33]\nDocumented steps that cannot be confirmed from the sensors:\n- Documented step 3 ('trims the stems over a sheet of newspaper') cannot be confirmed from the sensors: no sensor is documented for it. [f93db0:09]\n\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E1": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits at a routine position (rank 248 of 400), which comes only from the task and its 243.4-second duration; that duration is at the 56th percentile of 25 reference runs, within the typical 183.4–288.7 second range. Separately from the ranking, the utility tap sensor (JW103) recorded no event during the whole window, which happened in only 1 of 25 reference runs. The undocumented sensor VH106 fired four times (ON/OFF near 73 s and 151 s), so a reviewer may want to check what it is. The documented sensors for the hall cabinet door, craft tray, vase mat and display-shelf lamp each recorded two events, within reference counts, in the documented step order. There is a 57.2-second stretch with no documented-sensor events between 76.7 s and 133.9 s.\n\nStep 3 (trimming the stems over newspaper) has no documented sensor, so the sensor data cannot confirm it either way. For step 4, the vase mat recorded events, but the lack of a tap event shows only that no event was recorded, not whether the vase was filled."
+   },
+   "E2": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits in the routine band (rank 248 of 400) because of the task and its 243.4-second duration alone, which falls at the 56th percentile of 25 reference runs (median 236.9 s). [f93db0:05, f93db0:06, f93db0:02, f93db0:03] Across 40 earlier records of this task, 15 were marked with errors, which is background for the task rather than a finding about this activity. [f93db0:04] One thing worth checking is the utility tap sensor JW103, which recorded no event in the whole window, something seen in 1 of 25 reference runs. [f93db0:17, f93db0:18] Sensor VH106 has no documented meaning or location, and it recorded 4 events between 73.0 s and 154.6 s. [f93db0:14] The documented sensors that recorded events did so in the order of the steps, each with event counts within the reference range, and there was a 57.2-second gap with no events between 76.7 s and 133.9 s. [f93db0:27, f93db0:28, f93db0:29, f93db0:30, f93db0:31, f93db0:32, f93db0:23, f93db0:24, f93db0:25, f93db0:26, f93db0:33]\n\nStep 3, trimming the stems over newspaper, has no documented sensor, so the sensors cannot confirm it. [f93db0:09] For step 4, the vase mat sensor ZV104 recorded events at 133.9 s and 137.6 s, but the tap sensor recorded no event, so the filling part of the step cannot be confirmed from the sensors. [f93db0:10, f93db0:15, f93db0:17]"
+   },
+   "E2.5": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo substantive explanation available.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E3": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo statement beyond the ranking inputs passed verification for this activity.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   }
+  },
+  "footer": "Ranking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person.",
+  "ledger_scope": "f93db0",
+  "scenario": "tsyn-p09"
+ },
+ "tsyn-p10": {
+  "arms": {
+   "E0": {
+    "audit_counts": {
+     "accepted": 6,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 6,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 6,
+     "truncated": 0
+    },
+    "caveats": [],
+    "displayed_claims": [
+     {
+      "cites": [
+       "6f461d:05"
+      ],
+      "fields": {
+       "band": "routine",
+       "inputs": [
+        "task",
+        "duration"
+       ]
+      },
+      "type": "RANK_REASON"
+     },
+     {
+      "cites": [
+       "6f461d:06"
+      ],
+      "fields": {
+       "direction": "lower"
+      },
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "cites": [
+       "6f461d:02",
+       "6f461d:03"
+      ],
+      "fields": {
+       "direction": "below",
+       "percentile": 0
+      },
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "cites": [
+       "6f461d:04"
+      ],
+      "fields": {
+       "n": 30,
+       "rate_pct": 33
+      },
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "cites": [
+       "6f461d:37"
+      ],
+      "fields": {
+       "end_s": 114.8,
+       "seconds": 54.9,
+       "start_s": 59.9
+      },
+      "type": "GAP_IS"
+     },
+     {
+      "cites": [
+       "6f461d:09"
+      ],
+      "fields": {
+       "basis": "no_documented_sensor",
+       "step": 3
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "e3_response_sha256": null,
+    "parse_reason": null,
+    "sentences": [
+     {
+      "ids": [
+       "6f461d:05"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 34
+       }
+      ],
+      "text": "Review position: routine (below the top 30% by the ranking score). Listed ranking inputs: the task and the total duration.",
+      "type": "RANK_REASON"
+     },
+     {
+      "ids": [
+       "6f461d:06"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 34
+       }
+      ],
+      "text": "For this task, the ranking model gives a lower score at this duration than at the typical duration of error-free reference activities.",
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "ids": [
+       "6f461d:02",
+       "6f461d:03"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 34
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 20,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 34
+       }
+      ],
+      "text": "Its duration is at the 0th percentile of error-free reference activities of this task, below their 10th-90th percentile range. Reference n=20.",
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "ids": [
+       "6f461d:04"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 30,
+        "population": "eligible_labelled",
+        "source": "training_reference",
+        "task": 34
+       }
+      ],
+      "text": "In 30 reference activities of this task, 33% had at least one annotated error.",
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "ids": [
+       "6f461d:37"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 34
+       }
+      ],
+      "text": "The longest interval with no recorded sensor event was 54.9 s (from 59.9 s to 114.8 s).",
+      "type": "GAP_IS"
+     },
+     {
+      "ids": [
+       "6f461d:09"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 34
+       }
+      ],
+      "text": "Documented step 3 ('measures water in the jug') cannot be confirmed from the sensors: no sensor is documented for it.",
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "status": "ok",
+    "text": "Why this activity is in this review position:\n- Review position: routine (below the top 30% by the ranking score). Listed ranking inputs: the task and the total duration. [6f461d:05]\n- For this task, the ranking model gives a lower score at this duration than at the typical duration of error-free reference activities. [6f461d:06]\n- Its duration is at the 0th percentile of error-free reference activities of this task, below their 10th-90th percentile range. Reference n=20. [6f461d:02, 6f461d:03]\n- In 30 reference activities of this task, 33% had at least one annotated error. [6f461d:04]\nSensor context (did not affect the ranking):\n- The longest interval with no recorded sensor event was 54.9 s (from 59.9 s to 114.8 s). [6f461d:37]\nDocumented steps that cannot be confirmed from the sensors:\n- Documented step 3 ('measures water in the jug') cannot be confirmed from the sensors: no sensor is documented for it. [6f461d:09]\n\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E1": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits at a routine position, rank 271 of 400, based only on the task and the total duration of 255.0 seconds. That duration is below the 10th percentile of 299.5 seconds for 20 reference runs, whose median is 386.5 seconds. The model's score at this duration is 0.0215, compared with 0.168 at the typical duration. Separately from the position, every documented sensor recorded two events in the same sequence as the documented steps: the cupboard door, flour tin shelf, bread maker, tin return spot and then the under-cabinet light. A reviewer who looks may want to check the bread maker ON at 114.8 s followed by OFF at 118.5 s, and the 54.9-second interval with no recorded events between 59.9 s and 114.8 s.\n\nStep 3, measuring water in the jug, has no documented sensor, so the sensor data cannot confirm it either way. The sensor events also cannot show what was loaded into the bread maker or how much water was measured."
+   },
+   "E2": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits in the routine band at rank 271 of 400, a position set only by the task and the 255.0-second duration. [6f461d:01, 6f461d:02, 6f461d:05] That duration is below the reference 10th percentile of 299.5 seconds (median 386.5 seconds), and the ranking model gives it a lower score than it would at the typical duration. [6f461d:03, 6f461d:06] Each of the five mapped sensors recorded two events, a count within the reference range of 1 to 3. [6f461d:12, 6f461d:13, 6f461d:14, 6f461d:15, 6f461d:16, 6f461d:22, 6f461d:23, 6f461d:24, 6f461d:25, 6f461d:26] Their first events came in the same order as the documented steps: cupboard door, flour tin shelf, bread maker, tin return spot, then under-cabinet light. [6f461d:29, 6f461d:31, 6f461d:33, 6f461d:28, 6f461d:36] A reviewer who chooses to look could check the 54.9-second gap between 59.9 and 114.8 seconds, and the bread maker's ON at 114.8 seconds followed by OFF at 118.5 seconds. [6f461d:37, 6f461d:14]\n\nStep 3, measuring water in the jug, has no documented sensor, so the sensor events cannot confirm it either way. [6f461d:09] Step 4 maps to both the bread maker and the tin return spot, and the events show only that each sensor recorded activity, not how the step was carried out. [6f461d:10, 6f461d:14, 6f461d:15]"
+   },
+   "E2.5": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo substantive explanation available.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E3": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo statement beyond the ranking inputs passed verification for this activity.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   }
+  },
+  "footer": "Ranking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person.",
+  "ledger_scope": "6f461d",
+  "scenario": "tsyn-p10"
+ },
+ "tsyn-p11": {
+  "arms": {
+   "E0": {
+    "audit_counts": {
+     "accepted": 6,
+     "caveat_attached": 0,
+     "converted": 0,
+     "proposed": 6,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 6,
+     "truncated": 0
+    },
+    "caveats": [],
+    "displayed_claims": [
+     {
+      "cites": [
+       "730969:05"
+      ],
+      "fields": {
+       "band": "review_first",
+       "inputs": [
+        "task",
+        "duration"
+       ]
+      },
+      "type": "RANK_REASON"
+     },
+     {
+      "cites": [
+       "730969:06"
+      ],
+      "fields": {
+       "direction": "same"
+      },
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "cites": [
+       "730969:02",
+       "730969:03"
+      ],
+      "fields": {
+       "direction": "within",
+       "percentile": 56
+      },
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "cites": [
+       "730969:04"
+      ],
+      "fields": {
+       "n": 40,
+       "rate_pct": 38
+      },
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "cites": [
+       "730969:25"
+      ],
+      "fields": {
+       "count": 1,
+       "direction": "below",
+       "sensor": "ZV112"
+      },
+      "type": "REPEAT_OBSERVED"
+     },
+     {
+      "cites": [
+       "730969:09"
+      ],
+      "fields": {
+       "basis": "no_documented_sensor",
+       "step": 3
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "e3_response_sha256": null,
+    "parse_reason": null,
+    "sentences": [
+     {
+      "ids": [
+       "730969:05"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 32
+       }
+      ],
+      "text": "Review position: review first (top 10% of development activities by the ranking score). Listed ranking inputs: the task and the total duration.",
+      "type": "RANK_REASON"
+     },
+     {
+      "ids": [
+       "730969:06"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 32
+       }
+      ],
+      "text": "For this task, the ranking model gives about the same score at this duration than at the typical duration of error-free reference activities.",
+      "type": "RANK_DURATION_EFFECT"
+     },
+     {
+      "ids": [
+       "730969:02",
+       "730969:03"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 32
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 32
+       }
+      ],
+      "text": "Its duration is at the 56th percentile of error-free reference activities of this task, within their 10th-90th percentile range. Reference n=25.",
+      "type": "DURATION_COMPARED_TO_TYPICAL"
+     },
+     {
+      "ids": [
+       "730969:04"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 40,
+        "population": "eligible_labelled",
+        "source": "training_reference",
+        "task": 32
+       }
+      ],
+      "text": "In 40 reference activities of this task, 38% had at least one annotated error.",
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "ids": [
+       "730969:25"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 25,
+        "population": "eligible_error_free",
+        "source": "raw_events+training_reference",
+        "task": 32
+       }
+      ],
+      "text": "Sensor ZV112 (radio shelf) recorded 1 events, below the 10th-90th percentile range of error-free reference activities of this task. Reference n=25.",
+      "type": "REPEAT_OBSERVED"
+     },
+     {
+      "ids": [
+       "730969:09"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 32
+       }
+      ],
+      "text": "Documented step 3 ('reads the station card') cannot be confirmed from the sensors: no sensor is documented for it.",
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "status": "ok",
+    "text": "Why this activity is in this review position:\n- Review position: review first (top 10% of development activities by the ranking score). Listed ranking inputs: the task and the total duration. [730969:05]\n- For this task, the ranking model gives about the same score at this duration than at the typical duration of error-free reference activities. [730969:06]\n- Its duration is at the 56th percentile of error-free reference activities of this task, within their 10th-90th percentile range. Reference n=25. [730969:02, 730969:03]\n- In 40 reference activities of this task, 38% had at least one annotated error. [730969:04]\nSensor context (did not affect the ranking):\n- Sensor ZV112 (radio shelf) recorded 1 events, below the 10th-90th percentile range of error-free reference activities of this task. Reference n=25. [730969:25]\nDocumented steps that cannot be confirmed from the sensors:\n- Documented step 3 ('reads the station card') cannot be confirmed from the sensors: no sensor is documented for it. [730969:09]\n\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E1": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits in the review-first band at rank 30 of 400, and that position comes only from the task and the 156.6-second duration. The duration falls at the 56th percentile of 25 reference runs, and the model gives the same score (0.7685) at the typical 152.1 seconds, so the duration does not move the position. If you review it, the radio shelf sensor ZV112 recorded one event (ABSENT at 34.5 s), which is below the usual 4–6 events in reference runs. The counter socket JW113 switched ON then OFF within 2.3 seconds (70.5–72.8 s), about 15 seconds before the radio pad ZV114 went ABSENT then PRESENT (86.1–88.4 s), so the order and timing of step 4 may be worth checking. There is also a 36-second gap with no recorded events between the shelf event and the socket event, and the window light KQ115 went ON then OFF at 122.1–124.4 s.\n\nStep 3, reading the station card, has no documented sensor, so the sensors cannot confirm it either way. The sensors also cannot show whether the radio was actually tuned to a saved station, since only the socket and pad are documented for step 4."
+   },
+   "E2": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits in the review-first band at rank 30 of 400, and that position comes only from the task and the total duration. [730969:05] The 156.6-second duration is within the typical range for this task (56th percentile), and the model gives the same score at the typical duration, so the task itself, not the duration, sets the position. [730969:02, 730969:03, 730969:06] For context, earlier records of this task list 15 errors in 40 instances. [730969:04] Separately from the ranking, the radio shelf sensor recorded one event, which is below its usual range of 4 to 6. There was also a 36-second gap between that shelf event and the counter socket event, so a reviewer may want to check that stretch. [730969:13, 730969:25, 730969:37] The cupboard, shelf, socket, pad and window light sensors all recorded events, in the same order as the documented steps. [730969:12, 730969:14, 730969:15, 730969:16, 730969:31, 730969:33, 730969:28, 730969:36]\n\nStep 3, reading the station card, has no documented sensor, so the sensors cannot confirm it either way. [730969:09]"
+   },
+   "E2.5": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo substantive explanation available.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E3": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo statement beyond the ranking inputs passed verification for this activity.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   }
+  },
+  "footer": "Ranking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person.",
+  "ledger_scope": "730969",
+  "scenario": "tsyn-p11"
+ },
+ "tsyn-p12": {
+  "arms": {
+   "E0": {
+    "audit_counts": {
+     "accepted": 7,
+     "caveat_attached": 3,
+     "converted": 0,
+     "proposed": 7,
+     "rejected": 0,
+     "rejected_by_reason": {},
+     "rendered": 7,
+     "truncated": 0
+    },
+    "caveats": [
+     {
+      "items": [
+       {
+        "insufficient": true,
+        "n": 14,
+        "sensor": "QX131",
+        "share_pct": null
+       }
+      ],
+      "ref_ids": [
+       "508b15:19"
+      ]
+     },
+     {
+      "items": [
+       {
+        "insufficient": true,
+        "n": 14,
+        "sensor": "ZV132",
+        "share_pct": null
+       }
+      ],
+      "ref_ids": [
+       "508b15:20"
+      ]
+     },
+     {
+      "items": [
+       {
+        "insufficient": true,
+        "n": 14,
+        "sensor": "JW133",
+        "share_pct": null
+       },
+       {
+        "insufficient": true,
+        "n": 14,
+        "sensor": "ZV134",
+        "share_pct": null
+       }
+      ],
+      "ref_ids": [
+       "508b15:17",
+       "508b15:21"
+      ]
+     }
+    ],
+    "displayed_claims": [
+     {
+      "cites": [
+       "508b15:05"
+      ],
+      "fields": {
+       "band": "routine",
+       "inputs": [
+        "task",
+        "duration"
+       ]
+      },
+      "type": "RANK_REASON"
+     },
+     {
+      "cites": [
+       "508b15:02"
+      ],
+      "fields": {
+       "seconds": 435.0
+      },
+      "type": "DURATION_IS"
+     },
+     {
+      "cites": [
+       "508b15:04"
+      ],
+      "fields": {
+       "n": 40,
+       "rate_pct": 65
+      },
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "cites": [
+       "508b15:22"
+      ],
+      "fields": {
+       "end_s": 435.0,
+       "seconds": 435.0,
+       "start_s": 0.0
+      },
+      "type": "GAP_IS"
+     },
+     {
+      "cites": [
+       "508b15:07",
+       "508b15:14"
+      ],
+      "fields": {
+       "basis": "documented_sensor_silent",
+       "step": 1
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "cites": [
+       "508b15:08",
+       "508b15:15"
+      ],
+      "fields": {
+       "basis": "documented_sensor_silent",
+       "step": 2
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "cites": [
+       "508b15:10",
+       "508b15:12",
+       "508b15:16"
+      ],
+      "fields": {
+       "basis": "documented_sensor_silent",
+       "step": 4
+      },
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "e3_response_sha256": null,
+    "parse_reason": null,
+    "sentences": [
+     {
+      "ids": [
+       "508b15:05"
+      ],
+      "provenance": [
+       {
+        "source": "frozen_ranking",
+        "task": 34
+       }
+      ],
+      "text": "Review position: routine (below the top 30% by the ranking score). Listed ranking inputs: the task and the total duration.",
+      "type": "RANK_REASON"
+     },
+     {
+      "ids": [
+       "508b15:02"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 34
+       }
+      ],
+      "text": "The activity lasted 435.0 s.",
+      "type": "DURATION_IS"
+     },
+     {
+      "ids": [
+       "508b15:04"
+      ],
+      "provenance": [
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 40,
+        "population": "eligible_labelled",
+        "source": "training_reference",
+        "task": 34
+       }
+      ],
+      "text": "In 40 reference activities of this task, 65% had at least one annotated error.",
+      "type": "TASK_ERROR_RATE"
+     },
+     {
+      "ids": [
+       "508b15:22"
+      ],
+      "provenance": [
+       {
+        "source": "raw_events",
+        "task": 34
+       }
+      ],
+      "text": "The longest interval with no recorded sensor event was 435.0 s (from 0.0 s to 435.0 s).",
+      "type": "GAP_IS"
+     },
+     {
+      "ids": [
+       "508b15:07",
+       "508b15:14",
+       "508b15:19"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 34
+       },
+       {
+        "source": "raw_events",
+        "task": 34
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 14,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 34
+       }
+      ],
+      "text": "Documented step 1 ('opens the baking cupboard') cannot be confirmed from the sensors: its documented sensor(s) QX131 recorded no event. This does not show that the step was skipped. Silence reference: QX131: insufficient reference (n=14).",
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "ids": [
+       "508b15:08",
+       "508b15:15",
+       "508b15:20"
+      ],
+      "provenance": [
+       {
+        "mapping_note": null,
+        "source": "documentation+raw_events",
+        "task": 34
+       },
+       {
+        "source": "raw_events",
+        "task": 34
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 14,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 34
+       }
+      ],
+      "text": "Documented step 2 ('lifts the flour tin from the shelf') cannot be confirmed from the sensors: its documented sensor(s) ZV132 recorded no event. This does not show that the step was skipped. Silence reference: ZV132: insufficient reference (n=14).",
+      "type": "CANNOT_CONFIRM_STEP"
+     },
+     {
+      "ids": [
+       "508b15:10",
+       "508b15:12",
+       "508b15:16",
+       "508b15:17",
+       "508b15:21"
+      ],
+      "provenance": [
+       {
+        "mapping_note": "two sensors are listed for this step on the installer sheet",
+        "source": "documentation+raw_events",
+        "task": 34
+       },
+       {
+        "source": "raw_events",
+        "task": 34
+       },
+       {
+        "source": "raw_events",
+        "task": 34
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 14,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 34
+       },
+       {
+        "evaluated_person_excluded": true,
+        "excluded_fold": 0,
+        "n": 14,
+        "population": "eligible_error_free",
+        "source": "training_reference",
+        "task": 34
+       }
+      ],
+      "text": "Documented step 4 ('starts the bread maker and returns the tin') cannot be confirmed from the sensors: its documented sensor(s) JW133, ZV134 recorded no event. This does not show that the step was skipped. Silence reference: JW133: insufficient reference (n=14); ZV134: insufficient reference (n=14). Mapping basis: two sensors are listed for this step on the installer sheet.",
+      "type": "CANNOT_CONFIRM_STEP"
+     }
+    ],
+    "status": "ok",
+    "text": "Why this activity is in this review position:\n- Review position: routine (below the top 30% by the ranking score). Listed ranking inputs: the task and the total duration. [508b15:05]\n- The activity lasted 435.0 s. [508b15:02]\n- In 40 reference activities of this task, 65% had at least one annotated error. [508b15:04]\nSensor context (did not affect the ranking):\n- The longest interval with no recorded sensor event was 435.0 s (from 0.0 s to 435.0 s). [508b15:22]\nDocumented steps that cannot be confirmed from the sensors:\n- Documented step 1 ('opens the baking cupboard') cannot be confirmed from the sensors: its documented sensor(s) QX131 recorded no event. This does not show that the step was skipped. Silence reference: QX131: insufficient reference (n=14). [508b15:07, 508b15:14, 508b15:19]\n- Documented step 2 ('lifts the flour tin from the shelf') cannot be confirmed from the sensors: its documented sensor(s) ZV132 recorded no event. This does not show that the step was skipped. Silence reference: ZV132: insufficient reference (n=14). [508b15:08, 508b15:15, 508b15:20]\n- Documented step 4 ('starts the bread maker and returns the tin') cannot be confirmed from the sensors: its documented sensor(s) JW133, ZV134 recorded no event. This does not show that the step was skipped. Silence reference: JW133: insufficient reference (n=14); ZV134: insufficient reference (n=14). Mapping basis: two sensors are listed for this step on the installer sheet. [508b15:10, 508b15:12, 508b15:16, 508b15:17, 508b15:21]\n\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E1": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits in the routine band (rank 292 of 400, score 0.17), a position based only on the task and its 435.0-second duration; the ranking model's details are unavailable, and there are too few reference activities (n=14) to say whether this duration is typical. Separately from the ranking, no ambient sensor events were recorded during the whole 0–435 second window, including from all five documented sensors: the bread maker (JW133), under-cabinet light (KQ135), baking cupboard door (QX131), flour tin shelf (ZV132) and tin return spot (ZV134). This shows only that no events were recorded, and with just 14 reference activities there is not enough data to say how often these sensors are silent for this task. If the reviewer looks, a useful first check is whether the sensors were connected and recording during this window, since the 435-second gap with no events is the main open question in the record. Earlier records for this task show 26 of 40 instances with errors (65%), which describes the task's history and says nothing about this activity.\n\nStep 3 (measuring water in the jug) has no documented sensor, so the sensor data cannot speak to it. Steps 1, 2, 4 and 5 each have documented sensors, but none recorded an event, so none of these steps can be confirmed from the sensor data."
+   },
+   "E2": {
+    "failure": null,
+    "status": "ok",
+    "text": "This activity sits in the routine band at rank 292 of 400 with a score of 0.17, and that position comes only from the task and the 435.0-second duration; no further detail on the ranking model is available [508b15:05, 508b15:06, 508b15:02]. There is too little reference data (n=14) to say whether 435.0 seconds is typical for this task [508b15:03]. Earlier records for this task show 26 errors across 40 instances (65%), which describes the task in general and not this activity [508b15:04]. None of the five documented sensors recorded an event across the full 0.0–435.0 second window, so the whole activity is one 435.0-second gap with no sensor events [508b15:12, 508b15:13, 508b15:14, 508b15:15, 508b15:16, 508b15:22]. There is too little reference data (n=14) to say how often these sensors record nothing during this task, so a reviewer may want to check whether sensor data was being captured for this window [508b15:17, 508b15:18, 508b15:19, 508b15:20, 508b15:21].\n\nSteps 1, 2, 4 and 5 (opening the baking cupboard, lifting the flour tin, starting the bread maker and returning the tin, and switching on the under-cabinet light) cannot be confirmed from the sensors, because their mapped sensors recorded no events [508b15:07, 508b15:08, 508b15:10, 508b15:11]. Step 3, measuring water in the jug, has no documented sensor, so it also cannot be confirmed from sensor data [508b15:09]."
+   },
+   "E2.5": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo substantive explanation available.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   },
+   "E3": {
+    "audit_counts": {},
+    "caveats": [],
+    "displayed_claims": [],
+    "e3_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parse_reason": "errored",
+    "sentences": [
+     {
+      "ids": [],
+      "text": "The ranking uses only two inputs: the task and the total duration.",
+      "type": "FIXED"
+     }
+    ],
+    "status": "invalid",
+    "text": "Why this activity is in this review position:\n- The ranking uses only two inputs: the task and the total duration.\n\nNo statement beyond the ranking inputs passed verification for this activity.\nRanking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person."
+   }
+  },
+  "footer": "Ranking uses task and duration only. Sensor context did not affect the ranking. An activity not ranked high is not confirmed to be fine. These are sensor records, not observations of the person.",
+  "ledger_scope": "508b15",
+  "scenario": "tsyn-p12"
+ }
+}
