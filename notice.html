@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unspoken — Notice: is today different from usual?</title>
+<meta name="description" content="Notice compares one person's day with their own activity history. Each activity of the day next to a personal or population reference range.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/theme-linea.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <p class="wordmark"><a href="index.html"><img src="assets/logo.svg" alt="unspoken. Home" width="165" height="34"></a></p>
+    <p class="masthead__line">Help, even when you cannot ask.</p>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html">Home</a>
+      <span class="nav__group" role="group" aria-label="Product">
+        <a href="notice.html" aria-current="page">Notice</a>
+        <a href="prioritize.html">Prioritize</a>
+        <a href="explain.html">Explain</a>
+      </span>
+      <a href="limits.html" class="nav__limits">Know the limits</a>
+      <a href="evidence.html">Evidence Lab</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro wrap" aria-labelledby="intro-title">
+    <p class="eyebrow">Notice · part of the product</p>
+    <h1 id="intro-title">Is today different from usual?</h1>
+    <p class="lede">Notice is a quiet daily view of one person's day. Each activity is shown with how long it lasted, next to a reference range: the person's own usual range when there is enough history, otherwise a range from other households, clearly labelled.</p>
+    <p class="lede lede--quiet">Different is not wrong. A duration outside the reference is a reason to check in. It does not establish an error, an emergency, a diagnosis or a need for help.</p>
+  </section>
+
+  <section class="section wrap" id="today" aria-labelledby="today-title">
+    <h2 id="today-title">A day in Notice</h2>
+    <div id="notice-data" aria-live="polite"><p class="state state--loading" role="status">Loading…</p></div>
+  </section>
+
+  <section class="section about wrap" aria-labelledby="how-title">
+    <h2 id="how-title">How Notice works</h2>
+    <div class="about__grid">
+      <div>
+        <h3>Personal reference first</h3>
+        <p>When a person has at least 20 earlier activities of the same kind, Notice uses their own history to set the reference range. Until then it shows the population reference and says that the personal one is not yet available.</p>
+      </div>
+      <div>
+        <h3>Why personal</h3>
+        <p>In the longitudinal study, personal reference ranges fit households' daily activity durations better on average than a population range (<a href="evidence.html#longitudinal">evidence</a>). You can compare the two for every activity.</p>
+      </div>
+      <div>
+        <h3>Not an alert queue</h3>
+        <p>Notice gives context for the day. It does not rank or flag anything for action, and its comparisons are not fed into the Prioritize review list.</p>
+      </div>
+      <div>
+        <h3>Real households, kept apart</h3>
+        <p>The day above is one real day from the longitudinal household study, rounded, shown with the owner's approval. Prioritize and Explain use scripted tasks in a research apartment. They come from different people and are never combined into one person's day.</p>
+      </div>
+    </div>
+    <p class="source">The combined rule (personal where available, population otherwise) has not been evaluated end to end. The study compared the two references only where both were available. See <a href="limits.html">Know the limits</a>.</p>
+    <details class="textalt nstatus-wrap">
+      <summary>Research status of what this page shows</summary>
+      <dl class="nstatus">
+        <div><dt>Household day</dt><dd><span class="status-tag" id="st-day">…</span></dd></div>
+        <div><dt>Illustrative synthetic day (fallback)</dt><dd><span class="status-tag" id="st-synth">…</span></dd></div>
+        <div><dt>Personal-or-population rule</dt><dd><span class="status-tag" id="st-switch">…</span></dd></div>
+        <div><dt>Study results</dt><dd><span class="status-tag" id="st-results">…</span></dd></div>
+      </dl>
+    </details>
+  </section>
+  <nav class="tour wrap" aria-label="Demo route">
+    <p class="tour__where">Demo route: <strong aria-current="step">Notice</strong> → <a href="prioritize.html">Prioritize</a> → <a href="explain.html">Explain</a></p>
+    <p class="tour__links"><a class="btn btn--primary" href="prioritize.html">Next: Prioritize →</a></p>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>A privacy-conscious research prototype. Not a medical device, not clinically validated, not an emergency service. The household day and the research behind Notice use CASAS smart-home datasets by Diane Cook and the CASAS team, Washington State University (<a href="https://doi.org/10.5281/zenodo.15708568">doi:10.5281/zenodo.15708568</a>, <a href="https://doi.org/10.5281/zenodo.17180309">doi:10.5281/zenodo.17180309</a>), licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; full credits in the <a href="evidence.html#longitudinal">Evidence Lab</a>.</p>
+  </div>
+</footer>
+
+<script type="module" src="assets/notice.js"></script>
+</body>
+</html>

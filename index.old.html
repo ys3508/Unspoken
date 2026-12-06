@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unspoken — Help, even when you cannot ask</title>
+<meta name="description" content="Unspoken is a daily monitoring assistant for an older adult and their caregivers: notice what changed, decide what to review first, and see why. A research prototype.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/legacy-redirect.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <p class="wordmark"><a href="index.html"><img src="assets/logo.svg" alt="unspoken. Home" width="165" height="34"></a></p>
+    <p class="masthead__line">Help, even when you cannot ask.</p>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html" aria-current="page">Home</a>
+      <span class="nav__group" role="group" aria-label="Product">
+        <a href="notice.html">Notice</a>
+        <a href="prioritize.html">Prioritize</a>
+        <a href="explain.html">Explain</a>
+      </span>
+      <a href="limits.html" class="nav__limits">Know the limits</a>
+      <a href="evidence.html">Evidence Lab</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <p class="eyebrow">unspoken. · a research prototype</p>
+      <h1 id="hero-title">Care should not depend on the ability to ask for it.</h1>
+      <p class="hero__mission">A daily monitoring assistant for one older adult and the people who care for them. It reads the home's ambient sensors and helps a caregiver see what changed, what to look at first, and why.</p>
+      <p class="hero__cta">
+        <a class="btn btn--primary" href="notice.html">Try the demo<span class="visually-hidden">: Notice, Prioritize, Explain</span></a>
+        <a class="btn btn--ghost" href="limits.html">Know the limits</a>
+      </p>
+      <p class="hero__route"><a href="notice.html">Notice</a> → <a href="prioritize.html">Prioritize</a> → <a href="explain.html">Explain</a> · Demonstration data only; nothing is live.</p>
+      <p class="hero__question">The principle behind it <strong>AI should make uncertainty visible, not hide it.</strong></p>
+    </div>
+    <div class="hero__product" id="preview">
+      <div class="preview__app" aria-labelledby="preview-app-title">
+        <div class="preview__bar">
+          <p class="preview__app-title" id="preview-app-title">Today's review</p>
+          <p class="demo-label demo-label--inline">Laboratory demonstration · not a real person's day</p>
+        </div>
+        <ol class="preview__list" id="preview-list"><li><p class="state state--loading" role="status">Loading…</p></li></ol>
+        <p class="preview__more"><a href="prioritize.html#journal">Open the full review list</a></p>
+      </div>
+      <p class="hero__product-cap">The review list, with the reasons for its first item opened. Recorded in a research apartment, not a real household.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="sense-title">
+    <h2 id="sense-title" class="visually-hidden">What passive, non-camera sensing can and cannot observe</h2>
+    <div class="seecant seecant--home">
+      <div class="can">
+        <p class="seecant__h">The sensors record</p>
+        <ul>
+          <li>Movement in a room, doors opening and closing</li>
+          <li>Water, the stove and some appliances being used</li>
+          <li>When each signal happened. No camera, no microphone, nothing worn</li>
+        </ul>
+      </div>
+      <div class="cannot">
+        <p class="seecant__h">They cannot observe</p>
+        <ul>
+          <li>Faces, what is in a hand, or whether a step was done well</li>
+          <li>Falls, emergencies, or whether someone is safe right now</li>
+          <li>Anything about a person's health or a diagnosis</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="capabilities" aria-labelledby="cap-title">
+    <h2 id="cap-title">Three questions a caregiver asks</h2>
+    <p class="section__lede">Try them in order. Each step works on its own, and each says which kind of data it shows.</p>
+    <ol class="caps">
+      <li class="cap">
+        <p class="cap__name"><span class="cap__step">1</span>Notice</p>
+        <h3 class="cap__q">Is today different from usual?</h3>
+        <p><span id="preview-notice">Each activity of one day beside the person's own usual range, or a labelled population range until there is enough history.</span> A difference from usual is a reason to check in, not a sign that something is wrong.</p>
+        <p class="cap__status"><span class="status-tag">Real data</span> One household day from a longitudinal study, rounded.</p>
+        <p><a class="cap__link" href="notice.html">Start with Notice</a></p>
+      </li>
+      <li class="cap">
+        <p class="cap__name"><span class="cap__step">2</span>Prioritize</p>
+        <h3 class="cap__q">What should I review first?</h3>
+        <p>Activities that have already finished, put in a review order from two things only: the task and how long it took. You choose how much time you have.</p>
+        <p class="cap__status"><span class="status-tag">Laboratory demo</span> Scripted tasks recorded in a research apartment.</p>
+        <p><a class="cap__link" href="prioritize.html">Open Prioritize</a></p>
+      </li>
+      <li class="cap">
+        <p class="cap__name"><span class="cap__step">3</span>Explain</p>
+        <h3 class="cap__q">Why am I seeing this?</h3>
+        <p>What the ranking used, what the record shows, how it compares with the usual and, plainly, what is not known. Then replay the sensor record behind it.</p>
+        <p class="cap__status"><span class="status-tag">Laboratory demo</span> Facts read from the record. Generated explanations await evaluation.</p>
+        <p><a class="cap__link" href="explain.html">Open Explain</a></p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section wrap limits-band" id="limits" aria-labelledby="limits-title">
+    <div class="limits-band__head">
+      <p class="eyebrow">A safety boundary, not a feature</p>
+      <h2 id="limits-title">Know the limits</h2>
+    
+      <p class="final-message">Unspoken defines not only what it can infer, but what it is not allowed to infer.</p>
+    </div>
+    <ul class="limits-list">
+      <li><strong>Not an emergency or fall detector.</strong> It reads activities after they end, and falls and emergencies were never studied.</li>
+      <li><strong>No diagnosis, no health judgement.</strong> It says nothing about a person's health or condition.</li>
+      <li><strong>Different is not wrong.</strong> A change from usual, or a high place in the list, does not establish an error, an emergency or a need for help.</li>
+      <li><strong>Low priority is not "safe".</strong> Activities lower in the list still contain errors.</li>
+      <li><strong>Sensors miss most of what happens.</strong> Most task steps have no sensor that could record them.</li>
+      <li><strong>Not clinically validated.</strong> What you can try here is a laboratory demonstration and one rounded day of household research data, not live care.</li>
+    </ul>
+    <p><a class="cap__link" href="limits.html">Read the limits in full</a></p>
+  </section>
+
+  <section class="section wrap" id="evidence" aria-labelledby="ev-title">
+    <h2 id="ev-title">What the evidence says</h2>
+    <div class="lfind">
+      <p class="lfind__claim">Personal reference ranges better fit an individual's daily activity patterns.</p>
+      <ul>
+        <li>Across <span data-fig="lg.households">…</span> older-adult households, every household's average interval score favoured the personal reference (point estimates; not each household separately significant).</li>
+        <li>Primary paired difference in interval score: <span data-fig="lg.is_diff">…</span>, 95% CI <span data-fig="lg.is_diff_ci">…</span>. Lower is better.</li>
+        <li><span class="lfind__tag">Secondary</span> Population references were well calibrated on average but deviated more within households: <span data-fig="lg.gap_m0">…</span> vs <span data-fig="lg.gap_m1">…</span> percentage points.</li>
+      </ul>
+      <p class="source">Longitudinal household study, the basis for Notice. <a href="evidence.html#longitudinal">What it does and does not show</a>.</p>
+    </div>
+    <p class="section__lede">For Prioritize, we wrote the rules for the test before running it, set aside participants that no model ever saw, and evaluated on them once. We found no conclusive evidence that sensor-based machine learning improved performance beyond simple task-and-time baselines. So the product uses the simpler method, and says so.</p>
+    <p><a class="cap__link" href="evidence.html">Open the Evidence Lab</a>: results, methods, comparisons, limitations and how to reproduce them.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>A privacy-conscious research prototype. Not a medical device, not clinically validated, not an emergency service. Data: CASAS smart-home datasets by Diane Cook and the CASAS team, Washington State University (Zenodo 10.5281/zenodo.15717153; longitudinal households 10.5281/zenodo.15708568 and 10.5281/zenodo.17180309), licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Laboratory demonstrations are trimmed to the task window, with derived model scores added. The Notice day is rounded by the research team (start times to 15 minutes, durations to 0.1 minute).</p>
+  </div>
+</footer>
+
+<script type="module" src="assets/home.js"></script>
+<script type="module" src="assets/figures.js"></script>
+</body>
+</html>

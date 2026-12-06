@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Unspoken">
+  <title>Unspoken</title>
+  <rect width="32" height="32" rx="7" fill="#F5F2EA"/>
+  <!-- house outline; the doorway is left open (a gap in the wall), holding a pause -->
+  <path d="M12.6 26.5H5.5V14.2L16 5.6l10.5 8.6v12.3h-7.1" fill="none" stroke="#303832" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#303832"><circle cx="12.4" cy="20" r="1.55"/><circle cx="16" cy="20" r="1.55"/><circle cx="19.6" cy="20" r="1.55"/></g>
+</svg>
