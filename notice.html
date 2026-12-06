@@ -18,8 +18,8 @@
     <p class="wordmark"><a href="index.html"><img src="assets/logo-unspoken.png" alt="Unspoken, home" width="360" height="96"></a></p>
     <p class="masthead__line">Help, even when you cannot ask.</p>
     <nav class="nav" aria-label="Site">
-      <a href="replay.html">Replay</a>
       <a href="notice.html" aria-current="page">Demo</a>
+      <a href="replay.html">Replay</a>
       <a href="limits.html">Limits</a>
       <a href="evidence.html">Evidence Lab</a>
       <a data-repo="" href="https://github.com/ys3508/Unspoken" class="nav__code">Code</a>
@@ -28,10 +28,8 @@
 </header>
 <div class="ws" role="region" aria-label="Demo">
   <div class="wrap ws__inner">
-    <p class="ws__tag">Research demo · not available as a product</p>
-    <nav class="ws__steps" aria-label="Demo steps"><ol><li><a href="notice.html" aria-current="step"><span class="ws__n">1</span> How was the day?</a></li><li><a href="prioritize.html"><span class="ws__n">2</span> What should I look at first?</a></li><li><a href="explain.html"><span class="ws__n">3</span> Why this one?</a></li></ol></nav>
-    <a class="ws__next" href="prioritize.html">Next<span class="visually-hidden">: What should I look at first?</span>&nbsp;→</a>
-    <p class="ws__source">One rounded day from a real household study.</p>
+    <nav class="ws__tabs" aria-label="Demo views"><ul><li><a href="notice.html" aria-current="page"><span class="ws__name">Notice</span><span class="ws__q">How was the day?</span></a></li><li><a href="prioritize.html"><span class="ws__name">Prioritize</span><span class="ws__q">What should I look at first?</span></a></li><li><a href="explain.html"><span class="ws__name">Explain</span><span class="ws__q">Why this one?</span></a></li><li><a href="replay.html"><span class="ws__name">Replay</span><span class="ws__q">What the home recorded</span></a></li></ul></nav>
+    <p class="ws__source"><span class="ws__tag">Research demo</span> <span class="ws__k">Data:</span> One rounded day from a real household study.</p>
   </div>
 </div>
 
@@ -40,11 +38,14 @@
     <div class="pg__head">
       <h1 id="intro-title">How was the day?</h1>
       <p class="pg__big"><span data-fig="notice.n" data-baked>22</span> recorded activities</p>
-      <p class="pg__lede">Compare recorded durations with personal history.</p>
+      <p class="pg__lede">One real day from a household study. Each activity is compared with this person's own usual duration, and with what is usual in other households.</p>
     </div>
     <div class="nsum">
       <p class="nsum__counts" id="notice-counts" aria-live="polite"></p>
-      <p class="nsum__note">Reference ranges are designed to cover about <span data-fig="lg.target" data-baked>80%</span> of recorded durations. An activity outside the range does not establish an error.</p>
+      <details class="textalt nsum__more">
+        <summary>How the usual range works</summary>
+        <p class="nsum__note">Reference ranges are designed to cover about <span data-fig="lg.target" data-baked>80%</span> of recorded durations. An activity outside the range does not establish an error.</p>
+      </details>
     </div>
     <div id="notice-data"><p class="state state--loading" role="status">Loading…</p></div>
   </section>
@@ -57,7 +58,7 @@
       <div class="nnotes">
         <p><strong>What a reference is.</strong> A range designed to cover about <span data-fig="lg.target" data-baked>80%</span> of durations of that kind of activity. The personal reference comes from this person's own earlier activities and needs at least <span data-fig="lg.min_history" data-baked>20</span> of them. The reference from other households is fixed in advance.</p>
         <p><strong>Not evaluated end to end.</strong> Showing the personal reference where available and the reference from other households otherwise is a product rule. The study compared the two only where both were available; this combined rule has not been evaluated as a whole.</p>
-        <p><strong>Context, not an alert queue.</strong> Notice is a daily view. It ranks nothing, and its comparisons do not feed the review list in step 2.</p>
+        <p><strong>Context, not an alert queue.</strong> Notice is a daily view. It ranks nothing, and its comparisons do not feed the Prioritize review list.</p>
         <p><strong>Sleep is the focus here.</strong> In the household data, sleep was annotated as episodes, and one night can be split into several. A short sleep entry is not necessarily a short night.</p>
         <p class="notice"><strong>A difference from usual is a reason to check in.</strong> It does not establish an error, an emergency, a diagnosis or a need for help.</p>
       </div>
@@ -77,7 +78,7 @@
         </div>
         <div>
           <h4>Real households, kept apart</h4>
-          <p>The day above is one real day from the longitudinal household study, rounded, shown with the owner's approval. Steps 2 and 3 use scripted tasks in a research apartment. They come from different people and are never combined into one person's day.</p>
+          <p>The day above is one real day from the longitudinal household study, rounded, shown with the owner's approval. Prioritize, Explain and Replay use scripted tasks in a research apartment. They come from different people and are never combined into one person's day.</p>
         </div>
       </div>
       <p class="source" id="notice-source"></p>
@@ -91,7 +92,7 @@
     </details>
   </section>
   <nav class="tour wrap" aria-label="Next step">
-    <p class="tour__links"><a class="btn btn--primary" href="prioritize.html">Next: What should I look at first? →</a> <a class="btn btn--ghost" href="evidence.html#q1">Evidence Lab</a></p>
+    <p class="tour__links"><a class="btn btn--ghost" href="evidence.html#q1">Evidence Lab</a> <a class="btn btn--ghost" href="limits.html">Limits</a></p>
   </nav>
 </main>
 

@@ -18,8 +18,8 @@
     <p class="wordmark"><a href="index.html"><img src="assets/logo-unspoken.png" alt="Unspoken, home" width="360" height="96"></a></p>
     <p class="masthead__line">Help, even when you cannot ask.</p>
     <nav class="nav" aria-label="Site">
-      <a href="replay.html">Replay</a>
       <a href="notice.html" aria-current="page">Demo</a>
+      <a href="replay.html">Replay</a>
       <a href="limits.html">Limits</a>
       <a href="evidence.html">Evidence Lab</a>
       <a data-repo="" href="https://github.com/ys3508/Unspoken" class="nav__code">Code</a>
@@ -28,14 +28,12 @@
 </header>
 <div class="ws" role="region" aria-label="Demo">
   <div class="wrap ws__inner">
-    <p class="ws__tag">Research demo · not available as a product</p>
-    <nav class="ws__steps" aria-label="Demo steps"><ol><li><a href="notice.html"><span class="ws__n">1</span> How was the day?</a></li><li><a href="prioritize.html" aria-current="step"><span class="ws__n">2</span> What should I look at first?</a></li><li><a href="explain.html"><span class="ws__n">3</span> Why this one?</a></li></ol></nav>
-    <a class="ws__next" href="explain.html">Next<span class="visually-hidden">: Why this one?</span>&nbsp;→</a>
-    <p class="ws__source"><span data-fig="sample.n" data-baked>16</span> completed laboratory activities, from different people than the Notice example.</p>
+    <nav class="ws__tabs" aria-label="Demo views"><ul><li><a href="notice.html"><span class="ws__name">Notice</span><span class="ws__q">How was the day?</span></a></li><li><a href="prioritize.html" aria-current="page"><span class="ws__name">Prioritize</span><span class="ws__q">What should I look at first?</span></a></li><li><a href="explain.html"><span class="ws__name">Explain</span><span class="ws__q">Why this one?</span></a></li><li><a href="replay.html"><span class="ws__name">Replay</span><span class="ws__q">What the home recorded</span></a></li></ul></nav>
+    <p class="ws__source"><span class="ws__tag">Research demo</span> <span class="ws__k">Data:</span> <span data-fig="sample.n" data-baked>16</span> completed laboratory activities, from different people than the Notice example.</p>
   </div>
 </div>
 <div class="wrap ws__seam" id="ws-seam" role="note">
-  <p>From here the demo uses laboratory recordings, because only they include errors recorded by a study observer. These are different people from step 1.</p>
+  <p>Prioritize, Explain and Replay use laboratory recordings, because only they include errors recorded by a study observer. They are different people from the Notice day.</p>
   <button type="button" class="ws__seam-close" id="ws-seam-close">Got it</button>
 </div>
 
@@ -43,28 +41,31 @@
   <section class="pg wrap" id="journal" aria-labelledby="intro-title">
     <div class="pg__head">
       <h1 id="intro-title">What should I look at first?</h1>
+      <p class="pg__lede">Finished activities, ranked by review priority. Choose how many you have time for, then open <strong>Why this one?</strong> for the reasons behind any entry.</p>
     </div>
     <div class="journal__bar">
       <fieldset class="choice" id="budget-choice">
-        <legend>How much can you review?</legend>
-        <label><input type="radio" name="budget" value="0.1" checked><span>10%</span></label>
-        <label><input type="radio" name="budget" value="0.3"><span>30%</span></label>
-        <label><input type="radio" name="budget" value="1"><span>All</span></label>
+        <legend>How many can you review?</legend>
+        <label><input type="radio" name="budget" value="0.1" checked><span><span data-fig="sample.review10" data-baked>2</span>&nbsp;activities</span></label>
+        <label><input type="radio" name="budget" value="0.3"><span><span data-fig="sample.review30" data-baked>5</span>&nbsp;activities</span></label>
+        <label><input type="radio" name="budget" value="1"><span>All&nbsp;<span data-fig="sample.n" data-baked>16</span></span></label>
       </fieldset>
       <p class="journal__count" id="journal-count" aria-live="polite">Reviewing <span data-fig="sample.review10" data-baked>2</span> of <span data-fig="sample.n" data-baked>16</span> activities</p>
     </div>
     <div class="pq">
       <ol class="pq__list" id="journal-list" aria-label="Review order"></ol>
       <aside class="pq__side">
-        <p class="pq__safe">Lower review priority does not mean safe.</p>
-        <p class="pq__hint">Ordered by task type and recorded duration only. Open "Why this one?" to see the reasons.</p>
+        <p class="pq__safe">Lower priority does not mean error-free.</p>
+        <p class="pq__hint">The order comes from task type and recorded duration only. It says where to look first, not what happened.</p>
       </aside>
     </div>
     <div class="journal__rest" id="journal-rest" hidden></div>
   </section>
 
   <section class="section wrap pq__reasons" id="bands" aria-labelledby="bands-title">
-    <h2 id="bands-title">Why this review order?</h2>
+    <h2 id="bands-title" class="pg__fold-title">Research behind this list</h2>
+    <details class="textalt">
+    <summary>Why this review order? What the held-out study found</summary>
     <div class="bands" id="band-figures"></div>
     <p class="pq__line">Even the lowest-priority group contained errors.</p>
     <p class="caption">Descriptive results, not evidence of improved caregiver decisions or clinical outcomes.</p>
@@ -80,6 +81,7 @@
       </div>
     </div>
     <p class="caption">Based on the held-out study results, not a test of caregiver behaviour.</p>
+    </details>
   </section>
 
   <section class="section about wrap pg__about" aria-labelledby="read-title">
@@ -106,7 +108,7 @@
       </div>
       <p class="notice"><strong>Lower review priority does not mean the activity was error-free or that the person was safe.</strong> <span id="routine-figure"></span></p>
       <p>On <span data-fig="a.activities" data-baked>460</span> finished activities from <span data-fig="a.persons" data-baked>74</span> people the model had not been trained on, <span data-fig="a.with_error" data-baked>133</span> had an error recorded by the study observer. The bars above are the frozen results for each part of the order.</p>
-      <p>Every activity here is over, so its duration is already known; nothing is being predicted about the future. It is a review list, not an alarm: it does not watch in real time, detect falls or emergencies, or judge anyone's health. It does not use the comparisons from step 1.</p>
+      <p>Every activity here is over, so its duration is already known; nothing is being predicted about the future. It is a review list, not an alarm: it does not watch in real time, detect falls or emergencies, or judge anyone's health. It does not use the Notice comparisons.</p>
     </details>
     <details class="textalt">
       <summary>About this sample</summary>
@@ -116,7 +118,7 @@
     </details>
   </section>
   <nav class="tour wrap" aria-label="Next step">
-    <p class="tour__links"><a class="btn btn--primary" href="explain.html">Next: Why this one? →</a> <a class="btn btn--ghost" href="evidence.html#q2">Evidence Lab</a></p>
+    <p class="tour__links"><a class="btn btn--ghost" href="evidence.html#q2">Evidence Lab</a> <a class="btn btn--ghost" href="limits.html">Limits</a></p>
   </nav>
 </main>
 

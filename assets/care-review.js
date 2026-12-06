@@ -1,7 +1,7 @@
 /* Prioritize (formerly Care Review): attention challenge, review journal with budget, evidence panels, frozen band figures.
    Reads data/research-status.json, data/evidence.json (frozen aggregates) and data/review-sample.json (curated
    development sample). Never changes a score, never invents an outcome. */
-import { loadJSON, makeStatus, showState, pct, ci, duration, budgetCount, bandGlyph, compareToRange } from "./core.js";
+import { loadJSON, makeStatus, showState, pct, ci, duration, budgetCount, bandGlyph, compareToRange, BAND_LABEL } from "./core.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -116,7 +116,7 @@ function entry(a, maxDur) {
     <span class="pq__rank" aria-hidden="true">${String(a.sample_rank).padStart(2, "0")}</span>
     <div class="pq__main">
       <h2 class="pq__task"><span class="visually-hidden">Number ${a.sample_rank}: </span><span class="pq__title"></span></h2>
-      <p class="pq__dur">${duration(a.duration_s)} <span class="pq__lab">· ${SHORT[cmp]}</span></p>
+      <p class="pq__dur"><span class="pq__band pq__band--${a.priority_band}">${bandGlyph(a.priority_band)}${BAND_LABEL[a.priority_band] || ""}</span> <span class="pq__durv">${duration(a.duration_s)}</span> <span class="pq__lab">· ${SHORT[cmp]}</span></p>
     </div>
     <div class="durbar" role="img" aria-label="Recorded duration ${duration(a.duration_s)}; usual duration range ${duration(lo)} to ${duration(hi)}">
       <span class="durbar__range" style="left:${x(lo)}%;width:${(x(hi) - x(lo)).toFixed(2)}%"></span>

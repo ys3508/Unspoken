@@ -63,9 +63,15 @@
     // ---------- static text
     $("task-no").textContent = ex.task;
     $("task-title").textContent = ex.task_title;
+    const facts = $("rp-facts");
+    const fact = (b, rest) => { const li = document.createElement("li"); const n = document.createElement("b"); n.textContent = b; li.append(n, document.createTextNode(rest)); facts.appendChild(li); };
+    fact(ex.task_title.replace(/\.$/, ""), ` · task ${ex.task}`);
+    fact(String(events.length), " sensor events");
+    if (!isReview) fact(ex.model.name.split(" ")[0], " model shown for comparison");
     if (isReview) { initReview(ex, events, END); }
     else {
     $("model-name").textContent = ex.model.name;
+    $("intro-lede").textContent = `Someone does one scripted task, ${ex.task_title.toLowerCase()}, in a research apartment. You are watching what the home's ambient sensors recorded: no camera, no microphone. An experimenter watched the same moment on video; reveal their record to compare the two.`;
     $("about-rule").textContent = `A fixed rule chose it. First, the task whose events come most often from sensors with a documented location (here: ${ex.task_title}). Then, among that task's ${ex.selection.n_candidates} development recordings in which the observer issued a prompt, the one with the median time to the first prompt (number ${ex.selection.candidate_rank} of ${ex.selection.n_candidates}).`;
     $("about-model").textContent = `${ex.model.name} scores every 10 seconds from the task and the time elapsed only; it does not read the sensor events. It alerts at the first score at or above a threshold fixed in advance (about 10 unmatched alerts per 100 unprompted activities). The scores shown were produced by a model that did not train on this participant.`;
     $("about-provenance").textContent = `Source: ${ex.provenance}.`;
@@ -127,8 +133,8 @@
       const a = document.createElement("span"); a.className = "alert-mark"; a.style.left = pct(alertT); laneM.appendChild(a);
     }
     if (!isReview) $("model-note").textContent = alertT != null && alertT <= END
-      ? `Bars: the model's score every 10 seconds. It alerted at ${fmt(alertT)}.`
-      : "Bars: the model's score every 10 seconds. It raised no alert during this recording.";
+      ? `Bars: the model's score every 10 seconds, from the task and the time elapsed only. It alerted at ${fmt(alertT)}.`
+      : "Bars: the model's score every 10 seconds, from the task and the time elapsed only. It raised no alert in the part shown.";
 
     // ---------- state and rendering
     let t = 0, playing = false, last = null, revealed = false;
@@ -142,13 +148,18 @@
       const p = Object.values(layout.panels).find((q) => i.x != null && i.x >= q.x && i.x <= q.x + q.w && i.y >= q.y && i.y <= q.y + q.h);
       return p ? p.name : "elsewhere in the apartment";
     };
+    // Readable names first; the raw sensor ID is shown small, as a tag.
     const describe = (e) => {
       const i = e.info;
-      if (!i) return { what: `${e.s} · ${e.m}`, caption: `Sensor ${e.s}: event recorded · no documented location`, where: "No documented location", none: true };
-      if (i.kind === "motion") return { what: `Motion ${e.m === "ON" ? "detected" : "cleared"} · ${i.label.replace("Motion sensor ", "")}`,
-        caption: `Motion ${e.m === "ON" ? "detected" : "cleared"} · ${area(i)}`, where: placed(i) ? "Drawn on the floor plan" : "Elsewhere in the apartment" };
-      const msg = /^-?\d/.test(e.m) ? `reading ${(+e.m).toFixed(2)}` : e.m.toLowerCase();
-      return { what: `${i.label} · ${msg}`, caption: `${i.label}: event recorded`, where: i.basis === "legend" ? "Kitchen cupboard (plan legend)" : "Labelled on the floor plan" };
+      if (!i) return { what: "Sensor event", caption: "Sensor event · location not documented", where: "Location not documented", id: `${e.s} · ${e.m}`, none: true };
+      if (i.kind === "motion") {
+        const what = e.m === "ON" ? "Movement detected" : "Movement stopped";
+        const where = placed(i) ? area(i) : "Elsewhere in the apartment";
+        return { what, caption: `${what} · ${where}`, where, id: e.s };
+      }
+      const verb = { OPEN: "opened", CLOSE: "closed", ON: "on", OFF: "off", ABSENT: "item taken out", PRESENT: "item put back" }[e.m];
+      const what = verb ? `${i.label} ${verb}` : /^-?\d/.test(e.m) ? `${i.label} · reading ${(+e.m).toFixed(2)}` : `${i.label} · ${e.m.toLowerCase()}`;
+      return { what, caption: what, where: i.basis === "legend" ? "Kitchen cupboard (plan legend)" : "Labelled on the floor plan", id: e.s };
     };
 
     function render(prevT) {
@@ -182,8 +193,9 @@
       for (const e of past.slice(-3).reverse()) {
         const d = describe(e);
         const li = document.createElement("li");
-        li.innerHTML = `<span class="log__t"></span><span><span class="log__what"></span><span class="log__where${d.none ? " log__where--none" : ""}"></span></span>`;
+        li.innerHTML = `<span class="log__t"></span><span><span class="log__what"></span><span class="log__where${d.none ? " log__where--none" : ""}"></span></span><span class="log__id"></span>`;
         li.querySelector(".log__t").textContent = fmt(e.t);
+        li.querySelector(".log__id").textContent = d.id;
         li.querySelector(".log__what").textContent = d.what;
         li.querySelector(".log__where").textContent = d.where;
         log.appendChild(li);
@@ -205,12 +217,13 @@
         const prev = t;
         t = Math.min(END, t + ((ts - last) / 1000) * speed);
         render(prev);
-        if (t >= END) { setPlaying(false); return; }
+        if (t >= END) { setPlaying(false); onEnd(); return; }
       }
       last = ts;
       requestAnimationFrame(frame);
     }
     function seek(v) { t = Math.max(0, Math.min(END, v)); render(null); }
+    let onEnd = () => {};
 
     $("play").addEventListener("click", () => setPlaying(!playing));
     $("restart").addEventListener("click", () => { seek(0); setPlaying(true); });
@@ -296,19 +309,26 @@
       $("c-line").textContent = `At ${mmss}, the experimenter gave the first prompt. The sensor record alone cannot establish why.`;
       const after = ex.duration_s - ex.observer_first_prompt_s;
       $("c-observer-text").textContent = `This is the moment the experimenter stepped in. The recording on this page stops here. The task went on for another ${fmtLong(after)}; those events are not shown.`;
-      $("c-model").textContent = alertT != null && alertT <= ex.observer_first_prompt_s
+      const alerted = alertT != null && alertT <= ex.observer_first_prompt_s;
+      $("c-model").textContent = alerted
         ? `The model, ${ex.model.name}, alerted at ${fmt(alertT)}, ${fmtLong(ex.observer_first_prompt_s - alertT)} before the prompt.`
         : `The model, ${ex.model.name}, did not alert before the prompt in this recording.`;
+      $("c-observer-sub").textContent = "A prompt is an action the experimenter recorded. It is not a clinical judgement or a confirmed request for help.";
+      $("c-model-big").textContent = alerted ? `Alert at ${fmt(alertT)}` : "No alert before the prompt";
+      $("c-model-sub").textContent = `${ex.model.name} scores from the task and the time elapsed only. It does not read the sensor events.`;
       $("contrast-span").textContent = fmtLong(END);
       $("plan-observer-time").textContent = fmt(ex.observer_first_prompt_s);
       $("plan-observer-text").textContent = " The experimenter gave the first prompt";
     }
     function clearObserver() {
-      ["c-sensor-big", "c-sensor-list", "c-observer-big", "c-line", "c-observer-text", "c-model", "contrast-span", "plan-observer-time", "plan-observer-text"].forEach((id) => { $(id).textContent = ""; });
+      ["c-sensor-big", "c-sensor-list", "c-observer-big", "c-observer-sub", "c-line", "c-observer-text", "c-model", "c-model-big", "c-model-sub", "contrast-span", "plan-observer-time", "plan-observer-text"].forEach((id) => { $(id).textContent = ""; });
     }
 
-    $("reveal").addEventListener("click", () => {
-      revealed = !revealed;
+    function setRevealed(on, auto) {
+      if (on === revealed) return;
+      revealed = on;
+      $("reveal").classList.remove("is-ready");
+      $("rp-ready").hidden = true;
       $("reveal").setAttribute("aria-expanded", String(revealed));
       $("reveal").textContent = revealed ? "Hide the observer's record" : "Reveal what the observer recorded";
       $("observer-veil").hidden = revealed;
@@ -317,8 +337,15 @@
       if (revealed) writeObserver(); else clearObserver();
       $("plan-observer").hidden = !revealed;
       $("contrast").hidden = !revealed;
-      if (revealed) { setPlaying(false); seek(ex.observer_first_prompt_s); $("contrast").focus({ preventScroll: true }); $("contrast").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" }); }
-    });
+      if (revealed) {
+        setPlaying(false); seek(ex.observer_first_prompt_s);
+        if (!auto) $("contrast").focus({ preventScroll: true });
+        $("contrast").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+      }
+    }
+    $("reveal").addEventListener("click", () => setRevealed(!revealed, false));
+    // When playback reaches the end of the recording on its own, the observer's record is revealed for comparison.
+    onEnd = () => { if (!revealed) { $("rp-ready").hidden = false; $("reveal").classList.add("is-ready"); setTimeout(() => { if (!revealed && !playing && t >= END - 1e-6) setRevealed(true, true); }, reduceMotion ? 0 : 1400); } };
 
     render(null);
     // Autoplay only here: the visitor opened this page, the data is ready, and reduced motion is off.
@@ -333,13 +360,18 @@
     const back = document.createElement("a"); back.href = "prioritize.html#journal"; back.textContent = "← Back to the review list";
     const def = document.createElement("a"); def.href = "replay.html"; def.textContent = "Default recording with the observer reveal";
     $("replay-source").append(back, def);
-    $("model-name").textContent = "review priority (task and duration)";
+    $("model-name").textContent = "review priority";
+    $("model-sub").textContent = "From the task and the full duration, after the activity ended. No live score.";
     $("model-note").textContent = `This activity has ${band} review priority: number ${ex.sample_rank} of ${ex.n_sample} in the journal. The priority comes from the task and the full duration after the activity ended; there is no live score to show.`;
     $("observer-veil").textContent = "No observer record is shown for this activity";
     $("reveal").hidden = true;
     $("rp-source").hidden = true;
     $("intro-lede").textContent = "The sensor record of one activity from the demo's review list. It has no observer record to reveal.";
     $("no-observer").hidden = false;
+    const how = document.querySelector("#rp-how li:last-child");
+    if (how) how.lastChild.textContent = " Remember: there is no observer record for this activity";
+    const src = document.querySelector(".ws__source");
+    if (src) { src.lastChild.textContent = ` One completed laboratory activity from the Prioritize review list (number ${ex.sample_rank} of ${ex.n_sample}).`; }
     $("about-rule").textContent = `This activity is in the Prioritize review sample. ${ex.rule}`;
     $("about-model").textContent = `${ex.ranking} The order says where to look first, not what happened.`;
     $("about-model-held").hidden = true;

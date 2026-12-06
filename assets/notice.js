@@ -258,6 +258,48 @@ function row(ep, model, mode, X) {
   return li;
 }
 
+/** First screen: how many activities sit outside each usual range, and a few concrete examples. Neutral words only:
+    "outside the usual range" is a difference, never an error. Every number is counted from the day's frozen positions. */
+const LONG = { low: "shorter than", high: "longer than", inside: "within" };
+function highlights(model) {
+  const eps = model.episodes;
+  const pos = (ep, m) => { const r = referenceFor(ep, m); return r.basis === m ? r.ref.position : null; };
+  const outP = eps.filter((ep) => { const p = pos(ep, "personal"); return p && p !== "inside"; });
+  const outO = eps.filter((ep) => { const p = pos(ep, "population"); return p && p !== "inside"; });
+  const differ = eps.filter((ep) => { const a = pos(ep, "personal"), b = pos(ep, "population"); return a === "inside" && b && b !== "inside"; });
+  if (!eps.length) return null;
+  const box = el("section", "nhl");
+  box.setAttribute("aria-labelledby", "nhl-title");
+  box.append(el("h2", "nhl__t", "What stood out today"));
+  box.lastChild.id = "nhl-title";
+  const stats = el("ul", "nhl__stats");
+  const stat = (n, t, cls) => { const li = el("li", `nhl__stat ${cls}`); li.append(el("strong", null, String(n)), el("span", null, t)); stats.append(li); };
+  stat(outP.length, "outside their personal usual range", "nhl__stat--pers");
+  stat(outO.length, "outside the range from other households", "nhl__stat--pop");
+  box.append(stats);
+  const cards = el("ul", "nhl__cards");
+  const card = (ep, head, sub, cls) => {
+    const li = el("li", `nhl__card ${cls}`);
+    const top = el("p", "nhl__when");
+    top.append(el("span", null, ep.when), document.createTextNode(` · ${categoryLabel(ep.category)}`));
+    li.append(top, el("p", "nhl__main", head), el("p", "nhl__sub", sub));
+    cards.append(li);
+  };
+  for (const ep of outP.slice(0, 2)) {
+    const o = pos(ep, "population");
+    card(ep, `${ep.recorded.text}, ${LONG[pos(ep, "personal")]} their usual`,
+      o ? `Compared with other households: ${LONG[o]} the usual range.` : "No range from other households.", "nhl__card--pers");
+  }
+  if (differ.length) {
+    const ep = differ[0];
+    card(ep, `Usual for them, ${LONG[pos(ep, "population")]} other households`,
+      `${ep.recorded.text}. A range from other households would mark this as different; this person's own history does not.`, "nhl__card--diff");
+  }
+  box.append(cards);
+  box.append(el("p", "nhl__foot", "A difference from usual is a reason to check in. It does not mean something went wrong."));
+  return box;
+}
+
 /** The whole day on one 24-hour line, from the rounded start times and durations of the real day. */
 function timeline(model) {
   const hm = (t) => { const m = /^(\d{2}):(\d{2})$/.exec(t || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
@@ -334,6 +376,8 @@ export function renderNotice(container, file, synthetic, model = synthetic ? fro
       el("p", "nsynth__sub", "Every value in this day was written by hand to show how Notice works. It is not observed data from any person, not a research result and not clinical validation."));
     container.append(banner);
   }
+  const hl = highlights(model);
+  if (hl) container.append(hl);
   const tl = timeline(model);
   if (tl) container.append(tl);
 

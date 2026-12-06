@@ -71,6 +71,7 @@ export const FIGURES = {
   // Demo data sizes: laboratory review sample (data/review-sample.json) and the household day (data/longitudinal-demo-v3.json)
   "sample.n": (e) => String(e.sample.activities.length),
   "sample.review10": (e) => String(budgetCount(0.1, e.sample.activities.length)),
+  "sample.review30": (e) => String(budgetCount(0.3, e.sample.activities.length)),
   // The first activity of the review order, as shown on Prioritize and Explain (homepage preview cards)
   "sample.top_title": (e) => topAct(e).task_title.split(/ using | and | from |,/)[0].replace(/\.$/, ""),
   "sample.top_duration": (e) => duration(topAct(e).duration_s),

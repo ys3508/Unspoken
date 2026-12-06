@@ -1,4 +1,4 @@
-/* Demo bar (Notice, Prioritize, Explain). The data-seam note on step 2 is shown once per visit: on the first arrival
+/* Demo tabs (Notice, Prioritize, Explain, Replay). The data-seam note on Prioritize is shown once per visit: on the first arrival
    at Prioritize in this browser session. Without JavaScript, or without session storage, it simply stays visible. */
 (function () {
   "use strict";
@@ -12,6 +12,6 @@
   var close = document.getElementById("ws-seam-close");
   if (close) close.addEventListener("click", function () {
     seam.hidden = true;
-    var next = document.querySelector(".ws__next"); if (next) next.focus();
+    var cur = document.querySelector(".ws__tabs [aria-current]"); if (cur) cur.focus();
   });
 })();

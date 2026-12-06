@@ -18,21 +18,33 @@
     <p class="wordmark"><a href="index.html"><img src="assets/logo-unspoken.png" alt="Unspoken, home" width="360" height="96"></a></p>
     <p class="masthead__line">Help, even when you cannot ask.</p>
     <nav class="nav" aria-label="Site">
-      <a href="replay.html" aria-current="page">Replay</a>
       <a href="notice.html">Demo</a>
+      <a href="replay.html" aria-current="page">Replay</a>
       <a href="limits.html">Limits</a>
       <a href="evidence.html">Evidence Lab</a>
       <a data-repo="" href="https://github.com/ys3508/Unspoken" class="nav__code">Code</a>
     </nav>
   </div>
 </header>
+<div class="ws" role="region" aria-label="Demo">
+  <div class="wrap ws__inner">
+    <nav class="ws__tabs" aria-label="Demo views"><ul><li><a href="notice.html"><span class="ws__name">Notice</span><span class="ws__q">How was the day?</span></a></li><li><a href="prioritize.html"><span class="ws__name">Prioritize</span><span class="ws__q">What should I look at first?</span></a></li><li><a href="explain.html"><span class="ws__name">Explain</span><span class="ws__q">Why this one?</span></a></li><li><a href="replay.html" aria-current="page"><span class="ws__name">Replay</span><span class="ws__q">What the home recorded</span></a></li></ul></nav>
+    <p class="ws__source"><span class="ws__tag">Research demo</span> <span class="ws__k">Data:</span> One laboratory recording from a separate study of experimenter prompts. Not one of the Prioritize activities.</p>
+  </div>
+</div>
 
 <main id="main">
   <section class="rp wrap" id="replay" aria-labelledby="intro-title">
     <div class="rp__head">
       <p class="eyebrow" id="replay-kicker">Replay · one laboratory recording</p>
       <h1 id="intro-title">What the home recorded</h1>
-      <p class="rp__lede" id="intro-lede">Press play to watch what the ambient sensors recorded during one task. The observer's record stays hidden until you reveal it.</p>
+      <p class="rp__lede" id="intro-lede">Someone does one everyday task in a research apartment. You are watching what the home's ambient sensors recorded: no camera, no microphone. An experimenter watched the same moment on video; reveal their record to compare the two.</p>
+      <ol class="rp__how" id="rp-how" aria-label="How to watch">
+        <li><span class="rp__how-n" aria-hidden="true">1</span> Watch the sensors light up on the floor plan</li>
+        <li><span class="rp__how-n" aria-hidden="true">2</span> Ask what they can and cannot tell you</li>
+        <li><span class="rp__how-n" aria-hidden="true">3</span> Reveal the observer's record and compare</li>
+      </ol>
+      <ul class="rp__facts" id="rp-facts" aria-label="This recording"></ul>
       <p class="replay-source" id="replay-source"></p>
       <p class="state state--loading" id="replay-state" role="status">Loading the recording…</p>
     </div>
@@ -85,15 +97,15 @@
 
     <div class="lanes" aria-label="Timeline">
       <div class="lane lane--sensor">
-        <p class="lane__name">Sensors</p>
+        <p class="lane__name">Sensors <span>What the home recorded</span></p>
         <div class="lane__track" id="lane-sensor"><span class="lane__head" aria-hidden="true"></span></div>
       </div>
       <div class="lane lane--model">
-        <p class="lane__name">Model <span id="model-name"></span></p>
+        <p class="lane__name">Model · <b id="model-name"></b> <span id="model-sub">Baseline from task and elapsed time. It does not read sensor events.</span></p>
         <div class="lane__track" id="lane-model"><span class="lane__head" aria-hidden="true"></span></div>
       </div>
       <div class="lane lane--observer">
-        <p class="lane__name">Observer</p>
+        <p class="lane__name">Observer <span>An experimenter watching on video</span></p>
         <div class="lane__track" id="lane-observer">
           <span class="lane__head" aria-hidden="true"></span>
           <span class="lane__veil" id="observer-veil">Hidden until you reveal it</span>
@@ -103,25 +115,35 @@
     <p class="lane__note" id="model-note"></p>
     <p class="rp__source" id="rp-source">A development-set laboratory recording from a separate study of experimenter prompts. It is not one of the <span data-fig="sample.n" data-baked>16</span> activities in the demo, and not a clinical assessment.</p>
     <p class="reveal-row__end" id="end-note" hidden>The recording shown here stops at this moment.</p>
+    <div class="rp__ready" id="rp-ready" hidden role="status">
+      <p>Playback finished. You have seen everything the sensors recorded in this part of the task.</p>
+      <p class="rp__ready-q">What did the person watching on video record?</p>
+    </div>
 
     <p class="nonote" id="no-observer" hidden>This activity comes from the Prioritize review sample. Its export contains no observer annotation and no live model score, so there is nothing to reveal. Its review priority is a prediction from task and duration, not a record of what happened.</p>
 
     <section class="contrast" id="contrast" hidden aria-labelledby="contrast-title" tabindex="-1">
-      <h2 id="contrast-title">Two records. One activity.</h2>
-      <div class="contrast__cols">
+      <h2 id="contrast-title">Three records of the same moment</h2>
+      <div class="contrast__cols contrast__cols--3">
         <div class="contrast__col contrast__col--sensor">
-          <p class="contrast__who">What the home recorded</p>
+          <p class="contrast__who">Sensors · what the home recorded</p>
           <p class="contrast__big" id="c-sensor-big"></p>
           <ul class="contrast__list" id="c-sensor-list"></ul>
         </div>
         <div class="contrast__col contrast__col--observer">
-          <p class="contrast__who">What the observer recorded</p>
+          <p class="contrast__who">Observer · what a person saw on video</p>
           <p class="contrast__big" id="c-observer-big"></p>
+          <p class="contrast__text" id="c-observer-sub"></p>
+        </div>
+        <div class="contrast__col contrast__col--model">
+          <p class="contrast__who">Model · P1 baseline</p>
+          <p class="contrast__big" id="c-model-big"></p>
+          <p class="contrast__text" id="c-model-sub"></p>
         </div>
       </div>
       <p class="contrast__line" id="c-line"></p>
       <details class="textalt">
-        <summary>More about these two records</summary>
+        <summary>More about these records</summary>
         <p class="contrast__text" id="c-observer-text"></p>
         <p class="contrast__model" id="c-model"></p>
         <span id="contrast-span" hidden></span>
@@ -177,7 +199,7 @@
     <p class="hint">Keyboard: <kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> one second · <kbd>Shift</kbd> + arrow ten seconds · <kbd>Home</kbd> <kbd>End</kbd></p>
   </section>
   <nav class="tour wrap" aria-label="Next">
-    <p class="tour__links"><a class="btn btn--primary" href="notice.html">Try the demo →</a> <a class="btn btn--ghost" href="evidence.html">Evidence Lab</a></p>
+    <p class="tour__links"><a class="btn btn--ghost" href="evidence.html">Evidence Lab</a> <a class="btn btn--ghost" href="limits.html">Limits</a></p>
   </nav>
 </main>
 

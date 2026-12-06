@@ -27,7 +27,7 @@ export function cardFacts(a, props) {
 
 function card(cls, title, big, small) {
   const c = h("article", `xcard xcard--${cls}`);
-  c.append(h("h2", "xcard__t", title));
+  c.append(h("h3", "xcard__t", title));
   if (big instanceof Node) c.append(big); else c.append(h("p", "xcard__big", big));
   for (const s of small) c.append(s instanceof Node ? s : h("p", "xcard__s", s));
   return c;
@@ -56,18 +56,25 @@ function render(a, acts, props, ctx, resolved, file) {
   const inputs = h("p", "xcard__s"); inputs.append(h("strong", null, "Ranking inputs:"), document.createTextNode(" Task type and duration."));
   const rankSmall = ["Development data · Activities with observer-recorded errors", inputs, "Sensor events were not used to rank this item."];
   if (f.highest) rankSmall.push(h("p", "xcard__s xcard__note", HIGHEST));
-  body.append(
-    card("rec", "What was recorded", f.duration, [`Recorded duration · ${f.events} sensor events`]),
-    card("cmp", "Compared with usual", rangeBar(a), [f.cmpLabel]),
-    card("rank", f.rankTitle, f.share || "—", rankSmall),
-    card("unk", "What we cannot tell", h("p", "xcard__big xcard__big--text", "Whether this particular activity contained an error."), ["Repeated daily use at home has not been evaluated."]),
-  );
-  $("why-foot").textContent = f.shareFoot
-    ? `The ${f.shareFoot} statistic describes development activities, not this individual's probability of error. It does not explain how much each input contributed to this ranking.` : "";
   const lead = f.first ? "This activity ranks first based on its task type and recorded duration" : `This activity is number ${a.sample_rank} in the order based on its task type and recorded duration`;
-  $("why-more-1").textContent = f.cmp === "within"
+  const leadLine = f.cmp === "within"
     ? `${lead}, even though its duration falls within the usual reference range. Being within that range does not establish that an activity was completed without error.`
     : `${lead}.`;
+  const foot = f.shareFoot
+    ? `The ${f.shareFoot} statistic describes development activities, not this individual's probability of error. It does not explain how much each input contributed to this ranking.` : "";
+  const q = (cls, title, ...kids) => { const s = h("section", `xq xq--${cls}`); s.append(h("h2", "xq__t", title), ...kids.filter(Boolean)); return s; };
+  const higher = f.first || a.priority_band === "review_first";
+  body.append(
+    q("know", "What we know",
+      card("rec", "What was recorded", f.duration, [`Recorded duration · ${f.events} sensor events`]),
+      card("cmp", "Compared with usual", rangeBar(a), [f.cmpLabel])),
+    q("rank", higher ? "Why it ranks higher" : "Why it ranks where it does",
+      card("rank", f.rankTitle, f.share || "—", rankSmall),
+      h("p", "xq__s", leadLine), foot && h("p", "xq__s xq__foot", foot)),
+    q("unk", "What we don't know",
+      card("unk", "What we cannot tell", h("p", "xcard__big xcard__big--text", "Whether this particular activity contained an error."), ["Repeated daily use at home has not been evaluated."]),
+      h("p", "xq__s", "In the laboratory study, each participant performed a given task once. We have not established whether this ranking remains useful when the same person repeats similar activities across days at home.")),
+  );
   $("why-record").href = `replay.html?activity=${encodeURIComponent(a.key)}`;
   renderExplanation($("why-panel"), a, ctx, resolved, file);
   const pick = $("why-pick"); if (pick) pick.value = a.key;
