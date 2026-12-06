@@ -10,12 +10,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unspoken — Help, even when you cannot ask</title>
-<meta name="description" content="Unspoken is a daily monitoring assistant for an older adult and their caregivers: notice what changed, decide what to review first, and see why. A research prototype.">
+<title>Unspoken — Hear what they don’t say</title>
+<meta name="description" content="Unspoken learns the everyday rhythm of one home and shows the family what has changed: no cameras, nothing to wear, nothing to press. A research prototype.">
 <meta name="generator" content="8B Templates">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Unspoken — Help, even when you cannot ask">
-<meta property="og:description" content="Unspoken is a daily monitoring assistant for an older adult and their caregivers: notice what changed, decide what to review first, and see why. A research prototype.">
+<meta property="og:title" content="Unspoken — Hear what they don’t say">
+<meta property="og:description" content="Unspoken learns the everyday rhythm of one home and shows the family what has changed: no cameras, nothing to wear, nothing to press. A research prototype.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/logo-icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/logo-icon-180.png" sizes="180x180" type="image/png">
@@ -167,64 +167,68 @@
 </style>
 <style data-8b-part="section:hero">
 @layer sections {
-  #hero { position: relative; isolation: isolate; overflow-x: clip; display: flex; flex-direction: column; min-height: max(100svh, 40rem); background: var(--color-6); color: var(--color-2); }
-  #hero::after { content: ""; position: absolute; z-index: -1; top: 100%; left: 0; right: 0; height: 100vh; background: var(--color-6); }
-  #hero .hero__media { position: absolute; z-index: 0; top: 0; bottom: -4rem; left: 16%; right: 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, var(--color-1) 30%); }
-  #hero .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
-  #hero .hero__shade { position: absolute; z-index: 0; inset: 0 0 -4rem; background: linear-gradient(180deg, color-mix(in srgb, var(--color-6) 50%, transparent), transparent 24%), linear-gradient(90deg, color-mix(in srgb, var(--color-6) 78%, transparent), color-mix(in srgb, var(--color-6) 42%, transparent) 34%, transparent 56%); pointer-events: none; }
-  #hero .hero__talk { position: absolute; z-index: 1; inset: 0; overflow: clip; pointer-events: none; }
-  #hero .hero__draw { position: absolute; inset: 0; }
-  #hero .hero__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  #hero .hero__arc, #hero .hero__flow { fill: none; vector-effect: non-scaling-stroke; }
-  #hero .hero__arc { stroke: color-mix(in srgb, var(--color-2) 62%, transparent); stroke-width: 1.5; }
-  #hero .hero__flow { stroke: var(--color-4); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0.012 0.088; }
-  #hero .hero__arc--a, #hero .hero__flow--a { cx: 78%; cy: 136%; rx: 40%; ry: 64%; }
-  #hero .hero__arc--b, #hero .hero__flow--b { cx: 52%; cy: 176%; rx: 78%; ry: 96%; }
-  #hero .hero__chip { position: absolute; top: 0; left: 0; offset-rotate: 0deg; offset-anchor: 0% 100%; }
-  #hero .hero__chip--1 { offset-path: ellipse(40% 64% at 78% 136%); offset-distance: 75%; offset-anchor: 50% 100%; }
-  #hero .hero__chip--2 { display: none; offset-path: ellipse(40% 64% at 78% 136%); offset-distance: 82%; offset-anchor: 0% 100%; }
-  #hero .hero__chip--3 { offset-path: ellipse(78% 96% at 52% 176%); offset-distance: 80%; offset-anchor: 0% 0%; }
-  #hero .hero__chip .m-caption, #hero .hero__chip .m-caption-2 { white-space: nowrap; }
-  #hero .hero__copy { position: relative; z-index: 2; flex: 1; display: flex; padding-top: clamp(7.5rem, 17vh, 10.5rem); padding-bottom: clamp(2.5rem, 7vh, 4.5rem); }
-  #hero .hero__intro { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
-  #hero .hero__title { max-width: 6.7em; font-size: clamp(3rem, 6.6vw, 6.25rem); }
-  #hero .hero__lower { display: grid; gap: 1.25rem; max-width: 24rem; }
-  #hero .hero__proof { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
-  #hero .hero__proof li { display: inline-flex; align-items: center; gap: 0.4375rem; }
-  #hero .hero__proof svg { width: 1rem; height: 1rem; flex: none; }
-  #hero .hero__star { fill: var(--color-4); }
-  #hero .hero__tick { fill: none; stroke: var(--color-7); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  #hero .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 0.5rem; }
+  /* Hero (approved direction A, 2026-12-06): the photo carries the feeling; three notes from one real recorded day float on the light. */
+  #hero { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; min-height: max(100svh, 42rem); background: var(--color-6); color: var(--color-2); }
+  #hero .hero__photo { position: absolute; inset: 0 0 0 30%; z-index: -2; }
+  #hero .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  #hero .hero__shade { position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+    linear-gradient(90deg, var(--color-6) 18%, rgba(36, 55, 43, 0.86) 34%, rgba(36, 55, 43, 0.25) 58%, rgba(36, 55, 43, 0) 75%),
+    linear-gradient(0deg, rgba(36, 55, 43, 0.75), transparent 30%); }
+  #hero .hero__arcs { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+  #hero .hero__arcs path { fill: none; vector-effect: non-scaling-stroke; }
+  #hero .hero__arc { stroke: color-mix(in srgb, var(--color-2) 50%, transparent); stroke-width: 1.25; }
+  #hero .hero__flow { stroke: var(--color-4); stroke-width: 2.2; stroke-dasharray: 2 12; stroke-linecap: round; }
+  #hero .hero__copy { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(1.5rem, 3.2vh, 2.3rem); padding-top: clamp(7rem, 15vh, 9rem); padding-bottom: clamp(4.5rem, 9vh, 6rem); }
+  #hero .hero__title { font-family: var(--font-2); font-weight: 400; font-size: clamp(3.4rem, 8.6vw, 8.75rem); line-height: 0.9; letter-spacing: -0.02em; }
+  #hero .hero__title em { display: block; font-style: italic; color: var(--color-4); }
+  #hero .hero__lead { max-width: 34rem; font-size: clamp(1.25rem, 1.75vw, 1.625rem); line-height: 1.35; font-weight: 450; }
+  #hero .hero__promise { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; font-family: var(--font-2); font-style: italic; font-size: clamp(1.25rem, 1.7vw, 1.5rem); color: var(--color-7); }
+  #hero .hero__promise li + li::before { content: ""; display: inline-block; width: 0.3rem; height: 0.3rem; margin: 0 1.1rem 0.25rem 0; border-radius: 50%; background: var(--color-4); vertical-align: middle; }
+  #hero .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+  #hero .hero__actions .m-btn { min-height: 3.5rem; padding-inline: 1.75rem; font-size: 1.0625rem; }
+  #hero .hero__actions .m-link { font-size: 1.0625rem; }
+  #hero .hero__notes { position: absolute; z-index: 1; top: 0; bottom: 0; right: var(--space-1); width: min(25rem, 34vw); }
+  #hero .note { position: absolute; right: 0; display: grid; gap: 0.2rem; padding: 0.875rem 1.125rem 0.875rem 1rem; border-radius: 1.25rem 1.25rem 1.25rem 0.375rem; background: var(--color-2); color: var(--color-1); box-shadow: var(--shadow-1); }
+  #hero .note__head { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em; color: var(--color-5); }
+  #hero .note__main { font-family: var(--font-2); font-size: 1.5rem; line-height: 1.1; }
+  #hero .note__sub { font-size: 0.9375rem; line-height: 1.35; color: #3C4540; }
+  #hero .note--1 { top: 22%; right: 9%; }
+  #hero .note--2 { top: 43%; right: 0; }
+  #hero .note--3 { top: 66%; right: 13%; background: var(--color-4); }
+  #hero .note--3 .note__head { color: var(--color-6); }
+  #hero .hero__foot { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding-bottom: 1.25rem; color: color-mix(in srgb, var(--color-7) 92%, transparent); text-shadow: 0 1px 8px rgba(36, 55, 43, 0.9); }
+  #hero .hero__tag { display: inline-block; margin-right: 0.5rem; padding: 0.125rem 0.625rem; border-radius: var(--radius-3); border: 1px solid color-mix(in srgb, var(--color-7) 45%, transparent); font-weight: 600; color: var(--color-7); }
+  #hero .hero__foot a { color: inherit; text-underline-offset: 2px; }
   @media (prefers-reduced-motion: no-preference) {
-    #hero .hero__intro { animation: hero-rise 1s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; }
-    #hero .hero__media img { animation: hero-settle 1.2s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; }
-    #hero .hero__arc { stroke-dasharray: 1; animation: hero-draw 1.2s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
-    #hero .hero__flow { animation: hero-flow 7s linear infinite; }
-    #hero .hero__chip { animation: hero-ride var(--hero-ride, 10s) ease-in-out infinite alternate; }
-    #hero .hero__chip--1 { --hero-from: 72%; --hero-to: 77%; --hero-ride: 8s; }
-    #hero .hero__chip--2 { --hero-from: 81%; --hero-to: 85%; --hero-ride: 11s; animation-delay: -3s; }
-    #hero .hero__chip--3 { --hero-from: 77%; --hero-to: 81%; --hero-ride: 10s; animation-delay: -4s; }
-    #hero.is-paused .hero__flow, #hero.is-paused .hero__chip { animation-play-state: paused; }
+    #hero .hero__copy { animation: hero-rise 1s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; }
+    #hero .hero__photo img { animation: hero-settle 1.2s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; }
+    #hero .hero__flow { animation: hero-flow 9s linear infinite; }
+    #hero .note { animation: hero-bob 8s ease-in-out infinite alternate; }
+    #hero .note--2 { animation-duration: 9s; animation-delay: -3s; }
+    #hero .note--3 { animation-duration: 7s; animation-delay: -5s; }
+    #hero.is-paused .hero__flow, #hero.is-paused .note { animation-play-state: paused; }
   }
-  @media (min-width: 90rem) { #hero .hero__chip--2 { display: block; } }
   @keyframes hero-rise { from { translate: 0 1.75rem; } }
-  @keyframes hero-settle { from { scale: 1.08; } }
-  @keyframes hero-draw { from { stroke-dashoffset: 1; } }
-  @keyframes hero-flow { to { stroke-dashoffset: -0.5; } }
-  @keyframes hero-ride { from { offset-distance: var(--hero-from); } to { offset-distance: var(--hero-to); } }
-  @media (max-width: 47.99rem) {
-    #hero .hero__media { left: -40%; right: auto; top: auto; bottom: -4rem; width: 167%; height: auto; aspect-ratio: 4 / 3; mask-image: linear-gradient(180deg, transparent, var(--color-1) 24%); }
-    #hero .hero__shade { background: linear-gradient(180deg, color-mix(in srgb, var(--color-6) 50%, transparent), transparent 20%); }
-    #hero .hero__copy { padding-top: 6.25rem; padding-bottom: 2rem; }
-    #hero .hero__intro { justify-content: flex-start; gap: 1.25rem; }
-    #hero .hero__title { font-size: clamp(2.6rem, 11.5vw, 3.5rem); }
-    #hero .hero__lower { gap: 1rem; }
-    #hero .hero__arc--a, #hero .hero__flow--a { cx: 50%; cy: 108%; rx: 80%; ry: 22%; }
-    #hero .hero__arc--b, #hero .hero__flow--b { cx: 50%; cy: 122%; rx: 110%; ry: 30%; }
-    #hero .hero__chip--1 { offset-path: ellipse(80% 22% at 50% 108%); offset-anchor: 50% 100%; --hero-from: 73%; --hero-to: 77%; }
-    #hero .hero__chip--2 { display: none; }
-    #hero .hero__chip--3 { offset-path: ellipse(110% 30% at 50% 122%); offset-distance: 75%; offset-anchor: 50% 0%; --hero-from: 73%; --hero-to: 77%; }
-    #hero .hero__chip .m-caption, #hero .hero__chip .m-caption-2 { font-size: 0.8125rem; }
+  @keyframes hero-settle { from { scale: 1.06; } }
+  @keyframes hero-flow { to { stroke-dashoffset: -140; } }
+  @keyframes hero-bob { from { translate: 0 -5px; } to { translate: 0 5px; } }
+  @media (max-width: 63.99rem) {
+    #hero { min-height: auto; }
+    #hero .hero__photo { inset: auto 0 0 0; height: 58%; }
+    #hero .hero__shade { background: linear-gradient(180deg, var(--color-6) 40%, rgba(36, 55, 43, 0.55) 62%, rgba(36, 55, 43, 0.2) 85%); }
+    #hero .hero__arcs { display: none; }
+    #hero .hero__copy { justify-content: flex-start; padding-top: 6rem; padding-bottom: 1.5rem; gap: 1.125rem; }
+    #hero .hero__title { font-size: clamp(3.1rem, 14.5vw, 5rem); }
+    #hero .hero__lead { font-size: 1.1875rem; }
+    #hero .hero__promise { font-size: 1.1875rem; gap: 0.1rem 0.75rem; }
+    #hero .hero__promise li + li::before { display: none; }
+    #hero .hero__promise li:not(:last-child)::after { content: " ·"; color: var(--color-4); }
+    #hero .hero__actions .m-btn { min-height: 3.25rem; padding-inline: 1.5rem; }
+    #hero .hero__notes { position: relative; right: auto; width: auto; padding: 0.5rem var(--space-1) 1rem; display: grid; gap: 0.625rem; justify-items: start; }
+    #hero .note { position: static; max-width: 21rem; animation: none; }
+    #hero .note--2 { justify-self: end; }
+    #hero .note__main { font-size: 1.3rem; }
+    #hero .hero__foot { position: relative; }
   }
 }
 </style>
@@ -272,48 +276,153 @@
 </style>
 <style data-8b-part="section:unspoken">
 @layer sections {
-  /* Unspoken additions: small labels and buttons the adaptation needs; contrast fix for muted text on the sand band */
-  #hero .hero__note { max-width: 24rem; color: var(--color-7); }
   [data-video][hidden] { display: none !important; }
   .m-card { border-radius: var(--radius-4); }
-  #hero .hero__note { text-shadow: 0 1px 10px color-mix(in srgb, var(--color-6) 90%, transparent); }
-  @media (max-width: 47.99rem) {
-    #hero .hero__chip .m-caption, #hero .hero__chip .m-caption-2 { white-space: normal; max-width: min(19rem, 82vw); }
-  }
-}
-@layer scenes {
-  /* phones: the phone sits above the list and is not sticky, so its steps are shown complete instead of building with the list */
 }
 </style>
-<style data-8b-part="section:v3">
+<style data-8b-part="section:v4">
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @layer sections {
-  /* hero chips: fixed places at the right edge on wide screens; below the text on narrower screens, so nothing overlaps or is cut off */
-  #hero .hero__chip { offset-path: none !important; animation: none !important; }
-  #hero .hero__chip .m-caption, #hero .hero__chip .m-caption-2 { white-space: normal; }
-  @media (min-width: 64rem) {
-    #hero .hero__chip { top: auto; left: auto; right: var(--space-1); max-width: min(27rem, 38vw); }
-    #hero .hero__chip--1 { bottom: 34%; }
-    #hero .hero__chip--3 { bottom: 22%; }
-  }
-  @media (max-width: 63.99rem) {
-    #hero .hero__talk { position: relative; inset: auto; order: 1; z-index: 2; overflow: visible; padding: 0 var(--space-1) 2.5rem; }
-    #hero .hero__draw { position: static; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-    #hero .hero__lines { display: none; }
-    #hero .hero__chip { position: static; max-width: 100%; }
-    #hero .hero__copy { padding-bottom: 1.5rem; }
-    #hero .hero__note { padding: 0.5rem 0.75rem; border-radius: 0.75rem; background: rgba(36, 55, 43, 0.92); text-shadow: none; }
-  }
-  #hero .hero__status { display: inline-block; margin-bottom: 0.875rem; padding: 0.375rem 0.875rem; border-radius: var(--radius-3); background: var(--color-2); color: var(--color-1); }
-  .sig { position: relative; padding-block: var(--space-2) clamp(3rem, 6vw, 5rem); background: var(--color-2); color: var(--color-1); }
-  .sig__title { max-width: 18ch; margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+  /* Homepage v4 (2026-12-06): six screens, each with one message. Hero → the quiet changes → see what matters → made for everyday care → built on evidence → closing. */
+  .kick { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .wave { display: inline-flex; flex: none; align-items: center; gap: 2px; height: 0.875rem; }
+  .wave i { width: 3px; height: 45%; border-radius: 2px; background: var(--color-4); }
+  .wave i:nth-child(2) { height: 100%; } .wave i:nth-child(3) { height: 70%; }
+  .sec-title { font-family: var(--font-2); font-weight: 400; font-size: clamp(2.5rem, 5.4vw, 5rem); line-height: 0.98; letter-spacing: -0.015em; }
+  .sec-title em { font-style: italic; }
+  .sec-lead { max-width: 34rem; font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.45; }
+
+  /* 2 · the quiet changes */
+  .quiet { padding-block: var(--space-2) clamp(3.5rem, 7vw, 6rem); background: var(--color-2); color: var(--color-1); }
+  .quiet__head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: 1.5rem 4rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .quiet__head .sec-title em { color: #4F7144; }
+  .quiet__head .sec-lead { color: #3C4540; }
+  .quiet__photos { display: grid; grid-template-columns: 1.15fr 0.85fr 1.15fr; gap: clamp(0.75rem, 1.6vw, 1.25rem); align-items: start; }
+  .quiet__photo { display: grid; gap: 0.875rem; }
+  .quiet__photo:nth-child(2) { margin-top: clamp(2rem, 6vw, 5rem); }
+  .quiet__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-2); }
+  .quiet__photo:nth-child(2) img { aspect-ratio: 3 / 4; }
+  .quiet__photo figcaption { font-family: var(--font-2); font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.1; max-width: 18ch; }
+
+  /* 3 · see what matters */
+  .see { padding-block: clamp(4rem, 8vw, 7rem); background: var(--color-3); color: var(--color-1); }
+  .see__title { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .feat { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 2rem clamp(2rem, 6vw, 6rem); padding-block: clamp(1.75rem, 3.5vw, 3rem); border-top: 1px solid color-mix(in srgb, var(--color-1) 14%, transparent); }
+  .feat:nth-of-type(even) .feat__text { order: 2; }
+  .feat__text { display: grid; gap: 1rem; justify-items: start; }
+  .feat__k { color: var(--color-5); }
+  .feat__k b { font-family: var(--font-2); font-weight: 400; font-size: 1.5rem; letter-spacing: 0; text-transform: none; color: var(--color-1); }
+  .feat__h { font-family: var(--font-2); font-weight: 400; font-size: clamp(2.3rem, 4vw, 3.5rem); line-height: 1; }
+  .feat__p { max-width: 28rem; font-size: 1.125rem; line-height: 1.5; color: #353D38; }
+  .feat__note { color: #4A5149; }
+  .panel { padding: clamp(1.125rem, 2vw, 1.5rem); border-radius: var(--radius-2); background: var(--color-6); color: var(--color-2); box-shadow: 0 2rem 4rem -2rem rgba(30, 36, 32, 0.55); }
+  .panel__top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.75rem; }
+  .panel__title { font-family: var(--font-2); font-size: 1.5rem; line-height: 1.1; }
+  .panel__meta { font-size: 0.75rem; color: color-mix(in srgb, var(--color-7) 85%, transparent); }
+  /* Notice panel */
+  .npanel__strip { position: relative; height: 1.75rem; border-bottom: 1px solid color-mix(in srgb, var(--color-2) 18%, transparent); }
+  .npanel__strip i { position: absolute; bottom: 0; width: 2px; height: 0.75rem; border-radius: 1px; background: color-mix(in srgb, var(--color-2) 45%, transparent); translate: -1px 0; }
+  .npanel__strip i.out { width: 4px; height: 1.5rem; background: var(--color-4); translate: -2px 0; }
+  .npanel__axis { display: flex; justify-content: space-between; margin-top: 0.25rem; font-size: 0.6875rem; color: color-mix(in srgb, var(--color-7) 70%, transparent); }
+  .npanel__compare { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.375rem 0.75rem; margin-top: 1rem; font-size: 0.875rem; }
+  .npanel__bar { height: 0.5rem; border-radius: 999px; background: color-mix(in srgb, var(--color-2) 12%, transparent); overflow: hidden; }
+  .npanel__bar > span { display: block; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--color-2) 55%, transparent); }
+  .npanel__bar--own > span { background: var(--color-4); }
+  .npanel__compare b { font-family: var(--font-2); font-weight: 400; font-size: 1.5rem; line-height: 1; }
+  .npanel__cap { margin-top: 0.25rem; font-size: 0.75rem; color: color-mix(in srgb, var(--color-7) 80%, transparent); }
+  .npanel__rows { display: grid; gap: 0.75rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--color-2) 14%, transparent); }
+  .nrow { display: grid; gap: 0.375rem; }
+  .nrow__head { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.9375rem; color: color-mix(in srgb, var(--color-7) 85%, transparent); }
+  .nrow__head b { font-weight: 600; color: var(--color-2); }
+  .nrow__verdict { font-weight: 600; color: var(--color-7); white-space: nowrap; }
+  .nrow--look .nrow__verdict { padding: 0 0.5rem; border-radius: 999px; background: var(--color-4); color: var(--color-6); }
+  .nrow__track { position: relative; height: 0.875rem; }
+  .nrow__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: color-mix(in srgb, var(--color-2) 20%, transparent); }
+  .nrow__pop { position: absolute; top: 1px; bottom: 1px; border: 1px dashed color-mix(in srgb, var(--color-2) 55%, transparent); border-radius: 999px; }
+  .nrow__own { position: absolute; top: 2px; bottom: 2px; border-radius: 999px; background: color-mix(in srgb, var(--color-4) 60%, transparent); }
+  .nrow__now { position: absolute; top: 50%; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--color-2); translate: -50% -50%; box-shadow: 0 0 0 3px var(--color-6); }
+  .nrow--look .nrow__now { background: var(--color-4); box-shadow: 0 0 0 3px var(--color-6), 0 0 0 5px var(--color-4); }
+  .panel__legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.875rem; font-size: 0.75rem; color: color-mix(in srgb, var(--color-7) 80%, transparent); }
+  .panel__legend span { display: inline-flex; align-items: center; gap: 0.375rem; }
+  .panel__legend i { width: 1.25rem; height: 0.5rem; border-radius: 999px; }
+  /* Prioritize panel */
+  .plist { display: grid; gap: 0.375rem; }
+  .plist__row { display: grid; grid-template-columns: 2.3rem minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; padding: 0.625rem 0.75rem; border-radius: var(--radius-4); background: color-mix(in srgb, var(--color-2) 7%, transparent); }
+  .plist__row--review-first { background: color-mix(in srgb, var(--color-4) 22%, transparent); box-shadow: inset 3px 0 0 var(--color-4); }
+  .plist__row:nth-child(n+3) { opacity: 0.62; }
+  .plist__rank { font-family: var(--font-2); font-size: 1.5rem; line-height: 1; color: var(--color-7); }
+  .plist__task { font-family: var(--font-2); font-size: 1.25rem; line-height: 1.1; }
+  .plist__task small { display: block; font-family: var(--font-1); font-size: 0.8125rem; color: color-mix(in srgb, var(--color-7) 85%, transparent); }
+  .plist__band { font-size: 0.75rem; font-weight: 600; color: var(--color-7); }
+  .plist__row--review-first .plist__band { color: var(--color-4); }
+  .panel__fact { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 0.875rem; font-size: 0.9375rem; }
+  .panel__fact strong { font-family: var(--font-2); font-weight: 400; font-size: 2rem; line-height: 1; color: var(--color-4); }
+  /* Explain panel */
+  .evlist { display: grid; }
+  .evlist > div { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.25rem 0.75rem; padding-block: 0.875rem; border-top: 1px solid color-mix(in srgb, var(--color-2) 14%, transparent); }
+  .evlist > div:first-child { border-top: 0; padding-top: 0.25rem; }
+  .evlist__n { font-family: var(--font-2); font-size: 1.5rem; line-height: 1; color: var(--color-4); }
+  .evlist dt { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em; color: var(--color-7); }
+  .evlist dd { grid-column: 2; font-family: var(--font-2); font-size: 1.375rem; line-height: 1.15; }
+  .evlist dd small { display: block; margin-top: 0.125rem; font-family: var(--font-1); font-size: 0.8125rem; line-height: 1.4; color: color-mix(in srgb, var(--color-7) 85%, transparent); }
+  .see__note { margin-top: 1.5rem; color: #4A5149; }
+
+  /* 4 · made for everyday care */
+  .care { position: relative; padding-block: clamp(4rem, 8vw, 7rem); background: var(--color-6); color: var(--color-2); overflow: clip; }
+  .care__inner { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  .care__photo { position: relative; }
+  .care__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px var(--radius-2) var(--radius-2); }
+  .care__title { margin-bottom: clamp(1.5rem, 3vw, 2.3rem); }
+  .care__title em { color: var(--color-4); }
+  .care__list { display: grid; }
+  .care__list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: baseline; gap: 0.25rem 1.5rem; padding-block: 0.875rem; border-top: 1px solid color-mix(in srgb, var(--color-2) 16%, transparent); }
+  .care__list b { font-family: var(--font-2); font-weight: 400; font-size: clamp(1.625rem, 2.5vw, 2.3rem); line-height: 1.05; }
+  .care__list li:nth-child(n+4) b { font-style: italic; color: var(--color-4); }
+  .care__list span { font-size: 1rem; line-height: 1.45; color: color-mix(in srgb, var(--color-7) 92%, transparent); }
+
+  /* 5 · built on evidence */
+  .proof { padding-block: clamp(4rem, 8vw, 7rem); background: var(--color-2); color: var(--color-1); }
+  .proof__head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; gap: 1rem 4rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .proof__head .sec-title em { color: #4F7144; }
+  .proof__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem; }
+  .proof__card { display: grid; align-content: start; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.3rem); border-radius: var(--radius-2); background: var(--color-3); }
+  .proof__card--dark { background: var(--color-1); color: var(--color-2); }
+  .proof__k { color: var(--color-5); }
+  .proof__card--dark .proof__k { color: var(--color-9); }
+  .proof__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
+  .proof__stat { display: grid; gap: 0.25rem; }
+  .proof__num { font-family: var(--font-2); font-size: clamp(3rem, 5.4vw, 5rem); line-height: 0.9; letter-spacing: -0.02em; }
+  .proof__lbl { font-size: 0.9375rem; line-height: 1.35; color: #353D38; }
+  .proof__claim { font-family: var(--font-2); font-size: clamp(1.75rem, 2.6vw, 2.3rem); line-height: 1.05; }
+  .proof__claim span { color: #4F7144; }
+  .proof__small { color: #4A5149; }
+  .proof__card--dark .proof__small { color: var(--color-9); }
+  .proof__bars { display: grid; gap: 1.125rem; }
+  .pbar { display: grid; gap: 0.375rem; }
+  .pbar__top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.9375rem; }
+  .pbar__v { font-family: var(--font-2); font-size: clamp(2.5rem, 4.2vw, 3.75rem); line-height: 0.9; }
+  .pbar .hbar__t { height: 1.125rem; background: color-mix(in srgb, var(--color-2) 12%, transparent); }
+  .pbar .hbar__t i { background: var(--color-4); }
+  .pbar--chance .hbar__t i { background: color-mix(in srgb, var(--color-2) 55%, transparent); }
+  .proof__methods { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+  .proof__methods a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.875rem; border-radius: var(--radius-3); background: color-mix(in srgb, var(--color-1) 7%, transparent); font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+  .proof__methods a:hover { background: var(--color-4); }
+  .proof__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 1.75rem; }
+  .hbar__t { position: relative; height: 0.875rem; border-radius: 999px; background: color-mix(in srgb, var(--color-1) 10%, transparent); }
+  .hbar__t i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v, 0); border-radius: 999px; background: var(--color-1); }
+
+  /* observer test: kept from v3, now after the evidence */
+  .sig { position: relative; padding-block: 0 clamp(4rem, 8vw, 6rem); background: var(--color-2); color: var(--color-1); }
+  .sig__inner { padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid color-mix(in srgb, var(--color-1) 14%, transparent); }
+  .sig__title { font-family: var(--font-2); font-weight: 400; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1; max-width: 22ch; margin-bottom: 0.75rem; }
+  .sig__lead { max-width: 36rem; margin-bottom: clamp(1.25rem, 2.5vw, 2rem); color: #3C4540; }
   .sig__panels { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .sig__panel { display: grid; align-content: start; gap: 0.75rem; min-height: 15rem; padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: var(--radius-2); }
+  .sig__panel { display: grid; align-content: start; gap: 0.75rem; min-height: 13rem; padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: var(--radius-2); }
   .sig__panel--home { background: var(--color-1); color: var(--color-2); }
   .sig__panel--obs { background: var(--color-7); color: var(--color-1); }
-  .sig__big, .sig__result-big { font-family: var(--font-2); font-size: clamp(1.875rem, 3.2vw, 2.75rem); line-height: 1.05; }
+  .sig__big, .sig__result-big { font-family: var(--font-2); font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1.05; }
   .sig__facts { display: grid; gap: 0.375rem; color: color-mix(in srgb, var(--color-2) 82%, transparent); }
-  .sig__veil { display: grid; place-items: center; min-height: 9rem; border-radius: var(--radius-4); border: 0.0625rem dashed color-mix(in srgb, var(--color-1) 35%, transparent); background: repeating-linear-gradient(135deg, transparent 0 0.625rem, color-mix(in srgb, var(--color-1) 6%, transparent) 0.625rem 1.25rem); font-weight: 600; }
+  .sig__veil { display: grid; place-items: center; min-height: 8rem; border-radius: var(--radius-4); border: 0.0625rem dashed color-mix(in srgb, var(--color-1) 35%, transparent); background: repeating-linear-gradient(135deg, transparent 0 0.625rem, color-mix(in srgb, var(--color-1) 6%, transparent) 0.625rem 1.25rem); font-weight: 600; }
   .sig__result { display: grid; gap: 0.875rem; align-content: start; }
   .sig__result:focus { outline: none; }
   .sig [hidden] { display: none !important; }
@@ -321,67 +430,39 @@
   .sig__actions { margin-top: 1.25rem; }
   .sig__note { margin-top: 0.75rem; }
   .sig__reveal[aria-expanded="true"] { background: var(--color-1); color: var(--color-2); }
-  @media (max-width: 47.99rem) { .sig__panels { grid-template-columns: 1fr; } .sig__panel { min-height: 0; } }
-  /* 03 product previews */
-  .prod { position: relative; padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--color-6); color: var(--color-2); }
-  .prod__title { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-  .prod__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.55fr); gap: 0.875rem; }
-  .prod__card { position: relative; display: grid; align-content: start; gap: 0.75rem; height: 100%; padding: 1.25rem 1.25rem 1.375rem; border-radius: var(--radius-2); background: var(--color-2); color: var(--color-1); text-decoration: none; transition: transform 0.3s; }
-  .prod__card:hover { transform: translateY(-0.25rem); }
-  .prod__card:focus-visible { outline: 3px solid var(--color-4); outline-offset: 3px; }
-  .prod__step { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--color-1); color: var(--color-2); font-weight: 600; font-size: 0.875rem; }
-  .prod__ui { display: block; padding: 0.875rem; border-radius: var(--radius-4); background: #FFFDF7; box-shadow: inset 0 0 0 1px var(--color-3); min-height: 5.5rem; }
-  .prod__tl { position: relative; background: repeating-linear-gradient(90deg, var(--color-3) 0 1px, transparent 1px calc(100% / 24)) , #FFFDF7; }
-  .prod__tl i { position: absolute; top: 40%; height: 1.125rem; border-radius: 3px; background: #8A8173; }
-  .prod__tl .nsw--sleep { background: #45505A; } .prod__tl .nsw--personal-hygiene { background: #A17C60; } .prod__tl .nsw--take-medicine { background: #7B5C7A; }
-  .prod__tl .nsw--work { background: #B08B3E; } .prod__tl .nsw--dress { background: #4E6E73; } .prod__tl .nsw--bathe { background: #6A7FA8; } .prod__tl .nsw--wash-dishes { background: #C2A57A; }
-  .prod__row { display: flex; gap: 0.75rem; align-items: center; }
-  .prod__rank { font-family: var(--font-2); font-size: 1.75rem; color: var(--color-5); }
-  .prod__task { display: block; font-family: var(--font-2); font-size: 1.25rem; line-height: 1.1; }
-  .prod__sub { display: block; font-size: 0.875rem; color: var(--color-5); }
-  .prod__ev { display: grid; gap: 0.25rem; font-size: 0.8125rem; }
-  .prod__ev > span { display: flex; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid var(--color-3); padding-bottom: 0.25rem; }
-  .prod__ev > span:last-child { border: 0; }
-  .prod__ev b { font-weight: 600; }
-  .prod__fact { font-size: 0.9375rem; }
-  .prod__fact strong { font-family: var(--font-2); font-size: 1.625rem; font-weight: 400; }
-  .prod__person { display: grid; place-items: center; padding: 1.25rem; border-radius: var(--radius-2); border: 1px dashed color-mix(in srgb, var(--color-2) 45%, transparent); text-align: center; }
-  .prod__note { margin-top: 1rem; color: var(--color-9); }
-  /* 04 research-driven design */
-  .rdd { padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--color-2); color: var(--color-1); }
-  .rdd__title { max-width: 20ch; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-  .rdd__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.875rem; }
-  .rdd__card { display: grid; align-content: start; gap: 0.75rem; padding: 1.5rem; border-radius: var(--radius-2); background: var(--color-3); }
-  .rdd__k { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; color: #4A5149; }
-  .rdd__chart { display: grid; gap: 0.5rem; min-height: 4.5rem; align-content: center; }
-  .hbar { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 3.5rem; align-items: center; gap: 0.625rem; font-size: 0.8125rem; }
-  .hbar__t { position: relative; height: 0.875rem; border-radius: 999px; background: color-mix(in srgb, var(--color-1) 10%, transparent); }
-  .hbar__t i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v, 0); border-radius: 999px; background: var(--color-1); }
-  .hbar__v { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
-  .rdd__big { font-family: var(--font-2); font-size: 2.3rem; line-height: 1; }
-  .rdd__ci { font-family: var(--font-1); font-size: 0.875rem; color: #4A5149; }
-  .rdd__built { font-weight: 600; }
-  .rdd__small { color: #4A5149; }
-  .sqgrid { display: grid; grid-template-columns: repeat(18, 1fr); gap: 3px; max-width: 18rem; }
-  .sqgrid i { aspect-ratio: 1; border-radius: 2px; background: color-mix(in srgb, var(--color-1) 14%, transparent); }
-  .sqgrid i.on { background: var(--color-1); }
-  /* 05 scientific trust */
-  .trust { padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--color-1); color: var(--color-2); }
-  .trust__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem; align-items: start; }
-  .trust__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
-  .trust__verify { background: var(--color-2); color: var(--color-1); }
-  /* 06 closing */
-  .start__limits { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 1.5rem; }
-  .start__limits li { padding: 0.375rem 0.875rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--color-2) 40%, transparent); background: #1E2420; }
+
+  /* 6 · closing */
+  #start .start__line { max-width: 24rem; color: var(--color-7); }
   #start .start__window::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(20, 24, 21, 0.86) 0%, rgba(20, 24, 21, 0.72) 42%, rgba(20, 24, 21, 0.25) 75%, rgba(20, 24, 21, 0.1) 100%); }
-  @media (max-width: 47.99rem) { #start .start__window::after { background: rgba(20, 24, 21, 0.72); } }
   #start .start__copy h2 { text-shadow: 0 2px 18px rgba(20, 24, 21, 0.75), 0 0 2px rgba(20, 24, 21, 0.6); }
   #footer .footer__credits { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
   #footer .footer__credits [hidden] { display: none; }
   #footer .footer__note summary { cursor: pointer; font-weight: 600; }
   #footer .footer__note p { margin-top: 0.5rem; }
-  @media (max-width: 63.99rem) { .prod__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rdd__cards { grid-template-columns: 1fr; } .trust__inner { grid-template-columns: 1fr; } }
-  @media (max-width: 47.99rem) { .prod__cards { grid-template-columns: 1fr; } }
+
+  @media (max-width: 63.99rem) {
+    .quiet__head, .proof__head, .proof__grid { grid-template-columns: 1fr; }
+    .feat { grid-template-columns: 1fr; }
+    .feat:nth-of-type(even) .feat__text { order: 0; }
+    .care__inner { grid-template-columns: 1fr; }
+    .care__photo { max-width: 22rem; }
+  }
+  @media (max-width: 47.99rem) {
+    .quiet__photos { grid-template-columns: 1fr 1fr; }
+    .quiet__photo:nth-child(2) { margin-top: 0; grid-row: span 2; }
+    .quiet__photo:nth-child(3) { grid-column: 1; }
+    .quiet__photo:nth-child(2) img { aspect-ratio: auto; height: 100%; }
+    .quiet__photo figcaption { font-size: 1.25rem; }
+    .care__photo { display: none; }
+    .care__list li { grid-template-columns: 1fr; }
+    .proof__stats { grid-template-columns: 1fr 1fr; }
+    .sig__panels { grid-template-columns: 1fr; }
+    .sig__panel { min-height: 0; }
+    .panel__top { flex-wrap: wrap; gap: 0.25rem 1rem; }
+    .nrow__head { flex-wrap: wrap; gap: 0.125rem 0.75rem; }
+    .nrow__verdict { font-size: 0.8125rem; }
+    #start .start__window::after { background: rgba(20, 24, 21, 0.72); }
+  }
 }
 </style>
 <style data-8b-part="motion">
@@ -404,23 +485,8 @@
 <style data-8b-part="scene:hero">
 @layer scenes {
 [data-8b-live] #hero { view-timeline: --hero-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #hero .hero__media, [data-8b-live] #hero .hero__copy, [data-8b-live] #hero .hero__talk { animation-timeline: --hero-t1; animation-range: cover calc(100% - 100vh) cover calc(100% - 20vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] #hero .hero__media { animation-name: hero-div-hero-media-scale; }
-@keyframes hero-div-hero-media-scale { 0% { scale: 1; } 100% { scale: 1.1; } }
-@keyframes hero-div-hero-copy-translate-d { 0% { translate: 0px 0px; } 100% { translate: 0px -26%; } }
-@keyframes hero-div-hero-copy-translate-m { 0% { translate: 0px 0px; } 100% { translate: 0px -16%; } }
-@keyframes hero-div-hero-talk-translate-d { 0% { translate: 0px 0px; } 100% { translate: 0px -14%; } }
-@keyframes hero-div-hero-talk-translate-m { 0% { translate: 0px 0px; } 100% { translate: 0px -10%; } }
-@media (min-width: 48rem) {
-  [data-8b-live] #hero .hero__media { transform-origin: 100% 30%; }
-  [data-8b-live] #hero .hero__copy { animation-name: hero-div-hero-copy-translate-d; }
-  [data-8b-live] #hero .hero__talk { animation-name: hero-div-hero-talk-translate-d; }
-}
-@media (max-width: 47.99rem) {
-  [data-8b-live] #hero .hero__media { transform-origin: 62% 30%; }
-  [data-8b-live] #hero .hero__copy { animation-name: hero-div-hero-copy-translate-m; }
-  [data-8b-live] #hero .hero__talk { animation-name: hero-div-hero-talk-translate-m; }
-}
+[data-8b-live] #hero .hero__photo { animation: hero-photo-scale linear both; animation-timeline: --hero-t1; animation-range: cover calc(100% - 100vh) cover calc(100% - 20vh); transform-origin: 60% 30%; }
+@keyframes hero-photo-scale { 0% { scale: 1; } 100% { scale: 1.08; } }
 }
 </style>
 <style data-8b-part="scene:start">
@@ -467,10 +533,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <img class="nav__logo" src="assets/logo-unspoken.png" alt="Unspoken, back to top" width="360" height="96">
     </a>
     <ul class="nav__links m-text-6" data-8b-items=":scope > li">
-      <li><a class="m-link-2" href="replay.html">Replay</a></li>
       <li><a class="m-link-2" href="notice.html">Demo</a></li>
-      <li><a class="m-link-2" href="limits.html">Limits</a></li>
+      <li><a class="m-link-2" href="replay.html">Replay</a></li>
       <li><a class="m-link-2" href="evidence.html">Evidence Lab</a></li>
+      <li><a class="m-link-2" href="limits.html">Limits</a></li>
       <li><a class="m-link-2" data-repo="" href="https://github.com/ys3508/Unspoken">Code</a></li>
     </ul>
     <button class="m-icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -478,60 +544,202 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
     <button class="m-icon-btn menu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <ul class="menu__links m-text-5" data-8b-items=":scope > li">
-      <li><a class="m-link-2" href="replay.html">Replay</a></li>
       <li><a class="m-link-2" href="notice.html">Demo</a></li>
-      <li><a class="m-link-2" href="limits.html">Limits</a></li>
+      <li><a class="m-link-2" href="replay.html">Replay</a></li>
       <li><a class="m-link-2" href="evidence.html">Evidence Lab</a></li>
+      <li><a class="m-link-2" href="limits.html">Limits</a></li>
       <li><a class="m-link-2" data-repo="" href="https://github.com/ys3508/Unspoken">Code</a></li>
     </ul>
   </div>
 </header>
 
 <main id="main">
-<!-- hero: first screen: headline over a full-bleed photo, lead, three plain facts, buttons; two notes from the top-ranked laboratory demo activity ride curved lines across the photo (animation: scene:hero) -->
+<!-- 1 · hero (direction A): headline, value, three promises, two doors; three notes from one real recorded day (data/longitudinal-demo-v3.json, episodes 3, 7, 14) -->
 <section class="hero on-dark" id="hero" data-8b-section="hero" aria-labelledby="hero-title">
-  <div class="hero__media">
+  <div class="hero__photo">
     <img src="images/home/hero-window.jpg" width="1800" height="1350" alt="An older woman with grey hair sits at a table by a sunlit window, seen from behind" fetchpriority="high" decoding="async">
   </div>
   <div class="hero__shade" aria-hidden="true"></div>
-  <div class="hero__talk" aria-hidden="true">
-    <div class="hero__draw">
-      <svg class="hero__lines">
-        <ellipse class="hero__arc hero__arc--a" pathLength="1"/>
-        <ellipse class="hero__arc hero__arc--b" pathLength="1"/>
-        <ellipse class="hero__flow hero__flow--a" pathLength="1"/>
-        <ellipse class="hero__flow hero__flow--b" pathLength="1"/>
-      </svg>
-      <div class="hero__chip hero__chip--1"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="chip-duration">Prepare a cup of soup · 6 min 1 s · usual 4 min 16 s–9 min 50 s</span></p></div>
-      <div class="hero__chip hero__chip--3"><p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" data-demo="chip-unknown">Cannot confirm whether an error happened</span></p></div>
+  <svg class="hero__arcs" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path class="hero__arc" d="M430,1000 C600,700 820,520 1000,470"/>
+    <path class="hero__flow" d="M380,1000 C560,640 800,380 1000,300"/>
+  </svg>
+  <div class="hero__copy l-wrap">
+    <h1 class="hero__title" id="hero-title">Hear what they<em>don’t say.</em></h1>
+    <p class="hero__lead">Unspoken learns the everyday rhythm of one home and shows the family what has changed.</p>
+    <ul class="hero__promise"><li>No cameras.</li><li>Nothing to wear.</li><li>Nothing to press.</li></ul>
+    <div class="hero__actions">
+      <a class="m-btn" href="notice.html"><span class="m-btn__label">Experience Unspoken</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
+      <a class="m-link m-text-6" href="evidence.html">Explore the research</a>
+      <!-- video: put the address in href and delete the word hidden -->
+      <a class="m-link m-text-6" data-video hidden>Watch the video</a>
     </div>
   </div>
-  <div class="hero__copy l-wrap">
-    <div class="hero__intro">
-      <h1 class="m-text-2 hero__title" id="hero-title">Care should not depend on the ability to ask for it.</h1>
-      <div class="hero__lower">
-        <p class="m-text-4 hero__lead">A daily monitoring assistant for one older adult and the people who care for them, built on the signals a home can observe.</p>
-        <p class="hero__status m-text-6">A research prototype. Not available to buy or install.</p>
-        <ul class="hero__proof m-text-6" data-8b-items=":scope > li">
-          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path class="hero__tick" d="M3 8.5l3 3 7-7"/></svg>Non-camera sensing</li>
-          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path class="hero__tick" d="M3 8.5l3 3 7-7"/></svg>Demonstration data</li>
-        </ul>
-        <div class="hero__actions">
-          <a class="m-btn" href="#signature"><span class="m-btn__label">Experience Unspoken</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
-          <a class="m-link m-text-6" href="evidence.html">Explore the research</a>
-          <!-- video: put the address in href and delete the word hidden -->
-          <a class="m-link m-text-6" data-video hidden>Watch the video</a>
-        </div>
-        <p class="m-text-7 hero__note">The notes on the photo show the top item of a laboratory demonstration · not a real person's day. Nothing is live.</p>
-      </div>
+  <div class="hero__notes" aria-label="Three notes from one real home’s recorded day">
+    <div class="note note--1"><p class="note__head"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>7:15 am</p><p class="note__main">Medicine, as usual.</p></div>
+    <div class="note note--2"><p class="note__head"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>7:45 am · Bath, 45 min</p><p class="note__main">Long for most people.</p><p class="note__sub">Usual for them: 23–46 min.</p></div>
+    <div class="note note--3"><p class="note__head"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>6:45 pm · Bathroom, 4.2 min</p><p class="note__main">A little longer than their usual.</p></div>
+  </div>
+  <div class="hero__foot l-wrap"><p class="m-text-7"><span class="hero__tag">Research prototype</span>The notes come from one real home’s recorded day, rounded. Nothing is live. <a href="#footer-credits">Data credits</a></p></div>
+</section>
+
+<!-- 2 · the quiet changes: why Unspoken exists, in three photographs -->
+<section class="quiet" id="quiet" aria-labelledby="quiet-title">
+  <div class="l-wrap">
+    <div class="quiet__head">
+      <h2 class="sec-title" id="quiet-title">The changes <em>no one mentions.</em></h2>
+      <p class="sec-lead">Families can’t be there every day. And older adults rarely call to say a morning took longer than it used to.</p>
+    </div>
+    <div class="quiet__photos">
+      <figure class="quiet__photo"><img src="images/home/limit-cup.jpg" width="900" height="600" alt="A teacup on its saucer in soft light" loading="lazy" decoding="async"><figcaption>“I’m fine,” on the phone every Sunday.</figcaption></figure>
+      <figure class="quiet__photo"><img src="images/home/limit-teapot.jpg" width="900" height="1350" alt="A teapot on a table by a window" loading="lazy" decoding="async"><figcaption>You can’t be there every day.</figcaption></figure>
+      <figure class="quiet__photo"><img src="images/home/limit-armchair.jpg" width="900" height="600" alt="An empty armchair in a sunlit room" loading="lazy" decoding="async"><figcaption>Small routines shift slowly, and quietly.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- signature: what the home recorded beside what the observer recorded, for the Replay example (same data file as replay.html). Click to reveal; scrolling never reveals -->
+<!-- 3 · see what matters: the three product steps, each with a real product view -->
+<section class="see" id="product" aria-labelledby="see-title">
+  <div class="l-wrap">
+    <h2 class="sec-title see__title" id="see-title">See what matters.</h2>
+
+    <article class="feat" aria-labelledby="f1">
+      <div class="feat__text">
+        <p class="kick feat__k"><b>01</b> Notice</p>
+        <h3 class="feat__h" id="f1">Know their usual.</h3>
+        <p class="feat__p">Each activity is compared with the person’s own history, not an average stranger. What is normal for them stays quiet.</p>
+        <a class="m-link m-text-6" href="notice.html">Open Notice</a>
+      </div>
+      <figure class="panel" aria-label="One recorded day, compared with this person’s usual and with ranges for most people">
+        <div class="panel__top"><p class="panel__title">One day, against their usual</p><p class="panel__meta">One real home · rounded</p></div>
+      <!-- generated from data/longitudinal-demo-v3.json (all 22 activities, frozen positions, rounded as supplied); rows are episodes 14, 7 and 3 -->
+      <div class="npanel__strip" aria-hidden="true"><i style="left:19.79%"></i><i style="left:29.17%"></i><i style="left:30.21%"></i><i class="out" style="left:31.25%"></i><i style="left:31.25%"></i><i style="left:31.25%"></i><i style="left:32.29%"></i><i style="left:35.42%"></i><i style="left:36.46%"></i><i style="left:42.71%"></i><i style="left:43.75%"></i><i class="out" style="left:45.83%"></i><i style="left:67.71%"></i><i class="out" style="left:78.12%"></i><i style="left:84.38%"></i><i style="left:85.42%"></i><i style="left:85.42%"></i><i style="left:87.50%"></i><i style="left:88.54%"></i><i style="left:89.58%"></i><i style="left:91.67%"></i><i style="left:92.71%"></i></div>
+      <p class="npanel__axis" aria-hidden="true"><span>midnight</span><span>6 am</span><span>noon</span><span>6 pm</span><span>midnight</span></p>
+      <div class="npanel__compare">
+        <span>Ranges for most people</span><span class="npanel__bar"><span style="width:40.9%"></span></span><b>9</b>
+        <span>Their own usual</span><span class="npanel__bar npanel__bar--own"><span style="width:13.6%"></span></span><b>3</b>
+      </div>
+      <p class="npanel__cap">activities outside the range, out of 22 that day</p>
+      <div class="npanel__rows">
+        <div class="nrow nrow--look">
+          <p class="nrow__head"><span><b>Bathroom</b> 6:45 pm · 4.2 min</span><span class="nrow__verdict">Longer than their usual</span></p>
+          <p class="nrow__track"><span class="nrow__pop" style="left:8.3%;width:72.5%"></span><span class="nrow__own" style="left:8.3%;width:76.6%"></span><span class="nrow__now" style="left:87.0%"></span></p>
+        </div>
+        <div class="nrow">
+          <p class="nrow__head"><span><b>Bath</b> 7:45 am · 45 min</span><span class="nrow__verdict">Usual for them</span></p>
+          <p class="nrow__track"><span class="nrow__pop" style="left:10.5%;width:29.2%"></span><span class="nrow__own" style="left:42.7%;width:44.2%"></span><span class="nrow__now" style="left:85.5%"></span></p>
+        </div>
+        <div class="nrow">
+          <p class="nrow__head"><span><b>Medicine</b> 7:15 am · 0.9 min</span><span class="nrow__verdict">As usual</span></p>
+          <p class="nrow__track"><span class="nrow__pop" style="left:10.4%;width:76.5%"></span><span class="nrow__own" style="left:24.3%;width:13.9%"></span><span class="nrow__now" style="left:31.3%"></span></p>
+        </div>
+      </div>
+        <p class="panel__legend"><span><i style="background:color-mix(in srgb, var(--color-4) 60%, transparent)"></i>Their usual</span><span><i style="border:1px dashed color-mix(in srgb, var(--color-2) 60%, transparent)"></i>Most people</span></p>
+      </figure>
+    </article>
+
+    <article class="feat" aria-labelledby="f2">
+      <div class="feat__text">
+        <p class="kick feat__k"><b>02</b> Prioritize</p>
+        <h3 class="feat__h" id="f2">Know where to look first.</h3>
+        <p class="feat__p">A transparent review order, so a caregiver can start with a few activities instead of reading every record.</p>
+        <a class="m-link m-text-6" href="prioritize.html">Open Prioritize</a>
+      </div>
+      <figure class="panel" aria-label="A laboratory sample in review order">
+        <div class="panel__top"><p class="panel__title">Review order</p><p class="panel__meta">Laboratory sample</p></div>
+        <ol class="plist">
+<!-- generated from data/review-sample.json (laboratory sample, first four in review order) -->
+          <li class="plist__row plist__row--review-first"><span class="plist__rank">01</span><span class="plist__task">Prepare a cup of soup<small>6 min 1 s</small></span><span class="plist__band">Higher</span></li>
+          <li class="plist__row plist__row--review-first"><span class="plist__rank">02</span><span class="plist__task">Prepare a cup of soup<small>5 min 30 s</small></span><span class="plist__band">Higher</span></li>
+          <li class="plist__row plist__row--routine"><span class="plist__rank">03</span><span class="plist__task">Answer the phone<small>2 min 46 s</small></span><span class="plist__band">Lower</span></li>
+          <li class="plist__row plist__row--routine"><span class="plist__rank">04</span><span class="plist__task">Pick a complete outfit for an interview<small>35 s</small></span><span class="plist__band">Lower</span></li>
+        </ol>
+        <p class="panel__fact"><strong data-fig="sample.review10" data-baked>2</strong> to review first, of <span data-fig="sample.n" data-baked>16</span> finished activities</p>
+      </figure>
+    </article>
+
+    <article class="feat" aria-labelledby="f3">
+      <div class="feat__text">
+        <p class="kick feat__k"><b>03</b> Explain</p>
+        <h3 class="feat__h" id="f3">Understand why.</h3>
+        <p class="feat__p">Every item shows what was recorded, what it was compared with, and why it sits where it does.</p>
+        <a class="m-link m-text-6" href="explain.html">Open Explain</a>
+      </div>
+      <figure class="panel" aria-label="Why the first item in the laboratory sample is first">
+        <div class="panel__top"><p class="panel__title" data-fig="sample.top_title" data-baked>Prepare a cup of soup</p><p class="panel__meta">Laboratory sample · first in order</p></div>
+        <dl class="evlist">
+          <div><span class="evlist__n">1</span><dt>What was recorded</dt><dd><span data-fig="sample.top_duration" data-baked>6 min 1 s</span><small>How long this activity took in the record.</small></dd></div>
+          <div><span class="evlist__n">2</span><dt>Compared with usual</dt><dd><span data-fig="sample.top_cmp" data-baked>Within reference range</span><small>Typical range for this task, from error-free development activities.</small></dd></div>
+          <div><span class="evlist__n">3</span><dt>Why it appears first</dt><dd>Most errors of the eight task types<small>Observer-recorded errors in development data: <span data-fig="task.top_share" data-baked>64 / 100</span>.</small></dd></div>
+        </dl>
+      </figure>
+    </article>
+    <p class="m-text-7 see__note">The household day is one real home’s record. The review order and explanation use laboratory demonstrations, not a real person's day, from different people.</p>
+  </div>
+</section>
+
+<!-- 4 · made for everyday care -->
+<section class="care on-dark" id="care" aria-labelledby="care-title">
+  <div class="l-wrap care__inner">
+    <div class="care__photo"><img src="images/home/limit-hands.jpg" width="900" height="675" alt="An older person’s hands resting together in their lap" loading="lazy" decoding="async"></div>
+    <div>
+      <h2 class="sec-title care__title" id="care-title">Made for <em>everyday</em> care.</h2>
+      <ul class="care__list">
+        <li><b>No cameras.</b><span>Small motion and door sensors on the walls, not lenses.</span></li>
+        <li><b>Nothing to wear.</b><span>No pendant or watch to charge or remember.</span></li>
+        <li><b>Nothing to press.</b><span>No app to open and no button to push. The home does the noticing.</span></li>
+        <li><b>Personal, not generic.</b><span>Compared with their own history, not with an average person.</span></li>
+        <li><b>Understandable by design.</b><span>Every note says what was recorded and what it was compared with.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · built on evidence: the two headline findings (canonical figures from the data files), the methods, and the doors to the Evidence Lab -->
+<section class="proof" id="research" aria-labelledby="proof-title">
+  <div class="l-wrap">
+    <div class="proof__head">
+      <h2 class="sec-title" id="proof-title">Built on real data. <em>Designed around evidence.</em></h2>
+      <p class="sec-lead">We tested our ideas on real smart-home records before building them in.</p>
+    </div>
+    <div class="proof__grid">
+      <div class="proof__card">
+        <p class="kick proof__k">Personal history matters</p>
+        <div class="proof__stats">
+          <p class="proof__stat"><span class="proof__num" data-fig="lg.activities" data-baked>85,801</span><span class="proof__lbl">activity comparisons</span></p>
+          <p class="proof__stat"><span class="proof__num" data-fig="lg.households" data-baked>28</span><span class="proof__lbl">real households</span></p>
+        </div>
+        <p class="proof__claim">In <span><span data-fig="lg.favouring" data-baked>28</span> of <span data-fig="lg.households" data-baked>28</span></span> households, the estimate favoured a person’s own history.</p>
+        <p class="m-text-7 proof__small">Household-level point estimates. Not every household, or every activity, differs significantly on its own. <a class="m-link" href="evidence.html#q1">See the analysis</a></p>
+      </div>
+      <div class="proof__card proof__card--dark">
+        <p class="kick proof__k">The review order works better than chance</p>
+        <div class="proof__bars" role="group" aria-label="Top of the review order against a random pick">
+          <div class="pbar"><p class="pbar__top"><span>Top of Unspoken’s review order</span><span class="pbar__v" data-fig="p.td_1" data-baked>73.9%</span></p><span class="hbar__t has-ci" data-bar="p.td" data-max="100" style="--v:73.91%;--lo:60.87%;--hi:86.96%" data-baked><i></i></span></div>
+          <div class="pbar pbar--chance"><p class="pbar__top"><span>A random pick</span><span class="pbar__v" data-fig="p.random_1" data-baked>39.9%</span></p><span class="hbar__t has-ci" data-bar="p.random" data-max="100" style="--v:39.93%;--lo:34.56%;--hi:45.52%" data-baked><i></i></span></div>
+        </div>
+        <p class="m-text-7 proof__small">Share of people whose first-reviewed activity had an error recorded by the study observer. One finished activity per person, <span data-fig="p.n" data-baked>46</span> people, laboratory data, retrospective; 95% CI <span data-fig="p.td_ci_1" data-baked>[60.9%, 87.0%]</span>. <a class="m-link" href="evidence.html#q2" style="color:inherit">Full comparison</a></p>
+      </div>
+    </div>
+    <p class="proof__methods" aria-label="What we built and tested">
+      <a href="evidence.html#q1">Personal statistical models</a>
+      <a href="evidence.html#q3">Sensor machine learning</a>
+      <a href="evidence.html#llm-panel">LLMs compared with simple baselines</a>
+      <a href="evidence.html#q4">Evidence-linked explanations (TRACE)</a>
+      <a href="evidence.html#reproduce">Reproducible in one command</a>
+    </p>
+    <div class="proof__actions">
+      <a class="m-btn" href="evidence.html"><span class="m-btn__label">Explore the Evidence Lab</span></a>
+      <a class="m-link m-text-6" data-repo="" href="https://github.com/ys3508/Unspoken">Code on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- observer test: what the home recorded beside what the observer recorded, for the Replay example (same data file as replay.html). Click to reveal; scrolling never reveals -->
 <section class="sig" id="signature" aria-labelledby="sig-title">
   <div class="sig__inner l-wrap">
-    <h2 class="m-text-3 sig__title" id="sig-title">What the home sees is not the whole story.</h2>
+    <h2 class="sig__title" id="sig-title">Try the observer test.</h2>
+    <p class="sig__lead m-text-8">One laboratory recording: first what the sensors saw, then what the study observer wrote down.</p>
     <div class="sig__panels">
       <div class="sig__panel sig__panel--home">
         <p class="m-text-6 sig__label">What the home recorded</p>
@@ -552,93 +760,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 
-<!-- product: three previews drawn from the real demo data; each opens its step -->
-<section class="prod on-dark" id="product" aria-labelledby="prod-title">
-  <div class="prod__inner l-wrap">
-    <h2 class="m-text-3 prod__title" id="prod-title">A quieter way to care.</h2>
-    <ol class="prod__cards">
-      <li><a class="prod__card" href="notice.html">
-        <span class="prod__step">1</span>
-        <h3 class="m-text-5">How was the day?</h3>
-        <span class="prod__ui prod__tl" id="prod-tl" aria-hidden="true"></span>
-        <span class="prod__fact"><strong data-fig="notice.n" data-baked>22</strong> recorded activities</span>
-      </a></li>
-      <li><a class="prod__card" href="prioritize.html">
-        <span class="prod__step">2</span>
-        <h3 class="m-text-5">What should I look at first?</h3>
-        <span class="prod__ui prod__row"><span class="prod__rank">01</span><span><span class="prod__task" data-fig="sample.top_title" data-baked>Prepare a cup of soup</span><span class="prod__sub" data-fig="sample.top_duration" data-baked>6 min 1 s</span></span></span>
-        <span class="prod__fact">Reviewing <strong data-fig="sample.review10" data-baked>2</strong> of <strong data-fig="sample.n" data-baked>16</strong></span>
-      </a></li>
-      <li><a class="prod__card" href="explain.html">
-        <span class="prod__step">3</span>
-        <h3 class="m-text-5">Why this one?</h3>
-        <span class="prod__ui prod__ev">
-          <span><b>What was recorded</b><span data-fig="sample.top_duration" data-baked>6 min 1 s</span></span>
-          <span><b>Compared with usual</b><span data-fig="sample.top_cmp" data-baked>Within reference range</span></span>
-          <span><b>Why this appears first</b><span data-fig="task.top_share" data-baked>64 / 100</span></span>
-          <span><b>What we cannot tell</b><span>Whether it contained an error</span></span>
-        </span>
-      </a></li>
-      <li class="prod__person"><p class="m-text-5">Then a person decides.</p></li>
-    </ol>
-    <p class="m-text-7 prod__note">A demo sequence, not a data pipeline. The household example and the laboratory examples come from different people.</p>
-  </div>
-</section>
-
-<!-- research-driven design: three findings, each with a small chart and the product decision it led to -->
-<section class="rdd" id="research" aria-labelledby="rdd-title">
-  <div class="l-wrap">
-    <h2 class="m-text-3 rdd__title" id="rdd-title">What we learned changed what we built.</h2>
-    <ul class="rdd__cards">
-      <li class="rdd__card">
-        <p class="m-text-6 rdd__k">Notice</p>
-        <div class="rdd__chart" role="img" aria-labelledby="rdd-n-alt">
-          <div class="hbar"><span class="hbar__l">Other homes</span><span class="hbar__t" data-bar="lg.is_m0" data-max="5" style="--v:80.70%" data-baked><i></i></span><span class="hbar__v" data-fig="lg.is_m0" data-baked>4.035</span></div>
-          <div class="hbar"><span class="hbar__l">Personal</span><span class="hbar__t" data-bar="lg.is_m1" data-max="5" style="--v:70.44%" data-baked><i></i></span><span class="hbar__v" data-fig="lg.is_m1" data-baked>3.522</span></div>
-          <p class="visually-hidden" id="rdd-n-alt">Interval score, other homes against personal history; lower is better.</p>
-        </div>
-        <p class="rdd__big"><span data-fig="lg.is_diff" data-baked>−0.513</span> <span class="rdd__ci" data-fig="lg.is_diff_ci" data-baked>[−0.672, −0.373]</span></p>
-        <p class="m-text-8">A person's own history was the better reference across <span data-fig="lg.households" data-baked>28</span> households (<span data-fig="lg.activities" data-baked>85,801</span> activities). Lower is better.</p>
-        <p class="rdd__built">Notice compares with personal history first.</p>
-        <a class="m-link m-text-6" href="evidence.html#q1">See the evidence</a>
-      </li>
-      <li class="rdd__card">
-        <p class="m-text-6 rdd__k">Prioritize</p>
-        <div class="rdd__chart" role="img" aria-labelledby="rdd-p-alt">
-          <div class="hbar"><span class="hbar__l">Task and duration</span><span class="hbar__t has-ci" data-bar="p.td" data-max="100" style="--v:73.91%;--lo:60.87%;--hi:86.96%" data-baked><i></i></span><span class="hbar__v" data-fig="p.td_1" data-baked>73.9%</span></div>
-          <div class="hbar"><span class="hbar__l">By chance</span><span class="hbar__t has-ci" data-bar="p.random" data-max="100" style="--v:39.93%;--lo:34.56%;--hi:45.52%" data-baked><i></i></span><span class="hbar__v" data-fig="p.random_1" data-baked>39.9%</span></div>
-          <p class="visually-hidden" id="rdd-p-alt">Top-ranked activity had an error recorded by the study observer: task and duration against chance.</p>
-        </div>
-        <p class="m-text-8">Choosing one finished activity per person, the top-ranked one had an error recorded by the study observer for <span data-fig="p.td_1" data-baked>73.9%</span> of people, against <span data-fig="p.random_1" data-baked>39.9%</span> by chance.</p>
-        <p class="rdd__built">A transparent review order. Nothing is marked safe.</p>
-        <p class="m-text-7 rdd__small"><span data-fig="p.n" data-baked>46</span> people with both labels; retrospective; 95% CI <span data-fig="p.td_ci_1" data-baked>[60.9%, 87.0%]</span>.</p>
-        <a class="m-link m-text-6" href="evidence.html#q2">See the evidence</a>
-      </li>
-      <li class="rdd__card">
-        <p class="m-text-6 rdd__k">Explain</p>
-        <div class="rdd__chart">
-          <div class="sqgrid" role="img" data-squares="steps" aria-label="7 of 53 documented task steps have a documented sensor" data-baked><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <p class="m-text-8"><span data-fig="steps.with_sensor" data-baked>7</span> of <span data-fig="steps.total" data-baked>53</span> documented task steps have a documented sensor. A documentation gap, not measured sensor coverage.</p>
-        <p class="rdd__built">Explain says "cannot be confirmed", never "did not happen".</p>
-        <a class="m-link m-text-6" href="evidence.html#q5">See the evidence</a>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- scientific trust -->
-<section class="trust on-dark" id="trust" aria-labelledby="trust-title">
-  <div class="l-wrap trust__inner">
-    <h2 class="m-text-3" id="trust-title">We let the evidence decide.</h2>
-    <div>
-      <p class="m-text-4">We tested statistical methods, sensor-based machine learning, and large language models before deciding what to build. We found no conclusive evidence of benefit beyond simple task-and-time baselines.</p>
-      <p class="trust__actions"><a class="m-btn" href="evidence.html"><span class="m-btn__label">Explore the evidence</span></a> <a class="m-btn-2 trust__verify" href="evidence.html#reproduce"><span class="m-btn__label">Verify our published results</span></a></p>
-    </div>
-  </div>
-</section>
-
-<!-- call-to-action: closing line over a photo that opens from a small window to the full band (animation: scene:start) -->
+<!-- 6 · closing: brand line over a photo that opens from a small window to the full band (animation: scene:start) -->
 <section class="start on-dark" id="start" data-8b-section="call-to-action" aria-labelledby="start-title">
   <div class="start__sheet m-band-4" aria-hidden="true"></div>
   <div class="start__inner l-wrap">
@@ -647,11 +769,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <div class="start__copy">
       <h2 class="m-text-3" id="start-title">Help, even when you cannot ask.</h2>
-      <ul class="start__limits m-text-6">
-        <li>Not an emergency or fall detector</li><li>No diagnosis</li><li>Different is not wrong</li><li>Low priority is not "safe"</li><li>Gaps in what sensors can document</li>
-      </ul>
+      <p class="m-text-4 start__line">Everyday care, a little better informed.</p>
       <div class="start__actions">
-        <a class="m-btn" href="limits.html"><span class="m-btn__label">Know the limits</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
+        <a class="m-btn" href="notice.html"><span class="m-btn__label">Experience Unspoken</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
+        <a class="m-link m-text-6" href="replay.html">Watch a home replay</a>
+        <a class="m-link m-text-6" data-video hidden>Watch the video</a>
       </div>
     </div>
   </div>
@@ -683,7 +805,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p>unspoken. · a research prototype · Homepage template: Linea by <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
       <ul data-8b-items=":scope > li"><li><a class="m-link" href="https://creativecommons.org/licenses/by/4.0/">Data licence: CC BY 4.0</a></li><li><a class="m-link" href="https://unsplash.com/license">Photos: Unsplash License</a></li></ul>
     </div>
-    <details class="footer__note m-text-7"><summary>Data and photo credits</summary><p>Data: CASAS smart-home datasets by Diane Cook and the CASAS team, Washington State University (Zenodo 10.5281/zenodo.15717153; longitudinal households 10.5281/zenodo.15708568 and 10.5281/zenodo.17180309), licensed CC BY 4.0. Laboratory demonstrations are trimmed to the task window, with derived model scores added. The Notice day is rounded by the research team (start times to 15 minutes, durations to 0.1 minute). Photographs are illustrative and do not show study participants.</p></details>
+    <details class="footer__note m-text-7" id="footer-credits"><summary>Data and photo credits</summary><p>Data: CASAS smart-home datasets by Diane Cook and the CASAS team, Washington State University (Zenodo 10.5281/zenodo.15717153; longitudinal households 10.5281/zenodo.15708568 and 10.5281/zenodo.17180309), licensed CC BY 4.0. Laboratory demonstrations are trimmed to the task window, with derived model scores added. The Notice day is rounded by the research team (start times to 15 minutes, durations to 0.1 minute). Photographs are illustrative and do not show study participants.</p></details>
   </div>
 </footer>
 
