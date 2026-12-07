@@ -1,6 +1,8 @@
 # Unspoken: public research release
 
-**Live website:** https://ys3508.github.io/Unspoken/
+<p align="center"><a href="https://ys3508.github.io/Unspoken/"><img src="media/unspoken-banner.jpg" alt="Unspoken. Hear what they don’t say. A research prototype: no cameras, nothing to wear, nothing to press." width="100%"></a></p>
+
+**Live website:** https://ys3508.github.io/Unspoken/ · **Film (1:58):** https://ys3508.github.io/Unspoken/#film
 
 Can ambient smart-home sensors tell when an older adult is struggling with an everyday task? This repository is the **public release** of the Unspoken study. The study used public CASAS recordings, a preregistered protocol, a locked holdout set and a one-time final evaluation.
 
@@ -13,6 +15,41 @@ Three kinds of data are kept apart throughout:
 - **Sensor-recorded events:** raw CASAS motion, door, item and power events.
 - **Human annotations:** error codes, error onsets, activity boundaries and labels added by the dataset's observers and annotators.
 - **Computed results:** this project's alerts, scores, rankings, intervals and explanations.
+
+## The film
+
+<a href="https://ys3508.github.io/Unspoken/#film"><img src="media/unspoken-film-card.jpg" alt="Watch the film: Unspoken, in two minutes (1:58)" width="100%"></a>
+
+Click the image to watch the two-minute film on the website, with sound and English captions. A silent preview:
+
+<p align="center"><img src="media/unspoken-film-teaser.gif" alt="Silent preview of the film: a day at home, a phone call, then the product and the Unspoken logo" width="480"></p>
+
+<img src="media/unspoken-film-stills.jpg" alt="Four stills from the film: Unaware, Unwilling, Unable, and “Oh, I’m fine, sweetheart.”" width="100%">
+
+The opening scene is an AI-generated dramatization, not study participants. The product scenes show the website and its published results.
+
+## The website
+
+Screenshots of the live research demo, taken on 2026-12-06. Each one links to its page.
+
+<table>
+<tr><td width="50%"><a href="https://ys3508.github.io/Unspoken/"><img src="media/site/01-home.jpg" alt="Website screenshot: Home"></a><br><sub><b>Home</b></sub></td><td width="50%"><a href="https://ys3508.github.io/Unspoken/#film"><img src="media/site/02-film.jpg" alt="Website screenshot: The film"></a><br><sub><b>The film</b></sub></td></tr>
+<tr><td width="50%"><a href="https://ys3508.github.io/Unspoken/notice.html"><img src="media/site/03-notice.jpg" alt="Website screenshot: Notice: how was the day?"></a><br><sub><b>Notice: how was the day?</b></sub></td><td width="50%"><a href="https://ys3508.github.io/Unspoken/prioritize.html"><img src="media/site/04-prioritize.jpg" alt="Website screenshot: Prioritize: what should I look at first?"></a><br><sub><b>Prioritize: what should I look at first?</b></sub></td></tr>
+<tr><td width="50%"><a href="https://ys3508.github.io/Unspoken/prioritize.html#bands"><img src="media/site/05-review-findings.jpg" alt="Website screenshot: What reviewing in this order found"></a><br><sub><b>What reviewing in this order found</b></sub></td><td width="50%"><a href="https://ys3508.github.io/Unspoken/explain.html"><img src="media/site/06-explain.jpg" alt="Website screenshot: Explain: why this one?"></a><br><sub><b>Explain: why this one?</b></sub></td></tr>
+<tr><td width="50%"><a href="https://ys3508.github.io/Unspoken/replay.html"><img src="media/site/07-replay.jpg" alt="Website screenshot: Replay: see how Unspoken sees a home"></a><br><sub><b>Replay: see how Unspoken sees a home</b></sub></td><td width="50%"><a href="https://ys3508.github.io/Unspoken/evidence.html"><img src="media/site/08-evidence-lab.jpg" alt="Website screenshot: Evidence Lab"></a><br><sub><b>Evidence Lab</b></sub></td></tr>
+</table>
+
+Notice shows one rounded day from a real household study. Prioritize, Explain and Replay use completed laboratory activities from different people. Nothing on the site is live.
+
+## Project media
+
+<img src="media/unspoken-notice-prioritize-explain.jpg" alt="Notice, Prioritize, Explain: the three views of the research demo, each with its screen" width="100%">
+
+<img src="media/unspoken-evidence.png" alt="Shaped by evidence: 28 homes; 65.2% vs 19.6%; 24.8%; no clear gain from more complex models" width="100%">
+
+<p align="center"><img src="media/unspoken-social-square.jpg" alt="Unspoken. Care beyond words. A research prototype that helps families understand everyday life at home." width="420"></p>
+
+All media files are in `media/`. Every figure on them is taken from `CANONICAL_REPORTING.md`; the same limits apply (retrospective results, not a clinical tool, not evidence of benefit to care).
 
 ## Start here
 
@@ -64,9 +101,12 @@ See `CANONICAL_REPORTING.md` for the full table.
 | `longitudinal/` | Longitudinal protocol, code, tests, the owner-approved rounded v3 public demo, attribution, and aggregate results |
 | `trace-synthetic/` | Synthetic pilot protocol, code, pilot scenarios, answers, requests, responses and reports for both pilots |
 | `public_verify/` | `verify_public.py`, `screen_release.py` |
+| `media/` | README images: banner, film card, silent film preview, film stills, website screenshots (`media/site/`) and project media |
 
 The website (`web/`) is not part of this candidate; its snapshot is pending.
 
 ## Data and licences
+
+Media: the film's opening scene and the film stills in `media/` are AI-generated dramatization, not study participants. The homepage photographs visible in the website screenshots are under the Unsplash License and are credited on the website.
 
 CASAS data: Diane Cook, CASAS, Washington State University, CC BY 4.0, from Zenodo 15716889, 15717153, 15712834, 15708568, 16343844, 17180309. The data is not redistributed here; see `docs/data-manifest.md` and `scripts/fetch_data.py`. Longitudinal attribution: `longitudinal/public/ATTRIBUTION.txt`. Code: MIT (`LICENSE`).

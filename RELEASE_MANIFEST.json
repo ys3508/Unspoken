@@ -59,11 +59,11 @@
    "transform": {}
   },
   {
-   "note": "",
+   "note": "2026-12-06: banner, film, website and project-media sections added, with a media/ row in Layout and a media note in Data and licences; no result or claim changed. Previous sha256 1756880a0bdc2367dfa8df7e5ee9a8e6699c6903adbf1d0cb525161ad24ae5ec",
    "path": "README.md",
-   "sha256": "1756880a0bdc2367dfa8df7e5ee9a8e6699c6903adbf1d0cb525161ad24ae5ec",
-   "source": "main:closeout/public_docs/README.md (untracked working tree)",
-   "source_sha256": "1756880a0bdc2367dfa8df7e5ee9a8e6699c6903adbf1d0cb525161ad24ae5ec",
+   "sha256": "9df71c89b094fc82769384967cd8994153059920594a2ebda907b080ca957eaa",
+   "source": "public repository, branch main; based on main:closeout/public_docs/README.md (untracked working tree)",
+   "source_sha256": "9df71c89b094fc82769384967cd8994153059920594a2ebda907b080ca957eaa",
    "status": "original",
    "transform": {}
   },
@@ -729,6 +729,141 @@
    "sha256": "2cc1f417fa420829edb9e9375448eb17ce3d95d24c05915e6d9900c384bce334",
    "source": "main:external/casas_longitudinal/test_inventory.py@9b9c741",
    "source_sha256": "2cc1f417fa420829edb9e9375448eb17ce3d95d24c05915e6d9900c384bce334",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/site/01-home.jpg",
+   "sha256": "7cdb848e5c2ba65f6cb1d3d292116aabb414f5dce8d4b82e71affa442e9b911e",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "7cdb848e5c2ba65f6cb1d3d292116aabb414f5dce8d4b82e71affa442e9b911e",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/site/02-film.jpg",
+   "sha256": "d4a79606827b496083463caef949e31be20f36e4df966372bde5080a4c0527cd",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "d4a79606827b496083463caef949e31be20f36e4df966372bde5080a4c0527cd",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/site/03-notice.jpg",
+   "sha256": "e5afc6397cdce2e1cd0aba274c92b1d31b81d057a0fcca3013b163b3398993d6",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "e5afc6397cdce2e1cd0aba274c92b1d31b81d057a0fcca3013b163b3398993d6",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/site/04-prioritize.jpg",
+   "sha256": "76a09b65cdc1117a94a315cd3b4b7d6b7512b6f0aea5b31ef45ceb1e1f4c5f65",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "76a09b65cdc1117a94a315cd3b4b7d6b7512b6f0aea5b31ef45ceb1e1f4c5f65",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/site/05-review-findings.jpg",
+   "sha256": "d826a0dc6e14cf770529845df339c9bc55aee94faf7edaab3447d539945b328b",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "d826a0dc6e14cf770529845df339c9bc55aee94faf7edaab3447d539945b328b",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/site/06-explain.jpg",
+   "sha256": "c2a7be6f009eb1d6cee114fa537033a47b1dc07361ec626a02cf0619fad628a2",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "c2a7be6f009eb1d6cee114fa537033a47b1dc07361ec626a02cf0619fad628a2",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/site/07-replay.jpg",
+   "sha256": "4640e72509fff8f1ea15e01333a892919d6da27783f986ae0542d625dbe634b9",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "4640e72509fff8f1ea15e01333a892919d6da27783f986ae0542d625dbe634b9",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/site/08-evidence-lab.jpg",
+   "sha256": "138a894da1bbdf2fe247f97b7918a90524719fc008b4bba461ab4192856b3ac3",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "138a894da1bbdf2fe247f97b7918a90524719fc008b4bba461ab4192856b3ac3",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/unspoken-banner.jpg",
+   "sha256": "1c465dc30095eaad1f36326105c083296985d1dd693f5df0e2a38421c14b5fd2",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "1c465dc30095eaad1f36326105c083296985d1dd693f5df0e2a38421c14b5fd2",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/unspoken-evidence.png",
+   "sha256": "d1890f5163ecf3e1c0421c12abef265e72d2fbe02f706f7d43ff31fec52e6a3f",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "d1890f5163ecf3e1c0421c12abef265e72d2fbe02f706f7d43ff31fec52e6a3f",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/unspoken-film-card.jpg",
+   "sha256": "efa42d37bbe0f4e54bbafb7dc181363d28ba30770a5a196fa722ad3661e48b25",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "efa42d37bbe0f4e54bbafb7dc181363d28ba30770a5a196fa722ad3661e48b25",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/unspoken-film-stills.jpg",
+   "sha256": "12c5320e39c1ea956fafc9ffb3521a369a432d4ab7a4e3619a72ea0c12d7d800",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "12c5320e39c1ea956fafc9ffb3521a369a432d4ab7a4e3619a72ea0c12d7d800",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/unspoken-film-teaser.gif",
+   "sha256": "5b5b5f84c7f4786dfa9dba4a672d1dce7374631a4d2568e32533b201d286a712",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "5b5b5f84c7f4786dfa9dba4a672d1dce7374631a4d2568e32533b201d286a712",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/unspoken-notice-prioritize-explain.jpg",
+   "sha256": "9ebe707790cbac89b3e9ce786e9aed9248a7050f902743cae86cbb3c1b9d923b",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "9ebe707790cbac89b3e9ce786e9aed9248a7050f902743cae86cbb3c1b9d923b",
+   "status": "original",
+   "transform": {}
+  },
+  {
+   "note": "README image; no research data",
+   "path": "media/unspoken-social-square.jpg",
+   "sha256": "e8cc70b83584efb93c4397fff939e8e96665119594c8b8e9b822ae1f5779756b",
+   "source": "created 2026-12-06 for the README from the project film (unspoken_full_final.mp4) and screenshots of the live website (archive main@4f9949a); not part of the research archive",
+   "source_sha256": "e8cc70b83584efb93c4397fff939e8e96665119594c8b8e9b822ae1f5779756b",
    "status": "original",
    "transform": {}
   },
